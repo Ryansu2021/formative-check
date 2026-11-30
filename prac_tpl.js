@@ -8534,6 +8534,97 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     CO03: { mis: 'CO03', name: '沒有加上正負號', fn: ({ Q, dX, dY }) => ({ text: P(dY, dX), trace: `|x|＝${dY}、|y|＝${dX} 對了，但沒有依象限加上負號，寫成 ${P(dY, dX)}`, fix: `${QN[Q]}是 (${Q === 2 ? '−, ＋' : '＋, −'})：${P(QS(Q)[0] * dY, QS(Q)[1] * dX)}` }) },
     CO06: { mis: 'CO06', name: '象限依順時針編號', fn: ({ Q, dX, dY }) => { const [sx, sy] = QS(Q); return { text: P(-sx * dY, -sy * dX), trace: `象限依順時針編號，以為${QN[Q]}在${Q === 2 ? '右下' : '左上'}，寫成 ${P(-sx * dY, -sy * dX)}`, fix: `象限依逆時針編號：${QN[Q]}在${Q === 2 ? '左上 (−, ＋)' : '右下 (＋, −)'}` }; } }
   });
+  // ===================================================== v3.83（2026-11-27）：現成題庫擴充後的新迷思 CO14～CO17 =====================================================
+  // 東西南北方位：東為 x 軸正向、北為 y 軸正向；ex＝1 東／−1 西，ny＝1 北／−1 南，dx、dy 是幾單位
+  const PLACES = [['車站', '圖書館'], ['學校', '公園'], ['家', '超商'], ['捷運站', '郵局'], ['廟口', '市場'], ['公車站', '體育館']];
+  F.registerFn('cpPlO', i => PLACES[i % PLACES.length][0]);
+  F.registerFn('cpPlT', i => PLACES[i % PLACES.length][1]);
+  const EW = v => v > 0 ? '東' : '西', NS = v => v > 0 ? '北' : '南';
+  add('cpDir', K.pt, {
+    CO14: { mis: 'CO14', name: '東西方位弄反', fn: ({ dx, dy, ex, ny }) => ({ text: P(-ex * dx, ny * dy), trace: `把${EW(ex)}方當成 x 軸${ex > 0 ? '負' : '正'}向，寫成 x＝${sgn(-ex * dx)}，得到 ${P(-ex * dx, ny * dy)}`, fix: `東是 x 軸正向，${ex > 0 ? '東方用正號' : '西在反方向要用負號'}：${P(ex * dx, ny * dy)}` }) },
+    CO14b: { mis: 'CO14', name: '南北方位弄反', fn: ({ dx, dy, ex, ny }) => ({ text: P(ex * dx, -ny * dy), trace: `把${NS(ny)}方當成 y 軸${ny > 0 ? '負' : '正'}向，寫成 y＝${sgn(-ny * dy)}，得到 ${P(ex * dx, -ny * dy)}`, fix: `北是 y 軸正向，${ny > 0 ? '北方用正號' : '南在反方向要用負號'}：${P(ex * dx, ny * dy)}` }) },
+    CO03: { mis: 'CO03', name: '沒加正負號', fn: ({ dx, dy, ex, ny }) => (ex > 0 && ny > 0) ? null : ({ text: P(dx, dy), trace: `只寫了走幾個單位 ${dx}、${dy}，沒有加正負號，寫成 ${P(dx, dy)}`, fix: `${[ex < 0 ? '西是 x 軸負向' : '', ny < 0 ? '南是 y 軸負向' : ''].filter(Boolean).join('、')}：${P(ex * dx, ny * dy)}` }) },
+    CO01: { mis: 'CO01', name: '先寫南北再寫東西', fn: ({ dx, dy, ex, ny }) => ({ text: P(ny * dy, ex * dx), trace: `先寫了南北的 ${sgn(ny * dy)}、再寫東西的 ${sgn(ex * dx)}，寫成 ${P(ny * dy, ex * dx)}`, fix: `坐標第一個數是東西（x），第二個數是南北（y）：${P(ex * dx, ny * dy)}` }) }
+  });
+  // 過一點的鉛垂線（v＝0）或水平線（v＝1）與坐標軸的交點
+  const VH = v => v ? '水平線' : '鉛垂線';
+  add('cpVline', K.pt, {
+    CO15: { mis: 'CO15', name: '鉛垂線、水平線弄反', fn: ({ h, k, v }) => { const r = v ? P(h, 0) : P(0, k);
+      return { text: r, trace: `把${VH(v)}畫成了${VH(1 - v)}，交到 ${v ? 'x' : 'y'} 軸上的 ${r}`, fix: `${VH(v)}是${v ? '左右' : '上下'}方向，沿著它走 ${v ? 'y' : 'x'} 坐標不變，交在 ${v ? 'y' : 'x'} 軸上：${v ? P(0, k) : P(h, 0)}` }; } },
+    CO05: { mis: 'CO05', name: '軸上的點 0 寫錯位置', fn: ({ h, k, v }) => { const r = v ? P(k, 0) : P(0, h);
+      return { text: r, trace: `交點在 ${v ? 'y' : 'x'} 軸上、${v ? `原點${UD(k)}方 ${Math.abs(k)}` : `原點${LR(h) === '左' ? '左邊' : '右邊'} ${Math.abs(h)}`} 格，卻寫成 ${r}，那是 ${v ? 'x' : 'y'} 軸上的點`, fix: `${v ? 'y 軸上的點 x' : 'x 軸上的點 y'} 坐標是 0：${v ? P(0, k) : P(h, 0)}` }; } },
+    CO03: { mis: 'CO03', name: '沒加負號', fn: ({ h, k, v }) => { const w = v ? k : h; if (w > 0) return null; const r = v ? P(0, -k) : P(-h, 0);
+      return { text: r, trace: `只看這個點離 ${v ? 'x' : 'y'} 軸 ${-w} 格，寫成 ${v ? 'y' : 'x'}＝${-w}`, fix: `這個點在 ${v ? 'x 軸下方，y' : 'y 軸左方，x'} 坐標是負的：交點是 ${v ? P(0, k) : P(h, 0)}` }; } },
+    CO01: { mis: 'CO01', name: '點的坐標看反', fn: ({ h, k, v }) => { const r = v ? P(0, h) : P(k, 0);
+      return { text: r, trace: `把 ${P(h, k)} 的 x、y 看反了，當成 ${v ? 'y' : 'x'} 坐標是 ${sgn(v ? h : k)}，得到 ${r}`, fix: `${P(h, k)} 的 ${v ? 'y' : 'x'} 坐標是 ${sgn(v ? k : h)}，${VH(v)}交 ${v ? 'y' : 'x'} 軸於 ${v ? P(0, k) : P(h, 0)}` }; } }
+  });
+  // 過 A(xv, yv) 畫鉛垂線、過 B(xh, yh) 畫水平線，交點是 (xv, yh)
+  add('cpCross', K.pt, {
+    CO15: { mis: 'CO15', name: '兩條線弄反', fn: ({ xv, yv, xh, yh, nA, nB }) => ({ text: P(xh, yv), trace: `把兩條線弄反了：過 ${nA} 畫成水平線（y＝${sgn(yv)}）、過 ${nB} 畫成鉛垂線（x＝${sgn(xh)}），得到 ${P(xh, yv)}`, fix: `鉛垂線上 x 不變、水平線上 y 不變：x＝${sgn(xv)}、y＝${sgn(yh)}，交點 ${P(xv, yh)}` }) },
+    CO03: { mis: 'CO03', name: '沒加負號', fn: ({ xv, yv, xh, yh, nA, nB }) => { if (yh < 0) return { text: P(xv, -yh), trace: `只看 ${nB} 離 x 軸 ${-yh} 格，寫成 y＝${-yh}`, fix: `${nB} 在 x 軸下方，水平線上的點 y 坐標都是 ${sgn(yh)}：${P(xv, yh)}` };
+      if (xv < 0) return { text: P(-xv, yh), trace: `只看 ${nA} 離 y 軸 ${-xv} 格，寫成 x＝${-xv}`, fix: `${nA} 在 y 軸左方，鉛垂線上的點 x 坐標都是 ${sgn(xv)}：${P(xv, yh)}` }; return null; } },
+    CO01: { mis: 'CO01', name: '答案坐標順序寫反', fn: ({ xv, yh }) => ({ text: P(yh, xv), trace: `x＝${sgn(xv)}、y＝${sgn(yh)} 都找對了，但寫成 ${P(yh, xv)}`, fix: `坐標先寫 x 再寫 y：${P(xv, yh)}` }) }
+  });
+  // 點 P(s1·a＋m, s2·a＋n) 在 x 軸（ax＝0）或 y 軸（ax＝1）上
+  const avT = (s, m) => s > 0 ? 'a' + (m > 0 ? '＋' : '−') + Math.abs(m) : sgn(m) + '−a';
+  F.registerFn('cpAv', (s, m) => avT(s, m));
+  const axSol = ({ s1, m, s2, n, ax }) => { const a = ax ? -m * s1 : -n * s2; return { a, X: s1 * a + m, Y: s2 * a + n }; };
+  add('cpAxVar', K.pt, {
+    CO17: { mis: 'CO17', name: '軸上的點就令字母＝0', fn: (Q) => { const { a, X, Y } = axSol(Q);
+      return { text: P(Q.m, Q.n), trace: `以為點在 ${Q.ax ? 'y' : 'x'} 軸上就令 a＝0，代入得 ${P(Q.m, Q.n)}`, fix: `在 ${Q.ax ? 'y' : 'x'} 軸上是 ${Q.ax ? 'x' : 'y'} 坐標＝0：${Q.ax ? avT(Q.s1, Q.m) : avT(Q.s2, Q.n)}＝0，a＝${sgn(a)}，${Q.nm}${P(X, Y)}` }; } },
+    CO05: { mis: 'CO05', name: '令錯坐標＝0', fn: (Q) => { const b = Q.ax ? -Q.n * Q.s2 : -Q.m * Q.s1, X2 = Q.s1 * b + Q.m, Y2 = Q.s2 * b + Q.n, { a, X, Y } = axSol(Q);
+      return { text: P(X2, Y2), trace: `令 ${Q.ax ? 'y' : 'x'} 坐標 ${Q.ax ? avT(Q.s2, Q.n) : avT(Q.s1, Q.m)}＝0，得 a＝${sgn(b)}、${Q.nm}${P(X2, Y2)}，那是 ${Q.ax ? 'x' : 'y'} 軸上的點`, fix: `${Q.ax ? 'y' : 'x'} 軸上的點 ${Q.ax ? 'x' : 'y'} 坐標是 0：${Q.ax ? avT(Q.s1, Q.m) : avT(Q.s2, Q.n)}＝0，a＝${sgn(a)}，${Q.nm}${P(X, Y)}` }; } },
+    CO01: { mis: 'CO01', name: '答案坐標順序寫反', fn: (Q) => { const { X, Y } = axSol(Q);
+      return { text: P(Y, X), trace: `算出 x 坐標 ${sgn(X)}、y 坐標 ${sgn(Y)}，但寫成 ${P(Y, X)}`, fix: `先寫 x 坐標再寫 y 坐標：${P(X, Y)}` }; } }
+  });
+  // −n^2 與 (−n)^2：數字坐標。形式 f：0＝−p^2、1＝−(−p)、2＝(−p)^2、3＝−p、4＝p
+  const NF = [
+    [p => `−${p}^2`, p => -p * p, p => p * p, p => -p * p],      // [寫法, 正確值, CO16 看成 (−p)^2, CO10 有負號就當負的]
+    [p => `−(−${p})`, p => p, p => p, p => -p],
+    [p => `(−${p})^2`, p => p * p, p => p * p, p => p * p],
+    [p => `−${p}`, p => -p, p => -p, p => -p],
+    [p => `${p}`, p => p, p => p, p => p]
+  ];
+  F.registerFn('cpNfT', (f, p) => NF[f][0](p));
+  F.registerFn('cpNfV', (f, p, m) => NF[f][1 + m](p));
+  const sgP = (x, y) => `(${x > 0 ? '＋' : '−'}, ${y > 0 ? '＋' : '−'})`;
+  add('cpNegSq', K.text, {
+    CO16: { mis: 'CO16', name: '−p^2 看成 (−p)^2', fn: ({ f, p, g, q }) => { const x0 = NF[f][1](p), y0 = NF[g][1](q), x = NF[f][2](p), y = NF[g][2](q), q0 = qd(x0, y0), q1 = qd(x, y); if (q1 === q0) return null;
+      const t = f === 0 ? p : q;
+      return { text: QN[q1], trace: `把 −${t}^2 看成 (−${t})^2＝${t * t}，得到 ${P(x, y)}，以為在${QN[q1]}`, fix: `−${t}^2 是 −(${t}×${t})＝−${t * t}，點是 ${P(x0, y0)}，${sgP(x0, y0)} 在${QN[q0]}` }; } },
+    CO10: { mis: 'CO10', name: '有負號就當負數', fn: ({ f, p, g, q }) => { const x0 = NF[f][1](p), y0 = NF[g][1](q), x = NF[f][3](p), y = NF[g][3](q), q0 = qd(x0, y0), q1 = qd(x, y); if (q1 === q0) return null;
+      const e = [[f, p], [g, q]].find(([h]) => h === 1); if (!e) return null;
+      return { text: QN[q1], trace: `看到負號就以為 −(−${e[1]}) 是負數，得到 ${sgP(x, y)}，以為在${QN[q1]}`, fix: `−(−${e[1]})＝${e[1]} 是正數，點是 ${P(x0, y0)}，在${QN[q0]}` }; } },
+    CO06: { mis: 'CO06', name: '象限依順時針編號', fn: ({ f, p, g, q }) => { const x0 = NF[f][1](p), y0 = NF[g][1](q), q0 = qd(x0, y0); if (q0 === 1 || q0 === 3) return null;
+      return { text: QN[cw(q0)], trace: `${P(x0, y0)} 算對了，但象限依順時針編號，以為 ${sgP(x0, y0)} 是${QN[cw(q0)]}`, fix: `象限從右上方開始依逆時針編號：${sgP(x0, y0)} 在${q0 === 2 ? '左上方' : '右下方'}，是${QN[q0]}` }; } }
+  });
+  // −a^2 與 (−a)^2：文字坐標，a、b 的正負已知。[寫法, 驗算式, 正確, CO16, CO10, CO11]
+  const LF = [
+    ['a', 'a', (a, b) => a, (a, b) => a, (a, b) => a, (a, b) => a],
+    ['b', 'b', (a, b) => b, (a, b) => b, (a, b) => b, (a, b) => b],
+    ['−a', '−a', (a, b) => -a, (a, b) => -a, () => -1, (a, b) => -a],
+    ['−b', '−b', (a, b) => -b, (a, b) => -b, () => -1, (a, b) => -b],
+    ['a^2', 'a^2', () => 1, () => 1, () => 1, (a, b) => a],
+    ['b^2', 'b^2', () => 1, () => 1, () => 1, (a, b) => b],
+    ['−a^2', '−a^2', () => -1, () => 1, () => -1, (a, b) => -a],
+    ['−b^2', '−b^2', () => -1, () => 1, () => -1, (a, b) => -b]
+  ];
+  F.registerFn('cpLfT', i => LF[i][0]);
+  F.registerFn('cpLfQ', (i, j, sa, sb, m) => qd(LF[i][2 + m](sa, sb), LF[j][2 + m](sa, sb)));
+  const lfS = (i, sa, sb, m) => LF[i][2 + m](sa, sb);
+  add('cpNegSqL', K.text, {
+    CO16: { mis: 'CO16', name: '−a^2 看成 (−a)^2', fn: ({ i, j, sa, sb }) => { const q0 = qd(lfS(i, sa, sb, 0), lfS(j, sa, sb, 0)), q1 = qd(lfS(i, sa, sb, 1), lfS(j, sa, sb, 1)); if (q1 === q0) return null;
+      const e = [i, j].map(k => LF[k][0]).find(t => /^−[ab]\^2$/.test(t)), v = e[1];
+      return { text: QN[q1], trace: `把 ${e} 看成 (−${v})^2，以為 ${e} 是正的，得到 ${sgP(lfS(i, sa, sb, 1), lfS(j, sa, sb, 1))}，在${QN[q1]}`, fix: `${e} 是 −(${v}×${v})：${v}^2 是正的，加上負號就是負的，點是 ${sgP(lfS(i, sa, sb, 0), lfS(j, sa, sb, 0))}，在${QN[q0]}` }; } },
+    CO10: { mis: 'CO10', name: '−a 一定是負數', fn: ({ i, j, sa, sb }) => { const q0 = qd(lfS(i, sa, sb, 0), lfS(j, sa, sb, 0)), q1 = qd(lfS(i, sa, sb, 2), lfS(j, sa, sb, 2)); if (q1 === q0) return null;
+      const e = [i, j].find(k => /^−[ab]$/.test(LF[k][0]) && lfS(k, sa, sb, 0) > 0); if (e === undefined) return null; const v = LF[e][0][1];
+      return { text: QN[q1], trace: `以為 −${v} 一定是負的，得到 ${sgP(lfS(i, sa, sb, 2), lfS(j, sa, sb, 2))}，在${QN[q1]}`, fix: `${v}＜0，−${v}＝−(−) 是正的，點是 ${sgP(lfS(i, sa, sb, 0), lfS(j, sa, sb, 0))}，在${QN[q0]}` }; } },
+    CO11: { mis: 'CO11', name: 'a^2 的正負跟著 a', fn: ({ i, j, sa, sb }) => { const q0 = qd(lfS(i, sa, sb, 0), lfS(j, sa, sb, 0)), q1 = qd(lfS(i, sa, sb, 3), lfS(j, sa, sb, 3)); if (q1 === q0) return null;
+      const e = [i, j].find(k => /\^2$/.test(LF[k][0]) && (LF[k][0].includes('a') ? sa : sb) < 0); if (e === undefined) return null; const v = LF[e][0].replace('−', '')[0];
+      return { text: QN[q1], trace: `以為 ${v}^2 跟 ${v} 一樣是負的，得到 ${sgP(lfS(i, sa, sb, 3), lfS(j, sa, sb, 3))}，在${QN[q1]}`, fix: `${v}^2＝(−)×(−)＞0，點是 ${sgP(lfS(i, sa, sb, 0), lfS(j, sa, sb, 0))}，在${QN[q0]}` }; } },
+    CO06: { mis: 'CO06', name: '象限依順時針編號', fn: ({ i, j, sa, sb }) => { const x = lfS(i, sa, sb, 0), y = lfS(j, sa, sb, 0), q0 = qd(x, y); if (q0 === 1 || q0 === 3) return null;
+      return { text: QN[cw(q0)], trace: `符號 ${sgP(x, y)} 判對了，但象限依順時針編號，以為是${QN[cw(q0)]}`, fix: `象限從右上方開始依逆時針編號：${q0 === 2 ? '左上方' : '右下方'}是${QN[q0]}` }; } }
+  });
 })(globalThis);
 
 /* ============================================================
@@ -8653,6 +8744,53 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       return { text: PQ(X, 1, yn2, Q.b2), trace: `消去 y 得 ${Math.abs(D)}x＝${sgn(X)}，忘了除以 ${Math.abs(D)}，寫成 x＝${sgn(X)}，再代入 ${eqT(Q.a2, Q.b2, Q.c2)} 得 y＝${frT(yn2, Q.b2)}`, fix: `${Math.abs(D)}x＝${sgn(X)}，兩邊同除以 ${Math.abs(D)}：x＝${frT(X, Math.abs(D))}` }; } },
     LG10b: { mis: 'LG10', name: '代回求 y 忘了除以係數', fn: (Q) => { const { D, xn } = isec(Q); const [a, b, c] = Math.abs(Q.b2) >= 2 ? [Q.a2, Q.b2, Q.c2] : [Q.a1, Q.b1, Q.c1]; if (Math.abs(b) < 2) return null; const yn2 = c * D - a * xn;   // y＝c−ax（沒除以 b），x＝xn/D
       return { text: PQ(xn, D, yn2, D), trace: `x＝${frT(xn, D)} 算對了，代入 ${eqT(a, b, c)} 得 ${t1(b, 'y')}＝${frT(yn2, D)}，忘了除以 ${sgn(b)}，寫成 y＝${frT(yn2, D)}`, fix: `${t1(b, 'y')}＝${frT(yn2, D)}，兩邊同除以 ${sgn(b)}：y＝${frT(yn2, D * b)}` }; } }
+  });
+  // ===================================================== v3.83（2026-11-27）：現成題庫擴充後的新迷思 LG14、LG15 =====================================================
+  // 通過兩點 P1(x1, y1)、P2(x1＋b t, y1−a t) 的直線 ax＋by＝c
+  const SIMPLE = [[1, 1], [1, -1], [2, 1], [1, 2], [2, -1], [1, -2], [3, 1], [1, 3]];
+  const onl = (a, b, c, x, y) => a * x + b * y === c;
+  const two = ({ a, b, x1, y1, t }) => ({ c: a * x1 + b * y1, x2: x1 + b * t, y2: y1 - a * t });
+  add('lgTwo', K.text, {
+    LG14: { mis: 'LG14', name: '只代一點就認定', fn: (Q) => { const { a, b, x1, y1, h } = Q, { x2, y2 } = two(Q);
+      for (let i = 0; i < SIMPLE.length; i++) { const [p, q] = SIMPLE[(i + (h || 0)) % SIMPLE.length]; if (p === a && q === b) continue; const c2 = p * x1 + q * y1; if (onl(p, q, c2, x2, y2)) continue;
+        return { text: eqT(p, q, c2), trace: `只代了 ${P(x1, y1)}：${subT(p, q, x1, y1)}＝${sgn(c2)} 成立就選了`, fix: `再代 ${P(x2, y2)}：${subT(p, q, x2, y2)}＝${sgn(p * x2 + q * y2)}，不是 ${sgn(c2)}，兩點都要代` }; }
+      return null; } },
+    LG07: { mis: 'LG07', name: '代入時 x、y 代反', fn: (Q) => { const { a, b, x1, y1 } = Q, { c, x2, y2 } = two(Q); if (Math.abs(a) === Math.abs(b)) return null; if (onl(b, a, c, x1, y1) && onl(b, a, c, x2, y2)) return null;
+      return { text: eqT(b, a, c), trace: `把 x、y 代反了：${P(x1, y1)} 算成 ${subT(b, a, y1, x1)}＝${sgn(c)}、${P(x2, y2)} 算成 ${subT(b, a, y2, x2)}＝${sgn(c)}`, fix: `x 是 ${sgn(x1)}、y 是 ${sgn(y1)}：${subT(b, a, x1, y1)}＝${sgn(b * x1 + a * y1)}，不是 ${sgn(c)}` }; } },
+    LG11: { mis: 'LG11', name: '係數當成點的坐標', fn: (Q) => { const { x1, y1 } = Q, { c } = two(Q); if (!x1 || !y1) return null; const v = x1 * x1 + y1 * y1; if (v === c) return null;
+      return { text: eqT(x1, y1, c), trace: `看到係數 ${sgn(x1)}、${sgn(y1)} 就以為通過 ${P(x1, y1)}`, fix: `代入 ${subT(x1, y1, x1, y1)}＝${v}，不是 ${sgn(c)}，係數不是點的坐標` }; } }
+  });
+  // 通過 (h, k1)、(h, k2)（v＝0，鉛垂線）或 (k1, h)、(k2, h)（v＝1，水平線）的直線
+  const tvPts = ({ h, k1, k2, v }) => v ? [[k1, h], [k2, h]] : [[h, k1], [h, k2]];
+  add('lgTwoVh', K.text, {
+    LG14: { mis: 'LG14', name: '只代一點就認定', fn: (Q) => { const [[x1, y1], [x2, y2]] = tvPts(Q), c = x1 + y1;
+      return { text: eqT(1, 1, c), trace: `只代了 ${P(x1, y1)}：${sgn(x1)}＋${negP(y1)}＝${sgn(c)} 成立就選了`, fix: `再代 ${P(x2, y2)}：${sgn(x2)}＋${negP(y2)}＝${sgn(x2 + y2)}，不是 ${sgn(c)}` }; } },
+    LG02: { mis: 'LG02', name: '水平線鉛垂線混淆', fn: ({ h, v }) => { const s = `${v ? 'x' : 'y'}＝${sgn(h)}`;
+      return { text: s, trace: `看出 ${sgn(h)} 固定不變，卻寫成 ${s}（${v ? '鉛垂線' : '水平線'}）`, fix: `固定的是 ${v ? 'y' : 'x'} 坐標，兩點${v ? '左右' : '上下'}排列，是${v ? '水平線' : '鉛垂線'} ${v ? 'y' : 'x'}＝${sgn(h)}` }; } },
+    LG13: { mis: 'LG13', name: '固定的坐標取錯值', fn: ({ h, k1, v }) => { const s = `${v ? 'y' : 'x'}＝${sgn(k1)}`;
+      return { text: s, trace: `用了第一點的 ${v ? 'x' : 'y'} 坐標 ${sgn(k1)}，寫成 ${s}`, fix: `這兩點相同的是 ${v ? 'y' : 'x'} 坐標 ${sgn(h)}，方程式是 ${v ? 'y' : 'x'}＝${sgn(h)}` }; } }
+  });
+  // 兩直線與 x 軸（w＝0）或 y 軸（w＝1）圍成的三角形面積；ph＝1 寫成「y＝0」「x＝0」
+  //   w＝0：第 i 條 u_i x＋k_i y＝c_i；w＝1：第 i 條 k_i x＋u_i y＝c_i（u＝±1）；交點的「高」坐標 t、另一個坐標 s
+  const ar = ({ w, u1, k1, u2, k2, s, t }) => { const c1 = u1 * s + k1 * t, c2 = u2 * s + k2 * t, i1 = c1 * u1, i2 = c2 * u2, D = u2 * k1 - u1 * k2;
+    return { c1, c2, i1, i2, D, base: Math.abs(i1 - i2), X: w ? t : s, Y: w ? s : t,
+      eq1: w ? eqT(k1, u1, c1) : eqT(u1, k1, c1), eq2: w ? eqT(k2, u2, c2) : eqT(u2, k2, c2) }; };
+  const half = n => frT(n, 2);
+  F.registerFn('lgAr', (w, u1, k1, u2, k2, s, t, f) => { const A = ar({ w, u1, k1, u2, k2, s, t }); return f === 'e1' ? A.eq1 : f === 'e2' ? A.eq2 : f === 'ans' ? half(A.base * Math.abs(t)) : A[f]; });
+  const axN = w => w ? 'y' : 'x';
+  const wrongAx = (Q, tag) => { const A = ar(Q); if (tag === 'LG09' ? Q.ph : !Q.ph) return null;
+    const j1 = [A.c1, Q.k1], j2 = [A.c2, Q.k2], bn = j1[0] * j2[1] - j2[0] * j1[1], bd = j1[1] * j2[1]; if (bn === 0) return null;
+    const p1 = Q.w ? PQ(j1[0], j1[1], 0, 1) : PQ(0, 1, j1[0], j1[1]), p2 = Q.w ? PQ(j2[0], j2[1], 0, 1) : PQ(0, 1, j2[0], j2[1]), bT = frT(Math.abs(bn), Math.abs(bd)), hh = Math.abs(Q.s), val = frT(Math.abs(bn) * hh, Math.abs(bd) * 2);
+    const other = Q.w ? 'x' : 'y', zero = Q.w ? 'y' : 'x';
+    return { text: val, trace: tag === 'LG09' ? `令 ${zero}＝0 求交點，得 ${p1}、${p2}，算成和 ${other} 軸圍成的三角形 ${bT}×${hh}÷2＝${val}` : `把 ${axN(Q.w) === 'x' ? 'y' : 'x'}＝0 當成 ${axN(Q.w) === 'x' ? 'y' : 'x'} 軸，用 ${p1}、${p2} 當底，算成 ${bT}×${hh}÷2＝${val}`,
+      fix: tag === 'LG09' ? `和 ${axN(Q.w)} 軸的交點要令 ${Q.w ? 'x' : 'y'}＝0：${A.base}×${Math.abs(Q.t)}÷2＝${half(A.base * Math.abs(Q.t))}` : `${Q.w ? 'x' : 'y'}＝0 是 ${axN(Q.w)} 軸，要令 ${Q.w ? 'x' : 'y'}＝0 找交點：${A.base}×${Math.abs(Q.t)}÷2＝${half(A.base * Math.abs(Q.t))}` }; };
+  add('lgArea', K.num, {
+    LG15: { mis: 'LG15', name: '面積的高取錯坐標', fn: (Q) => { const A = ar(Q), hs = Math.abs(Q.s), v = half(A.base * hs);
+      return { text: v, trace: `把交點 ${P(A.X, A.Y)} 的 ${Q.w ? 'y' : 'x'} 坐標 ${sgn(Q.s)} 當成高，高寫成 ${hs}，算成 ${A.base}×${hs}÷2＝${v}`, fix: `高是交點到 ${axN(Q.w)} 軸的距離，要看 ${Q.w ? 'x' : 'y'} 坐標：${A.base}×${Math.abs(Q.t)}÷2＝${half(A.base * Math.abs(Q.t))}` }; } },
+    LG09: { mis: 'LG09', name: '求軸交點令錯未知數', fn: Q => wrongAx(Q, 'LG09') },
+    LG03: { mis: 'LG03', name: 'x＝0 當成 x 軸', fn: Q => wrongAx(Q, 'LG03') },
+    LG10: { mis: 'LG10', name: '消去後忘了除以係數', fn: (Q) => { const A = ar(Q), d = Math.abs(A.D); if (d < 2) return null; const r = A.D * Q.t * Math.sign(A.D), hh = Math.abs(r), v = half(A.base * hh), vv = Q.w ? 'x' : 'y';
+      return { text: v, trace: `解聯立消去 ${Q.w ? 'y' : 'x'} 得 ${d}${vv}＝${sgn(r)}，忘了除以 ${d}，用高 ${hh} 算成 ${A.base}×${hh}÷2＝${v}`, fix: `${vv}＝${sgn(r)}÷${d}＝${sgn(Q.t)}，高是 ${Math.abs(Q.t)}：${A.base}×${Math.abs(Q.t)}÷2＝${half(A.base * Math.abs(Q.t))}` }; } }
   });
 })(globalThis);
 
@@ -8776,6 +8914,63 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       return { text: t, trace: `由 ${eqOK(P)} 把${how}，寫成 ${t}`, fix: `${t} 是把${what} 相乘；要外項乘外項、內項乘內項：${io}` }; } },
     RA03: { mis: 'RA03', name: '前後項加同數比不變', fn: P => { const { a, b, c, cx } = P; if (a + c - b === a * c / b) return null; const t = c > b ? `x−${a}＝${c}−${b}` : `${a}−x＝${b}−${c}`;
       return { text: t, trace: `用「${EQC[cx].more}」列成 ${t}`, fix: `${EQC[cx].same}是比相等、同乘同除，不是差相等：${eqOK(P)}` }; } }
+  });
+
+  // ===================== v3.83（2026-11-27）：現成題庫擴充新增的迷思 RA14、RA15、RA17（新題型，不動上面的舊題型） =====================
+  // ---------- RP-dec：小數或分數的比求比值（f＝0：小數 A/10^p：B/10^q，p≠q；f＝1：分數 n1/d1：n2/d2，d1≠d2）——題庫 P10、P11、P13 ----------
+  const P10 = [1, 10, 100, 1000];
+  const decS = (A, p) => { if (!p) return String(A); const s = String(A).padStart(p + 1, '0'); return s.slice(0, -p) + '.' + s.slice(-p); };   // 125, 2 → 1.25
+  const mulW = e => e === 0 ? '沒有乘' : `乘 ${P10[e]}`;
+  const dcB = P => {
+    if (P.f === 0) { const m = Math.max(P.p, P.q), N = P.A * P10[m - P.p], D = P.B * P10[m - P.q];
+      const strip = [[P.A, P.p], [P.B, P.q]].filter(([, e]) => e > 0).map(([X, e]) => `${decS(X, e)} 去小數點變 ${X}`).join('、');
+      return { LT: decS(P.A, P.p), RT: decS(P.B, P.q), N, D, how: `前後項同乘 ${P10[m]} 得 ${N}：${D}`, NB: P.A, DB: P.B,
+        bad: `把 ${strip}`, badW: `前項${mulW(P.p)}、後項${mulW(P.q)}` }; }
+    const N = P.n1 * P.d2, D = P.n2 * P.d1;
+    return { LT: `${P.n1}/${P.d1}`, RT: `${P.n2}/${P.d2}`, N, D, how: `前後項同乘 ${P.d1}×${P.d2}＝${P.d1 * P.d2}：${P.n1}/${P.d1}×${P.d1 * P.d2}＝${N}、${P.n2}/${P.d2}×${P.d1 * P.d2}＝${D}，得 ${N}：${D}`, NB: P.n1, DB: P.n2,
+      bad: `只取兩個分子`, badW: `前項乘 ${P.d1}、後項乘 ${P.d2}` };
+  };
+  F.registerFn('rpDecL', (f, A, p, n1, d1) => f === 0 ? decS(A, p) : `${n1}/${d1}`);
+  F.registerFn('rpDecN', (f, A, p, B, q, n1, d1, n2, d2) => dcB({ f, A, p, B, q, n1, d1, n2, d2 }).N);
+  F.registerFn('rpDecD', (f, A, p, B, q, n1, d1, n2, d2) => dcB({ f, A, p, B, q, n1, d1, n2, d2 }).D);
+  F.registerFn('rpDecS', (A, p) => decS(A, p));
+  add('rpDec', K.frac, {
+    RA15: { mis: 'RA15', name: '前後項乘了不同的數', fn: P => { const D = dcB(P), v = frT(D.NB, D.DB);
+      return { text: v, trace: `${D.bad}，看成 ${D.NB}：${D.DB}，${D.NB}÷${D.DB}＝${v}，等於${D.badW}`, fix: `前後項要乘同一個數：${D.how}，比值＝${D.N}÷${D.D}＝${frT(D.N, D.D)}` }; } },
+    RA14: { mis: 'RA14', name: '把比和比值混為一談', fn: P => { const D = dcB(P), g = igcd(D.N, D.D), n = D.N / g, d = D.D / g; if (d === 1) return null;
+      return { text: RT2(n, d), trace: `把 ${D.LT}：${D.RT} 化成最簡整數比 ${n}：${d} 就停了`, fix: `${n}：${d} 還是一個比；比值是一個數：${n}÷${d}＝${frT(n, d)}` }; } },
+    RA04: { mis: 'RA04', name: '比值算成後項÷前項', fn: P => { const D = dcB(P);
+      return { text: frT(D.D, D.N), trace: `${D.how}，算成後項÷前項：${D.D}÷${D.N}＝${frT(D.D, D.N)}`, fix: `比值是前項÷後項：${D.N}÷${D.D}＝${frT(D.N, D.D)}` }; } },
+    RA10: { mis: 'RA10', name: '比值沒化成最簡', fn: P => { const D = dcB(P), g = igcd(D.N, D.D); if (g === 1) return null;
+      return { text: frRaw(D.N, D.D), trace: `${D.how}，寫成 ${D.N}÷${D.D}＝${frRaw(D.N, D.D)} 就停`, fix: `分子、分母還有公因數 ${g}，約成最簡：${frRaw(D.N, D.D)}＝${frT(D.N, D.D)}` }; } }
+  });
+  // ---------- RP-kx：kx：b（v＝0）或 b：kx（v＝1）的比值是 p/q，求 x ——題庫 P14 ----------
+  // 正解：v＝0 kx＝bp/q；v＝1 kx＝bq/p。kn/kd＝kx 的分子分母、ansT＝x 的寫法
+  const kxB = ({ k, b, p, q, v }) => { const kn = v === 0 ? b * p : b * q, kd = v === 0 ? q : p, wn = v === 0 ? b * q : b * p, wd = v === 0 ? p : q;
+    return { kn, kd, wn, wd, kxs: frT(kn, kd), ansT: frT(kn, kd * k), H: v === 0 ? `${k}x：${b}` : `${b}：${k}x`, Hd: v === 0 ? `${k}x÷${b}` : `${b}÷${k}x`, E: v === 0 ? `${k}x÷${b}＝${p}/${q}` : `${b}÷${k}x＝${p}/${q}`, Er: v === 0 ? `${b}÷${k}x＝${p}/${q}` : `${k}x÷${b}＝${p}/${q}` }; };
+  F.registerFn('rpKxH', (k, b, v) => v === 0 ? `${k}x：${b}` : `${b}：${k}x`);
+  F.registerFn('rpKxE', (k, b, v) => v === 0 ? `(${k}x)：${b}` : `${b}：(${k}x)`);
+  F.registerFn('rpKxA', (k, b, p, q, v) => kxB({ k, b, p, q, v }).ansT);
+  F.registerFn('rpKxK', (k, b, p, q, v) => kxB({ k, b, p, q, v }).kxs);
+  add('rpKx', K.num, {
+    RA17: { mis: 'RA17', name: '解出含x的式子就停', fn: P => { const D = kxB(P);
+      return { text: D.kxs, trace: `由 ${D.E} 算出 ${P.k}x＝${D.kxs} 就停了`, fix: `${D.kxs} 是 ${P.k}x 的值，還要再除以 ${P.k}：x＝${D.ansT}` }; } },
+    RA04: { mis: 'RA04', name: '比值算成後項÷前項', fn: P => { const D = kxB(P), x = frT(D.wn, D.wd * P.k);
+      return { text: x, trace: `列成後項÷前項：${D.Er}，得 ${P.k}x＝${frT(D.wn, D.wd)}、x＝${x}`, fix: `比值是前項÷後項：${D.E}，${P.k}x＝${D.kxs}，x＝${D.ansT}` }; } },
+    RA02: { mis: 'RA02', name: '把比的數字當實際量', fn: P => { const D = kxB(P), t = P.v === 0 ? P.p : P.q;
+      return { text: frT(t, P.k), trace: `把比值 ${P.p}/${P.q} 的${P.v === 0 ? '分子' : '分母'} ${t} 當成${P.v === 0 ? '前項' : '後項'}，令 ${P.k}x＝${t}，得 x＝${frT(t, P.k)}`, fix: `${P.p}/${P.q} 是 ${D.Hd} 的結果，${P.k}x 不一定是 ${t}：${D.E}，${P.k}x＝${D.kxs}，x＝${D.ansT}` }; } }
+  });
+  // ---------- RP-solveH：(x−h)：b＝c：d（s＝0）或 (x＋h)：b＝c：d（s＝1），c＝c1·g、d＝d1·g、b＝d1·m ——題庫 P17 ----------
+  const shH = ({ c1, d1, g, m, h, s }) => { const c = c1 * g, d = d1 * g, b = d1 * m, X = c1 * m, sg = s === 0 ? 1 : -1;
+    return { c, d, b, X, ans: X + sg * h, XT: s === 0 ? `x−${h}` : `x＋${h}`, back: s === 0 ? `再加 ${h}` : `再減 ${h}`, op: s === 0 ? '＋' : '−', sg }; };
+  F.registerFn('rpShX', (c1, m, h, s) => c1 * m + (s === 0 ? h : -h));
+  add('rpSolveH', K.num, {
+    RA17: { mis: 'RA17', name: '解出含x的式子就停', fn: P => { const D = shH(P);
+      return { value: D.X, trace: `外項乘積＝內項乘積：${D.d}(${D.XT})＝${D.b}×${D.c}＝${D.b * D.c}，算出 ${D.XT}＝${D.X} 就停了`, fix: `${D.X} 是 ${D.XT} 的值，${D.back}：x＝${D.X}${D.op}${P.h}＝${D.ans}` }; } },
+    RA08: { mis: 'RA08', name: '內項外項配錯', fn: P => { const D = shH(P), Y = D.b * D.d / D.c, v = Y + D.sg * P.h;
+      return { value: v, text: frT(D.b * D.d + D.sg * P.h * D.c, D.c), trace: `把前項乘前項：${D.c}(${D.XT})＝${D.b}×${D.d}，${D.XT}＝${frT(D.b * D.d, D.c)}，x＝${frT(D.b * D.d + D.sg * P.h * D.c, D.c)}`, fix: `外項乘外項、內項乘內項：${D.d}(${D.XT})＝${D.b}×${D.c}，${D.XT}＝${D.X}，x＝${D.ans}` }; } },
+    RA13: { mis: 'RA13', name: '只對最簡比沒擴大回原數', fn: P => { const D = shH(P), v = P.c1 + D.sg * P.h;
+      return { value: v, trace: `把 ${D.c}：${D.d} 化成 ${P.c1}：${P.d1}，就令 ${D.XT}＝${P.c1}，x＝${v}`, fix: `(${D.XT})：${D.b} 的後項是 ${D.b} 不是 ${P.d1}，${P.c1}：${P.d1} 要前後項同乘 ${P.m}：${D.XT}＝${D.X}，x＝${D.ans}` }; } }
   });
   
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -8932,6 +9127,55 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     PR07: { mis: 'PR07', name: 'x/k 與 k/x 弄混', fn: P => { if (P.v !== 1) return null; const { k } = tbB(P);
       return { text: `y 與 x ${ST.i}y＝−x/${-k}`, trace: `求出 k＝${sgn(k)} 後，把 y＝k/x 寫成 y＝x/k，也就是 y＝−x/${-k}`, fix: `反比是 y＝k/x＝${sgn(k)}/x，也就是 xy＝${sgn(k)}` }; } }
   });
+
+  // ===================== v3.83（2026-11-27）：現成題庫擴充新增的迷思 PR13、PR14（新題型，不動上面的舊題型） =====================
+  const pmS = v => (v >= 0 ? '＋' : '−') + Math.abs(v);
+  // ---------- PV-shift：x 與 (y＋h)（s＝0）或 (y−h)（s＝1）成反比，x＝a 時 y＝b，求 x＝c 時的 y ——題庫 P20（只有翰林課本教，進階） ----------
+  const sfB = ({ a, b, h, s, c }) => { const sg = s === 0 ? 1 : -1, Y1 = b + sg * h, Kp = a * Y1;
+    return { sg, Y1, Kp, Y2: Kp / c, ans: Kp / c - sg * h, YT: s === 0 ? `y＋${h}` : `y−${h}`, back: s === 0 ? `−${h}` : `＋${h}` }; };
+  F.registerFn('pvSfY', (h, s) => s === 0 ? `y＋${h}` : `y−${h}`);
+  F.registerFn('pvSfA', (a, b, h, s, c) => sfB({ a, b, h, s, c }).ans);
+  add('pvShift', K.num, {
+    PR13: { mis: 'PR13', name: 'x 與 (y＋1) 看成 x 與 y', fn: P => { const D = sfB(P);
+      return { value: P.a * P.b / P.c, text: frT(P.a * P.b, P.c), trace: `當成 y 與 x 成反比：${P.a}×${P.b}＝${P.a * P.b}，y＝${P.a * P.b}÷${P.c}＝${frT(P.a * P.b, P.c)}`, fix: `成反比的是 x 與 (${D.YT}) 這個整體：${P.a}×(${P.b}${pmS(D.sg * P.h)})＝${D.Kp}，${P.c}×(${D.YT})＝${D.Kp}，${D.YT}＝${D.Y2}，y＝${D.ans}` }; } },
+    PR10: { mis: 'PR10', name: '正反比算法混用', fn: P => { const D = sfB(P), t = frT(D.Y1 * P.c, P.a), v = frT(D.Y1 * P.c - D.sg * P.h * P.a, P.a);
+      return { value: (D.Y1 * P.c - D.sg * P.h * P.a) / P.a, text: v, trace: `用比值固定：(${D.YT})÷x＝${D.Y1}÷${P.a}，${D.YT}＝${frT(D.Y1, P.a)}×${P.c}＝${t}，y＝${v}`, fix: `比值固定是正比的算法；反比要乘積固定：x×(${D.YT})＝${D.Kp}，${D.YT}＝${D.Y2}，y＝${D.ans}` }; } },
+    PR02: { mis: 'PR02', name: '一增一減就是反比', fn: P => { const D = sfB(P), v = P.a + P.b - P.c;
+      return { value: v, trace: `用和固定：${P.a}＋${P.b}＝${P.a + P.b}，y＝${P.a + P.b}−${P.c}＝${sgn(v)}`, fix: `反比是乘積固定，不是和固定：x×(${D.YT})＝${D.Kp}，${D.YT}＝${D.Y2}，y＝${D.ans}` }; } },
+    PR11: { mis: 'PR11', name: '用差固定來推算', fn: P => { const D = sfB(P), d = P.c - P.a, v = P.b + d;
+      return { value: v, trace: `x 從 ${P.a} 變成 ${P.c} ${d > 0 ? '多' : '少'}了 ${Math.abs(d)}，y 也${d > 0 ? '加' : '減'} ${Math.abs(d)}：${P.b}${d > 0 ? '＋' : '−'}${Math.abs(d)}＝${sgn(v)}`, fix: `不能用加減推算；x 與 (${D.YT}) 成反比，乘積 ${D.Kp} 固定：${D.YT}＝${D.Kp}÷${P.c}＝${D.Y2}，y＝${D.ans}` }; } }
+  });
+  // ---------- PV-one：由對應表（三組）選關係式（v＝0 正比、v＝1 反比）——題庫 P10、P17 ----------
+  const DX3 = [[1, 2, 3], [2, 3, 4], [2, 3, 5], [3, 5, 6], [1, 3, 4], [2, 4, 5], [3, 4, 6], [1, 2, 5], [2, 5, 6], [3, 4, 5]];
+  const KI3 = [12, 18, 24, 30, 36, 48, 60, 72];
+  const tri3 = N => { const ds = []; for (let d = 1; d <= 12; d++) if (N % d === 0) ds.push(d); const o = [];
+    for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) for (let k = j + 1; k < ds.length; k++) if (N % (ds[i] * ds[j]) === 0) o.push([ds[i], ds[j], ds[k]]); return o; };
+  const oB = ({ v, kk, sg, ki, t }) => { const k = v === 0 ? sg * kk : sg * KI3[ki], xs = v === 0 ? DX3[t % DX3.length] : (L => L[(t * 7) % L.length])(tri3(KI3[ki]));
+    return { k, xs, ys: xs.map(x => v === 0 ? k * x : k / x) }; };
+  // 反比正解 f＝0 寫 xy＝k、f＝1 寫 y＝k/x（免得正解是唯一 xy＝ 的選項）
+  const invT = (k, f) => f === 1 ? `y＝${sgn(k)}/x` : `xy＝${sgn(k)}`;
+  F.registerFn('pvOneOK', (v, kk, sg, ki, f) => v === 0 ? yk(sg * kk) : invT(sg * KI3[ki], f));
+  F.registerFn('pvOneK', (v, kk, sg, ki) => v === 0 ? sg * kk : sg * KI3[ki]);
+  F.registerFn('pvOneRows', (v, kk, sg, ki, t) => { const { xs, ys } = oB({ v, kk, sg, ki, t }); return [['x', 'y'], ...xs.map((x, i) => [x, ys[i]])]; });
+  const xT = c => c === 1 ? 'x' : `${c}x`;
+  add('pvOne', K.text, {
+    PR14: { mis: 'PR14', name: '只代一組就認定', fn: P => { const { k, xs, ys } = oB(P), [x1, x2, x3] = xs, [y1, y2, y3] = ys;
+      if (P.v === 0) { const c = y1 - x1; if (c === 0) return null; const w = x2 + c;
+        return { text: `y＝x${pmS(c)}`, trace: `只代了第一組：${x1}${pmS(c)}＝${sgn(y1)} 成立就選了`, fix: `再代 x＝${x2}：${x2}${pmS(c)}＝${sgn(w)}，不是 ${sgn(y2)}；每一組都要代入檢查。每一組 y÷x 都是 ${sgn(k)}，關係式是 ${yk(k)}` }; }
+      const m = -k / (x1 * x2), c = k * (x1 + x2) / (x1 * x2); if (!Number.isInteger(m) || !Number.isInteger(c) || c === 0) return null;
+      const t = m < 0 ? `y＝${c}−${xT(-m)}` : `y＝${xT(m)}${pmS(c)}`, val = x => m * x + c, sh = x => m < 0 ? `${c}−${-m}×${x}` : `${m}×${x}${pmS(c)}`;
+      return { text: t, trace: `只代了前兩組：${sh(x1)}＝${sgn(y1)}、${sh(x2)}＝${sgn(y2)} 都成立就選了`, fix: `再代 x＝${x3}：${sh(x3)}＝${sgn(val(x3))}，不是 ${sgn(y3)}；每一組都要代入檢查。每一組 x×y 都是 ${sgn(k)}，關係式是 ${invT(k, P.f)}` }; } },
+    PR08: { mis: 'PR08', name: '正比反比定義對調', fn: P => { const { k } = oB(P);
+      if (P.v === 0) return { text: `xy＝${sgn(k)}`, trace: `算出每一組 y÷x 都是 ${sgn(k)}，卻寫成 xy＝${sgn(k)}（乘積固定是反比）`, fix: `比值 y÷x 固定是正比，要寫 ${yk(k)}` };
+      return { text: yk(k), trace: `算出每一組 x×y 都是 ${sgn(k)}，卻寫成 ${yk(k)}（正比的樣子）`, fix: `乘積固定是反比，要寫 ${invT(k, P.f)}` }; } },
+    PR12: { mis: 'PR12', name: 'k 漏掉負號', fn: P => { const { k, xs, ys } = oB(P); if (k > 0) return null;
+      if (P.v === 0) return { text: yk(-k), trace: `算 k＝${negP(ys[0])}÷${xs[0]} 時漏了負號，得 ${-k}，寫成 ${yk(-k)}`, fix: `負÷正＝負，k＝${sgn(k)}，關係式是 ${yk(k)}` };
+      return { text: invT(-k, P.f), trace: `算 ${xs[0]}×${negP(ys[0])} 時漏了負號，得 ${-k}，寫成 ${invT(-k, P.f)}`, fix: `正×負＝負，x×y＝${sgn(k)}，關係式是 ${invT(k, P.f)}` }; } },
+    PR09: { mis: 'PR09', name: 'y＝kx 的 k 算反（用 x÷y）', fn: P => { if (P.v !== 0) return null; const { k, xs, ys } = oB(P), t = k < 0 ? `y＝−x/${-k}` : `y＝x/${k}`;
+      return { text: t, trace: `用 x÷y＝${xs[0]}÷${negP(ys[0])}＝${frT(1, k)} 當成 y＝kx 的 k，寫成 ${t}`, fix: `正比的 k＝y÷x＝${negP(ys[0])}÷${xs[0]}＝${sgn(k)}，關係式是 ${yk(k)}` }; } },
+    PR07: { mis: 'PR07', name: 'x/k 與 k/x 弄混', fn: P => { if (P.v !== 1) return null; const { k, xs, ys } = oB(P), t = k < 0 ? `y＝−x/${-k}` : `y＝x/${k}`, y1 = frT(k < 0 ? -xs[0] : xs[0], Math.abs(k));
+      return { text: t, trace: `求出 x×y＝${sgn(k)} 後寫成 ${t}`, fix: `代 x＝${xs[0]}，y＝${y1}，不是表中的 ${sgn(ys[0])}；x×y＝${sgn(k)} 固定，要寫 ${invT(k, P.f)}` }; } }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -9068,6 +9312,97 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       return { value: v, text: sgn(v), trace: `把 ${sgn(S.c)}${GL[P.o]}${iqSolE(P.a, P.b)} 讀成「${iqSolE(P.a, P.b)} ${RD[P.o]} ${sgn(S.c)}」，以為 x 要${S.le ? '大於或等於' : '小於或等於'} ${S.tT}，所以 ${sgn(v)} 不是解`, fix: `從 x 那一邊讀：${iqSolE(P.a, P.b)}${GL[flip(P.o)]}${sgn(S.c)}，x${GL[S.le ? '<=' : '>=']}${S.tT}，${sgn(v)} 是解` }; } }
   });
 
+  // ============================================================
+  // v3.83（2026-11-27）：現成題庫擴充新增的迷思 IN14～IN18 → 三個新題型、新模板（舊題型、舊模板不動）
+  //   iqEq（IQ-eq）：方程式的解 → 不等式的所有解（題庫 P19、P22）：IN15＋IN05、IN02／IN11、IN06
+  //   iqFive（IQ-five）：五個連續整數中哪些是解（題庫 P21）：IN14、IN15＋IN05、IN02／IN11
+  //   iqForm（IQ-form）：文字列成不等式（題庫 P10、P11、P12、P14、P15、P28）：IN16、IN17、IN18＋IN13、IN01、IN02、IN03、IN04、IN05
+  // ============================================================
+  const relOK = (d, o) => o === '>' ? d > 0 : o === '<' ? d < 0 : o === '>=' ? d >= 0 : d <= 0;   // d＝左邊−右邊
+  const bigO = o => o === '>' || o === '>=';
+  // --- iqEq：方程式 ax±b＝c 的解是 x＝k，不等式 ax±b op c 的所有解（a＞0，所以解是 x op k）
+  F.registerFn('iqEqStem', (a, b, k, o) => `方程式 ${iqSolE(a, b)}＝${sgn(a * k + b)} 的解是 x＝${sgn(k)}。不等式 ${iqSolE(a, b)}${GL[o]}${sgn(a * k + b)} 的所有解是哪一個？`);
+  F.registerFn('iqEqIneq', (a, b, k, o) => `${iqSolE(a, b)}${GL[o]}${sgn(a * k + b)}`);
+  F.registerFn('iqEqAns', (k, o) => xT(o, sgn(k)));
+  const negP = v => v < 0 ? `(${sgn(v)})` : sgn(v);
+  const eqAt = (a, b, x) => `${a === 1 ? sgn(x) : a + '×' + negP(x)}${pm(b)}`;
+  add('iqEq', K.ineq, {
+    IN15: { mis: 'IN15', name: '不等號開口認反', fn: ({ a, b, k, o }) => { const c = a * k + b, t = bigO(o) ? k + 1 : k - 1, v = a * t + b;
+      return { text: xT(flip(o), sgn(k)), trace: `想的是「x ${RD[o]} ${sgn(k)}」，符號卻寫成 x${GL[flip(o)]}${sgn(k)}，變成「x ${RD[flip(o)]} ${sgn(k)}」`,
+        fix: `開口要朝向大的數，x ${RD[o]} ${sgn(k)} 寫成 x${GL[o]}${sgn(k)}（代 ${sgn(t)} 檢查：${eqAt(a, b, t)}＝${sgn(v)}，${sgn(v)}${GL[o]}${sgn(c)} 成立）` }; } },
+    IN05: { mis: 'IN05', name: '以為只有一個解', fn: ({ a, b, k, o }) => ({ text: `x＝${sgn(k)}`, trace: `把不等式當成方程式，以為解和 ${iqSolE(a, b)}＝${sgn(a * k + b)} 一樣只有 x＝${sgn(k)}`,
+      fix: `比 ${sgn(k)} ${bigO(o) ? '大' : '小'}的數（例如 ${sgn(bigO(o) ? k + 0.5 : k - 0.5)}、${sgn(bigO(o) ? k + 2 : k - 2)}）代進去也成立，解有無限多個：x${GL[o]}${sgn(k)}` }) },
+    IN02: { mis: 'IN02', name: '多了等號', fn: ({ a, b, k, o }) => { if (!strict(o)) return null; const c = sgn(a * k + b);
+      return { text: xT(tog(o), sgn(k)), trace: `把 ${sgn(k)} 也算成解，寫成 x${GL[tog(o)]}${sgn(k)}`, fix: `${sgn(k)} 代進去 ${c}${GL[o]}${c} 不成立，「${GL[o]}」不含等於，要寫 x${GL[o]}${sgn(k)}` }; } },
+    IN11: { mis: 'IN11', name: '剛好相等不算解', fn: ({ a, b, k, o }) => { if (strict(o)) return null; const c = sgn(a * k + b);
+      return { text: xT(tog(o), sgn(k)), trace: `以為 ${sgn(k)} 代進去 ${c}${GL[o]}${c} 剛好相等不算成立，寫成 x${GL[tog(o)]}${sgn(k)}`, fix: `「${GL[o]}」包含等於，${sgn(k)} 也是解，要寫 x${GL[o]}${sgn(k)}` }; } },
+    IN06: { mis: 'IN06', name: '以為解都是整數', fn: ({ k, o }) => { if (!strict(o)) return null; const s = o === '>' ? 1 : -1, n1 = k + s;
+      return { text: xT(tog(o), sgn(n1)), trace: `以為解只有整數 ${lst([n1, n1 + s, n1 + 2 * s])}…，寫成 x${GL[tog(o)]}${sgn(n1)}`, fix: `${sgn(k + s / 2)} 代進去也成立，${sgn(k + s / 2)} 也是解，要寫 x${GL[o]}${sgn(k)}` }; } }
+  });
+  // --- iqFive：在 L～L＋4 這五個整數中，哪些是 ax±b op c 的解（a＞0，c＜0；x＝e 時兩邊相等）
+  const fiveOf = ({ a, b, L, c, o }) => { const xs = ints(L, L + 4), val = x => a * x + b;
+    return { xs, val, ok: xs.filter(x => relOK(val(x) - c, o)), e: xs.find(x => val(x) === c) }; };
+  const stuCmp = (u, c) => (u < 0 && c < 0) ? Math.abs(u) - Math.abs(c) : u - c;   // IN14：兩個負數只比數字部分
+  F.registerFn('iqVStem', (a, b, L, c, o) => `在 ${lst(ints(L, L + 4))} 這五個數中，哪些是 ${iqSolE(a, b)}${GL[o]}${sgn(c)} 的解？`);
+  F.registerFn('iqVCond', (a, b, c, o) => `${iqSolE(a, b)}${GL[o]}${sgn(c)}`);
+  F.registerFn('iqVAns', (a, b, L, c, o) => lst(fiveOf({ a, b, L, c, o }).ok));
+  const setT = a => a.length ? lst(a) : null;
+  add('iqFive', cntKey, {
+    IN14: { mis: 'IN14', name: '負數比大小弄反', fn: P => { const S = fiveOf(P), c = P.c, st = S.xs.filter(x => relOK(stuCmp(S.val(x), c), P.o));
+      const bad = S.xs.filter(x => st.includes(x) !== S.ok.includes(x)); if (!bad.length || !st.length) return null;
+      return { text: setT(st), trace: bad.map(x => { const u = S.val(x); return `x＝${sgn(x)} 時 ${eqAt(P.a, P.b, x)}＝${sgn(u)}，以為 ${sgn(u)} 比 ${sgn(c)} ${stuCmp(u, c) > 0 ? '大' : '小'}`; }).join('；') + `（只看數字部分），所以選 ${lst(st)}`,
+        fix: `負數離 0 越遠越小：${bad.map(x => { const u = S.val(x); return `${sgn(u)}${u > c ? '＞' : '＜'}${sgn(c)}`; }).join('、')}，解是 ${lst(S.ok)}` }; } },
+    IN15: { mis: 'IN15', name: '不等號開口認反', fn: P => { const S = fiveOf(P), w = S.xs.filter(x => relOK(S.val(x) - P.c, flip(P.o))); if (!w.length) return null;
+      return { text: setT(w), trace: `把「${GL[P.o]}」讀成「${RD[flip(P.o)]}」，挑出算出來${RD[flip(P.o)]} ${sgn(P.c)} 的 ${lst(w)}`, fix: `「${GL[P.o]}」的開口朝向大的數，是「${RD[P.o]}」，要找算出來${RD[P.o]} ${sgn(P.c)} 的數：${lst(S.ok)}` }; } },
+    IN05: { mis: 'IN05', name: '以為只有一個解', fn: P => { const S = fiveOf(P), e = S.e;
+      return { text: sgn(e), trace: `把 ${iqSolE(P.a, P.b)}${GL[P.o]}${sgn(P.c)} 當成方程式，找到讓兩邊相等的 ${sgn(e)}（${eqAt(P.a, P.b, e)}＝${sgn(P.c)}）就當成解`,
+        fix: strict(P.o) ? `${sgn(P.c)}${GL[P.o]}${sgn(P.c)} 不成立，${sgn(e)} 不是解；要一個一個代入檢查，解是 ${lst(S.ok)}` : `${sgn(e)} 是解，但不是唯一的解；要一個一個代入檢查，解是 ${lst(S.ok)}` }; } },
+    IN02: { mis: 'IN02', name: '多了等號', fn: P => { if (!strict(P.o)) return null; const S = fiveOf(P), w = S.ok.concat([S.e]).sort((x, y) => x - y);
+      return { text: setT(w), trace: `以為 x＝${sgn(S.e)} 時 ${sgn(P.c)}${GL[P.o]}${sgn(P.c)} 剛好相等也算成立，把 ${sgn(S.e)} 也選進來`, fix: `「${GL[P.o]}」不含等於，${sgn(P.c)}${GL[P.o]}${sgn(P.c)} 不成立，解是 ${lst(S.ok)}` }; } },
+    IN11: { mis: 'IN11', name: '剛好相等不算解', fn: P => { if (strict(P.o)) return null; const S = fiveOf(P), w = S.ok.filter(x => x !== S.e); if (!w.length) return null;
+      return { text: setT(w), trace: `以為 x＝${sgn(S.e)} 時 ${sgn(P.c)}${GL[P.o]}${sgn(P.c)} 剛好相等不算成立，把 ${sgn(S.e)} 拿掉`, fix: `「${GL[P.o]}」包含等於，${sgn(S.e)} 也是解，解是 ${lst(S.ok)}` }; } }
+  });
+  // --- iqForm：文字列成不等式。v＝0「x 的 a 倍減 b」、1「b 減 x 的差」、2 買 n 本加運費、3 司機加貨物、4 花掉 s 元後剩下、5 已存 s 元每天存 p 元
+  //     E＝正確的式子；R＝另一邊的數；IN16（乘寫成加）、IN17（減法對調）、IN18（漏一項）依情境有沒有那一項才出
+  const FM = P => { const { v, a, b, n, p, s, d } = P;
+    switch (v) {
+      case 0: return { E: `${a}x−${b}`, say: `x 的 ${a} 倍減 ${b}`, add: `x＋${a}−${b}`, addW: `「x 的 ${a} 倍」寫成 x＋${a}`, addF: `x 的 ${a} 倍是 ${a} 個 x 相加，是 ${a}x`,
+        sub: `${b}−${a}x`, subW: `「x 的 ${a} 倍減 ${b}」寫成 ${b}−${a}x，被減數和減數對調了`, subF: `是 ${a}x 減掉 ${b}，誰先說誰在前，是 ${a}x−${b}`, drop: `${a}x`, dropW: `寫了 x 的 ${a} 倍，卻漏掉了「減 ${b}」`, dropF: `左邊是 x 的 ${a} 倍再減 ${b}，是 ${a}x−${b}`,
+        br: `${a}(x−${b})`, brW: `「x 的 ${a} 倍減 ${b}」寫成 ${a}(x−${b})，變成先減再乘`, brF: `先乘 ${a} 再減 ${b}：${a}x−${b}` };
+      case 1: return { E: `${b}−x`, say: `${b} 減 x 的差`, sub: `x−${b}`, subW: `「${b} 減 x」寫成 x−${b}，被減數和減數對調了`, subF: `誰先說誰在前，「${b} 減 x」是 ${b}−x` };
+      case 2: return { E: `${n}x＋${s}`, say: '總共', add: `x＋${n}＋${s}`, addW: `「每本 x 元、買 ${n} 本」寫成 x＋${n}`, addF: `${n} 本的錢是 ${n} 個 x 相加，是 ${n}x，總共 ${n}x＋${s}`,
+        drop: `${n}x`, dropW: `只算了 ${n} 本筆記本的錢 ${n}x，漏掉了運費 ${s} 元`, dropF: `總共是筆記本的錢加運費：${n}x＋${s}`, br: `${n}(x＋${s})`, brW: `寫成 ${n}(x＋${s})，等於每一本都多付 ${s} 元運費`, brF: `運費只付一次：${n}x＋${s}` };
+      case 3: return { E: `${d}＋${p}x`, say: '總重', add: `${d}＋${p}＋x`, addW: `「x 箱、每箱 ${p} 公斤」寫成 ${p}＋x`, addF: `x 箱貨重是 x 個 ${p} 相加，是 ${p}x，總重 ${d}＋${p}x`,
+        drop: `${p}x`, dropW: `只算了貨物 ${p}x，漏掉了司機的 ${d} 公斤`, dropF: `總重是司機加貨物：${d}＋${p}x` };
+      case 4: return { E: `x−${s}`, say: '剩下的錢', sub: `${s}−x`, subW: `把減法寫反成 ${s}−x`, subF: `是從 x 元裡拿走 ${s} 元，剩下 x−${s}`,
+        drop: 'x', dropW: `只寫了 x，漏掉了花掉的 ${s} 元`, dropF: `題目說的是「剩下的錢」，是 x−${s}` };
+      default: return { E: `${s}＋${p}x`, say: '存款', add: `${s}＋${p}＋x`, addW: `「每天存 ${p} 元、存 x 天」寫成 ${p}＋x`, addF: `x 天存的錢是 x 個 ${p} 相加，是 ${p}x，存款 ${s}＋${p}x`,
+        drop: `${p}x`, dropW: `只算了之後存的 ${p}x 元，漏掉了原本的 ${s} 元`, dropF: `存款要加上原本的 ${s} 元：${s}＋${p}x` };
+    } };
+  const FCTX = [null, null, { u: '元', pre: (P, ph2) => `每本筆記本 x 元，買 ${P.n} 本再加 ${P.s} 元運費，總共${ph2}。` },
+    { u: '公斤', pre: (P, ph2) => `司機 ${P.d} 公斤，開小貨車載 x 箱貨，每箱 ${P.p} 公斤，司機和貨物的總重${ph2}。` },
+    { u: '元', pre: (P, ph2) => `小明的存款有 x 元，花掉 ${P.s} 元後，剩下的錢${ph2}。` },
+    { u: '元', pre: (P, ph2) => `小美原本存了 ${P.s} 元，之後每天存 ${P.p} 元，存了 x 天後，存款${ph2}。` }];
+  F.registerFn('iqFStem', (v, a, b, n, p, s, d, M, t) => { const P = { v, a, b, n, p, s, d }; const T = TERMS[t];
+    if (v <= 1) return `「${FM(P).say}，${T.post ? '在 ' : ''}${ph(t, M)}」，下列哪一個不等式正確？`;
+    return `${FCTX[v].pre(P, (T.post ? '在 ' : '') + ph(t, M, FCTX[v].u))}下列哪一個不等式正確？`; });
+  F.registerFn('iqUp', t => TERMS[t].op === '<' || TERMS[t].op === '<=');   // 上限用語（未滿、不超過、至多…）：只配載重、花費；存款只配下限用語（驗收 2026-11-27）
+  F.registerFn('iqFIneq', (v, a, b, n, p, s, d, M, t) => `${FM({ v, a, b, n, p, s, d }).E}${GL[TERMS[t].op]}${M}`);
+  F.registerFn('iqFAns', (v, a, b, n, p, s, d, M, t, fo) => { const E = FM({ v, a, b, n, p, s, d }).E, op = TERMS[t].op; return fo ? `${M}${GL[flip(op)]}${E}` : `${E}${GL[op]}${M}`; });
+  const fmRule = (mis, name, k) => ({ mis, name, fn: P => { const m = FM(P); if (!m[k]) return null; const o = GL[TERMS[P.t].op], txt = `${m[k]}${o}${P.M}`;
+    return { text: txt, trace: `${m[k + 'W']}，列成 ${txt}`, fix: `${m[k + 'F']}，要寫 ${m.E}${o}${P.M}` }; } });
+  add('iqForm', K.ineq, revAll('fo', {
+    IN16: fmRule('IN16', '倍數寫成加法', 'add'),
+    IN17: fmRule('IN17', '減法順序寫反', 'sub'),
+    IN18: fmRule('IN18', '列式漏掉一項', 'drop'),
+    IN13: fmRule('IN13', '列式多加括號', 'br'),
+    IN01: { mis: 'IN01', name: '漏掉等號', fn: P => { const E = FM(P).E, T = TERMS[P.t]; if (strict(T.op)) return null; return { text: `${E}${GL[tog(T.op)]}${P.M}`, trace: `「${T.w}」包含剛好 ${P.M}，卻寫成 ${E}${GL[tog(T.op)]}${P.M}，漏掉等號`, fix: `要有等號：${E}${GL[T.op]}${P.M}` }; } },
+    IN02: { mis: 'IN02', name: '多了等號', fn: P => { const E = FM(P).E, T = TERMS[P.t]; if (!strict(T.op)) return null; return { text: `${E}${GL[tog(T.op)]}${P.M}`, trace: `「${T.w} ${P.M}」不包含 ${P.M}，卻寫成 ${E}${GL[tog(T.op)]}${P.M}，多了等號`, fix: `不能有等號：${E}${GL[T.op]}${P.M}` }; } },
+    IN03: { mis: 'IN03', name: '忽略「不」「未」字', fn: P => { const E = FM(P).E, T = TERMS[P.t]; if (!T.neg) return null; return { text: `${E}${GL[comp(T.op)]}${P.M}`, trace: `只看到「${T.neg}」，漏看「${T.w[0]}」字，寫成 ${E}${GL[comp(T.op)]}${P.M}`, fix: `「${T.w}」是「${RD[T.op]}」：${E}${GL[T.op]}${P.M}` }; } },
+    IN04: { mis: 'IN04', name: '「至多」「至少」弄反', fn: P => { const E = FM(P).E, T = TERMS[P.t]; if (!T.atm) return null; return { text: `${E}${GL[flip(T.op)]}${P.M}`, trace: `把「${T.w}」想成「${T.alt}」，寫成 ${E}${GL[flip(T.op)]}${P.M}`, fix: `「${T.w}」是${T.op === '<=' ? '不能比它多' : '不能比它少'}：${E}${GL[T.op]}${P.M}` }; } },
+    IN05: { mis: 'IN05', name: '以為只有一個解', fn: P => { const E = FM(P).E; return { text: `${E}＝${P.M}`, trace: `只寫剛好等於 ${P.M} 的情形：${E}＝${P.M}`, fix: `「${TERMS[P.t].w}」是一個範圍，要用不等號：${E}${GL[TERMS[P.t].op]}${P.M}` }; } }
+  }));
+
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -9185,6 +9520,43 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     IS14: { mis: 'IS14', name: '解完沒依情境取整數', fn: ({ s, dd, T }) => { if (!((T - s) % dd)) return null; return { text: uT(frMix(T - s, dd), '天'), trace: `解出 x＞${frMix(T - s, dd)}，答「至少 ${frMix(T - s, dd)} 天」`, fix: `天數是整數，取比 ${frMix(T - s, dd)} 大的最小整數：${Math.floor((T - s) / dd) + 1} 天` }; } },
     IS09: { mis: 'IS09', name: '移項沒有變號', fn: ({ s, dd, T }) => { const v = Math.floor((T + s) / dd) + 1; return { value: v, text: uT(v, '天'), trace: `把 ${s} 移到右邊沒有變號：${dd}x＞${T}＋${s}，x＞${frMix(T + s, dd)}，答 ${v} 天`, fix: `${s} 移到右邊要變成 −${s}：${dd}x＞${T}−${s}＝${T - s}` }; } },
     IS15: { mis: 'IS15', name: '忘了扣掉固定量', fn: ({ s, dd, T }) => { const v = Math.floor(T / dd) + 1; return { value: v, text: uT(v, '天'), trace: `漏了已經存的 ${s} 元，列成 ${dd}x＞${T}，x＞${frMix(T, dd)}，答 ${v} 天`, fix: `存款要算進原本的 ${s} 元：${s}＋${dd}x＞${T}` }; } }
+  });
+
+  // ============================================================
+  // v3.83（2026-11-27）：現成題庫擴充新增的迷思 IS16、IS17 → 兩個新題型、新模板（舊題型、舊模板不動）
+  //   isSolveN（IS-neg）：解 ax＋b op c，係數 a 是負數（題庫 P14、P18 的 −3x＞15）：IS16＋舊題型 isSolve 的 IS01、IS09、IS13、IS13b、IS01c（規則物件直接沿用）
+  //   isWord（IS-word）：應用題列出不等式（題庫 P23、P28）：IS17、IS08、IS15、IS09
+  // ============================================================
+  add('isSolveN', K.ineq, Object.assign({}, F.R.isSolve, {
+    IS16: { mis: 'IS16', name: '變號又拿掉負號', fn: ({ a, b, c, o }) => { if (a > 0 || c === b) return null; const B = c - b;
+      return { text: xT(flip(o), frT(B, -a)), trace: `${cx(a)}${GL[o]}${sgn(B)}，有把不等號變向，但只除以 ${-a}：${sgn(B)}÷${-a}＝${frT(B, -a)}，寫成 x${GL[flip(o)]}${frT(B, -a)}`,
+        fix: `要除以 ${sgn(a)}（負號也要除）：${sgn(B)}÷(${sgn(a)})＝${frT(B, a)}，x${GL[flip(o)]}${frT(B, a)}` }; } }
+  }));
+  // 應用題列式：v＝0 手機月租、1 集點、2 電梯載重（E＝F＋px，和 M 比）；3 團體票比個人票便宜（F＋px＜qx，移項整理成 F＜(q−p)x）
+  const WD = [{ w: '不超過', op: '<=' }, { w: '不少於', op: '>=' }, { w: '超過', op: '>' }, { w: '未滿', op: '<' }];
+  const WDN = { '<=': '小於或等於', '>=': '大於或等於', '<': '小於', '>': '大於' };
+  const wE = P => P.v === 3 ? { L: `${P.F}`, R: `${P.q - P.p}x`, op: '<' } : { L: `${P.F}＋${P.p}x`, R: `${P.M}`, op: WD[P.w].op };
+  const wT = (P, op, L, R) => { const e = wE(P); L = L || e.L; R = R || e.R; return P.fo ? `${R}${GL[flip(op)]}${L}` : `${L}${GL[op]}${R}`; };
+  const WCTX = [
+    P => `小芳的手機每月基本費 ${P.F} 元，每分鐘通話費 ${P.p} 元，她希望每月電話費${WD[P.w].w} ${P.M} 元。設通話 x 分鐘，下列哪一個不等式正確？`,
+    P => `集點卡已有 ${P.F} 點，每買一杯飲料得 ${P.p} 點，想要集到的點數${WD[P.w].w} ${P.M} 點。設再買 x 杯，下列哪一個不等式正確？`,
+    P => `電梯裡已有一臺 ${P.F} 公斤的推車，再放 x 箱貨，每箱 ${P.p} 公斤，總重${WD[P.w].w} ${P.M} 公斤。下列哪一個不等式正確？`,
+    P => `博物館個人票每人 ${P.q} 元；團體票先付 ${P.F} 元，每人再付 ${P.p} 元。x 人去，要團體票比個人票便宜，列式後移項整理，下列哪一個正確？`];
+  const WSAY = ['電話費', '總點數', '總重'];
+  F.registerFn('isWStem', (v, F0, p, q, M, w) => WCTX[v]({ v, F: F0, p, q, M, w }));
+  F.registerFn('isWIneq', (v, F0, p, q, M, w) => v === 3 ? `${F0}＋${p}x＜${q}x` : `${F0}＋${p}x${GL[WD[w].op]}${M}`);
+  F.registerFn('isWAns', (v, F0, p, q, M, w, fo) => { const P = { v, F: F0, p, q, M, w, fo }; return wT(P, wE(P).op); });
+  add('isWord', K.ineq, {
+    IS17: { mis: 'IS17', name: '語詞方向寫反', fn: P => { const e = wE(P), t = wT(P, flip(e.op));
+      return P.v === 3 ? { text: t, trace: `把「比較便宜」的方向寫反了，寫成 ${t}`, fix: `團體票便宜＝團體票的錢比較少：${P.F}＋${P.p}x＜${P.q}x，整理得 ${wT(P, '<')}` }
+        : { text: t, trace: `把「${WD[P.w].w}」的方向寫反了，當成${WDN[flip(e.op)]}，列成 ${t}`, fix: `「${WD[P.w].w}」是${WDN[e.op]}：${wT(P, e.op)}` }; } },
+    IS08: { mis: 'IS08', name: '語詞端點含不含弄錯', fn: P => { const e = wE(P), t = wT(P, tog(e.op));
+      return P.v === 3 ? { text: t, trace: `以為剛好一樣貴也算便宜，寫成 ${t}`, fix: `剛好相等時兩種一樣貴，不算便宜，不能有等號：${wT(P, '<')}` }
+        : { text: t, trace: `「${WD[P.w].w} ${P.M}」${strict(e.op) ? '不含' : '包含'}剛好 ${P.M}，卻寫成 ${t}`, fix: `${strict(e.op) ? `剛好 ${P.M} 不算，不能有等號` : `剛好 ${P.M} 也可以，要有等號`}：${wT(P, e.op)}` }; } },
+    IS15: { mis: 'IS15', name: '忘了扣掉固定量', fn: P => { if (P.v === 3) return null; const e = wE(P), t = wT(P, e.op, `${P.p}x`);
+      return { text: t, trace: `漏了${['每月基本費', '已有的', '推車的'][P.v]} ${P.F} ${['元', '點', '公斤'][P.v]}，只寫 ${t}`, fix: `${WSAY[P.v]}是 ${P.F}＋${P.p}x：${wT(P, e.op)}` }; } },
+    IS09: { mis: 'IS09', name: '移項沒有變號', fn: P => { if (P.v !== 3) return null; const t = wT(P, '<', null, `${P.q + P.p}x`);
+      return { text: t, trace: `把 ${P.p}x 移到右邊時沒有變號，得 ${P.F}＜${P.q}x＋${P.p}x＝${P.q + P.p}x`, fix: `＋${P.p}x 移過去要變成 −${P.p}x：${wT(P, '<')}` }; } }
   });
 
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -9408,6 +9780,321 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   F.registerFn('st7PpRest', (m, h, a, b, c, d, e) => { const v = [a, b, c, d, e].slice(0, m); return v.filter((_, i) => i !== h - 1).join('＋'); });
   const ppGet = P => { const v = [P.c1, P.c2, P.c3, P.c4, P.c5].slice(0, P.m), N = sum(v), a = v[P.h - 1]; return { a, N, x: PPC[P.c].labs[P.h - 1] }; };
   add('st7PieP', K.unitNum, pieR(ppGet));
+  // ######################################################################
+  // v3.83（2026-11-27）：現成題庫擴充新增的迷思 ST16～ST34 的錯誤規則（ST33 選圖判斷題列 exclude）
+  // 每種題型對照題庫的題號寫在各段開頭；新題型、新模板，不動上面的舊題型
+  // ######################################################################
+  const frT = F.util.frT;
+  // 固定種子的小亂數（模板參數 sd → 資料排列，規則與 check 共用同一份資料）
+  const prng = sd => { let s = (sd * 2654435761 + 12345) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pct = x => `${n2(x)}%`;
+  F.registerFn('st7MedA', a => med(a)); F.registerFn('st7MeanA', a => sum(a) / a.length);
+
+  // ======================================================================
+  // ST-pieMix：圓形圖其餘部分的圓心角，一項給人數、兩項給百分率（題庫 P09）：ST24、ST25、ST13
+  // ======================================================================
+  const PMC = [
+    { t: '最喜歡的水果', L: ['蘋果', '香蕉', '芭樂', '葡萄'] },
+    { t: '上學的方式', L: ['走路', '騎腳踏車', '搭公車', '家長接送'] },
+    { t: '最喜歡的運動', L: ['籃球', '游泳', '跑步', '羽球'] }];
+  F.registerFn('st7PmStem', (x, N, a, p2, p3) => { const c = PMC[x], who = N >= 100 ? `某校七年級 ${N} 人` : `某班 ${N} 人`;
+    return `${who}${c.t}畫成圓形圖：${c.L[0]}的有 ${a} 人，${c.L[1]}占 ${p2}%、${c.L[2]}占 ${p3}%，其餘是${c.L[3]}。${c.L[3]}扇形的圓心角是幾度？`; });
+  F.registerFn('st7PmLast', x => PMC[x].L[3]); F.registerFn('st7PmFirst', x => PMC[x].L[0]);
+  const pmD = P => { const c = PMC[P.x], PA = P.a * 100 / P.N, R = 100 - PA - P.p2 - P.p3; return { c, PA, R, ok: R * 3.6 }; };
+  add('st7PieMix', K.unitNum, {
+    ST13: { mis: 'ST13', name: '百分率直接當圓心角', fn: P => { const d = pmD(P);
+      return { value: d.R, text: deg(d.R), trace: `算出${d.c.L[3]}占 100%−${pct(d.PA)}−${P.p2}%−${P.p3}%＝${pct(d.R)}，就直接寫成 ${deg(d.R)}`, fix: `百分率還要乘 360°：${pct(d.R)}×360°＝${deg(d.ok)}` }; } },
+    ST24: { mis: 'ST24', name: '百分率和度數混著減', fn: P => { const d = pmD(P), s = d.PA + P.p2 + P.p3, v = 360 - s;
+      return { value: v, text: deg(v), trace: `${d.c.L[0]}占 ${P.a}÷${P.N}＝${pct(d.PA)}，再算 360−(${n2(d.PA)}＋${P.p2}＋${P.p3})＝${n2(v)}，把度數和百分率混著減`, fix: `先統一用百分率：${d.c.L[3]}占 100%−${pct(s)}＝${pct(d.R)}，再乘 360°：${pct(d.R)}×360°＝${deg(d.ok)}` }; } },
+    ST25: { mis: 'ST25', name: '人數直接當百分率', fn: P => { const d = pmD(P), r2 = 100 - P.a - P.p2 - P.p3; if (r2 <= 0 || !fin(r2 * 36, 10, 1)) return null; const v = r2 * 3.6;
+      return { value: v, text: deg(v), trace: `把${d.c.L[0]} ${P.a} 人當成 ${P.a}%，算出${d.c.L[3]}占 100%−${P.a}%−${P.p2}%−${P.p3}%＝${r2}%，${r2}%×360°＝${deg(v)}`, fix: `全部是 ${P.N} 人，不是 100 人：${d.c.L[0]}占 ${P.a}÷${P.N}＝${pct(d.PA)}，${d.c.L[3]}占 ${pct(d.R)}，圓心角＝${pct(d.R)}×360°＝${deg(d.ok)}` }; } }
+  });
+
+  // ======================================================================
+  // ST-pieRest：圓形圖其餘部分的圓心角，三項都給人數（題庫 P12）：ST10、ST25、ST24、ST13
+  // ======================================================================
+  const PRC = [
+    { t: '最喜歡的球類', L: ['籃球', '排球', '羽球', '桌球'], v: '喜歡' },
+    { t: '最喜歡的科目', L: ['數學', '英語', '自然', '社會'], v: '喜歡' },
+    { t: '午餐的選擇', L: ['便當', '麵食', '自助餐', '三明治'], v: '選' }];
+  F.registerFn('st7PrStem', (x, N, a, b, e) => { const c = PRC[x];
+    return `全班 ${N} 人${c.t}：${c.L[0]} ${a} 人、${c.L[1]} ${b} 人、${c.L[2]} ${e} 人，其餘的人${c.v}${c.L[3]}。畫成圓形圖時，${c.L[3]}扇形的圓心角是幾度？`; });
+  F.registerFn('st7PrLast', x => PRC[x].L[3]);
+  const prD = P => { const c = PRC[P.x], S = P.a + P.b + P.e, dd = P.N - S; return { c, S, dd, ok: dd * 360 / P.N, T: c.L[3] }; };
+  add('st7PieRest', K.unitNum, {
+    ST10: { mis: 'ST10', name: '人數直接當圓心角', fn: P => { const d = prD(P), v = 360 - d.S;
+      return { value: v, text: deg(v), trace: `把人數直接當成度數，算 360−(${P.a}＋${P.b}＋${P.e})＝${v}`, fix: `${d.T}有 ${P.N}−${P.a}−${P.b}−${P.e}＝${d.dd} 人，要先算占全班的比例：${d.dd}÷${P.N}×360°＝${deg(d.ok)}` }; } },
+    ST25: { mis: 'ST25', name: '人數直接當百分率', fn: P => { const d = prD(P), r2 = 100 - d.S; if (r2 <= 0) return null; const v = r2 * 3.6;
+      return { value: v, text: deg(v), trace: `把 ${P.a}、${P.b}、${P.e} 人當成 ${P.a}%、${P.b}%、${P.e}%，算出${d.T}占 100%−${d.S}%＝${r2}%，${r2}%×360°＝${deg(v)}`, fix: `全班是 ${P.N} 人不是 100 人：${d.T}有 ${d.dd} 人，占 ${d.dd}÷${P.N}，圓心角＝${d.dd}÷${P.N}×360°＝${deg(d.ok)}` }; } },
+    ST24: { mis: 'ST24', name: '百分率和度數混著減', fn: P => { const d = prD(P), s = d.S * 100 / P.N, v = 360 - s; if (!fin(d.S * 100, P.N, 1)) return null;
+      return { value: v, text: deg(v), trace: `算出${d.c.L[0]}、${d.c.L[1]}、${d.c.L[2]}共占 (${P.a}＋${P.b}＋${P.e})÷${P.N}＝${pct(s)}，再用 360−${n2(s)}＝${n2(v)}，把度數和百分率混著減`, fix: `${d.T}占 100%−${pct(s)}＝${pct(100 - s)}，再乘 360°：${pct(100 - s)}×360°＝${deg(d.ok)}` }; } },
+    ST13: { mis: 'ST13', name: '百分率直接當圓心角', fn: P => { const d = prD(P), r = d.dd * 100 / P.N; if (!fin(d.dd * 100, P.N, 1)) return null;
+      return { value: r, text: deg(r), trace: `算出${d.T}占 ${d.dd}÷${P.N}＝${pct(r)}，就直接寫成 ${deg(r)}`, fix: `百分率還要乘 360°：${pct(r)}×360°＝${deg(d.ok)}` }; } }
+  });
+
+  // ======================================================================
+  // ST-cross：列聯表「某一類中…占幾分之幾」（題庫 P10、P23）：ST16、ST17、ST12；dir＝0 問「某一欄的人中」、1 問「某一列的人中」（sameAB）
+  // ======================================================================
+  const CRC = [
+    { t: '戴眼鏡情形', R: ['男生', '女生'], C: ['戴眼鏡', '不戴眼鏡'] },
+    { t: '會不會游泳', R: ['七年級', '八年級'], C: ['會游泳', '不會游泳'] },
+    { t: '參加社團情形', R: ['男生', '女生'], C: ['有參加社團', '沒參加社團'] }];
+  const crD = P => { const c = CRC[P.x], M = [[P.a, P.b], [P.c, P.d]], rt = [P.a + P.b, P.c + P.d], ct = [P.a + P.c, P.b + P.d], N = rt[0] + rt[1], cell = M[P.ri][P.ci];
+    const den = P.dir ? rt[P.ri] : ct[P.ci], oth = P.dir ? ct[P.ci] : rt[P.ri];
+    const grp = P.dir ? `${c.R[P.ri]}的人中` : `${c.C[P.ci]}的人中`, grpN = P.dir ? `${c.R[P.ri]}那一列` : `${c.C[P.ci]}那一欄`, othN = P.dir ? `${c.C[P.ci]}那一欄` : `${c.R[P.ri]}那一列`;
+    const part = P.dir ? `${c.C[P.ci]}的` : c.R[P.ri], cellN = P.dir ? `${c.R[P.ri]}${c.C[P.ci]}的` : `${c.C[P.ci]}的${c.R[P.ri]}`;
+    return { c, M, rt, ct, N, cell, den, oth, grp, grpN, othN, part, cellN }; };
+  F.registerFn('st7CrStem', (x, dir, ri, ci, a, b, c, d) => { const D = crD({ x, dir, ri, ci, a, b, c, d });
+    return `如表，是某校 ${D.N} 位學生${D.c.t}的列聯表。${D.grp}，${D.part}占幾分之幾？`; });
+  F.registerFn('st7CrRows', (x, a, b, c, d) => { const C = CRC[x]; return [['', C.C[0], C.C[1], '合計'], [C.R[0], a, b, a + b], [C.R[1], c, d, c + d], ['合計', a + c, b + d, a + b + c + d]]; });
+  F.registerFn('st7CrCell', (dir, ri, ci, a, b, c, d) => crD({ x: 0, dir, ri, ci, a, b, c, d }).cell);
+  F.registerFn('st7CrDen', (dir, ri, ci, a, b, c, d) => crD({ x: 0, dir, ri, ci, a, b, c, d }).den);
+  F.registerFn('st7FrT', (n, d) => frT(n, d));
+  const fq = (n, d) => frT(n, d) === `${n}/${d}` ? `${n}/${d}` : `${n}/${d}＝${frT(n, d)}`;
+  F.registerFn('st7CrOk', (x, dir, ri, ci, a, b, c, d) => { const D = crD({ x, dir, ri, ci, a, b, c, d }); return `${D.grp.replace(/的人中$/, '')}共 ${D.den} 人，其中${D.part}有 ${D.cell} 人：${fq(D.cell, D.den)}`; });
+  add('st7Cross', K.frac, {
+    ST16: { mis: 'ST16', name: '列聯表合計看錯方向', fn: P => { const D = crD(P), t = frT(D.cell, D.oth);
+      return { text: t, trace: `算 ${D.cell}/${D.oth}${t !== `${D.cell}/${D.oth}` ? '＝' + t : ''}，分母用了${D.othN}的合計 ${D.oth}`, fix: `題目問「${D.grp}」，分母要用${D.grpN}的合計 ${D.den}：${fq(D.cell, D.den)}` }; } },
+    ST17: { mis: 'ST17', name: '比例分母用總計', fn: P => { const D = crD(P), t = frT(D.cell, D.N);
+      return { text: t, trace: `算 ${D.cell}/${D.N}${t !== `${D.cell}/${D.N}` ? '＝' + t : ''}，分母用了全部的總計 ${D.N}`, fix: `題目問「${D.grp}」，分母是${D.grpN}的合計 ${D.den}，不是總計：${fq(D.cell, D.den)}` }; } },
+    ST12: { mis: 'ST12', name: '比例用部分÷其餘', fn: P => { const D = crD(P), r = D.den - D.cell; if (D.cell >= r) return null; const t = frT(D.cell, r);   // 看圖驗收：大於或等於 1 一看就錯，不出
+      return { text: t, trace: `算 ${D.cell}/${r}${t !== `${D.cell}/${r}` ? '＝' + t : ''}，用「${D.cellN}÷同一群裡其他的人」`, fix: `比例要除以${D.grpN}的全部 ${D.den} 人：${fq(D.cell, D.den)}` }; } }
+  });
+
+  // ======================================================================
+  // ST-lineInc：折線圖相鄰兩個月增加最多的一段（題庫 P11、P21）：ST21、ST22、ST23
+  // ======================================================================
+  const LIC = [{ t: '某商店 1～6 月飲料銷售量', u: '百杯', q: '銷售量' }, { t: '某班 1～6 月回收寶特瓶重量', u: '公斤', q: '回收量' }, { t: '某圖書館 1～6 月借出書本數', u: '百本', q: '借出量' }];
+  const liY = (y1, ds) => ds.reduce((a, d) => (a.push(a[a.length - 1] + d), a), [y1]);
+  const liD = P => { const y = liY(P.y1, [P.d1, P.d2, P.d3, P.d4, P.d5]), dd = [P.d1, P.d2, P.d3, P.d4, P.d5], I = Math.max(...dd), s = dd.indexOf(I), mx = Math.max(...y), mn = Math.min(...y), m = y.indexOf(mx), Dn = Math.min(...dd), sd = dd.indexOf(Dn);
+    return { y, dd, I, s, mx, mn, m, Dn, sd, u: LIC[P.x].u, ch: dd.map(v => (v > 0 ? '＋' : '−') + Math.abs(v)).join('、') }; };
+  const mo = i => `${i + 1} 月`;
+  F.registerFn('st7LiOk', (y1, d1, d2, d3, d4, d5) => { const P = { x: 0, y1, d1, d2, d3, d4, d5 }, D = liD(P), dd = D.dd;
+    if (D.y.some(v => v < 5 || v > 50)) return false;
+    if (dd.filter(v => v === D.I).length !== 1 || D.I <= 0) return false;                       // 增加最多的一段唯一
+    if (D.y.filter(v => v === D.mx).length !== 1 || D.m === 0 || D.m === D.s + 1) return false;  // 最高點唯一、不是 1 月、通往最高點的不是增加最多那段
+    if (dd[D.m - 1] <= 0) return false;                                                         // 通往最高點的那段是上升的
+    if (dd.filter(v => v === D.Dn).length !== 1 || -D.Dn <= D.I) return false;                  // 減少最多的一段唯一，且減少量比增加最多還大
+    return true; });
+  F.registerFn('st7LiT', x => LIC[x].t); F.registerFn('st7LiU', x => LIC[x].u); F.registerFn('st7LiQ', x => LIC[x].q);
+  F.registerFn('st7LiPts', (y1, d1, d2, d3, d4, d5) => liY(y1, [d1, d2, d3, d4, d5]).map((v, i) => [i, v]));
+  F.registerFn('st7LiI', (d1, d2, d3, d4, d5) => Math.max(d1, d2, d3, d4, d5));
+  F.registerFn('st7LiExpr', (y1, d1, d2, d3, d4, d5) => { const y = liY(y1, [d1, d2, d3, d4, d5]), dd = [d1, d2, d3, d4, d5], s = dd.indexOf(Math.max(...dd)); return `${y[s + 1]}−${y[s]}`; });
+  F.registerFn('st7LiOkfb', (x, y1, d1, d2, d3, d4, d5) => { const D = liD({ x, y1, d1, d2, d3, d4, d5 }); return `各段變化是 ${D.ch}，增加最多的是 ${mo(D.s)}到 ${mo(D.s + 1)}：${D.y[D.s + 1]}−${D.y[D.s]}＝${D.I} ${D.u}`; });
+  add('st7LineInc', K.unitNum, {
+    ST21: { mis: 'ST21', name: '通往最高點的一段當增加最多', fn: P => { const D = liD(P), v = D.y[D.m] - D.y[D.m - 1];
+      return { value: v, text: `${v} ${D.u}`, trace: `${mo(D.m)}最高，就挑 ${mo(D.m - 1)}到 ${mo(D.m)}這一段：${D.y[D.m]}−${D.y[D.m - 1]}＝${v}`, fix: `要比每一段的變化量（${D.ch}），${mo(D.s)}到 ${mo(D.s + 1)}增加 ${D.I} 才最多；最高不等於上升最多` }; } },
+    ST22: { mis: 'ST22', name: '把減少最多當成增加最多', fn: P => { const D = liD(P), v = -D.Dn;
+      return { value: v, text: `${v} ${D.u}`, trace: `${mo(D.sd)}到 ${mo(D.sd + 1)}差了 ${D.y[D.sd]}−${D.y[D.sd + 1]}＝${v} 最多，說成增加 ${v}；這一段其實是少了 ${v}`, fix: `先看線是往上還是往下：${mo(D.sd)}到 ${mo(D.sd + 1)}是減少 ${v}；往上的線段中增加最多的是 ${mo(D.s)}到 ${mo(D.s + 1)}的 ${D.I}` }; } },
+    ST23: { mis: 'ST23', name: '最高減最低當成變化', fn: P => { const D = liD(P), v = D.mx - D.mn;
+      return { value: v, text: `${v} ${D.u}`, trace: `用整張圖的最高減最低：${D.mx}−${D.mn}＝${v}`, fix: `題目要的是相鄰兩個月的變化（${D.ch}），增加最多的是 ${mo(D.s)}到 ${mo(D.s + 1)}的 ${D.I}` }; } }
+  });
+
+  // ======================================================================
+  // ST-grpCnt：10 筆原始資料，數某一組有幾人（題庫 P15）：ST19、ST20、ST01
+  // ======================================================================
+  const GCC = [{ w: '數學成績', u: '分', wd: 10, L: [50, 60, 70] }, { w: '一分鐘跳繩的次數', u: '下', wd: 10, L: [80, 90, 100] }, { w: '身高', u: '公分', wd: 5, L: [150, 155, 160] }];
+  const gcData = (x, l, nL, nU, nIn, sd) => { const c = GCC[x], L = c.L[l], w = c.wd, r = prng(sd), pick = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+    const a = []; for (let i = 0; i < nL; i++) a.push(L); for (let i = 0; i < nU; i++) a.push(L + w);
+    for (let i = 0; i < nIn; i++) a.push(pick(L + 1, L + w - 1));
+    for (let i = a.length; i < 10; i++) a.push(r() < 0.5 ? pick(L - w + 1, L - 1) : pick(L + w + 1, L + 2 * w - 1));
+    return shuf(a, r); };
+  F.registerFn('st7GcStem', (x, l, nL, nU, nIn, sd) => { const c = GCC[x], L = c.L[l];
+    return `10 位同學的${c.w}（${c.u}）：${J(gcData(x, l, nL, nU, nIn, sd))}。以 ${c.wd} ${c.u}為組距分組，${L}～${L + c.wd} ${c.u}這一組有幾人？`; });
+  const gcD = P => { const c = GCC[P.x], L = c.L[P.l], w = c.wd, a = gcData(P.x, P.l, P.nL, P.nU, P.nIn, P.sd), inn = a.filter(v => v > L && v < L + w), lo = a.filter(v => v === L), hi = a.filter(v => v === L + w);
+    return { c, L, w, a, inn, lo, hi, ok: inn.length + lo.length, okL: a.filter(v => v >= L && v < L + w) }; };
+  F.registerFn('st7GcOk', (x, l, nL, nU, nIn, sd) => { const D = gcD({ x, l, nL, nU, nIn, sd }); return `${D.L}～${D.L + D.w} 是 ${D.L} ${D.c.u}以上（含）、未滿 ${D.L + D.w} ${D.c.u}：${J(D.okL)}，共 ${D.ok} 人`; });
+  add('st7GrpCnt', K.unitNum, {
+    ST19: { mis: 'ST19', name: '組界兩端都算進去', fn: P => { const D = gcD(P), v = D.ok + D.hi.length;
+      return { value: v, text: `${v} 人`, trace: `把 ${D.L} ${D.c.u}和 ${D.L + D.w} ${D.c.u}都算進 ${D.L}～${D.L + D.w} 這一組，數了 ${J(D.a.filter(y => y >= D.L && y <= D.L + D.w))}，共 ${v} 人`, fix: `分組含下限、不含上限，${D.L + D.w} ${D.c.u}屬於 ${D.L + D.w}～${D.L + 2 * D.w} 那一組；這組是 ${J(D.okL)}，共 ${D.ok} 人` }; } },
+    ST20: { mis: 'ST20', name: '組界兩端都不算', fn: P => { const D = gcD(P), v = D.inn.length;
+      return { value: v, text: `${v} 人`, trace: `${D.L}～${D.L + D.w} ${D.c.u}這一組沒有算 ${D.L} ${D.c.u}（${D.lo.length} 人），只數了 ${J(D.inn)}，共 ${v} 人`, fix: `${D.L} ${D.c.u}剛好是下限，要算在 ${D.L}～${D.L + D.w} 這一組：${J(D.okL)}，共 ${D.ok} 人` }; } },
+    ST01: { mis: 'ST01', name: '組界上的數歸到前一組', fn: P => { const D = gcD(P), v = D.inn.length + D.hi.length;
+      return { value: v, text: `${v} 人`, trace: `把 ${D.L + D.w} 算進來、${D.L} 歸到前一組沒算，數了 ${J(D.a.filter(y => y > D.L && y <= D.L + D.w))}，共 ${v} 人`, fix: `分組含下限、不含上限：${D.L} 要算，${D.L + D.w} 歸到 ${D.L + D.w}～${D.L + 2 * D.w}；這組是 ${J(D.okL)}，共 ${D.ok} 人` }; } }
+  });
+
+  // ======================================================================
+  // ST-histCnt：直方圖「未滿 X」「X 以上（含）」有幾人（題庫 P16、P17）：ST19、ST26、ST18；dir＝0 未滿、1 以上（sameAB）
+  // ======================================================================
+  const HCC = [{ w: '數學成績', u: '分', L: 40, wd: 10 }, { w: '每天上網時間', u: '分鐘', L: 0, wd: 30 }, { w: '身高', u: '公分', L: 140, wd: 5 }];
+  const hcD = P => { const c = HCC[P.x], f = [P.f1, P.f2, P.f3, P.f4, P.f5], B = [0, 1, 2, 3, 4, 5].map(i => c.L + i * c.wd), X = B[P.b];
+    const idx = P.dir ? [0, 1, 2, 3, 4].filter(i => i >= P.b) : [...Array(P.b).keys()];
+    const g = i => `${B[i]}～${B[i + 1]}`, fs = ii => ii.map(i => f[i]);
+    return { c, f, B, X, idx, g, fs, ok: sum(fs(idx)), u: c.u, q: P.dir ? `${X} ${c.u}以上（含）` : `未滿 ${X} ${c.u}` }; };
+  F.registerFn('st7HcW', x => HCC[x].w); F.registerFn('st7HcQ', (x, dir, b) => { const X = HCC[x].L + b * HCC[x].wd, u = HCC[x].u; return dir ? ` ${X} ${u}以上（含）` : `未滿 ${X} ${u}`; }); F.registerFn('st7HcU', x => HCC[x].u);
+  F.registerFn('st7HcB', (x, b) => HCC[x].L + b * HCC[x].wd);
+  F.registerFn('st7HcBnd', x => [0, 1, 2, 3, 4, 5].map(i => HCC[x].L + i * HCC[x].wd));
+  F.registerFn('st7HcExpr', (dir, b, f1, f2, f3, f4, f5) => hcD({ x: 0, dir, b, f1, f2, f3, f4, f5 }).fs(hcD({ x: 0, dir, b, f1, f2, f3, f4, f5 }).idx).join('+'));
+  F.registerFn('st7HcOk', (x, dir, b, f1, f2, f3, f4, f5) => { const D = hcD({ x, dir, b, f1, f2, f3, f4, f5 }); return `${D.q}是 ${D.idx.map(D.g).join('、')} 這 ${D.idx.length} 組：${D.fs(D.idx).join('＋')}＝${D.ok} 人`; });
+  add('st7HistCnt', K.unitNum, {
+    ST19: { mis: 'ST19', name: '組界兩端都算進去', fn: P => { const D = hcD(P), e = P.dir ? P.b - 1 : P.b, ii = srt(D.idx.concat([e])), v = sum(D.fs(ii));
+      return { value: v, text: `${v} 人`, trace: P.dir ? `把 ${D.g(e)} 的上限 ${D.X} ${D.u}也算進這一組，以為這組也是「${D.X} ${D.u}以上」，整組都加進來：${D.fs(ii).join('＋')}＝${v}` : `把「未滿 ${D.X} ${D.u}」讀成含 ${D.X} ${D.u}，連 ${D.g(e)} 整組都加進來：${D.fs(ii).join('＋')}＝${v}`, fix: P.dir ? `分組含下限、不含上限，${D.g(e)} 這組都未滿 ${D.X} ${D.u}，不算；${D.q}是 ${D.fs(D.idx).join('＋')}＝${D.ok} 人` : `「未滿 ${D.X}」不含 ${D.X}，${D.g(e)} 這組不算：${D.fs(D.idx).join('＋')}＝${D.ok} 人` }; } },
+    ST26: { mis: 'ST26', name: '數長方形的個數當人數', fn: P => { const D = hcD(P), v = D.idx.length;
+      return { value: v, text: `${v} 人`, trace: `${D.q}的部分有 ${v} 個長方形，說成 ${v} 人`, fix: `長方形的個數是組數，人數要看長方形的高：${D.fs(D.idx).join('＋')}＝${D.ok} 人` }; } },
+    ST18: { mis: 'ST18', name: '跨組加總漏掉最遠的一組', fn: P => { const D = hcD(P), drop = P.dir ? 4 : 0, ii = D.idx.filter(i => i !== drop), v = sum(D.fs(ii));
+      return { value: v, text: `${v} 人`, trace: `只加了 ${ii.length === 1 ? `${D.g(ii[0])} 的 ${v} 人` : `${ii.map(D.g).join('、')}：${D.fs(ii).join('＋')}＝${v}`}，漏了 ${D.g(drop)} 這一組`, fix: `${D.q}有 ${D.idx.length} 組，逐組打勾再相加：${D.fs(D.idx).join('＋')}＝${D.ok} 人` }; } },
+    ST18n: { mis: 'ST18', name: '跨組加總漏掉組界旁的一組', fn: P => { const D = hcD(P), drop = P.dir ? P.b : P.b - 1, ii = D.idx.filter(i => i !== drop), v = sum(D.fs(ii));
+      return { value: v, text: `${v} 人`, trace: `只加了 ${ii.length === 1 ? `${D.g(ii[0])} 的 ${v} 人` : `${ii.map(D.g).join('、')}：${D.fs(ii).join('＋')}＝${v}`}，漏了 ${D.g(drop)} 這一組`, fix: `${D.q}有 ${D.idx.length} 組，逐組打勾再相加：${D.fs(D.idx).join('＋')}＝${D.ok} 人` }; } }
+  });
+
+  // ======================================================================
+  // ST-addMean：已知 n 人的平均，加入一人後的平均（題庫 P19）：ST28、ST11、ST06；hi＝1 加入的數很大、0 很小（sameAB）
+  // ======================================================================
+  const AMC = [{ w: '每週運動時間', u: '小時', who: v => `每週運動 ${v} 小時` }, { w: '一週閱讀時間', u: '小時', who: v => `一週閱讀 ${v} 小時` }, { w: '上個月借書本數', u: '本', who: v => `上個月借了 ${v} 本書` }];
+  F.registerFn('st7AmStem', (x, n, m, v) => { const c = AMC[x]; return `${n} 位同學${c.w}的平均是 ${m} ${c.u}。又加入一位${c.who(v)}的同學，這 ${n + 1} 人${c.w}的平均是幾${c.u}？`; });
+  F.registerFn('st7AmU', x => AMC[x].u);
+  const amD = P => { const S = P.n * P.m + P.v; return { S, ok: S / (P.n + 1), u: AMC[P.x].u }; };
+  add('st7AddMean', K.unitNum, {
+    ST28: { mis: 'ST28', name: '加入資料後人數沒加 1', fn: P => { const D = amD(P), v = D.S / P.n; if (!fin(D.S, P.n, 2)) return null;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `總和 ${P.m}×${P.n}＝${P.m * P.n}，加了 ${P.v}，人數卻還是 ${P.n}：(${P.m * P.n}＋${P.v})÷${P.n}＝${n2(v)}`, fix: `加入後共 ${P.n + 1} 人：${D.S}÷${P.n + 1}＝${n2(D.ok)}` }; } },
+    ST11: { mis: 'ST11', name: '平均和一筆資料直接平均', fn: P => { const D = amD(P), v = (P.m + P.v) / 2;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `算 (${P.m}＋${P.v})÷2＝${n2(v)}，把原來的平均和新的一筆直接平均，沒有乘人數`, fix: `原來的平均要乘人數才是總和：(${P.m}×${P.n}＋${P.v})÷${P.n + 1}＝${n2(D.ok)}` }; } },
+    ST06: { mis: 'ST06', name: '以為平均不受加入的數影響', fn: P => { const D = amD(P);
+      return { value: P.m, text: `${P.m} ${D.u}`, trace: `以為多一個人平均不會變，還寫 ${P.m}`, fix: `${P.v} 比平均${P.v > P.m ? '大' : '小'}很多，會把平均${P.v > P.m ? '拉高' : '拉低'}：(${P.m}×${P.n}＋${P.v})÷${P.n + 1}＝${n2(D.ok)}` }; } }
+  });
+
+  // ======================================================================
+  // ST-addMed：加入一筆資料後的中位數（題庫 P20、P27）：ST29、ST28、ST04、ST14；n＝原來的筆數 5 或 6（sameAB）
+  // ======================================================================
+  const ADC = [{ w: '一週閱讀的時數', u: '小時', who: v => `讀了 ${v} 小時`, q: '閱讀時數' }, { w: '上週借書的本數', u: '本', who: v => `借 ${v} 本`, q: '借書本數' }, { w: '一週運動的次數', u: '次', who: v => `運動 ${v} 次`, q: '運動次數' }];
+  const adD = P => { const old = [P.a1, P.a2, P.a3, P.a4, P.a5, P.a6].slice(0, P.n), all = old.concat([P.v]), s = srt(all), k = all.length;
+    return { old, all, s, k, om: med(old), ok: med(all), u: ADC[P.x].u, mid: k % 2 ? `第 ${(k + 1) / 2} 個` : `第 ${k / 2}、${k / 2 + 1} 個` }; };
+  F.registerFn('st7AdStem', (x, n, v, a1, a2, a3, a4, a5, a6) => { const c = ADC[x], old = [a1, a2, a3, a4, a5, a6].slice(0, n);
+    return `${n} 位同學${c.w}：${J(old)} ${c.u}。又來了一位${c.who(v)}的同學，這 ${n + 1} 人${c.q}的中位數是幾${c.u}？`; });
+  F.registerFn('st7AdU', x => ADC[x].u);
+  F.registerFn('st7AdNums', (n, v, a1, a2, a3, a4, a5, a6) => [a1, a2, a3, a4, a5, a6].slice(0, n).concat([v]));
+  F.registerFn('st7AdOk', (n, v, a1, a2, a3, a4, a5, a6) => { const D = adD({ x: 0, n, v, a1, a2, a3, a4, a5, a6 }); return `排序成 ${J(D.s)}，${D.k} 個數中間是${D.mid}：${n2(D.ok)}`; });
+  F.registerFn('st7AdUD', (n, v, a1, a2, a3, a4, a5, a6) => { const D = adD({ x: 0, n, v, a1, a2, a3, a4, a5, a6 }); return fin(sum(D.all), D.k, 2) && D.om !== D.ok; });
+  add('st7AddMed', K.unitNum, {
+    ST29: { mis: 'ST29', name: '以為中位數不會變', fn: P => { const D = adD(P), os = srt(D.old);
+      return { value: D.om, text: `${n2(D.om)} ${D.u}`, trace: `以為中位數不會變，還寫原來 ${P.n} 人的中位數（${J(os)} 的${P.n % 2 ? `第 ${(P.n + 1) / 2} 個` : `第 ${P.n / 2}、${P.n / 2 + 1} 個的平均`}）${n2(D.om)}`, fix: `加入後要重新排序：${J(D.s)}，${D.k} 個數中間是${D.mid}，中位數是 ${n2(D.ok)}` }; } },
+    ST28: { mis: 'ST28', name: '還用原來的個數找位置', fn: P => { const D = adD(P), n = P.n, v = n % 2 ? D.s[(n - 1) / 2] : (D.s[n / 2 - 1] + D.s[n / 2]) / 2;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `排序成 ${J(D.s)} 後，還用 ${n} 個數的位置，取${n % 2 ? `第 ${(n + 1) / 2} 個 ${n2(v)}` : `第 ${n / 2}、${n / 2 + 1} 個的平均 (${D.s[n / 2 - 1]}＋${D.s[n / 2]})÷2＝${n2(v)}`}`, fix: `加入後共 ${D.k} 個數，中間是${D.mid}：${n2(D.ok)}` }; } },
+    ST04: { mis: 'ST04', name: '沒有先排序就取中間', fn: P => { const D = adD(P), a = D.all, k = D.k, v = k % 2 ? a[(k - 1) / 2] : (a[k / 2 - 1] + a[k / 2]) / 2;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `沒有先排序，把 ${P.v} 接在後面，取 ${J(a)} 的${k % 2 ? `第 ${(k + 1) / 2} 個 ${n2(v)}` : `第 ${k / 2}、${k / 2 + 1} 個 (${a[k / 2 - 1]}＋${a[k / 2]})÷2＝${n2(v)}`}`, fix: `要先排成 ${J(D.s)}，中間是${D.mid}：${n2(D.ok)}` }; } },
+    ST14: { mis: 'ST14', name: '把平均數當成中位數', fn: P => { const D = adD(P), v = sum(D.all) / D.k;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `算了平均數 (${plusT(D.all)})÷${D.k}＝${n2(v)}，當成中位數`, fix: `中位數是排序後正中間的數：${J(D.s)}，中間是${D.mid}，中位數是 ${n2(D.ok)}` }; } }
+  });
+
+  // ======================================================================
+  // ST-fmed：（未分組）次數表求中位數，人數是奇數（題庫 P28）：ST31、ST30、ST32、ST14
+  // ======================================================================
+  const FMC = [{ w: '一週跳繩的天數', u: '天', v0: 0, k: 6 }, { w: '一天喝水的杯數', u: '杯', v0: 3, k: 6 }, { w: '上週運動的天數', u: '天', v0: 1, k: 5 }];
+  const fmD = P => { const c = FMC[P.x], v = [...Array(c.k).keys()].map(i => c.v0 + i), f = [P.f1, P.f2, P.f3, P.f4, P.f5, P.f6].slice(0, c.k), N = sum(f), mid = (N + 1) / 2;
+    const cum = f.reduce((a, y) => (a.push((a.length ? a[a.length - 1] : 0) + y), a), []);
+    return { c, v, f, N, mid, cum, ok: kth(v, f, mid), u: c.u, im: argmaxU(f), mean: sum(v.map((x, i) => x * f[i])) / N }; };
+  F.registerFn('st7FmStem', (x, f1, f2, f3, f4, f5, f6) => { const D = fmD({ x, f1, f2, f3, f4, f5, f6 });
+    return `${D.N} 位同學${D.c.w}：${D.v.map((x, i) => `${x} ${D.u} ${D.f[i]} 人`).join('、')}。中位數是幾${D.u}？`; });
+  F.registerFn('st7FmU', x => FMC[x].u);
+  F.registerFn('st7FmNums', (x, f1, f2, f3, f4, f5, f6) => { const D = fmD({ x, f1, f2, f3, f4, f5, f6 }); return D.f.flatMap((n, i) => Array(n).fill(D.v[i])); });
+  F.registerFn('st7FmN', (x, f1, f2, f3, f4, f5, f6) => fmD({ x, f1, f2, f3, f4, f5, f6 }).N);
+  F.registerFn('st7FmOk', (x, f1, f2, f3, f4, f5, f6) => { const D = fmD({ x, f1, f2, f3, f4, f5, f6 }); return `${D.N} 人中間是第 (${D.N}＋1)÷2＝${D.mid} 人；累加人數 ${D.cum.join('、')}，第 ${D.mid} 人是 ${D.ok} ${D.u}`; });
+  F.registerFn('st7FmGood', (x, f1, f2, f3, f4, f5, f6) => { const D = fmD({ x, f1, f2, f3, f4, f5, f6 }); return D.N % 2 === 1 && D.im >= 0 && D.v[D.im] !== D.ok && kth(D.v, D.f, (D.N - 1) / 2) !== kth(D.v, D.f, (D.N + 1) / 2); });
+  add('st7FMed', K.unitNum, {
+    ST31: { mis: 'ST31', name: '把眾數當成中位數', fn: P => { const D = fmD(P); if (D.im < 0) return null; const v = D.v[D.im];
+      return { value: v, text: `${v} ${D.u}`, trace: `${v} ${D.u} ${D.f[D.im]} 人最多，說中位數是 ${v} ${D.u}`, fix: `人數最多的是眾數；中位數要累加人數數到第 ${D.mid} 人（${D.cum.join('、')}），是 ${D.ok} ${D.u}` }; } },
+    ST30: { mis: 'ST30', name: '不看人數取正中間的值', fn: P => { const D = fmD(P), a = D.v[0], b = D.v[D.v.length - 1], v = (a + b) / 2;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `取 ${a}～${b} ${D.u}的正中間 (${a}＋${b})÷2＝${n2(v)}，沒有看每個值有幾人`, fix: `要依人數去數：累加人數 ${D.cum.join('、')}，第 ${D.mid} 人是 ${D.ok} ${D.u}` }; } },
+    ST32: { mis: 'ST32', name: '奇數筆用 n÷2 找位置', fn: P => { const D = fmD(P), p = (D.N - 1) / 2, x1 = kth(D.v, D.f, p), x2 = kth(D.v, D.f, p + 1), v = (x1 + x2) / 2;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `用 ${D.N}÷2＝${n2(D.N / 2)}，取第 ${p}、${p + 1} 人的平均 (${x1}＋${x2})÷2＝${n2(v)}`, fix: `${D.N} 人中間只有一個人，是第 (${D.N}＋1)÷2＝${D.mid} 人：${D.ok} ${D.u}` }; } },
+    ST14: { mis: 'ST14', name: '把平均數當成中位數', fn: P => { const D = fmD(P); if (!fin(D.mean * D.N, D.N, 2)) return null;
+      return { value: D.mean, text: `${n2(D.mean)} ${D.u}`, trace: `算了平均數 (${prodT(D.v, D.f)})÷${D.N}＝${n2(D.mean)}，當成中位數`, fix: `中位數是排序後正中間的第 ${D.mid} 人：累加人數 ${D.cum.join('、')}，是 ${D.ok} ${D.u}` }; } }
+  });
+
+  // ======================================================================
+  // ST-medOdd：奇數筆（已排序）求中位數（題庫 P25）：ST31、ST14、ST32
+  // ======================================================================
+  const MOC = [{ w: '一分鐘仰臥起坐的次數', u: '次' }, { w: '一週上網時數', u: '小時' }, { w: '每天寫作業的時間', u: '分鐘' }];
+  const moList = (n, s0, g) => g.slice(0, n - 1).reduce((a, d) => (a.push(a[a.length - 1] + d), a), [s0]);
+  const mdoD = P => { const a = moList(P.n, P.s0, [P.g1, P.g2, P.g3, P.g4, P.g5, P.g6, P.g7, P.g8]), n = P.n, mid = (n + 1) / 2;
+    const cnt = {}; a.forEach(v => cnt[v] = (cnt[v] || 0) + 1); const mx = Math.max(...Object.values(cnt)), modes = Object.keys(cnt).filter(k => cnt[k] === mx).map(Number);
+    return { a, n, mid, ok: a[mid - 1], mode: modes.length === 1 && mx > 1 ? modes[0] : null, mc: mx, u: MOC[P.x].u, mean: sum(a) / n }; };
+  F.registerFn('st7MoList', (n, s0, g1, g2, g3, g4, g5, g6, g7, g8) => moList(n, s0, [g1, g2, g3, g4, g5, g6, g7, g8]));
+  F.registerFn('st7MoStem', (x, n, s0, g1, g2, g3, g4, g5, g6, g7, g8) => { const c = MOC[x]; return `${n} 位同學${c.w}（已由小排到大）：${J(moList(n, s0, [g1, g2, g3, g4, g5, g6, g7, g8]))}。中位數是幾${c.u}？`; });
+  F.registerFn('st7MoU', x => MOC[x].u);
+  F.registerFn('st7MoGood', (n, s0, g1, g2, g3, g4, g5, g6, g7, g8) => { const D = mdoD({ x: 0, n, s0, g1, g2, g3, g4, g5, g6, g7, g8 }), p = (n - 1) / 2;
+    return D.mode !== null && D.mode !== D.ok && D.a[p - 1] !== D.a[p] && fin(sum(D.a), n, 2); });
+  F.registerFn('st7MoOk', (x, n, s0, g1, g2, g3, g4, g5, g6, g7, g8) => { const D = mdoD({ x, n, s0, g1, g2, g3, g4, g5, g6, g7, g8 }); return `${n} 個數，中間是第 (${n}＋1)÷2＝${D.mid} 個，中位數是 ${D.ok} ${D.u}，左右各有 ${D.mid - 1} 個數`; });
+  add('st7MedOdd', K.unitNum, {
+    ST31: { mis: 'ST31', name: '把眾數當成中位數', fn: P => { const D = mdoD(P); if (D.mode === null) return null;
+      return { value: D.mode, text: `${D.mode} ${D.u}`, trace: `${D.mode} 出現 ${D.mc} 次最多，就說中位數是 ${D.mode}`, fix: `出現最多次的是眾數；中位數是排序後正中間的第 ${D.mid} 個數 ${D.ok}` }; } },
+    ST14: { mis: 'ST14', name: '把平均數當成中位數', fn: P => { const D = mdoD(P); if (!fin(sum(D.a), D.n, 2)) return null;
+      return { value: D.mean, text: `${n2(D.mean)} ${D.u}`, trace: `算了平均數 ${sum(D.a)}÷${D.n}＝${n2(D.mean)}，當成中位數`, fix: `中位數是排序後正中間的數：第 ${D.mid} 個 ${D.ok}` }; } },
+    ST32: { mis: 'ST32', name: '奇數筆用 n÷2 找位置', fn: P => { const D = mdoD(P), p = (D.n - 1) / 2, v = (D.a[p - 1] + D.a[p]) / 2;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `用 ${D.n}÷2＝${n2(D.n / 2)}，取第 ${p}、${p + 1} 個的平均 (${D.a[p - 1]}＋${D.a[p]})÷2＝${n2(v)}`, fix: `${D.n} 個數中間只有一個，是第 (${D.n}＋1)÷2＝${D.mid} 個：${D.ok}` }; } }
+  });
+
+  // ======================================================================
+  // ST-mean0：長條圖（有 0 的資料）求平均數（題庫 P24）：ST27、ST11、ST07、ST14
+  // ======================================================================
+  const M0C = [{ w: '上週借書本數', u: '本' }, { w: '上週吃宵夜次數', u: '次' }, { w: '一週去便利商店次數', u: '次' }];
+  const m0D = P => { const k = P.k, v = [...Array(k + 1).keys()], f = [P.f0, P.f1, P.f2, P.f3, P.f4, P.f5].slice(0, k + 1), N = sum(f), S = sum(v.map((x, i) => x * f[i]));
+    return { v, f, N, S, ok: S / N, u: M0C[P.x].u, im: argmaxU(f), md: fmed(v, f) }; };
+  F.registerFn('st7M0W', x => M0C[x].w); F.registerFn('st7M0U', x => M0C[x].u);
+  F.registerFn('st7M0Labs', (x, k) => [...Array(k + 1).keys()].map(i => `${i}${M0C[x].u}`));
+  F.registerFn('st7M0Vals', (k, f0, f1, f2, f3, f4, f5) => [f0, f1, f2, f3, f4, f5].slice(0, k + 1));
+  F.registerFn('st7M0N', (k, f0, f1, f2, f3, f4, f5) => sum([f0, f1, f2, f3, f4, f5].slice(0, k + 1)));
+  F.registerFn('st7M0Nums', (k, f0, f1, f2, f3, f4, f5) => [f0, f1, f2, f3, f4, f5].slice(0, k + 1).flatMap((n, i) => Array(n).fill(i)));
+  F.registerFn('st7M0Ok', (x, k, f0, f1, f2, f3, f4, f5) => { const D = m0D({ x, k, f0, f1, f2, f3, f4, f5 }); return `總和 ${prodT(D.v, D.f)}＝${D.S}，${D.S}÷${D.N}＝${n2(D.ok)} ${D.u}`; });
+  F.registerFn('st7M0Good', (k, f0, f1, f2, f3, f4, f5) => { const D = m0D({ x: 0, k, f0, f1, f2, f3, f4, f5 }); if (!(fin(D.S, D.N, 2) && fin(D.S, D.N - D.f[0], 2)) || D.im < 0) return false;
+    const vs = [D.ok, D.S / (D.N - D.f[0]), sum(D.v) / D.v.length, D.v[D.im]].map(x => +x.toFixed(9)); return new Set(vs).size === 4; });   // 看圖驗收：ST27、ST11、ST07 三個都要出現（ST27 是有 0 才出這題的目的）
+  add('st7Mean0', K.unitNum, {
+    ST27: { mis: 'ST27', name: '0 的資料沒算進人數', fn: P => { const D = m0D(P), n = D.N - D.f[0]; if (!fin(D.S, n, 2)) return null; const v = D.S / n;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `0 ${D.u}的 ${D.f[0]} 人沒算進人數：${D.S}÷${n}＝${n2(v)}`, fix: `0 ${D.u}的人也是資料，要除以全部 ${D.N} 人：${D.S}÷${D.N}＝${n2(D.ok)}` }; } },
+    ST11: { mis: 'ST11', name: '沒乘人數，直接相加÷個數', fn: P => { const D = m0D(P), k = D.v.length, v = sum(D.v) / k;
+      return { value: v, text: `${n2(v)} ${D.u}`, trace: `把 ${J(D.v)} 直接相加÷${k}：${sum(D.v)}÷${k}＝${n2(v)}，沒有乘人數`, fix: `每個值要乘人數再加總，除以總人數：(${prodT(D.v, D.f)})÷${D.N}＝${n2(D.ok)}` }; } },
+    ST07: { mis: 'ST07', name: '以為平均數落在人數最多的值', fn: P => { const D = m0D(P); if (D.im < 0) return null; const x = D.v[D.im];
+      return { value: x, text: `${x} ${D.u}`, trace: `${x} ${D.u}的人數最多（${D.f[D.im]} 人），就以為平均數是 ${x}`, fix: `平均數不一定落在人數最多的地方，要算總和÷人數：${D.S}÷${D.N}＝${n2(D.ok)}` }; } },
+    ST14: { mis: 'ST14', name: '把中位數當成平均數', fn: P => { const D = m0D(P), N = D.N;
+      return { value: D.md, text: `${n2(D.md)} ${D.u}`, trace: `用了中位數：${N} 人排序後${N % 2 ? `第 ${(N + 1) / 2} 個` : `第 ${N / 2}、${N / 2 + 1} 個的平均`}是 ${n2(D.md)}`, fix: `平均數要算總和÷人數：(${prodT(D.v, D.f)})÷${N}＝${n2(D.ok)}` }; } }
+  });
+
+  // ======================================================================
+  // ST-histMedG：直方圖（7 組）中位數落在第幾組（題庫 P22）：ST30、ST31、ST18（累加漏第 1 組）；題庫的 ST14（用組中點估平均數再找組）要估算平均，看圖驗收後改掉
+  // ======================================================================
+  const HMC = [{ w: '每週運動時數', u: '小時', L: 0, wd: 2 }, { w: '數學成績', u: '分', L: 30, wd: 10 }, { w: '每天上網時間', u: '分鐘', L: 0, wd: 30 }];
+  const hmD = P => { const c = HMC[P.x], f = [P.f1, P.f2, P.f3, P.f4, P.f5, P.f6, P.f7], N = sum(f), mid = (N + 1) / 2, B = [0, 1, 2, 3, 4, 5, 6, 7].map(i => c.L + i * c.wd);
+    const cum = f.reduce((a, y) => (a.push((a.length ? a[a.length - 1] : 0) + y), a), []), g = cum.findIndex(v => v >= mid) + 1;
+    const m = f.map((_, i) => (B[i] + B[i + 1]) / 2), mean = sum(m.map((x, i) => x * f[i])) / N, gm = Math.min(7, Math.floor((mean - B[0]) / (B[1] - B[0])) + 1);
+    const cum18 = f.slice(1).reduce((a, y) => (a.push((a.length ? a[a.length - 1] : 0) + y), a), []), i18 = cum18.findIndex(v => v >= mid), g18 = i18 < 0 ? -1 : i18 + 2;
+    return { c, f, N, mid, B, cum, g, m, mean, gm, cum18, g18, im: argmaxU(f), lab: i => `${B[i - 1]}～${B[i]}` }; };
+  F.registerFn('st7HmW', x => HMC[x].w); F.registerFn('st7HmU', x => HMC[x].u);
+  F.registerFn('st7HmBnd', x => [0, 1, 2, 3, 4, 5, 6, 7].map(i => HMC[x].L + i * HMC[x].wd));
+  F.registerFn('st7HmG', (f1, f2, f3, f4, f5, f6, f7) => hmD({ x: 0, f1, f2, f3, f4, f5, f6, f7 }).g);
+  F.registerFn('st7HmNums', (f1, f2, f3, f4, f5, f6, f7) => [f1, f2, f3, f4, f5, f6, f7].flatMap((n, i) => Array(n).fill(i + 1)));
+  F.registerFn('st7HmOk', (x, f1, f2, f3, f4, f5, f6, f7) => { const D = hmD({ x, f1, f2, f3, f4, f5, f6, f7 }); return `中位數是第 ${D.mid} 人；累加人數 ${D.cum.slice(0, D.g).join('、')}，第 ${D.mid} 人在第 ${D.g} 組（${D.lab(D.g)} ${D.c.u}）`; });
+  F.registerFn('st7HmGood', (f1, f2, f3, f4, f5, f6, f7) => { const D = hmD({ x: 0, f1, f2, f3, f4, f5, f6, f7 }); return D.N % 2 === 1 && D.g !== 4 && D.im >= 0 && ![D.g, 4].includes(D.im + 1) && D.g18 > 0 && ![D.g, 4, D.im + 1].includes(D.g18); });
+  add('st7HistMedG', K.text, {
+    ST30: { mis: 'ST30', name: '不看人數取橫軸正中間的組', fn: P => { const D = hmD(P);
+      return { text: '第 4 組', trace: `7 組取橫軸正中間的第 4 組（${D.lab(4)} ${D.c.u}），沒有看各組人數`, fix: `中位數要依人數去數：第 ${D.mid} 人，累加人數 ${D.cum.slice(0, D.g).join('、')}，在第 ${D.g} 組` }; } },
+    ST31: { mis: 'ST31', name: '人數最多的組當中位數所在組', fn: P => { const D = hmD(P); if (D.im < 0) return null; const k = D.im + 1;
+      return { text: `第 ${k} 組`, trace: `第 ${k} 組人數最多（${D.f[D.im]} 人），就說中位數在這一組`, fix: `人數最多的是眾數所在的組；中位數要從左邊累加人數，數到第 ${D.mid} 人，在第 ${D.g} 組` }; } },
+    ST18: { mis: 'ST18', name: '累加人數漏了第 1 組', fn: P => { const D = hmD(P), k = D.g18; if (k < 0) return null;
+      return { text: `第 ${k} 組`, trace: `累加人數時漏了第 1 組，從第 2 組加起：${D.cum18.slice(0, k - 1).join('、')}，第 ${D.mid} 人在第 ${k} 組`, fix: `要從最左邊的第 1 組加起：${D.cum.slice(0, D.g).join('、')}，第 ${D.mid} 人在第 ${D.g} 組` }; } }
+  });
+
+  // ======================================================================
+  // ST-mid：組界上的人，他那一組的折點（組中點）畫在哪裡（題庫 P18、P14 選項 D）：ST34、ST01、ST02（下限或上限）
+  // ======================================================================
+  const MDC = [{ w: '身高', u: '公分', L: [145, 150], wd: 5, who: (nm, X) => `${nm}身高 ${X} 公分` }, { w: '數學成績', u: '分', L: [40, 50], wd: 10, who: (nm, X) => `${nm}考 ${X} 分` }, { w: '每天運動時間', u: '分鐘', L: [0, 20], wd: 20, who: (nm, X) => `${nm}每天運動 ${X} 分鐘` }];
+  const MNM = ['小美', '小安', '小凱', '小華'];
+  const mpD = P => { const c = MDC[P.x], L = c.L[P.l], w = c.wd, B = [0, 1, 2, 3, 4].map(i => L + i * w), X = B[P.j - 1];
+    return { c, L, w, B, X, ok: X + w / 2, nm: MNM[P.nm], lab: i => `${B[i - 1]}～${B[i]}` }; };
+  F.registerFn('st7MdStem', (x, l, j, nm) => { const D = mpD({ x, l, j, nm });
+    return `${D.c.w}次數分配表的組別是 ${[1, 2, 3, 4].map(D.lab).join('、')}（${D.c.u}）。${D.c.who(D.nm, D.X)}，畫次數分配折線圖時，${D.nm}那一組的點畫在橫軸哪一個數？`; });
+  F.registerFn('st7MdX', (x, l, j) => mpD({ x, l, j, nm: 0 }).X);
+  F.registerFn('st7MdW', x => MDC[x].wd);
+  add('st7Mid', K.unitNum, {
+    ST34: { mis: 'ST34', name: '組中點算成差的一半', fn: P => { const D = mpD(P), v = D.w / 2;
+      return { value: v, text: n2(v), trace: `算 (${D.X + D.w}−${D.X})÷2＝${n2(v)}，把兩數「相差的一半」當成中點`, fix: `那只是中點離 ${D.X} 多遠；組中點是上限與下限的平均：(${D.X}＋${D.X + D.w})÷2＝${n2(D.ok)}` }; } },
+    ST01: { mis: 'ST01', name: '組界上的數歸到前一組', fn: P => { const D = mpD(P), v = D.X - D.w / 2;
+      return { value: v, text: n2(v), trace: `把 ${D.X} 歸到 ${D.lab(P.j - 1)} 組，算 (${D.X - D.w}＋${D.X})÷2＝${n2(v)}`, fix: `分組含下限、不含上限，${D.X} 屬於 ${D.lab(P.j)} 組，點畫在組中點 (${D.X}＋${D.X + D.w})÷2＝${n2(D.ok)}` }; } },
+    ST02: { mis: 'ST02', name: '折點畫在組界上（下限）', fn: P => { const D = mpD(P);
+      return { value: D.X, text: n2(D.X), trace: `把點畫在組界 ${D.X} 上`, fix: `點要畫在組中點：(${D.X}＋${D.X + D.w})÷2＝${n2(D.ok)}` }; } },
+    ST02u: { mis: 'ST02', name: '折點畫在組界上（上限）', fn: P => { const D = mpD(P), v = D.X + D.w;
+      return { value: v, text: n2(v), trace: `${D.X} 屬於 ${D.lab(P.j)} 組，卻把點畫在這組的上限 ${v}`, fix: `點要畫在組中點：(${D.X}＋${v})÷2＝${n2(D.ok)}` }; } }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -9535,7 +10222,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   });
   // when 用：每排每行都有積木、4～10 塊、底面相連、每格頂面看得到（9 個取樣點至少 3 個）、重疊相加的高度 ≤ 6、三個不同代碼的候選圖能和正解互不相同
   const VK = { sv7Right: 'right', sv7Top: 'top', sv7Front: 'front' };
-  F.registerFn('sv7Ok', (H, kind) => {
+  const sv7OkFn = (H, kind) => {
     const M = pH(H), tot = M.flat().reduce((a, b) => a + b, 0);
     if (M.some(r => r.every(x => !x)) || M[0].some((_, c) => M.every(r => !r[c]))) return 0;
     if (tot < 4 || tot > 10) return 0;
@@ -9551,7 +10238,100 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     Object.entries(F.R[kind]).forEach(([id, r]) => { const o = F.runRule(kind, id, { H }); if (o) (groups[r.mis] = groups[r.mis] || []).push(o.text); });
     let n = 0; Object.values(groups).forEach(cs => { const c = cs.find(x => !used.has(x)); if (c) { used.add(c); n++; } });
     return n >= 3 ? 1 : 0;
+  };
+  F.registerFn('sv7Ok', sv7OkFn);
+
+  /* ============================================================
+     v3.83（2026-11-27）：現成題庫擴充新增迷思 SM15～SM22 的規則（新題型＋新模板，舊題型、舊模板不動）
+     - SM15、SM18、SM19：射線上的點數（題庫 P09、P12）→ sv7Ray（SM-ray）
+     - SM20：前視圖、右視圖只畫最靠近自己的一排（行）（題庫 P22、P27）→ sv7Front20（SM-front20）、sv7Right20（SM-right20），驗算 viewPick
+     - SM21：箏形當成菱形（題庫 P16、P19）→ sv7Kite（SM-kite），驗算 axesCount
+     - SM22：周長算進對稱軸（題庫 P17、P20）→ sv7Peri（SM-peri）；同題另兩個誘答是 SM08、SM09（題庫同題相同）
+     - SM16、SM17 只出現在敘述判斷題（check manual），列 coverage.exclude
+     ============================================================ */
+  // ---------- SM-ray：直線上依序有 n 點（不在線上的點 m 個，只在「不在射線上」題），射線 XY 上（不在射線上）的點有幾個 ----------
+  const RAYL = ['ABCDEFG', 'PQRSTUV'], OFFL = ['K', 'J'];
+  const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const ge = n => `${n} 個`;
+  // 射線上的點（依「從端點往第二個字母」的順序排的足標）
+  const rayIdx = (n, s, t) => { const a = []; if (t < s) for (let i = s; i >= 0; i--) a.push(i); else for (let i = s; i < n; i++) a.push(i); return a; };
+  const segIdx = (s, t) => { const a = []; if (t < s) for (let i = s; i >= t; i--) a.push(i); else for (let i = s; i <= t; i++) a.push(i); return a; };
+  const allIdx = n => [...Array(n).keys()];
+  const nm = (lt, idx) => idx.map(i => RAYL[lt][i]);
+  const offs = m => OFFL.slice(0, m);
+  const notOn = (lt, n, idx, m) => allIdx(n).filter(i => !idx.includes(i)).map(i => RAYL[lt][i]).concat(offs(m));
+  const rayRule = (mis, name, pick, tr) => ({ mis, name, fn: P => { const { lt, n, s, t, ask, m } = P, idx = pick(P); if (!idx) return null;
+    const on = nm(lt, idx), out = notOn(lt, n, idx, ask ? m : 0), v = ask ? out.length : on.length; if (v <= 0) return null;
+    const X = RAYL[lt][s], Y = RAYL[lt][t], ok = rayIdx(n, s, t), okOn = nm(lt, ok), okOut = notOn(lt, n, ok, ask ? m : 0);
+    return { value: v, text: ge(v), trace: tr(P, X, Y, on, out), fix: `射線 ${X}${Y} 的端點是 ${X}、從 ${X} 經過 ${Y} 一直延伸下去，上面有 ${okOn.join('、')}` + (ask ? `；不在上面的是 ${okOut.join('、')}，共 ${okOut.length} 個` : `，共 ${okOn.length} 個`) }; } });
+  add('sv7Ray', K.unitNum, {
+    SM15: rayRule('SM15', '射線 AB、BA 當同一條', ({ n, s, t }) => rayIdx(n, t, s), ({ ask }, X, Y, on, out) => `把射線 ${X}${Y} 上的點，數成射線 ${Y}${X} 上的點（${on.join('、')}）` + (ask ? `，數出不在上面的 ${out.join('、')} 共 ${out.length} 個` : `，共 ${on.length} 個`)),
+    SM18: rayRule('SM18', '直線、射線當成線段', ({ s, t }) => segIdx(s, t), ({ ask }, X, Y, on, out) => `射線 ${X}${Y} 上的點只數 ${on.join('、')}，把射線 ${X}${Y} 當成線段 ${X}${Y}` + (ask ? `，數出不在上面的 ${out.join('、')} 共 ${out.length} 個` : `，共 ${on.length} 個`)),
+    SM19: rayRule('SM19', '射線當成直線', ({ n }) => allIdx(n), ({ ask, n, s, t, lt }, X, Y, on, out) => { const back = nm(lt, allIdx(n).filter(i => !rayIdx(n, s, t).includes(i)));
+      return `把射線當成往兩邊延伸的直線，以為 ${back.join('、')} 也在射線 ${X}${Y} 上，直線上 ${n} 個點都算` + (ask ? `，數出不在上面的 ${out.join('、')} 共 ${out.length} 個` : `，共 ${n} 個`); })
   });
+  F.registerFn('sv7Cn', n => CN[n]);
+  F.registerFn('sv7Ln', (lt, n) => RAYL[lt].slice(0, n).split('').join('、'));
+  F.registerFn('sv7Off', m => offs(m).join('、'));
+  F.registerFn('sv7L', (lt, i) => RAYL[lt][i]);
+  const rayN = (n, s, t, ask, m) => ask ? n + m - rayIdx(n, s, t).length : rayIdx(n, s, t).length;
+  F.registerFn('sv7RayN', rayN);
+  F.registerFn('sv7RayFb', (lt, n, s, t, ask, m) => { const X = RAYL[lt][s], Y = RAYL[lt][t], ok = rayIdx(n, s, t), on = nm(lt, ok), out = notOn(lt, n, ok, ask ? m : 0);
+    return `正確！射線 ${X}${Y} 的端點是 ${X}，從 ${X} 經過 ${Y} 往 ${on[on.length - 1]} 那一邊一直延伸，上面有 ${on.join('、')}` + (ask ? `；不在上面的是 ${out.join('、')}，共 ${out.length} 個。` : `，共 ${on.length} 個。`); });
+  // when 用：正解和三個誘答互不相同（只有 3 個代碼，一個撞值就湊不到）
+  F.registerFn('sv7RayOk', (lt, n, s, t, ask, m) => { const P = { lt, n, s, t, ask, m }, ans = rayN(n, s, t, ask, m);
+    const vs = ['SM15', 'SM18', 'SM19'].map(id => { const o = F.runRule('sv7Ray', id, P); return o ? o.value : null; });
+    return vs.every(v => v != null) && new Set([ans, ...vs]).size === 4 ? 1 : 0; });
+
+  // ---------- SM-front20、SM-right20：前視圖、右視圖的候選加 SM20（只畫最靠近自己的一排／行；題庫 P22、P27） ----------
+  const SM20f = { mis: 'SM20', name: '只畫最靠近自己的一排', fn: ({ H }) => { const M = pH(H), row = M[M.length - 1]; if (row.some(x => !x)) return null;
+    return { text: skyC(row), trace: `只畫最前排（${lr(row)}），後排比較高的積木從前面也看得到`, fix: `每一行要畫最高的那幾層：${lr(frontHs(M))}` }; } };
+  const SM20r = { mis: 'SM20', name: '只畫最靠近自己的一排', fn: ({ H }) => { const M = pH(H), col = M.slice().reverse().map(r => r[r.length - 1]); if (col.some(x => !x)) return null;
+    return { text: skyC(col), trace: `只畫最靠近你的最右邊那一行（由前往後 ${col.join('、')} 層），左邊比較高的積木從右邊也看得到`, fix: `每一排要畫最高的那幾層：最左邊是最前排，${lr(rightHs(M))}` }; } };
+  add('sv7Front20', K.text, { SM20: SM20f, SM13: F.R.sv7Front.SM13, SM11: F.R.sv7Front.SM11, SM14a: F.R.sv7Front.SM14a, SM14b: F.R.sv7Front.SM14b });
+  add('sv7Right20', K.text, { SM20: SM20r, SM13: F.R.sv7Right.SM13, SM11: F.R.sv7Right.SM11, SM14a: F.R.sv7Right.SM14a, SM14b: F.R.sv7Right.SM14b });
+  // when 用：先過舊模板的檢查（sv7Ok），再要求 SM20 的候選存在、和正解、SM11、SM13、SM14a 都不同
+  F.registerFn('sv7Ok20', (H, kind) => { const base = { sv7Front20: ['sv7Front', 'front'], sv7Right20: ['sv7Right', 'right'] }[kind]; if (!base || !sv7OkFn(H, base[0])) return 0;
+    const t = id => { const o = F.runRule(kind, id, { H }); return o && o.text; }, a = t('SM20'); if (!a) return 0;
+    return [VIEW[base[1]](pH(H)), t('SM11'), t('SM13'), t('SM14a')].includes(a) ? 0 : 1; });
+
+  // ---------- SM-kite：箏形和其他圖形的對稱軸（題庫 P16、P19；v＝0 正多邊形、四邊形和箏形合起來幾條，v＝1 正多邊形比箏形多幾條） ----------
+  //   v＝1 只有正多邊形和箏形，SM04、SM06、SM03（四邊形的迷思）不適用；加 v＝1 讓正解不會固定是第 2 小（v＝0 只有 SM05 比正解小）
+  const kiteP = P => Object.assign({}, P, { s3: 2, v: 0 });
+  const viaAx = (id, d1) => ({ mis: F.R.sv7Axes[id].mis, name: F.R.sv7Axes[id].name, fn: P => {
+    if (!P.v) return F.R.sv7Axes[id].fn(kiteP(P)); if (!d1) return null;
+    const o = d1(P); if (!o || o.a - 1 <= 0) return null; const val = o.a - 1;
+    return { ...tiao(val), trace: `${o.t}，${o.a}−1＝${val}`, fix: `${o.f}，${P.n}−1＝${P.n - 1}` }; } });
+  const allN = n => n % 2 ? `每條通過一個頂點和對邊中點，共 ${n} 條` : `${n / 2} 條通過相對頂點、${n / 2} 條通過相對兩邊中點，共 ${n} 條`;
+  add('sv7Kite', K.unitNum, {
+    SM21: { mis: 'SM21', name: '箏形當成菱形', fn: ({ n, s2, v }) => { const fx = '箏形只有把兩組等長鄰邊疊在一起的那條對角線是對稱軸，沿另一條對角線摺兩邊不會疊合';
+      if (v) { const w = n - 2; if (w <= 0) return null; return { ...tiao(w), trace: `把箏形當成菱形，兩條對角線都算，以為箏形有 2 條對稱軸，${n}−2＝${w}`, fix: `${fx}：${n}−1＝${n - 1}` }; }
+      const k = S2K[s2], w = n + k + 2; return { ...tiao(w), trace: `把箏形當成菱形，兩條對角線都算，以為箏形有 2 條對稱軸，${n}＋${k}＋2＝${w}`, fix: `${fx}：${n}＋${k}＋1＝${n + k + 1}` }; } },
+    SM05: viaAx('SM05', ({ n }) => ({ a: ax5(n), t: `${POLY[n]}只找到${n % 2 ? '直立的那 1 條' : n === 4 ? '直的、橫的 2 條（漏了 2 條對角線）' : `通過相對頂點的 ${n / 2} 條`}`, f: `${POLY[n]}的對稱軸：${allN(n)}` })),
+    SM10: viaAx('SM10', ({ n }) => ({ a: 2 * n, t: `${POLY[n]}的每個頂點、每個邊中點各算一條，得 ${2 * n} 條`, f: `每條對稱軸同時通過兩個點（${n % 2 ? '一個頂點和對邊中點' : '兩個相對頂點，或兩個相對邊中點'}），重複算了；${POLY[n]}只有 ${n} 條` })),
+    SM04: viaAx('SM04'), SM06: viaAx('SM06'), SM03: viaAx('SM03')
+  });
+  // when 用：擋掉「正解的一半與兩倍同時是誘答」（同 sv7AxOk）；v＝1 時三個誘答都要有（只有 3 個代碼）
+  F.registerFn('sv7KiteOk', (n, s2, v) => { const P = { n, s2, v }, ans = v ? n - 1 : n + S2K[s2] + 1;
+    const vals = Object.keys(F.R.sv7Kite).map(id => { const o = F.runRule('sv7Kite', id, P); return o && o.value; }).filter(x => x != null);
+    if (v && new Set([ans, ...vals]).size < 4) return 0;
+    return vals.includes(ans / 2) && vals.includes(ans * 2) ? 0 : 1; });
+
+  // ---------- SM-peri：等腰三角形、等腰梯形的周長（對稱軸在圖形裡面；題庫 P17、P20） ----------
+  //   sh＝0 等腰三角形：AB＝c、BM＝a、AM＝h（a、h、c 畢氏三元數）；sh＝1 等腰梯形：AM＝p、BN＝p＋a、AB＝c、MN＝h
+  //   正解＝2c＋2a（三角形）／2c＋2p＋2(p＋a)（梯形）；SM08 只加題目給的外圍邊；SM09 被軸平分的邊沒乘 2；SM22 加進軸上那段
+  const peri = ({ sh, a, h, c, p }) => sh ? { ok: 2 * c + 2 * p + 2 * (p + a), giv: [p, p + a, c], out: `AM、BN、AB`, ax: 'MN', q: p + a } : { ok: 2 * c + 2 * a, giv: [c, a], out: 'AB、BM', ax: 'AM' };
+  const fixP = ({ sh, a, c, p }) => sh ? `CD 是 AB 的對應邊，CD＝AB＝${c}；對稱軸平分 AD、BC，AD＝2×${p}＝${2 * p}、BC＝2×${p + a}＝${2 * (p + a)}，周長＝${c}＋${c}＋${2 * p}＋${2 * (p + a)}＝${2 * c + 2 * p + 2 * (p + a)} 公分`
+    : `AC 是 AB 的對應邊，AC＝AB＝${c}；對稱軸平分 BC，BC＝2×${a}＝${2 * a}，周長＝${c}＋${c}＋${2 * a}＝${2 * c + 2 * a} 公分`;
+  add('sv7Peri', K.unitNum, {
+    SM22: { mis: 'SM22', name: '周長算進對稱軸', fn: P => { const o = peri(P), v = o.ok + P.h; return { ...cm(v), trace: `${o.ok}＋${P.h}＝${v}，把對稱軸上那段${P.sh ? '' : '高'} ${o.ax}＝${P.h} 也加進周長`, fix: `周長只算圖形外圍的邊，${o.ax} 在圖形裡面，不算；${fixP(P)}` }; } },
+    SM08: { mis: 'SM08', name: '周長只加標了數字的邊', fn: P => { const o = peri(P), v = o.giv.reduce((x, y) => x + y, 0); return { ...cm(v), trace: `只把題目給的外圍邊 ${o.out} 加起來，${o.giv.join('＋')}＝${v}`, fix: `${P.sh ? 'CD 和 AB 對摺後疊合一樣長，MD、NC 也和 AM、BN 一樣長' : 'AC 和 AB 對摺後疊合一樣長，MC 也和 BM 一樣長'}，都要算進去；${fixP(P)}` }; } },
+    SM09: { mis: 'SM09', name: '不知軸平分對稱點連線', fn: P => { const { sh, a, c, p } = P, v = sh ? 2 * c + p + (p + a) : 2 * c + a;
+      return { ...cm(v), trace: sh ? `${c}＋${c}＋${p}＋${p + a}＝${v}，把 AD 當成 ${p}、BC 當成 ${p + a}` : `${c}＋${c}＋${a}＝${v}，把 BC 當成 ${a}`, fix: `${sh ? 'AM＝MD、BN＝NC' : 'BM＝MC'}，${fixP(P)}` }; } }
+  });
+  F.registerFn('sv7PeriFb', (sh, a, c, p) => fixP({ sh, a, c, p }));
+  F.registerFn('sv7PeriOk', (sh, a, h, c, p) => { const P = { sh, a, h, c, p }, ans = peri(P).ok;
+    const vs = ['SM22', 'SM08', 'SM09'].map(id => F.runRule('sv7Peri', id, P).value); return new Set([ans, ...vs]).size === 4 ? 1 : 0; });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
