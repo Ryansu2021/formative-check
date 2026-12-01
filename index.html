@@ -573,7 +573,7 @@ $('#brand').onkeydown = e => { if (e.key === 'Enter') $('#brand').click(); };
 $('#q').addEventListener('input', route);
 window.addEventListener('hashchange', () => { if ($('#q').value) $('#q').value = ''; route(); window.scrollTo(0,0); });
 if (!LOCAL) $('#toPrep').remove();
-$('#foot').innerHTML = `<b>${esc(FA.title)}</b>　資料更新：${esc(FA.updated)}　·　蘇恭弘。數學王子。台南市忠孝國中製作<br>
+$('#foot').innerHTML = `<b>${esc(FA.title)}</b>　資料更新：${esc(FA.updated)}　·　蘇恭弘。數學王子。臺南市忠孝國中製作<br>
   題庫狀態即時讀取線上 banks/ 資料夾，「🧩 模板出題」讀取線上 tpl/ 資料夾；「題組與迷思表」連到本機的三版本比較網頁，只在這台電腦上顯示。`;
 route(); checkBanks();
 </script>
