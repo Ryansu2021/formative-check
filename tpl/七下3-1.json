@@ -492,7 +492,7 @@
     "type": "solve",
     "eq": "{EQ}"
    },
-   "okfb": "正確！設 x＝{a}r、y＝{b}r，{a + b}r＝{S}，r＝{r}，{T}＝{(t == 0 ? a : b) * r}。",
+   "okfb": "正確！設 x＝{a}r、y＝{b}r，{a + b}r＝{S}，r＝{r}，{T}＝{(t == 0 ? a : b) * r}。{rpShNote(a, b, r)}",
    "hint": "設 x＝{a}r、y＝{b}r，先說出 r 是什麼。",
    "distractors": [
     "RA11",
