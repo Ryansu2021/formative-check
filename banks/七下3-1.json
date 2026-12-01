@@ -942,7 +942,8 @@
    ],
    "answer": "B",
    "check": {
-    "type": "manual"
+    "type": "simpRatio",
+    "expr": "0.6÷1.25"
    },
    "hint": "前後項同乘同一個數（看小數位數最多的那一項），再約分。",
    "seg": "七下3-1-S1"
@@ -982,7 +983,8 @@
    ],
    "answer": "A",
    "check": {
-    "type": "manual"
+    "type": "simpRatio",
+    "expr": "0.45÷1.2"
    },
    "hint": "前後項同乘同一個數（看小數位數最多的那一項），再約分。",
    "seg": "七下3-1-S1"
@@ -1022,7 +1024,8 @@
    ],
    "answer": "A",
    "check": {
-    "type": "manual"
+    "type": "simpRatio",
+    "expr": "(5/6)÷(3/4)"
    },
    "hint": "前後項同乘兩個分母的最小公倍數，再檢查有沒有約到最簡。",
    "seg": "七下3-1-S1"
@@ -1062,7 +1065,8 @@
    ],
    "answer": "C",
    "check": {
-    "type": "manual"
+    "type": "simpRatio",
+    "expr": "(3/8)÷(5/6)"
    },
    "hint": "前後項同乘兩個分母的最小公倍數，再檢查有沒有約到最簡。",
    "seg": "七下3-1-S1"

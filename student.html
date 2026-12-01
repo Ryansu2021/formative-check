@@ -776,16 +776,16 @@ sup .mf{font-size:.9em}
   function mxPart(T, st, inM) { const s = mxStrip(T); return s !== null ? mxMath(s, st, true) : mxRender(T, st, inM); }
   let MX_NOWRAP = 0;   // 正在畫已經包成不換行的短括號（v3.42）
   // v3.76（老師 2026-11-22：「91=7x13 和座號不換行也修一下」）：沒有空格的短式子（數、字母、分數、根號、括號＋運算符號，至少一個運算符號）整串不換行
-  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧]$/;
+  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧：]$/;   // v3.84：比的「：」也算（答案是 3：16 不拆行，看圖驗收 2026-12-01）
   function mxRuns(T) {
     const isOpd = x => x && /^(num|let|frac|mix|sqrt|grp|abs)$/.test(x.t), isOp = x => x && x.t === 'op' && MX_RUN_OP.test(x.raw);
     const len = x => x.t === 'frac' ? 3 : x.t === 'mix' ? 3 : String(x.raw || '').length + (x.inner ? String(x.inner).length : 0) + (x.rad ? String(x.rad).length : 0) + 1;
     const runs = new Map();
     for (let k = 0; k < T.length;) {
-      if (!(isOpd(T[k]) || (isOp(T[k]) && isOpd(T[k + 1])))) { k++; continue; }
+      if (!(isOpd(T[k]) || (isOp(T[k]) && T[k].raw !== '：' && isOpd(T[k + 1])))) { k++; continue; }   // 「：」不當開頭（中文句子的冒號）
       let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isOp(T[e]))) { L += len(T[e]); e++; }
       let last = e - 1; while (last > k && isOp(T[last])) last--;
-      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && isOpd(T[j - 1]) && isOpd(T[j + 1])) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算
+      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && isOpd(T[j - 1]) && (isOpd(T[j + 1]) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
       if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
       k = e;
     }
@@ -895,7 +895,7 @@ const FIREBASE_CONFIG = {
 const ADMIN_EMAILS = ["ghsghs1@gmail.com"];          // v3.3：任何 Google 帳號都能當教師；管理者可清理所有場次（firestore.rules 的 faAdmin）
 const FB_V = '10.12.2';
 const COL = 'fa_sessions';
-const APP_VERSION = 'v3.83（2026-11-27）';
+const APP_VERSION = 'v3.84（2026-12-01）';
 // ---------- 使用自己的 Firebase（v3.3）----------
 // 預設專案（蘇老師的 prime-challenge-9dafb）是展示用；老師可貼上自己專案的 firebaseConfig，存在這台電腦的瀏覽器。
 // 學生端不用設定：QR Code／網址帶 fb＝公開欄位的編碼，學生打開就連到老師的專案。

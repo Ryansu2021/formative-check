@@ -1234,8 +1234,8 @@
     "type": "ineq",
     "ineq": "{iqFIneq(v, a, b, n, p, s, d, M, t)}"
    },
-   "okfb": "正確！先照題意把每一項都寫出來（幾個相同的數相加用乘法、誰減誰照順序），再判斷含不含等號、方向。",
-   "hint": "先代一個數說說看：每份 10 元買 3 份是 10＋3 還是 10×3？題目裡的每個數都要出現在式子裡。",
+   "okfb": "{iqFOk(v, a, b, n, p, s, d, M, t)}",
+   "hint": "{iqFHint(v, a, b, n, p, s, d)}",
    "distractors": [
     "IN16",
     "IN17",

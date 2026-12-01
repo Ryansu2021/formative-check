@@ -679,7 +679,7 @@ var __PV = window.FAVerify;
     opposite: '互為相反數', reciprocal: '互為倒數', sciCoef: 'a 不在 1～10',
     gcd: '最大公因數', lcm: '最小公倍數', product: '各數乘積', commonFactor: '公因數但不是最大', commonMultiple: '公倍數但不是最小',
     coprime: '互質', notCoprime: '不互質', notReduced: '沒有約到最簡', notMixed: '沒有寫成帶分數', notImproper: '沒有寫成假分數',
-    notFraction: '不是分數的寫法', notSimplified: '沒有化成最簡', notFactored: '沒有分解完全', commonLeft: '還有公因數沒提出', noReciprocal: '沒有倒數', notPowForm: '不是指數形式', wrongBase: '底數不對', wrongExp: '指數不對',
+    notFraction: '不是分數的寫法', notRatio: '不是比的寫法', notInteger: '前後項不是整數', notSimplified: '沒有化成最簡', notFactored: '沒有分解完全', commonLeft: '還有公因數沒提出', noReciprocal: '沒有倒數', notPowForm: '不是指數形式', wrongBase: '底數不對', wrongExp: '指數不對',
     wrongPair: '角的名稱不對', reversed: '性質方向相反', sameVertex: '同一個交點的角', eye: '用眼睛看', extend: '延長看相交',
     one: '只有一個條件', trap: '可能是等腰梯形', kite: '可能是箏形', ambiguous: '定義不同真假不同',
     oneLine: '只垂直一條線', faceFace: '面面垂直就以為線面垂直',
@@ -2998,6 +2998,25 @@ var __PV = window.FAVerify;
           });
           break;
         }
+        case 'simpRatio': {                   // v3.84（2026-12-01 老師「一起補」）：選項是比 a：b；正解＝前後項都是整數、互質、前項÷後項＝expr（化成最簡整數比）
+          const target = evalQ(ck.expr);
+          if (target.u || target.n <= 0n) throw new Error('simpRatio 的 expr 要是正數');
+          out.computedAnswer = `${target.n}：${target.d}`;
+          opts.forEach(o => {
+            const t = String(o.text).replace(/\s+/g, '').replace(/:/g, '：'), parts = t.split('：');
+            if (parts.length !== 2 || !parts[0] || !parts[1]) { let v = null; try { v = evalQ(t); } catch (e) { }
+              out.perOption[o.key] = { diag: 'notRatio', msg: '不是比的寫法' + (v && !v.u ? `（是一個數 ${fmtQ(v)}${qEq(v, target) ? '，是比值' : ''}）` : '') }; return; }
+            let L, R; try { L = evalQ(parts[0]); R = evalQ(parts[1]); } catch (e) { out.perOption[o.key] = { diag: 'other', msg: '看不懂這個比' }; return; }
+            if (L.u || R.u || R.n === 0n) { out.perOption[o.key] = { diag: 'other', msg: '後項是 0，不是比' }; return; }
+            const v = qDiv(L, R), valOk = qEq(v, target), intOk = L.d === 1n && R.d === 1n && /^\d+$/.test(parts[0]) && /^\d+$/.test(parts[1]);
+            let d;
+            if (!valOk) d = { diag: 'wrongValue', msg: `比值不對（${o.text} 的比值＝${fmtQ(v)}，要 ${fmtQ(target)}）` + (qEq(v, qDiv(Q(1n), target)) ? '，前後項對調' : '') };
+            else if (!intOk) d = { diag: 'notInteger', msg: `比值對，但前後項還不是整數（最簡整數比是 ${target.n}：${target.d}）` };
+            else { const g = bgcd(L.n, R.n); d = g > 1n ? { diag: 'notReduced', msg: `比值對，但前後項還有公因數 ${g}（最簡是 ${target.n}：${target.d}）` } : { diag: 'standard', msg: '正確' }; }
+            out.perOption[o.key] = d; if (d.diag === 'standard') correctKeys.push(o.key);
+          });
+          break;
+        }
         case 'fraction': {                    // 選項是分數的寫法；正解＝值相等且最簡（form:mixed 要帶分數、improper 要假分數）
           const target = evalQ(ck.expr), form = ck.form || 'simplest';
           if (!['simplest', 'mixed', 'improper'].includes(form)) throw new Error('fraction 的 form 只能是 simplest、mixed、improper');
@@ -3811,16 +3830,16 @@ sup .mf{font-size:.9em}
   function mxPart(T, st, inM) { const s = mxStrip(T); return s !== null ? mxMath(s, st, true) : mxRender(T, st, inM); }
   let MX_NOWRAP = 0;   // 正在畫已經包成不換行的短括號（v3.42）
   // v3.76（老師 2026-11-22：「91=7x13 和座號不換行也修一下」）：沒有空格的短式子（數、字母、分數、根號、括號＋運算符號，至少一個運算符號）整串不換行
-  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧]$/;
+  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧：]$/;   // v3.84：比的「：」也算（答案是 3：16 不拆行，看圖驗收 2026-12-01）
   function mxRuns(T) {
     const isOpd = x => x && /^(num|let|frac|mix|sqrt|grp|abs)$/.test(x.t), isOp = x => x && x.t === 'op' && MX_RUN_OP.test(x.raw);
     const len = x => x.t === 'frac' ? 3 : x.t === 'mix' ? 3 : String(x.raw || '').length + (x.inner ? String(x.inner).length : 0) + (x.rad ? String(x.rad).length : 0) + 1;
     const runs = new Map();
     for (let k = 0; k < T.length;) {
-      if (!(isOpd(T[k]) || (isOp(T[k]) && isOpd(T[k + 1])))) { k++; continue; }
+      if (!(isOpd(T[k]) || (isOp(T[k]) && T[k].raw !== '：' && isOpd(T[k + 1])))) { k++; continue; }   // 「：」不當開頭（中文句子的冒號）
       let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isOp(T[e]))) { L += len(T[e]); e++; }
       let last = e - 1; while (last > k && isOp(T[last])) last--;
-      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && isOpd(T[j - 1]) && isOpd(T[j + 1])) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算
+      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && isOpd(T[j - 1]) && (isOpd(T[j + 1]) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
       if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
       k = e;
     }
@@ -8610,6 +8629,8 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     ['−b^2', '−b^2', () => -1, () => 1, () => -1, (a, b) => -b]
   ];
   F.registerFn('cpLfT', i => LF[i][0]);
+  F.registerFn('cpLfHint', (i, j) => { const e = [i, j].map(k => LF[k][0]).find(t => /^−[ab]\^2$/.test(t)) || '−a^2', v = e.slice(1);   // v3.84 看圖驗收：提示用本題的字母
+    return `${e} 是先算 ${v} 再加負號；先寫出每個坐標的正負。`; });
   F.registerFn('cpLfQ', (i, j, sa, sb, m) => qd(LF[i][2 + m](sa, sb), LF[j][2 + m](sa, sb)));
   const lfS = (i, sa, sb, m) => LF[i][2 + m](sa, sb);
   add('cpNegSqL', K.text, {
@@ -8927,16 +8948,17 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       return { LT: decS(P.A, P.p), RT: decS(P.B, P.q), N, D, how: `前後項同乘 ${P10[m]} 得 ${N}：${D}`, NB: P.A, DB: P.B,
         bad: `把 ${strip}`, badW: `前項${mulW(P.p)}、後項${mulW(P.q)}` }; }
     const N = P.n1 * P.d2, D = P.n2 * P.d1;
-    return { LT: `${P.n1}/${P.d1}`, RT: `${P.n2}/${P.d2}`, N, D, how: `前後項同乘 ${P.d1}×${P.d2}＝${P.d1 * P.d2}：${P.n1}/${P.d1}×${P.d1 * P.d2}＝${N}、${P.n2}/${P.d2}×${P.d1 * P.d2}＝${D}，得 ${N}：${D}`, NB: P.n1, DB: P.n2,
+    return { LT: `${P.n1}/${P.d1}`, RT: `${P.n2}/${P.d2}`, N, D, how: `前後項同乘 ${P.d1}×${P.d2}＝${P.d1 * P.d2}，${P.n1}/${P.d1}×${P.d1 * P.d2}＝${N}、${P.n2}/${P.d2}×${P.d1 * P.d2}＝${D}，得 ${N}：${D}`, NB: P.n1, DB: P.n2,
       bad: `只取兩個分子`, badW: `前項乘 ${P.d1}、後項乘 ${P.d2}` };
   };
   F.registerFn('rpDecL', (f, A, p, n1, d1) => f === 0 ? decS(A, p) : `${n1}/${d1}`);
   F.registerFn('rpDecN', (f, A, p, B, q, n1, d1, n2, d2) => dcB({ f, A, p, B, q, n1, d1, n2, d2 }).N);
   F.registerFn('rpDecD', (f, A, p, B, q, n1, d1, n2, d2) => dcB({ f, A, p, B, q, n1, d1, n2, d2 }).D);
   F.registerFn('rpDecS', (A, p) => decS(A, p));
+  F.registerFn('rpDecHow', (f, A, p, B, q, n1, d1, n2, d2) => dcB({ f, A, p, B, q, n1, d1, n2, d2 }).how);   // v3.84 RP-simp 的正解回饋
   add('rpDec', K.frac, {
     RA15: { mis: 'RA15', name: '前後項乘了不同的數', fn: P => { const D = dcB(P), v = frT(D.NB, D.DB);
-      return { text: v, trace: `${D.bad}，看成 ${D.NB}：${D.DB}，${D.NB}÷${D.DB}＝${v}，等於${D.badW}`, fix: `前後項要乘同一個數：${D.how}，比值＝${D.N}÷${D.D}＝${frT(D.N, D.D)}` }; } },
+      return { text: v, trace: `${D.bad}，看成 ${D.NB}：${D.DB}，${D.NB}÷${D.DB}＝${v}，等於${D.badW}`, fix: `前後項要乘同一個數，${D.how.replace(/^前後項/, '')}，比值＝${D.N}÷${D.D}＝${frT(D.N, D.D)}` }; } },
     RA14: { mis: 'RA14', name: '把比和比值混為一談', fn: P => { const D = dcB(P), g = igcd(D.N, D.D), n = D.N / g, d = D.D / g; if (d === 1) return null;
       return { text: RT2(n, d), trace: `把 ${D.LT}：${D.RT} 化成最簡整數比 ${n}：${d} 就停了`, fix: `${n}：${d} 還是一個比；比值是一個數：${n}÷${d}＝${frT(n, d)}` }; } },
     RA04: { mis: 'RA04', name: '比值算成後項÷前項', fn: P => { const D = dcB(P);
@@ -8944,21 +8966,34 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     RA10: { mis: 'RA10', name: '比值沒化成最簡', fn: P => { const D = dcB(P), g = igcd(D.N, D.D); if (g === 1) return null;
       return { text: frRaw(D.N, D.D), trace: `${D.how}，寫成 ${D.N}÷${D.D}＝${frRaw(D.N, D.D)} 就停`, fix: `分子、分母還有公因數 ${g}，約成最簡：${frRaw(D.N, D.D)}＝${frT(D.N, D.D)}` }; } }
   });
+  // ---------- RP-simp（v3.84，2026-12-01 老師「一起補」）：小數或分數的比化成最簡整數比——題庫 P10、P11（驗算器新題型 simpRatio）；參數同 RP-dec ----------
+  //   RA14 另一向（化簡比卻寫成比值）、RA15（前後項乘了不同的數）、RA10（同乘後沒約到最簡）、RA05（前後項對調）
+  add('rpSimp', K.text, {
+    RA15: { mis: 'RA15', name: '前後項乘了不同的數', fn: P => { const D = dcB(P);
+      return { text: RT2(D.NB, D.DB), trace: `${D.bad}，寫成 ${D.NB}：${D.DB}，等於${D.badW}`, fix: `前後項要乘同一個數，${D.how.replace(/^前後項/, '')}${igcd(D.N, D.D) > 1 ? `，再同除以 ${igcd(D.N, D.D)}，得 ${RT2(D.N / igcd(D.N, D.D), D.D / igcd(D.N, D.D))}` : '，已經是最簡整數比'}` }; } },
+    RA14: { mis: 'RA14', name: '把比和比值混為一談', fn: P => { const D = dcB(P), g = igcd(D.N, D.D), v0 = F.util.df(D.N, D.D), v = /\.\d{3,}/.test(v0) ? frT(D.N, D.D) : v0;   // 第二輪驗收：超過兩位的小數學生不會寫，改寫分數
+      return { text: v, trace: `算的是比值 ${D.LT}÷${D.RT}＝${v}，比值是一個數`, fix: `題目要的是最簡整數比（一個比），答案是 ${RT2(D.N / g, D.D / g)}` }; } },
+    RA10: { mis: 'RA10', name: '比值沒化成最簡', fn: P => { const D = dcB(P), g = igcd(D.N, D.D); if (g === 1) return null;
+      return { text: RT2(D.N, D.D), trace: `${D.how}，這一步對，但 ${D.N} 和 ${D.D} 還有公因數 ${g}`, fix: `再同除以 ${g}，得 ${RT2(D.N / g, D.D / g)}` }; } },
+    RA05: { mis: 'RA05', name: '對應位置擺錯', fn: P => { const D = dcB(P), g = igcd(D.N, D.D);   // 第四輪驗收：前後項對調是 RA05（寫比時前後項順序寫反），不是 RA04
+      return { text: RT2(D.D / g, D.N / g), trace: `${D.how}，${g > 1 ? '化簡後' : ''}把前後項對調寫成 ${RT2(D.D / g, D.N / g)}`, fix: `前項 ${D.LT} 對應 ${D.N / g}、後項 ${D.RT} 對應 ${D.D / g}，順序不能換，答案是 ${RT2(D.N / g, D.D / g)}` }; } }
+  });
   // ---------- RP-kx：kx：b（v＝0）或 b：kx（v＝1）的比值是 p/q，求 x ——題庫 P14 ----------
   // 正解：v＝0 kx＝bp/q；v＝1 kx＝bq/p。kn/kd＝kx 的分子分母、ansT＝x 的寫法
   const kxB = ({ k, b, p, q, v }) => { const kn = v === 0 ? b * p : b * q, kd = v === 0 ? q : p, wn = v === 0 ? b * q : b * p, wd = v === 0 ? p : q;
-    return { kn, kd, wn, wd, kxs: frT(kn, kd), ansT: frT(kn, kd * k), H: v === 0 ? `${k}x：${b}` : `${b}：${k}x`, Hd: v === 0 ? `${k}x÷${b}` : `${b}÷${k}x`, E: v === 0 ? `${k}x÷${b}＝${p}/${q}` : `${b}÷${k}x＝${p}/${q}`, Er: v === 0 ? `${b}÷${k}x＝${p}/${q}` : `${k}x÷${b}＝${p}/${q}` }; };
+    return { kn, kd, wn, wd, kxs: frT(kn, kd), ansT: frT(kn, kd * k), H: v === 0 ? `${k}x：${b}` : `${b}：${k}x`, Hd: v === 0 ? `${k}x÷${b}` : `${b}÷(${k}x)`, E: v === 0 ? `${k}x÷${b}＝${p}/${q}` : `${b}÷(${k}x)＝${p}/${q}`, Er: v === 0 ? `${b}÷(${k}x)＝${p}/${q}` : `${k}x÷${b}＝${p}/${q}` }; };
   F.registerFn('rpKxH', (k, b, v) => v === 0 ? `${k}x：${b}` : `${b}：${k}x`);
   F.registerFn('rpKxE', (k, b, v) => v === 0 ? `(${k}x)：${b}` : `${b}：(${k}x)`);
   F.registerFn('rpKxA', (k, b, p, q, v) => kxB({ k, b, p, q, v }).ansT);
+  F.registerFn('rpKxHit', (k, b, p, q, v) => [k, b, p, q].map(String).includes(kxB({ k, b, p, q, v }).ansT));   // v3.84：正解不等於題幹的數（看圖驗收 2026-11-30）
   F.registerFn('rpKxK', (k, b, p, q, v) => kxB({ k, b, p, q, v }).kxs);
   add('rpKx', K.num, {
     RA17: { mis: 'RA17', name: '解出含x的式子就停', fn: P => { const D = kxB(P);
-      return { text: D.kxs, trace: `由 ${D.E} 算出 ${P.k}x＝${D.kxs} 就停了`, fix: `${D.kxs} 是 ${P.k}x 的值，還要再除以 ${P.k}：x＝${D.ansT}` }; } },
+      return { text: D.kxs, trace: `由 ${D.E} 算出 ${P.k}x＝${D.kxs} 就停了`, fix: `${D.kxs} 是 ${P.k}x 的值，還要再除以 ${P.k}，得 x＝${D.ansT}` }; } },
     RA04: { mis: 'RA04', name: '比值算成後項÷前項', fn: P => { const D = kxB(P), x = frT(D.wn, D.wd * P.k);
       return { text: x, trace: `列成後項÷前項：${D.Er}，得 ${P.k}x＝${frT(D.wn, D.wd)}、x＝${x}`, fix: `比值是前項÷後項：${D.E}，${P.k}x＝${D.kxs}，x＝${D.ansT}` }; } },
     RA02: { mis: 'RA02', name: '把比的數字當實際量', fn: P => { const D = kxB(P), t = P.v === 0 ? P.p : P.q;
-      return { text: frT(t, P.k), trace: `把比值 ${P.p}/${P.q} 的${P.v === 0 ? '分子' : '分母'} ${t} 當成${P.v === 0 ? '前項' : '後項'}，令 ${P.k}x＝${t}，得 x＝${frT(t, P.k)}`, fix: `${P.p}/${P.q} 是 ${D.Hd} 的結果，${P.k}x 不一定是 ${t}：${D.E}，${P.k}x＝${D.kxs}，x＝${D.ansT}` }; } }
+      return { text: frT(t, P.k), trace: `把比值 ${P.p}/${P.q} 的${P.v === 0 ? '分子' : '分母'} ${t} 當成${P.v === 0 ? '前項' : '後項'}，令 ${P.k}x＝${t}，得 x＝${frT(t, P.k)}`, fix: `${P.p}/${P.q} 是 ${D.Hd} 的結果，${P.k}x 不一定是 ${t}。由 ${D.E}，${P.k}x＝${D.kxs}，x＝${D.ansT}` }; } }
   });
   // ---------- RP-solveH：(x−h)：b＝c：d（s＝0）或 (x＋h)：b＝c：d（s＝1），c＝c1·g、d＝d1·g、b＝d1·m ——題庫 P17 ----------
   const shH = ({ c1, d1, g, m, h, s }) => { const c = c1 * g, d = d1 * g, b = d1 * m, X = c1 * m, sg = s === 0 ? 1 : -1;
@@ -8966,11 +9001,11 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   F.registerFn('rpShX', (c1, m, h, s) => c1 * m + (s === 0 ? h : -h));
   add('rpSolveH', K.num, {
     RA17: { mis: 'RA17', name: '解出含x的式子就停', fn: P => { const D = shH(P);
-      return { value: D.X, trace: `外項乘積＝內項乘積：${D.d}(${D.XT})＝${D.b}×${D.c}＝${D.b * D.c}，算出 ${D.XT}＝${D.X} 就停了`, fix: `${D.X} 是 ${D.XT} 的值，${D.back}：x＝${D.X}${D.op}${P.h}＝${D.ans}` }; } },
+      return { value: D.X, trace: `外項乘積＝內項乘積：${D.d}(${D.XT})＝${D.b}×${D.c}＝${D.b * D.c}，算出 ${D.XT}＝${D.X} 就停了`, fix: `${D.X} 是 ${D.XT} 的值，${D.back}，得 x＝${D.X}${D.op}${P.h}＝${D.ans}` }; } },
     RA08: { mis: 'RA08', name: '內項外項配錯', fn: P => { const D = shH(P), Y = D.b * D.d / D.c, v = Y + D.sg * P.h;
       return { value: v, text: frT(D.b * D.d + D.sg * P.h * D.c, D.c), trace: `把前項乘前項：${D.c}(${D.XT})＝${D.b}×${D.d}，${D.XT}＝${frT(D.b * D.d, D.c)}，x＝${frT(D.b * D.d + D.sg * P.h * D.c, D.c)}`, fix: `外項乘外項、內項乘內項：${D.d}(${D.XT})＝${D.b}×${D.c}，${D.XT}＝${D.X}，x＝${D.ans}` }; } },
     RA13: { mis: 'RA13', name: '只對最簡比沒擴大回原數', fn: P => { const D = shH(P), v = P.c1 + D.sg * P.h;
-      return { value: v, trace: `把 ${D.c}：${D.d} 化成 ${P.c1}：${P.d1}，就令 ${D.XT}＝${P.c1}，x＝${v}`, fix: `(${D.XT})：${D.b} 的後項是 ${D.b} 不是 ${P.d1}，${P.c1}：${P.d1} 要前後項同乘 ${P.m}：${D.XT}＝${D.X}，x＝${D.ans}` }; } }
+      return { value: v, trace: `把 ${D.c}：${D.d} 化成 ${P.c1}：${P.d1}，就令 ${D.XT}＝${P.c1}，x＝${v}`, fix: `(${D.XT})：${D.b} 的後項是 ${D.b} 不是 ${P.d1}，${P.c1}：${P.d1} 的前後項同乘 ${P.m}，得 ${D.X}：${D.b}，所以 ${D.XT}＝${D.X}，x＝${D.ans}` }; } }
   });
   
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -9386,6 +9421,14 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   F.registerFn('iqFStem', (v, a, b, n, p, s, d, M, t) => { const P = { v, a, b, n, p, s, d }; const T = TERMS[t];
     if (v <= 1) return `「${FM(P).say}，${T.post ? '在 ' : ''}${ph(t, M)}」，下列哪一個不等式正確？`;
     return `${FCTX[v].pre(P, (T.post ? '在 ' : '') + ph(t, M, FCTX[v].u))}下列哪一個不等式正確？`; });
+  // v3.84（看圖驗收 2026-11-30）：提示與正解回饋依情境，只提這一題有的寫法（乘法、減法順序、漏項）
+  F.registerFn('iqFHint', (v, a, b, n, p, s, d) => { const m = FM({ v, a, b, n, p, s, d }), h = [];
+    if (m.add) h.push(['「x 的 ' + a + ' 倍」是幾個 x 相加？', null, '買 ' + n + ' 本、每本 x 元，是幾個 x 相加？', 'x 箱、每箱 ' + p + ' 公斤，是幾個 ' + p + ' 相加？', null, '每天存 ' + p + ' 元、存 x 天，是幾個 ' + p + ' 相加？'][v] + '幾個相同的數相加用乘法。');   // 看圖驗收 2026-12-01：不用題目沒有的「10 元買 3 份」
+    if (m.sub) h.push('誰減誰照題目說的順序寫。');
+    if (m.drop) h.push('題目裡的每個數都要出現在式子裡。');
+    return h.join(''); });
+  F.registerFn('iqFOk', (v, a, b, n, p, s, d, M, t) => { const m = FM({ v, a, b, n, p, s, d });
+    return `正確！${v <= 1 ? `「${m.say}」是 ${m.E}` : `${m.say}是 ${m.E}`}，再判斷含不含等號、方向：${m.E}${GL[TERMS[t].op]}${M}。`; });
   F.registerFn('iqUp', t => TERMS[t].op === '<' || TERMS[t].op === '<=');   // 上限用語（未滿、不超過、至多…）：只配載重、花費；存款只配下限用語（驗收 2026-11-27）
   F.registerFn('iqFIneq', (v, a, b, n, p, s, d, M, t) => `${FM({ v, a, b, n, p, s, d }).E}${GL[TERMS[t].op]}${M}`);
   F.registerFn('iqFAns', (v, a, b, n, p, s, d, M, t, fo) => { const E = FM({ v, a, b, n, p, s, d }).E, op = TERMS[t].op; return fo ? `${M}${GL[flip(op)]}${E}` : `${E}${GL[op]}${M}`; });
@@ -9544,6 +9587,10 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     P => `博物館個人票每人 ${P.q} 元；團體票先付 ${P.F} 元，每人再付 ${P.p} 元。x 人去，要團體票比個人票便宜，列式後移項整理，下列哪一個正確？`];
   const WSAY = ['電話費', '總點數', '總重'];
   F.registerFn('isWStem', (v, F0, p, q, M, w) => WCTX[v]({ v, F: F0, p, q, M, w }));
+  // v3.84（看圖驗收 2026-11-30）：正解回饋依情境，「比較便宜＝錢比較少」只在團體票題出現
+  F.registerFn('isWOk', (v, F0, p, q, M, w, fo) => { const P = { v, F: F0, p, q, M, w, fo }, e = wE(P);
+    return v === 3 ? `正確！團體票 ${F0}＋${p}x 元要比個人票 ${q}x 元便宜，便宜＝錢比較少：${F0}＋${p}x＜${q}x，移項整理成 ${wT(P, '<')}。`
+      : `正確！${WSAY[v]}是 ${e.L}，「${WD[w].w}」是${WDN[e.op]}：${wT(P, e.op)}。`; });
   F.registerFn('isWIneq', (v, F0, p, q, M, w) => v === 3 ? `${F0}＋${p}x＜${q}x` : `${F0}＋${p}x${GL[WD[w].op]}${M}`);
   F.registerFn('isWAns', (v, F0, p, q, M, w, fo) => { const P = { v, F: F0, p, q, M, w, fo }; return wT(P, wE(P).op); });
   add('isWord', K.ineq, {
@@ -10263,7 +10310,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   const rayRule = (mis, name, pick, tr) => ({ mis, name, fn: P => { const { lt, n, s, t, ask, m } = P, idx = pick(P); if (!idx) return null;
     const on = nm(lt, idx), out = notOn(lt, n, idx, ask ? m : 0), v = ask ? out.length : on.length; if (v <= 0) return null;
     const X = RAYL[lt][s], Y = RAYL[lt][t], ok = rayIdx(n, s, t), okOn = nm(lt, ok), okOut = notOn(lt, n, ok, ask ? m : 0);
-    return { value: v, text: ge(v), trace: tr(P, X, Y, on, out), fix: `射線 ${X}${Y} 的端點是 ${X}、從 ${X} 經過 ${Y} 一直延伸下去，上面有 ${okOn.join('、')}` + (ask ? `；不在上面的是 ${okOut.join('、')}，共 ${okOut.length} 個` : `，共 ${okOn.length} 個`) }; } });
+    return { value: v, text: ge(v), trace: tr(P, X, Y, on, out), fix: `射線 ${X}${Y} 的端點是 ${X}，從 ${X} 經過 ${Y} 一直延伸下去，上面有 ${okOn.join('、')}` + (ask ? `；不在上面的是 ${okOut.join('、')}，共 ${okOut.length} 個` : `，共 ${okOn.length} 個`) }; } });
   add('sv7Ray', K.unitNum, {
     SM15: rayRule('SM15', '射線 AB、BA 當同一條', ({ n, s, t }) => rayIdx(n, t, s), ({ ask }, X, Y, on, out) => `把射線 ${X}${Y} 上的點，數成射線 ${Y}${X} 上的點（${on.join('、')}）` + (ask ? `，數出不在上面的 ${out.join('、')} 共 ${out.length} 個` : `，共 ${on.length} 個`)),
     SM18: rayRule('SM18', '直線、射線當成線段', ({ s, t }) => segIdx(s, t), ({ ask }, X, Y, on, out) => `射線 ${X}${Y} 上的點只數 ${on.join('、')}，把射線 ${X}${Y} 當成線段 ${X}${Y}` + (ask ? `，數出不在上面的 ${out.join('、')} 共 ${out.length} 個` : `，共 ${on.length} 個`)),
@@ -10325,7 +10372,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     : `AC 是 AB 的對應邊，AC＝AB＝${c}；對稱軸平分 BC，BC＝2×${a}＝${2 * a}，周長＝${c}＋${c}＋${2 * a}＝${2 * c + 2 * a} 公分`;
   add('sv7Peri', K.unitNum, {
     SM22: { mis: 'SM22', name: '周長算進對稱軸', fn: P => { const o = peri(P), v = o.ok + P.h; return { ...cm(v), trace: `${o.ok}＋${P.h}＝${v}，把對稱軸上那段${P.sh ? '' : '高'} ${o.ax}＝${P.h} 也加進周長`, fix: `周長只算圖形外圍的邊，${o.ax} 在圖形裡面，不算；${fixP(P)}` }; } },
-    SM08: { mis: 'SM08', name: '周長只加標了數字的邊', fn: P => { const o = peri(P), v = o.giv.reduce((x, y) => x + y, 0); return { ...cm(v), trace: `只把題目給的外圍邊 ${o.out} 加起來，${o.giv.join('＋')}＝${v}`, fix: `${P.sh ? 'CD 和 AB 對摺後疊合一樣長，MD、NC 也和 AM、BN 一樣長' : 'AC 和 AB 對摺後疊合一樣長，MC 也和 BM 一樣長'}，都要算進去；${fixP(P)}` }; } },
+    SM08: { mis: 'SM08', name: '周長只加標了數字的邊', fn: P => { const o = peri(P), v = o.giv.reduce((x, y) => x + y, 0); return { ...cm(v), trace: `只把題目給的外圍邊 ${o.out} 加起來，${o.giv.join('＋')}＝${v}`, fix: `${P.sh ? 'CD、MD、NC' : 'AC、MC'} 題目沒給長度，也是外圍的邊，都要算進去；${fixP(P)}` }; } },
     SM09: { mis: 'SM09', name: '不知軸平分對稱點連線', fn: P => { const { sh, a, c, p } = P, v = sh ? 2 * c + p + (p + a) : 2 * c + a;
       return { ...cm(v), trace: sh ? `${c}＋${c}＋${p}＋${p + a}＝${v}，把 AD 當成 ${p}、BC 當成 ${p + a}` : `${c}＋${c}＋${a}＝${v}，把 BC 當成 ${a}`, fix: `${sh ? 'AM＝MD、BN＝NC' : 'BM＝MC'}，${fixP(P)}` }; } }
   });
