@@ -9713,9 +9713,9 @@ sup .mf{font-size:.9em}
     RA03: { mis: 'RA03', name: '前後項加同數比不變', fn: P => { const { a, b, c, d, ans } = sB(P);
       const [from, to, base, nm] = P.v === 0 ? [d, b, c, '後項'] : [c, a, d, '前項'], other = P.v === 0 ? '前項' : '後項', x = base + (to - from);
       if (x <= 0 || x === ans) return null; const dlt = Math.abs(to - from), w = to > from ? '加' : '減';
-      return { value: x, trace: `${nm} ${from} 變成 ${to} 是${w} ${dlt}，${other} ${base} 也${w} ${dlt}：${base}${to > from ? '＋' : '−'}${dlt}＝${x}`, fix: `比的前後項要同乘或同除，不是同加同減：${c}：${d}＝${P.c1}：${P.d1}，再同乘 ${P.m}，x＝${ans}` }; } },
+      return { value: x, trace: `${nm} ${from} 變成 ${to} 是${w} ${dlt}，${other} ${base} 也${w} ${dlt}，得 ${base}${to > from ? '＋' : '−'}${dlt}＝${x}`, fix: `比的前後項要同乘或同除，不是同加同減。${c}：${d}＝${P.c1}：${P.d1}，再同乘 ${P.m}，x＝${ans}` }; } },
     RA13: { mis: 'RA13', name: '只對最簡比沒擴大回原數', fn: P => { const { a, b, c, d, ans } = sB(P), x = P.v === 0 ? P.c1 : P.d1;
-      return { value: x, trace: `把 ${c}：${d} 化成 ${P.c1}：${P.d1}，就讓 x＝${x}`, fix: P.v === 0 ? `x：${b} 的後項是 ${b} 不是 ${P.d1}，${P.c1}：${P.d1} 要前後項同乘 ${P.m}：x＝${ans}` : `${a}：x 的前項是 ${a} 不是 ${P.c1}，${P.c1}：${P.d1} 要前後項同乘 ${P.m}：x＝${ans}` }; } }
+      return { value: x, trace: `把 ${c}：${d} 化成 ${P.c1}：${P.d1}，就讓 x＝${x}`, fix: P.v === 0 ? `x：${b} 的後項是 ${b} 不是 ${P.d1}，${P.c1}：${P.d1} 要前後項同乘 ${P.m}，x＝${ans}` : `${a}：x 的前項是 ${a} 不是 ${P.c1}，${P.c1}：${P.d1} 要前後項同乘 ${P.m}，x＝${ans}` }; } }
   });
   // ---------- RP-rv：已知比值求一項（v＝0：x：b 的比值；v＝1：a：x 的比值） ----------
   add('rpRv', K.num, {
@@ -9723,12 +9723,12 @@ sup .mf{font-size:.9em}
       if (P.v === 0) { const b = q * m; return { value: b * q / p, text: frT(b * q, p), trace: `算成 ${b}÷x＝${p}/${q}，x＝${frT(b * q, p)}`, fix: `比值是前項÷後項：x÷${b}＝${p}/${q}，x＝${p * m}` }; }
       const a = p * m; return { value: a * p / q, text: frT(a * p, q), trace: `算成 x÷${a}＝${p}/${q}，x＝${frT(a * p, q)}`, fix: `比值是前項÷後項：${a}÷x＝${p}/${q}，x＝${q * m}` }; } },
     RA02: { mis: 'RA02', name: '把比的數字當實際量', fn: P => { const { p, q, m } = P;
-      if (P.v === 0) return { value: p, trace: `把比值的分子 ${p} 當成前項，x＝${p}`, fix: `${p}/${q} 是 x÷${q * m} 的結果，x 不一定是 ${p}：x＝${q * m}×${p}/${q}＝${p * m}` };
-      return { value: q, trace: `把比值的分母 ${q} 當成後項，x＝${q}`, fix: `${p}/${q} 是 ${p * m}÷x 的結果，x 不一定是 ${q}：x＝${p * m}÷(${p}/${q})＝${q * m}` }; } },
+      if (P.v === 0) return { value: p, trace: `把比值的分子 ${p} 當成前項，x＝${p}`, fix: `${p}/${q} 是 x÷${q * m} 的結果，x 不一定是 ${p}。x＝${q * m}×${p}/${q}＝${p * m}` };
+      return { value: q, trace: `把比值的分母 ${q} 當成後項，x＝${q}`, fix: `${p}/${q} 是 ${p * m}÷x 的結果，x 不一定是 ${q}。x＝${p * m}÷(${p}/${q})＝${q * m}` }; } },
     RA03: { mis: 'RA03', name: '前後項加同數比不變', fn: P => { const { p, q, m } = P;
       const [from, to, base, nm, other] = P.v === 0 ? [q, q * m, p, '後項', '前項'] : [p, p * m, q, '前項', '後項'], x = base + to - from, ans = P.v === 0 ? p * m : q * m;
       if (x <= 0 || x === ans) return null;
-      return { value: x, trace: `${nm} ${from} 變成 ${to} 加了 ${to - from}，${other} ${base} 也加 ${to - from}：${base}＋${to - from}＝${x}`, fix: `${nm}是乘 ${m} 不是加 ${to - from}，${other}也要乘 ${m}：x＝${ans}` }; } }
+      return { value: x, trace: `${nm} ${from} 變成 ${to} 加了 ${to - from}，${other} ${base} 也加 ${to - from}，得 ${base}＋${to - from}＝${x}`, fix: `${nm}是乘 ${m} 不是加 ${to - from}，${other}也要乘 ${m}，x＝${ans}` }; } }
   });
   // ---------- RP-axby：由 ax＝by 求 x：(x＋y)（w＝0）或 y：(x＋y)（w＝1） ----------
   const abB = ({ a, b, w }) => ({ Q: w === 0 ? 'x：(x＋y)' : 'y：(x＋y)', ans: w === 0 ? RT2(b, a + b) : RT2(a, a + b) });
@@ -9736,22 +9736,22 @@ sup .mf{font-size:.9em}
     RA01: { mis: 'RA01', name: '由ax＝by寫比時對調', fn: P => { const { a, b, w } = P, { Q, ans } = abB(P), t = w === 0 ? RT2(a, a + b) : RT2(b, a + b);
       return { text: t, trace: `由 ${a}x＝${b}y 照順序抄成 x：y＝${a}：${b}，所以 ${Q}＝${t}`, fix: `代 x＝${b}、y＝${a} 檢查：${a}×${b}＝${b}×${a}，所以 x：y＝${b}：${a}，${Q}＝${ans}` }; } },
     RA12: { mis: 'RA12', name: '部分與全體的比混淆', fn: P => { const { a, b, w } = P, { Q, ans } = abB(P), t = w === 0 ? RT2(b, a) : RT2(a, b);
-      return { text: t, trace: `求出 ${w === 0 ? 'x：y' : 'y：x'}＝${t} 就作答`, fix: `${t} 是部分：部分；題目問 ${Q}，後項是兩者的和 ${b}＋${a}＝${a + b}：${ans}` }; } },
+      return { text: t, trace: `求出 ${w === 0 ? 'x：y' : 'y：x'}＝${t} 就作答`, fix: `${t} 是部分：部分；題目問 ${Q}，後項是兩者的和 ${b}＋${a}＝${a + b}，答案是 ${ans}` }; } },
     RA05: { mis: 'RA05', name: '對應位置擺錯', fn: P => { const { a, b, w } = P, { Q, ans } = abB(P), t = w === 0 ? RT2(a + b, b) : RT2(a + b, a);
-      return { text: t, trace: `x：y＝${b}：${a} 求對了，但前後項寫反，寫成 ${t}`, fix: `題目問 ${Q}，${w === 0 ? 'x' : 'y'} 是前項：${ans}` }; } }
+      return { text: t, trace: `x：y＝${b}：${a} 求對了，但前後項寫反，寫成 ${t}`, fix: `題目問 ${Q}，${w === 0 ? 'x' : 'y'} 是前項，答案是 ${ans}` }; } }
   });
   // ---------- RP-share：x：y＝a：b，x＋y＝S，求 x（t＝0）或 y（t＝1） ----------
   const shB = ({ a, b, r, t }) => ({ S: (a + b) * r, T: t === 0 ? 'x' : 'y', O: t === 0 ? 'y' : 'x', pt: t === 0 ? a : b, po: t === 0 ? b : a, ans: (t === 0 ? a : b) * r });
   add('rpShare', K.num, {
     RA11: { mis: 'RA11', name: '把每份的量當答案', fn: P => { const { S, T, pt, ans } = shB(P);
-      return { value: P.r, trace: `設 x＝${P.a}r、y＝${P.b}r，${P.a + P.b}r＝${S}，r＝${P.r}，就答 ${T}＝${P.r}`, fix: `${P.r} 是每一份的量 r；${T} 是 ${pt} 份：${T}＝${pt}×${P.r}＝${ans}` }; } },
+      return { value: P.r, trace: `設 x＝${P.a}r、y＝${P.b}r，${P.a + P.b}r＝${S}，r＝${P.r}，就答 ${T}＝${P.r}`, fix: `${P.r} 是每一份的量 r；${T} 是 ${pt} 份，${T}＝${pt}×${P.r}＝${ans}` }; } },
     RA02: { mis: 'RA02', name: '把比的數字當實際量', fn: P => { const { S, T, pt, ans } = shB(P);
-      return { value: pt, trace: `x：y＝${P.a}：${P.b}，就認定 ${T}＝${pt}`, fix: `${P.a}：${P.b} 是份數的比，x＋y 要等於 ${S}：${P.a + P.b} 份是 ${S}，一份是 ${P.r}，${T}＝${ans}` }; } },
+      return { value: pt, trace: `x：y＝${P.a}：${P.b}，就認定 ${T}＝${pt}`, fix: `${P.a}：${P.b} 是份數的比，不是 x、y 本身；x＋y＝${S}，共 ${P.a + P.b} 份，一份是 ${S}÷${P.a + P.b}＝${P.r}，${T}＝${ans}` }; } },
     // 審核 2026-11-11：原本 RA11、RA02 一定比正解小，正解 73% 是第 3 小；加這條（值＝S−另一個比的數字，多半比正解大），和 RA02 互斥
     RA02s: { mis: 'RA02', name: '把比的數字當實際量（再用和去減）', fn: P => { const { S, T, O, po, ans } = shB(P);
-      return { value: S - po, trace: `x：y＝${P.a}：${P.b}，就認定 ${O}＝${po}，${T}＝${S}−${po}＝${S - po}`, fix: `${P.a}：${P.b} 是份數的比，${O} 不一定是 ${po}：${P.a + P.b} 份是 ${S}，一份是 ${P.r}，${T}＝${ans}` }; } },
+      return { value: S - po, trace: `x：y＝${P.a}：${P.b}，就認定 ${O}＝${po}，${T}＝${S}−${po}＝${S - po}`, fix: `${P.a}：${P.b} 是份數的比，${O} 不一定是 ${po}。${P.a + P.b} 份是 ${S}，一份是 ${P.r}，${T}＝${ans}` }; } },
     RA05: { mis: 'RA05', name: '對應位置擺錯', fn: P => { const { T, O, pt, po, ans } = shB(P);
-      return { value: po * P.r, trace: `每份 r＝${P.r} 求對了，卻用 ${po} 份：${po}×${P.r}＝${po * P.r}`, fix: `${po * P.r} 是 ${O}；${T} 對應的是 ${pt} 份：${pt}×${P.r}＝${ans}` }; } },
+      return { value: po * P.r, trace: `每份 r＝${P.r} 求對了，卻用 ${po} 份，${po}×${P.r}＝${po * P.r}`, fix: `${po * P.r} 是 ${O}；${T} 對應的是 ${pt} 份，${pt}×${P.r}＝${ans}` }; } },
     RA12: { mis: 'RA12', name: '部分與全體的比混淆', fn: P => { const { S, T, pt, po, ans } = shB(P); if ((S * pt) % po) return null; const v = S * pt / po;
       return { value: v, trace: `把 ${T}：${T === 'x' ? 'y' : 'x'}＝${pt}：${po} 當成 ${T}：(x＋y)，${T}＝${S}×${pt}/${po}＝${v}`, fix: `${pt}：${po} 是部分：部分；${T}：(x＋y)＝${pt}：${P.a + P.b}，${T}＝${S}×${pt}/${P.a + P.b}＝${ans}` }; } }
   });
@@ -16107,7 +16107,7 @@ const FIREBASE_CONFIG = {
 const ADMIN_EMAILS = ["ghsghs1@gmail.com"];          // v3.3：任何 Google 帳號都能當教師；管理者可清理所有場次（firestore.rules 的 faAdmin）
 const FB_V = '10.12.2';
 const COL = 'fa_sessions';
-const APP_VERSION = 'v3.84（2026-12-01）';
+const APP_VERSION = 'v3.85（2026-12-01）';
 // ---------- 使用自己的 Firebase（v3.3）----------
 // 預設專案（蘇老師的 prime-challenge-9dafb）是展示用；老師可貼上自己專案的 firebaseConfig，存在這台電腦的瀏覽器。
 // 學生端不用設定：QR Code／網址帶 fb＝公開欄位的編碼，學生打開就連到老師的專案。
