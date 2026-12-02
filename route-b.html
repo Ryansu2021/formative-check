@@ -9743,21 +9743,21 @@ sup .mf{font-size:.9em}
   // ---------- RP-share：x：y＝a：b，x＋y＝S，求 x（t＝0）或 y（t＝1） ----------
   const shB = ({ a, b, r, t }) => ({ S: (a + b) * r, T: t === 0 ? 'x' : 'y', O: t === 0 ? 'y' : 'x', pt: t === 0 ? a : b, po: t === 0 ? b : a, ans: (t === 0 ? a : b) * r });
   // v3.86（老師「不擋，改回饋」）：每份的量 r 剛好等於比的數字時，回饋分清楚「比裡的份數」和「一份的量」
-  const shN = ({ a, b, r }) => (r === a || r === b) ? `這題一份剛好也是 ${r}，但意思不同：比 ${a}：${b} 裡的 ${r} 是份\u2060數，一份的量（r）也是 ${r}` : '';
+  const shN = ({ a, b, r }) => (r === a || r === b) ? `這題一份剛好也是 ${r}，但意思不同：比 ${a}：${b} 裡的 ${r} 是份\u2060數，一份的量\u2060（r）\u2060也是 ${r}` : '';
   const shF = (P, f) => { const n = shN(P); return n ? `${f}。${n}` : f; };
   F.registerFn('rpShNote', (a, b, r) => { const n = shN({ a, b, r }); return n ? n + '。' : ''; });
   add('rpShare', K.num, {
     RA11: { mis: 'RA11', name: '把每份的量當答案', fn: P => { const { S, T, pt, ans } = shB(P); if (P.r === shB(P).po) return null;   // v3.88：r 也等於另一項的比數，選 r 也可能是「把比的數字當答案又拿錯項」，分不出
-      return { value: P.r, trace: `設 x＝${P.a}r、y＝${P.b}r，${P.a}r＋${P.b}r＝${P.a + P.b}r＝${S}，r＝${P.r}，就答 ${T}＝${P.r}`, fix: shF(P, `${P.r} 是每一份的量 r；${T} 是 ${pt}\u00a0份，${T}＝${pt}×${P.r}＝${ans}`) }; } },
+      return { value: P.r, trace: `設 x＝${P.a}r、y＝${P.b}r，${P.a}r＋${P.b}r＝${P.a + P.b}r＝${S}，r＝${P.r}，就答 ${T}＝${P.r}`, fix: `${P.r} 是每一份的量 r；${T} 是 ${pt}\u00a0份，${T}＝${pt}×${P.r}＝${ans}` }; } },
     RA02: { mis: 'RA02', name: '把比的數字當實際量', fn: P => { const { S, T, pt, ans } = shB(P);
-      return { value: pt, trace: `x：y＝${P.a}：${P.b}，就認定 ${T}＝${pt}`, fix: shF(P, `${P.a}：${P.b} 是份\u2060數的比，不是 x、y 本身；x＋y＝${S}，共 ${P.a}＋${P.b}＝${P.a + P.b}\u00a0份，一份是 ${S}÷${P.a + P.b}＝${P.r}，${T}＝${pt}×${P.r}＝${ans}`) }; } },
+      return { value: pt, trace: `x：y＝${P.a}：${P.b}，就認定 ${T}＝${pt}`, fix: `${P.a}：${P.b} 是份\u2060數的比，不是 x、y 本身；x＋y＝${S}，共 ${P.a}＋${P.b}＝${P.a + P.b}\u00a0份，一份是 ${S}÷${P.a + P.b}＝${P.r}，${T}＝${pt}×${P.r}＝${ans}` }; } },
     // 審核 2026-11-11：原本 RA11、RA02 一定比正解小，正解 73% 是第 3 小；加這條（值＝S−另一個比的數字，多半比正解大），和 RA02 互斥
     RA02s: { mis: 'RA02', name: '把比的數字當實際量（再用和去減）', fn: P => { const { S, T, O, pt, po, ans } = shB(P); if (P.r === po) return null;   // v3.88：S−po 也等於 S−r，分不出錯法，改由 RA02 出
-      return { value: S - po, trace: `x：y＝${P.a}：${P.b}，就認定 ${O}＝${po}，${T}＝${S}−${po}＝${S - po}`, fix: shF(P, `${P.a}：${P.b} 是份\u2060數的比，${O} 不一定是 ${po}。共 ${P.a}＋${P.b}＝${P.a + P.b}\u00a0份是 ${S}，一份是 ${S}÷${P.a + P.b}＝${P.r}，${T}＝${pt}×${P.r}＝${ans}`) }; } },
+      return { value: S - po, trace: `x：y＝${P.a}：${P.b}，就認定 ${O}＝${po}，${T}＝${S}−${po}＝${S - po}`, fix: `${P.a}：${P.b} 是份\u2060數的比，${O} 不一定是 ${po}。共 ${P.a}＋${P.b}＝${P.a + P.b}\u00a0份是 ${S}，一份是 ${S}÷${P.a + P.b}＝${P.r}，${T}＝${pt}×${P.r}＝${ans}` }; } },
     RA05: { mis: 'RA05', name: '對應位置擺錯', fn: P => { const { T, O, pt, po, ans } = shB(P);
       return { value: po * P.r, trace: `每份 r＝${P.r} 求對了，卻用 ${po}\u00a0份，${po}×${P.r}＝${po * P.r}`, fix: shF(P, `${po * P.r} 是 ${O}；${T} 對應的是 ${pt}\u00a0份，${pt}×${P.r}＝${ans}`) }; } },
     RA12: { mis: 'RA12', name: '部分與全體的比混淆', fn: P => { const { S, T, pt, po, ans } = shB(P); if ((S * pt) % po) return null; const v = S * pt / po;
-      return { value: v, trace: `把 ${T}：${T === 'x' ? 'y' : 'x'}＝${pt}：${po} 當成 ${T}：(x＋y)，${T}＝${S}×${pt}/${po}＝${v}`, fix: shF(P, `${pt}：${po} 是部分：部分；${T}：(x＋y)＝${pt}：${P.a + P.b}，${T}＝${S}×${pt}/${P.a + P.b}＝${ans}`) }; } }
+      return { value: v, trace: `把 ${T}：${T === 'x' ? 'y' : 'x'}＝${pt}：${po} 當成 ${T}：(x＋y)，${T}＝${S}×${pt}/${po}＝${v}`, fix: `${v > S ? `${v} 比總和 ${S} 還大，不合理。` : ''}${pt}：${po} 是部\u2060分\u2060：\u2060部\u2060分；${T}：(x＋y)＝${pt}：${P.a + P.b}，${T}＝${S}×${pt}/${P.a + P.b}＝${ans}` }; } }
   });
   // ---------- RP-scale：比例尺 1：x ----------
   const scB = ({ u, a, d }) => { const f = u === 0 ? 100 : 100000, D = d * f; return { f, D, x: D / a, U: u === 0 ? '公尺' : '公里' }; };
@@ -16111,7 +16111,7 @@ const FIREBASE_CONFIG = {
 const ADMIN_EMAILS = ["ghsghs1@gmail.com"];          // v3.3：任何 Google 帳號都能當教師；管理者可清理所有場次（firestore.rules 的 faAdmin）
 const FB_V = '10.12.2';
 const COL = 'fa_sessions';
-const APP_VERSION = 'v3.88（2026-12-02）';
+const APP_VERSION = 'v3.89（2026-12-02）';
 // ---------- 使用自己的 Firebase（v3.3）----------
 // 預設專案（蘇老師的 prime-challenge-9dafb）是展示用；老師可貼上自己專案的 firebaseConfig，存在這台電腦的瀏覽器。
 // 學生端不用設定：QR Code／網址帶 fb＝公開欄位的編碼，學生打開就連到老師的專案。
