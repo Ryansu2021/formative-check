@@ -788,7 +788,9 @@ sup .mf{font-size:.9em}
       let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isOp(T[e]))) { L += len(T[e]); e++; }
       let last = e - 1; while (last > k && isOp(T[last])) last--;
       let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && isOpd(T[j - 1]) && (isOpd(T[j + 1]) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
+      for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') ops++;   // v3.93（看圖驗收：(76＋44)(76−44) 被拆兩行）：括號直接相乘也算運算
       if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
+      else for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') { let m = j + 1; while (m < last && T[m + 1].t === 'grp') m++; runs.set(j, m); j = m; }   // v3.93 看圖驗收第 2 輪：長式子 a^2−b^2＝(a＋b)(a−b)＝(76＋44)(76−44) 整串太長不包時，括號相乘那一段自己不拆行
       k = e;
     }
     return runs;
@@ -915,7 +917,7 @@ const FIREBASE_CONFIG = {
 const ADMIN_EMAILS = ["ghsghs1@gmail.com"];          // v3.3：任何 Google 帳號都能當教師；管理者可清理所有場次（firestore.rules 的 faAdmin）
 const FB_V = '10.12.2';
 const COL = 'fa_sessions';
-const APP_VERSION = 'v3.92（2026-12-03）';
+const APP_VERSION = 'v3.93（2026-12-03）';
 // ---------- 使用自己的 Firebase（v3.3）----------
 // 預設專案（蘇老師的 prime-challenge-9dafb）是展示用；老師可貼上自己專案的 firebaseConfig，存在這台電腦的瀏覽器。
 // 學生端不用設定：QR Code／網址帶 fb＝公開欄位的編碼，學生打開就連到老師的專案。

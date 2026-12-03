@@ -11,7 +11,7 @@
  "note": "每個模板產一組平行題（A、B 卷同一組規則、不同數字）；distractors 是 src/units/八上2-2.js 的規則 id（迷思代碼沿用 題庫_八上2-2_根式的運算_路線A.json 的 RO01～RO15，沒有 RO06）；同代碼的誘答一題只出一個（老師 2026-11-10 裁定）。check 一律 radValue form:true。v3.13（2026-11-10）新增",
  "coverage": {
   "min": 10,
-  "exclude": {"RO16": "模板錯誤規則還沒寫（2026-12-03 現成題庫擴充新增的迷思）", "RO17": "模板錯誤規則還沒寫（2026-12-03 現成題庫擴充新增的迷思）", "RO18": "模板錯誤規則還沒寫（2026-12-03 現成題庫擴充新增的迷思）", "RO19": "模板錯誤規則還沒寫（2026-12-03 現成題庫擴充新增的迷思）", "RO20": "模板錯誤規則還沒寫（2026-12-03 現成題庫擴充新增的迷思）", "RO21": "模板錯誤規則還沒寫（2026-12-03 現成題庫擴充新增的迷思）"},
+  "exclude": {},
   "note": "每個迷思至少能產生 10 種不同題目（2026-11-10 老師裁定）；八上2-2 依第 4 批規劃沒有要排除的迷思"
  },
  "tpls": [
@@ -411,6 +411,784 @@
     "RO07",
     "RO15",
     "RO03"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-div",
+   "title": "根式的除法",
+   "kind": "roDiv",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S1",
+   "params": {
+    "c": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "r": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     11
+    ],
+    "s": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "g": [
+     2,
+     3,
+     5
+    ]
+   },
+   "let": {
+    "p": "r * g",
+    "q": "s * g",
+    "AK": "roDivA(c, r, s)"
+   },
+   "when": "gcd(r, s) == 1 && gcd(r, g) == 1 && gcd(s, g) == 1 && c % s != 0 && p <= 50 && q <= 40",
+   "distinctAB": [
+    "AK"
+   ],
+   "stem": "{c}√{p}÷√{q} 化成最簡根式，結果是？",
+   "answer": "roDivA(c, r, s)",
+   "check": {
+    "type": "radValue",
+    "expr": "{c}√{p}÷√{q}",
+    "form": true
+   },
+   "okfb": "正確！{c}√{p}÷√{q}＝{c}√({r}/{s})，分子、分母同乘 √{s}，得 {roDivA(c, r, s)}。",
+   "hint": "先把根號內的分數約分，再讓分母不含根號。",
+   "distractors": [
+    "RO17",
+    "RO12",
+    "RO20",
+    "RO03"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-ratlK",
+   "title": "分母是係數乘根式的有理化",
+   "kind": "roRatlK",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S1",
+   "params": {
+    "k": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "c": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "j": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "let": {
+    "m": "k * j",
+    "AK": "roRkA(m, k, c)"
+   },
+   "when": "m <= 30 && k * c <= 60",
+   "distinctAB": [
+    "AK"
+   ],
+   "stem": "{m}/({k}√{c}) 化成最簡根式，結果是？",
+   "answer": "roRkA(m, k, c)",
+   "check": {
+    "type": "radValue",
+    "expr": "{m}/({k}√{c})",
+    "form": true
+   },
+   "okfb": "正確！分子、分母同乘 √{c}，{roRkF(m, k, c)}。",
+   "hint": "先約分，再讓分子、分母同乘一個數，使分母不含根號。",
+   "distractors": [
+    "RO03",
+    "RO17",
+    "RO20"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-dec",
+   "title": "根號內是小數",
+   "kind": "roDec",
+   "bloom": "理解",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S1",
+   "optional": true,
+   "params": {
+    "n": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "distinctAB": [
+    "n"
+   ],
+   "stem": "√{roDecT(n)} 化成最簡根式，結果是？",
+   "answer": "roDecA(n)",
+   "check": {
+    "type": "radValue",
+    "expr": "√{roDecT(n)}",
+    "form": true
+   },
+   "okfb": "正確！√{roDecT(n)}＝√({n * n}/10)＝{n}/√10，分子、分母同乘 √10，得 {roDecA(n)}。",
+   "hint": "先把小數化成分數，再化成最簡根式；可以把答案平方驗算。",
+   "distractors": [
+    "RO21",
+    "RO03",
+    "RO20"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-decMul",
+   "title": "小數的根式相乘",
+   "kind": "roDecMul",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S1",
+   "optional": true,
+   "params": {
+    "n": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "m": [
+     3,
+     7,
+     11,
+     13
+    ]
+   },
+   "let": {
+    "N": "n * n * m"
+   },
+   "stem": "√{roDecT(n)}×√{10 * m} 化成最簡根式，結果是？",
+   "answer": "radT(n, m)",
+   "check": {
+    "type": "radValue",
+    "expr": "√{roDecT(n)}×√{10 * m}",
+    "form": true
+   },
+   "okfb": "正確！根號內直接相乘，√({roDecT(n)}×{10 * m})＝√{N}，{N}＝{n * n}×{m}，√{N}＝{radT(n, m)}。",
+   "hint": "先把兩個根號內的數相乘，再化成最簡根式。",
+   "distractors": [
+    "RO21",
+    "RO10",
+    "RO11",
+    "RO03"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-subK",
+   "title": "有係數的根式減法",
+   "kind": "roSubK",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S2",
+   "params": {
+    "k": [
+     2,
+     3
+    ],
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "t": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "c": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   "let": {
+    "A": "s * s * c",
+    "B": "t * t * c",
+    "AK": "radT(k * s - t, c)"
+   },
+   "when": "s != t && gcd(k, c) == 1 && k * s > t && A <= 120 && B <= 120",
+   "distinctAB": [
+    "AK"
+   ],
+   "stem": "{k}√{A}−√{B} 化成最簡根式，結果是？",
+   "answer": "radT(k * s - t, c)",
+   "check": {
+    "type": "radValue",
+    "expr": "{k}√{A}−√{B}",
+    "form": true
+   },
+   "okfb": "正確！√{A}＝{radT(s, c)}，{k}√{A}＝{radT(k * s, c)}；√{B}＝{radT(t, c)}，{radT(k * s, c)}−{radT(t, c)}＝{radT(k * s - t, c)}。",
+   "hint": "先把每一項化成最簡根式，再看是不是同類方根。",
+   "distractors": [
+    "RO17",
+    "RO04",
+    "RO08",
+    "RO11"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-addR",
+   "title": "根式與分母有根號的加法",
+   "kind": "roAddR",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S2",
+   "params": {
+    "s": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "c": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ],
+    "j": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "let": {
+    "A": "s * s * c",
+    "m": "j * c",
+    "AK": "radT(s + j, c)"
+   },
+   "when": "A <= 200 && m <= 35",
+   "distinctAB": [
+    "AK"
+   ],
+   "stem": "√{A}＋{m}/√{c} 化成最簡根式，結果是？",
+   "answer": "radT(s + j, c)",
+   "check": {
+    "type": "radValue",
+    "expr": "√{A}＋{m}/√{c}",
+    "form": true
+   },
+   "okfb": "正確！√{A}＝{radT(s, c)}，{m}/√{c}＝({m}√{c})/{c}＝{radT(j, c)}，{radT(s, c)}＋{radT(j, c)}＝{radT(s + j, c)}。",
+   "hint": "先把每一項化成最簡根式，分母有根號的要先有理化。",
+   "distractors": [
+    "RO20",
+    "RO02",
+    "RO04",
+    "RO13"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-dist",
+   "title": "根式乘以括號",
+   "kind": "roDist",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S3",
+   "params": {
+    "k": [
+     2,
+     3
+    ],
+    "a": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "b1": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     14,
+     15
+    ],
+    "b2": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     14,
+     15
+    ],
+    "sg": [
+     1,
+     -1
+    ]
+   },
+   "when": "b1 != b2 && (sqfOut(a * b1) > 1 || sqfOut(a * b2) > 1) && a * b1 <= 105 && a * b2 <= 105",
+   "sameAB": [
+    "sg"
+   ],
+   "stem": "{k}√{a}(√{b1}{roPm(sg)}√{b2}) 化成最簡根式，結果是？",
+   "answer": "roDsA(k, a, b1, b2, sg)",
+   "check": {
+    "type": "radValue",
+    "expr": "{k}√{a}×(√{b1}{roPm(sg)}√{b2})",
+    "form": true
+   },
+   "okfb": "正確！用分配律，{roDsF(k, a, b1, b2, sg)}。",
+   "hint": "括號外的根式要乘括號內的每一項，最後再化簡、合併。",
+   "distractors": [
+    "RO18",
+    "RO08",
+    "RO01",
+    "RO11"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-distD",
+   "title": "括號除以根式",
+   "kind": "roDistD",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S3",
+   "params": {
+    "a": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ],
+    "i": [
+     3,
+     5,
+     7
+    ],
+    "o1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "o2": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "let": {
+    "b1": "o1 * o1 * i",
+    "b2": "o2 * o2 * i",
+    "P1": "a * b1",
+    "P2": "a * b2",
+    "AK": "radT(o1 + o2, i)"
+   },
+   "when": "a != i && o1 != o2 && P1 <= 200 && P2 <= 200",
+   "distinctAB": [
+    "AK"
+   ],
+   "stem": "(√{P1}＋√{P2})÷√{a} 化成最簡根式，結果是？",
+   "answer": "radT(o1 + o2, i)",
+   "check": {
+    "type": "radValue",
+    "expr": "(√{P1}＋√{P2})÷√{a}",
+    "form": true
+   },
+   "okfb": "正確！每一項都除以 √{a}，√{P1}÷√{a}＋√{P2}÷√{a}＝√{b1}＋√{b2}＝{radT(o1, i)}＋{radT(o2, i)}＝{radT(o1 + o2, i)}。",
+   "hint": "括號內每一項都要除以 √{a}，最後再化簡、合併。",
+   "distractors": [
+    "RO18",
+    "RO04",
+    "RO02",
+    "RO01"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-distM",
+   "title": "括號乘以根式",
+   "kind": "roDistM",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S3",
+   "params": {
+    "s": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10
+    ],
+    "t": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "c": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   "let": {
+    "A": "s * s * c",
+    "B": "t * t * c",
+    "AK": "(s + t) * c"
+   },
+   "when": "s > t && A <= 500",
+   "distinctAB": [
+    "AK"
+   ],
+   "stem": "(√{A}＋√{B})×√{c} 化簡後是？",
+   "answer": "(s + t) * c",
+   "check": {
+    "type": "radValue",
+    "expr": "(√{A}＋√{B})×√{c}",
+    "form": true
+   },
+   "okfb": "正確！√{A}＝{radT(s, c)}、√{B}＝{radT(t, c)}，括號內是 {radT(s + t, c)}，{radT(s + t, c)}×√{c}＝{(s + t) * c}。",
+   "hint": "先化簡括號內的每一項，或用分配律乘開。",
+   "distractors": [
+    "RO18",
+    "RO10",
+    "RO01",
+    "RO11"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-sqK",
+   "title": "有係數的根式完全平方",
+   "kind": "roSqK",
+   "bloom": "應用",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S3",
+   "optional": true,
+   "params": {
+    "k": [
+     2,
+     3,
+     4
+    ],
+    "a": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ],
+    "m": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "sg": [
+     1,
+     -1
+    ]
+   },
+   "when": "k * k * a <= 80",
+   "sameAB": [
+    "sg"
+   ],
+   "stem": "({k}√{a}{roPm(sg)}{m})^2 化成最簡根式，結果是？",
+   "answer": "roSqKA(k, a, m, sg)",
+   "check": {
+    "type": "radValue",
+    "expr": "({k}√{a}{roPm(sg)}{m})^2",
+    "form": true
+   },
+   "okfb": "正確！({k}√{a})^2{roPm(sg)}2×{k}√{a}×{m}＋{m}^2＝{k * k * a}{roPm(sg)}{radT(2 * k * m, a)}＋{m * m}＝{roSqKA(k, a, m, sg)}。",
+   "hint": "先判斷要用哪一個乘法公式，標出 a、b 再代入。",
+   "distractors": [
+    "RO07",
+    "RO15",
+    "RO19"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-conj",
+   "title": "平方差與根式化簡",
+   "kind": "roConj",
+   "bloom": "分析",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S3",
+   "optional": true,
+   "params": {
+    "u": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     11
+    ],
+    "v": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     11
+    ],
+    "o": [
+     0,
+     1
+    ],
+    "w": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10
+    ],
+    "c": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   "let": {
+    "p": "o == 0 ? v : u",
+    "q": "o == 0 ? u : v",
+    "N": "w * w * c"
+   },
+   "when": "u < v && N <= 300",
+   "sameAB": [
+    "o"
+   ],
+   "stem": "(√{p}＋√{q})(√{q}−√{p})＋√{N} 化簡後是？",
+   "answer": "roCjA(p, q, w, c)",
+   "check": {
+    "type": "radValue",
+    "expr": "(√{p}＋√{q})×(√{q}−√{p})＋√{N}",
+    "form": true
+   },
+   "okfb": "正確！(√{q}＋√{p}){roBR()}(√{q}−√{p})＝(√{q})^2−(√{p})^2＝{q}−{p}＝{q - p}，√{N}＝{radT(w, c)}，答案是 {roCjA(p, q, w, c)}。",
+   "hint": "先把兩個括號排成 (a＋b)(a−b) 的樣子，看清楚誰是 a、誰是 b。",
+   "distractors": [
+    "RO16",
+    "RO03",
+    "RO10",
+    "RO11"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-conjK",
+   "title": "有係數的平方差與有理化",
+   "kind": "roConjK",
+   "bloom": "分析",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S3",
+   "optional": true,
+   "params": {
+    "k": [
+     2,
+     3
+    ],
+    "a": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "b": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     11
+    ],
+    "c": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ],
+    "j": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "o": [
+     0,
+     1
+    ]
+   },
+   "let": {
+    "m": "j * c",
+    "X": "o == 0 ? b - k * k * a : k * k * a - b"
+   },
+   "when": "a != b && X != 0 && b != k * a && k * k * a <= 28 && m <= 35",
+   "sameAB": [
+    "o"
+   ],
+   "stem": "{roCkS(k, a, b, o)}＋{m}/√{c} 化簡後是？",
+   "answer": "roCkA(X, j, c)",
+   "check": {
+    "type": "radValue",
+    "expr": "{roCkS(k, a, b, o, '×')}＋{m}/√{c}",
+    "form": true
+   },
+   "okfb": "正確！{roCkF(k, a, b, o)}，{m}/√{c}＝({m}√{c})/{c}＝{radT(j, c)}，答案是 {roCkA(X, j, c)}。",
+   "hint": "先把兩個括號排成 (a＋b)(a−b) 的樣子，看清楚誰是 a、誰是 b。",
+   "distractors": [
+    "RO16",
+    "RO19",
+    "RO20",
+    "RO03"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "RO-ratl2",
+   "title": "分母是兩項的有理化",
+   "kind": "roRatl2",
+   "bloom": "分析",
+   "lc": "N-8-1",
+   "seg": "八上2-2-S3",
+   "optional": true,
+   "params": {
+    "kc": [
+     0,
+     1
+    ],
+    "kv": [
+     2,
+     3
+    ],
+    "a": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "b": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10,
+     11,
+     13,
+     14,
+     15
+    ],
+    "j": [
+     1,
+     2,
+     3
+    ]
+   },
+   "let": {
+    "k": "kc == 0 ? 1 : kv",
+    "D": "k * k * a - b",
+    "m": "D * j"
+   },
+   "when": "a != b && D >= 2 && D <= 15 && m <= 36 && k * a != b",
+   "sameAB": [
+    "kc"
+   ],
+   "stem": "{m}/({radT(k, a)}−√{b}) 化成最簡根式，結果是？",
+   "answer": "roR2A(k, a, b, j)",
+   "check": {
+    "type": "radValue",
+    "expr": "{m}/({radT(k, a)}−√{b})",
+    "form": true
+   },
+   "okfb": "正確！{roR2F(k, a, b, j, D, m)}。",
+   "hint": "分母是兩項時，想想乘上哪一個式子可以用平方差公式消去根號。",
+   "distractors": [
+    "RO13",
+    "RO18",
+    "RO08",
+    "RO19"
    ],
    "pick": 3
   }
