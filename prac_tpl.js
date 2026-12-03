@@ -3666,6 +3666,7 @@ var __PV = window.FAVerify;
   // 資料格式不變（a/b、1又2/3、√(…)、^），只在顯示時排版：分數上下式、帶分數、根號橫線、上標、≦≧、減號。
   // 不用 KaTeX／MathJax（學生頁要小），用 HTML＋CSS（MATH_CSS 由 core.js 插入頁面、報表也帶一份）。
   const MATH_CSS = `.mf{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.08;margin:0 .08em;white-space:nowrap;position:relative;top:-.06em}
+.mf:has(.mr){font-size:.96em}
 .mf>.mf-n,.mf>.mf-d{display:block;padding:0 .14em}
 .mf>.mf-n{border-bottom:max(1px,.075em) solid currentColor;padding-bottom:.04em}
 .mf>.mf-d{padding-top:.06em}
@@ -3676,6 +3677,7 @@ var __PV = window.FAVerify;
 .mr>.mr-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mr>.mr-i{display:inline-block;border-top:max(1px,.075em) solid currentColor;padding:.1em .1em 0 .04em;line-height:1.1}
 .mr.mr-t>.mr-i{padding-top:.14em}
+.mr:has(sup)>.mr-i{padding-top:.38em}
 .mr .mf{top:0}
 sup .mf{font-size:.9em}
 .mg{white-space:nowrap}
@@ -3912,7 +3914,7 @@ sup .mf{font-size:.9em}
   function mathHTML(text, st) {
     const s = String(text ?? '');
     if (st) st.top = s;
-    return mxSplit(s).map(p => {
+    return mxGlue(mxSplit(s).map(p => {
       if (p.keep !== undefined) {
         if (p.kind === 'unit') { if (st) { st.n.unitSlash++; st.unit.push(p.keep); } return MX_ESC(p.keep.replace('/', '／')); }
         if (p.kind === 'par') return MX_ESC(p.keep);
@@ -3920,7 +3922,25 @@ sup .mf{font-size:.9em}
         return MX_ESC(p.keep);
       }
       return mxMath(p.math, st, false);
-    }).join('');
+    }).join(''));
+  }
+  // v3.90（2026-12-03 看圖驗收：「，√15÷√5」「。」落在行首）：最外層的式子（分數、根號、不換行組）後面緊接的標點，和式子包在同一個不換行組
+  // （瀏覽器在 inline-block／nowrap 和後面的標點之間會斷行；用 mg mgr，test_mathview 的 stripRun 會剝掉，比對不受影響）
+  const MX_PUN = /^[，。、；：！？）」』,;:!?)]+/;
+  function mxGlue(h) {
+    const P = h.match(/<\/?span\b[^>]*>|<[^>]*>|[^<]+/g) || [];   // 只看 span（分數、根號、不換行組）；上標不是 inline-block，瀏覽器本來就不會在它和標點之間斷行
+    let out = '', d = 0, start = -1;
+    for (let i = 0; i < P.length; i++) {
+      const x = P[i], open = /^<span\b/.test(x), close = x === '</span>';
+      if (open) { if (d === 0) start = out.length; d++; out += x; continue; }
+      if (close) {
+        d--; out += x;
+        if (d === 0 && start >= 0 && P[i + 1] && P[i + 1][0] !== '<') { const m = P[i + 1].match(MX_PUN); if (m) { out = out.slice(0, start) + '<span class="mg mgr">' + out.slice(start) + m[0] + '</span>'; P[i + 1] = P[i + 1].slice(m[0].length); } }
+        continue;
+      }
+      out += x;
+    }
+    return out;
   }
   // 掃描用（_src/tools/math_scan.js）：同一個排版，回傳各類轉換次數與沒轉換、不確定的原文
   function mathScan(text) {
