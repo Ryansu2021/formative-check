@@ -47,18 +47,17 @@
    "distinctAB": [
     "a"
    ],
-   "stem": "({s < 0 ? '−' : ''}{a}x)·({b}x)²＝？",
-   "answer": "pmMono(s * a * b * b, 3)",
+   "stem": "({s < 0 ? '−' : ''}{a}x)·({b}x)^2＝？",
+   "answer": "pm2M(s * a * b * b, 3)",
    "check": {
     "type": "sameExpr",
     "expr": "({s * a}x)({b}x)^2"
    },
-   "okfb": "正確！({b}x)²＝{b * b}x²；係數 {sgn(s * a)}×{b * b}＝{sgn(s * a * b * b)}，x·x²＝x³。",
-   "hint": "({b}x)² 先寫成 ({b}x)({b}x)；係數放一起、x 放一起。",
+   "okfb": "正確！({b}x)^2＝{b * b}x^2；係數 {sgn(s * a)}×{b * b}＝{sgn(s * a * b * b)}，x·x^2＝x^3。",
+   "hint": "({b}x)^2 先寫成 ({b}x)({b}x)；係數放一起、x 放一起。",
    "distractors": [
-    "PM02",
+    "PM01",
     "PM03",
-    "PM03c",
     "PM13"
    ],
    "pick": 3

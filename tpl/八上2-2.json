@@ -669,7 +669,7 @@
     "expr": "{k}√{A}−√{B}",
     "form": true
    },
-   "okfb": "正確！√{A}＝{radT(s, c)}，{k}√{A}＝{radT(k * s, c)}；√{B}＝{radT(t, c)}，{radT(k * s, c)}−{radT(t, c)}＝{radT(k * s - t, c)}。",
+   "okfb": "正確！{roSkF(k, s, t, c)}。",
    "hint": "先把每一項化成最簡根式，再看是不是同類方根。",
    "distractors": [
     "RO17",

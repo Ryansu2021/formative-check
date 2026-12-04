@@ -398,8 +398,46 @@ var __PV = window.FAVerify;
     return L.every(a => R.every(b => op === '=' ? eq(a, b) : op === '<' ? num(a) < num(b) && !eq(a, b) : op === '>' ? num(a) > num(b) && !eq(a, b) : op === '<=' ? num(a) <= num(b) || eq(a, b) : num(a) >= num(b) || eq(a, b)));
   }
   // 平方根的中文敘述（v3.13）：「A 是 B 的平方根」⇔ A²＝B；「B 的平方根只有 A」「B 的平方根是 A」⇔ B 的平方根集合＝A（A 可寫 ±9、9、−9、±√7）；其餘當根式關係式；句型不認得就丟錯（不能當成不成立）
+  // v3.94（SR18）：「有沒有平方根、有幾個」的敘述。主詞可以是數（0、−9、(−3)^2、√7）或「正數」「負數」「零」，用 和、與、及、、 連接；
+  //   每一部分換成「平方根有幾個」：正數 2、0 一個、負數 0 個（數的正負由精確根式算出）。主詞看不懂就丟錯
+  const RS_CLS = { '正數': { pos: true }, '負數': { neg: true }, '零': { zero: true } };
+  const RS_NUM = { '一': 1, '1': 1, '兩': 2, '二': 2, '2': 2, '零': 0, '0': 0 };
+  function rsSubj(subj) {
+    const parts = String(subj).split(/和|與|及|、/);
+    if (!parts.length || parts.some(p => !p)) throw new Error('看不懂的主詞：' + subj);
+    return parts.map(p => { if (RS_CLS[p]) return RS_CLS[p]; const v = evalR(p); if (v.size === 0) return { zero: true }; const x = rNum(v); return x > 0 ? { pos: true } : { neg: true }; });
+  }
+  const rsCount = k => k.pos ? 2 : k.zero ? 1 : 0;
+  // 理由子句「X（不）是正數／負數／0」：只認這種，其他丟錯
+  function rsReason(t) {
+    const m = /^(.+?)(不)?是(正數|負數|0|零)$/.exec(t); if (!m) throw new Error('看不懂的理由：' + t);
+    const ks = rsSubj(m[1]);
+    const want = m[3] === '正數' ? 'pos' : m[3] === '負數' ? 'neg' : 'zero';
+    return ks.every(k => !!k[want] !== !!m[2]);
+  }
+  function rsExist(s) {   // 回傳 true／false；不是這類句型回傳 null
+    let m;
+    if ((m = /^只有(.+?)才?有平方根$/.exec(s))) {          // 只有 X 才有平方根 ⇔ X 恰好是「正數和 0」（不含負數）
+      const ks = rsSubj(m[1]); return ks.some(k => k.pos) && ks.some(k => k.zero) && !ks.some(k => k.neg) && ks.every(k => k.pos || k.zero);
+    }
+    if ((m = /^(.+?)都?沒有平方根$/.exec(s))) return rsSubj(m[1]).every(k => rsCount(k) === 0);
+    if ((m = /^(.+?)(?:的平方根(?:都)?(只)?有([一二兩120零])個|都?(只)?有([一二兩120零])個平方根)(，(?:而且|且)?互為相反數)?$/.exec(s))) {
+      const n = RS_NUM[m[3] || m[5]];
+      if (m[6] && n !== 2) throw new Error('看不懂的敘述（不是兩個平方根卻說互為相反數）：' + s);
+      return rsSubj(m[1]).every(k => rsCount(k) === n);
+    }
+    if ((m = /^(.+?)都?有平方根$/.exec(s))) return rsSubj(m[1]).every(k => rsCount(k) > 0);
+    return null;
+  }
   function rootStmt(text) {
-    const s = String(text).replace(/\s+/g, ''); let m;
+    const s0 = String(text).replace(/\s+/g, '').replace(/,/g, '，'); let m;
+    // 「A，因為 B」：A 不成立整句就不成立；A 成立時理由對不對要人工判斷（丟錯）。B 一定要看得懂
+    if ((m = /^(.+?)，因為(.+)$/.exec(s0))) {
+      const main = rootStmt(m[1]); rsReason(m[2]);
+      if (main === false) return false;
+      throw new Error('理由是否成立要人工判斷：' + text);
+    }
+    const s = s0, ex = rsExist(s); if (ex !== null) return ex;
     if ((m = /^(.+?)是(.+?)的平方根$/.exec(s))) { const a = evalR(m[1]), b = evalR(m[2]); return fmtR(evalR(`(${fmtR(a)})^2`)) === fmtR(b); }
     if ((m = /^(.+?)的平方根(只有|是)(.+)$/.exec(s))) {
       const b = evalR(m[1]), want = quadRootsOf(`x^2＝${fmtR(b)}`).roots.map(fmtR).sort();
@@ -7244,7 +7282,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       return { text: t, trace: `所有質因數都取次方較大的，算成最小公倍數 ${t}`, fix: `題目問最大公因數，只取共同的質因數，次方取較小的，得 ${fS(gcd2(a, b))}` }; } },
     GC04: { mis: 'GC04', name: '公因數但不是最大', fn: ({ a, b }) => { const g = gcd2(a, b), ps = V.factorize(g).map(([p]) => p); if (ps.length < 2) return null;
       const v = ps.reduce((s, p) => s * p, 1); if (v === g) return null; const t = ps.join('×');
-      return { text: t, trace: `短除法只用 ${ps.join('、')} 各除一次就停，得 ${t}`, fix: `除完以後兩數還有公因數 ${fS(g / v)}，要除到兩數互質；最大公因數是 ${fS(g)}` }; } }
+      return { text: t, trace: `共同的質因數 ${ps.join('、')} 都只取 1 次方，得 ${t}`, fix: `${t} 是公因數但不是最大的，還少了因數 ${fS(g / v)}；共同的質因數要取兩數中較小的次方，最大公因數是 ${fS(g)}` }; } }
   });
 
   // ---------- 一數是另一數的倍數，求最小公倍數（題庫 P24；a 是較小的數，b＝a×k） ----------
@@ -12934,22 +12972,24 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   });
 
   // 用平方差算兩數乘積的數值（題庫 P22～P24；A＝兩數正中間的數）
-  add('mfProdV', K.num, {
-    MF10: { mis: 'MF10', name: '平方差的 b 取成兩數差', fn: ({ A, b }) => { const v = A * A - 4 * b * b;
-      return { value: v, trace: `把兩數的差 ${2 * b} 當成 b，得 ${A}^2−${2 * b}^2＝${A * A}−${4 * b * b}＝${v}`, fix: `${A + b}、${A - b} 離 ${A} 都是 ${b}，b 是 ${b}` }; } },
-    MF06: { mis: 'MF06', name: '平方差寫成平方和', fn: ({ A, b }) => { const v = A * A + b * b;
-      return { value: v, trace: `把平方差的最後一項寫成正的，得 ${A * A}＋${b * b}＝${v}`, fix: `(a＋b)(a−b)＝a^2−b^2，應是 ${A * A}−${b * b}` }; } },
-    MF17: { mis: 'MF17', name: '乘積當成兩數平方差', fn: ({ A, b }) => { const x = A + b, y = A - b, v = x * x - y * y;
-      return { value: v, trace: `直接算 ${x}^2−${y}^2＝${x * x}−${y * y}＝${v}`, fix: `${x}×${y} 不等於 ${x}^2−${y}^2，要先寫成 (${A}＋${b})(${A}−${b})＝${A}^2−${b}^2` }; } },
-    MF19: { mis: 'MF19', name: '平方差的 a 取成其中一數', fn: ({ A, b }) => { const x = A + b, v = x * x - b * b;
-      return { value: v, trace: `把 ${x} 當成 a，寫成 ${x}^2−${b}^2＝${x * x}−${b * b}＝${v}`, fix: `a 要是兩數正中間的 ${A}，寫成 (${A}＋${b})(${A}−${b})＝${A}^2−${b}^2` }; } }
+  // v3.94：花圃題（c＝1）題幹問「多少平方公尺」，選項加單位（比對鍵改 unitNum，去掉單位比值）
+  const sqm = (v, c) => c ? `${v} 平方公尺` : `${v}`;
+  add('mfProdV', K.unitNum, {
+    MF10: { mis: 'MF10', name: '平方差的 b 取成兩數差', fn: ({ A, b, c }) => { const v = A * A - 4 * b * b;
+      return { value: v, text: sqm(v, c), trace: `把兩數的差 ${2 * b} 當成 b，得 ${A}^2−${2 * b}^2＝${A * A}−${4 * b * b}＝${v}`, fix: `${A + b}、${A - b} 離 ${A} 都是 ${b}，b 是 ${b}` }; } },
+    MF06: { mis: 'MF06', name: '平方差寫成平方和', fn: ({ A, b, c }) => { const v = A * A + b * b;
+      return { value: v, text: sqm(v, c), trace: `把平方差的最後一項寫成正的，得 ${A * A}＋${b * b}＝${v}`, fix: `(a＋b)(a−b)＝a^2−b^2，應是 ${A * A}−${b * b}` }; } },
+    MF17: { mis: 'MF17', name: '乘積當成兩數平方差', fn: ({ A, b, c }) => { const x = A + b, y = A - b, v = x * x - y * y;
+      return { value: v, text: sqm(v, c), trace: `直接算 ${x}^2−${y}^2＝${x * x}−${y * y}＝${v}`, fix: `${x}×${y} 不等於 ${x}^2−${y}^2，要先寫成 (${A}＋${b})(${A}−${b})＝${A}^2−${b}^2` }; } },
+    MF19: { mis: 'MF19', name: '平方差的 a 取成其中一數', fn: ({ A, b, c }) => { const x = A + b, v = x * x - b * b;
+      return { value: v, text: sqm(v, c), trace: `把 ${x} 當成 a，寫成 ${x}^2−${b}^2＝${x * x}−${b * b}＝${v}`, fix: `a 要是兩數正中間的 ${A}，寫成 (${A}＋${b})(${A}−${b})＝${A}^2−${b}^2` }; } }
   });
 
   // a^2−b^2 用平方差算數值（題庫 P27；a＝h＋d、b＝h−d）
   add('mfSqDiffV', K.num, {
     MF07: { mis: 'MF07', name: '平方差當成差的平方', fn: ({ a, b }) => { const k = a - b;
-      return { value: k * k, trace: `把平方差當成差的平方，算成 (${a}−${b})^2＝${k}^2＝${k * k}`, fix: `a^2−b^2＝(a＋b)(a−b)＝(${a}＋${b})(${a}−${b})` }; } },
-    MF17: { mis: 'MF17', name: '乘積當成兩數平方差', fn: ({ a, b }) => ({ value: a * b, trace: `把 ${a}^2−${b}^2 當成 ${a}×${b}＝${a * b}`, fix: `兩數的平方差不是兩數相乘，應是 (${a}＋${b})(${a}−${b})` }) },
+      return { value: k * k, trace: `把平方差當成差的平方，算成 (${a}−${b})^2＝${k}^2＝${k * k}`, fix: `a^2−b^2＝(a＋b)(a−b)＝(${a}＋${b})(${a}−${b})＝${a + b}×${a - b}＝${(a + b) * (a - b)}` }; } },
+    MF17: { mis: 'MF17', name: '乘積當成兩數平方差', fn: ({ a, b }) => ({ value: a * b, trace: `把 ${a}^2−${b}^2 當成 ${a}×${b}＝${a * b}`, fix: `兩數的平方差不是兩數相乘，應是 (${a}＋${b})(${a}−${b})＝${a + b}×${a - b}＝${(a + b) * (a - b)}` }) },
     MF16: { mis: 'MF16', name: '把平方算成乘以 2', fn: ({ a, b }) => ({ value: 2 * a - 2 * b, trace: `把 ${a}^2、${b}^2 算成 ${a}×2、${b}×2，得 ${2 * a}−${2 * b}＝${2 * a - 2 * b}`, fix: `${a}^2＝${a}×${a}；用公式寫成 (${a}＋${b})(${a}−${b}) 最好算` }) }
   });
   F.registerFn('mfQ2', Q2);
@@ -13079,15 +13119,20 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     const r = o % ot.length; ot = ot.slice(r).concat(ot.slice(0, r)); if (o >= 3) ot.reverse();
     const pos = 1 + (o % ot.length); ot.splice(pos, 0, [s, D]); return ser(ot); });
   F.registerFn('paDeg1Ok', T => { const ts = tsOf(T), D = Math.max(...ts.map(t => t[1])); return `正確！各項次數是 ${ts.map(t => t[1]).join('、')}，最高次項是 ${m2(ts.find(t => t[1] === D)[0], D)}，所以是 ${D} 次多項式。`; });
+  // v3.94 看圖驗收複查：誘答等於某一項係數的絕對值時，也像 PA03（拿係數當次數），一個誘答兩種錯法 → 不出
+  const hitK = (ts, v) => ts.some(t => Math.abs(t[0]) !== 1 && Math.abs(t[0]) === v);
   add('paDeg1', K.num, {
     PA19: { mis: 'PA19', name: '看不到的係數 1 當成 0', fn: ({ T }) => { const ts = tsOf(T), D = Math.max(...ts.map(t => t[1])), top = ts.find(t => t[1] === D), nx = Math.max(...ts.filter(t => t[1] < D).map(t => t[1])), tn = ts.find(t => t[1] === nx);
+      if (hitK(ts, nx)) return null;
       return { value: nx, text: `${nx}`, trace: `把 ${m2(...top)} 前面沒寫數字當成係數 0，這一項就不算，只看 ${m2(...tn)} 的 ${nx} 次`, fix: `${m2(...top)} 的係數是 ${sgn(top[0])}，不是 0，所以是 ${D} 次多項式` }; } },
     PA05: { mis: 'PA05', name: '把項數當次數', fn: ({ T }) => { const ts = tsOf(T), D = Math.max(...ts.map(t => t[1]));
+      if (hitK(ts, ts.length)) return null;
       return { value: ts.length, text: `${ts.length}`, trace: `數到有 ${ts.length} 項，就說是 ${ts.length} 次`, fix: `項數和次數不同；最高次項 ${m2(ts.find(t => t[1] === D)[0], D)} 的次數是 ${D}` }; } },
     PA04: { mis: 'PA04', name: '看位置不看次數', fn: ({ T }) => { const ts = tsOf(T), D = Math.max(...ts.map(t => t[1]));
+      if (hitK(ts, ts[0][1])) return null;
       return { value: ts[0][1], text: `${ts[0][1]}`, trace: `只看排在第一個的 ${m2(...ts[0])}，它是 ${ts[0][1]} 次`, fix: `各項次數是 ${ts.map(t => t[1]).join('、')}，最高的是 ${D}` }; } },
     PA03: { mis: 'PA03', name: '次數與係數混淆', fn: ({ T }) => { const ts = tsOf(T), D = Math.max(...ts.map(t => t[1])), top = ts.find(t => t[1] === D);
-      return { value: 1, text: '1', trace: `把最高次項 ${m2(...top)} 前面省略的係數 1 當成次數`, fix: `次數是 x 的指數：${m2(...top)} 是 ${D} 次` }; } }
+      return { value: 1, text: '1', trace: top[0] < 0 ? `把最高次項 ${m2(...top)} 的係數 −1 裡的 1 當成次數` : `把最高次項 ${m2(...top)} 省略不寫的係數 1 當成次數`, fix: `${m2(...top)} 的係數是 ${sgn(top[0])}；次數要看 x 的指數，${m2(...top)} 是 ${D} 次` }; } }
   });
 
   // ---------- PA-comb1：係數小減大（P14）----------
@@ -13228,12 +13273,13 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   const lin = (a, b) => poly([[a, 1], [b, 0]]);
   const fx = (n, d) => { const t = frT(n, d); return /\//.test(t) ? `(${t})x` : mono(n / d, 1); };      // (1/2)x、3x
 
-  // (sax)(bx)²
+  // (sax)(bx)^2（v3.94：次方改寫 ^；老師 2026-12-03 裁定「x·x^2 寫成 x^2」一律標 PM01，原本標 PM02）
+  // 拿掉 PM03c「(bx)^2 寫成 bx^2、x·x^2 又算成 x^2」：裁定後它是 PM03＋PM01 兩個錯一起犯，不符合「一個誘答只犯一種錯」
+  const mc = (c, d) => d === 0 ? sgn(c) : (c === 1 ? '' : c === -1 ? '−' : sgn(c)) + 'x' + (d === 1 ? '' : '^' + d);
   add('pmMono', K.expr, {
-    PM02: { mis: 'PM02', name: '指數律用錯', fn: ({ a, b, s }) => ({ text: mono(s * a * b * b, 2), trace: `x·x² 算成 x²，指數沒有相加`, fix: `同底數相乘，指數相加：x·x²＝x³` }) },
-    PM03: { mis: 'PM03', name: '次方只作用在一部分', fn: ({ a, b, s }) => ({ text: mono(s * a * b, 3), trace: `(${b}x)² 只把 x 平方，寫成 ${b}x²`, fix: `(${b}x)²＝${b}²x²＝${b * b}x²，係數也要平方` }) },
-    PM03c: { mis: 'PM03', name: '次方只作用在一部分、指數也用錯（兩個錯）', fn: ({ a, b, s }) => ({ text: mono(s * a * b, 2), trace: `(${b}x)² 寫成 ${b}x²，x·x² 又算成 x²`, fix: `(${b}x)²＝${b * b}x²，x·x²＝x³` }) },
-    PM13: { mis: 'PM13', name: '負號沒有乘進去', fn: ({ a, b, s }) => ({ text: mono(-s * a * b * b, 3), trace: `正負號算錯，寫成 ${mono(-s * a * b * b, 3)}`, fix: `${s < 0 ? '負' : '正'}數乘正數是${s < 0 ? '負' : '正'}的：${mono(s * a * b * b, 3)}` }) }
+    PM01: { mis: 'PM01', name: '乘積次數取較大的', fn: ({ a, b, s }) => ({ text: mc(s * a * b * b, 2), trace: `x·x^2 寫成 x^2，次數取較大的 2，得 ${mc(s * a * b * b, 2)}`, fix: `同底數相乘，指數相加：x·x^2＝x^3` }) },
+    PM03: { mis: 'PM03', name: '次方只作用在一部分', fn: ({ a, b, s }) => ({ text: mc(s * a * b, 3), trace: `(${b}x)^2 只把 x 平方，寫成 ${b}x^2，得 ${mc(s * a * b, 3)}`, fix: `(${b}x)^2＝${b}^2·x^2＝${b * b}x^2，係數也要平方` }) },
+    PM13: { mis: 'PM13', name: '負號沒有乘進去', fn: ({ a, b, s }) => ({ text: mc(-s * a * b * b, 3), trace: `正負號算錯，寫成 ${mc(-s * a * b * b, 3)}`, fix: `${s < 0 ? '負' : '正'}數乘正數是${s < 0 ? '負' : '正'}的，應是 ${mc(s * a * b * b, 3)}` }) }
   });
   // (ax²−c)(x＋d)
   add('pmMul', K.expr, {
@@ -13293,8 +13339,8 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   const T = (c, d) => c > 0 ? '＋' + M(c, d) : M(c, d);          // 接在後面的一項（帶正負號，係數 0 也寫，給 trace 用）
   const T0 = (c, d) => c === 0 ? '' : T(c, d);
   const pr = v => v < 0 ? `(${sgn(v)})` : sgn(v);                 // 負數加括號
-  const pm = v => v < 0 ? `(${M(v, 1)})` : M(v, 1);               // 負的一次單項式加括號（只給 PM14 學生沒加括號的寫法用）
-  const pD = v => `(${M(v, 1)})`;                                  // 除式一律加括號
+  const pm = v => v < 0 ? `(${M(v, 1)})` : M(v, 1);               // 負的一次單項式加括號（v3.94 起 PM14 改用 pD，只剩 PM-area2 的 PM07 用）
+  const pD = v => `(${M(v, 1)})`;                                  // 除式一律加括號（v3.94：÷3x 也寫 ÷(3x)）
 
   // PM-coef：f＝0 (s·a x^m)·(t·b x^n)（模板用 m、n＝2、3 或 3、2：一次乘二次時 PM01、PM02 同值，老師裁定避開）；f＝1 (s·a x)·(b x)^2（t＝1）
   // 沒放 PM13：這裡的正負號錯法剛好是正解的相反數（會變成「選項總有正解的相反數」的規律）
@@ -13318,7 +13364,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   add('pm2Prod', K.expr, {
     PM18: { mis: 'PM18', name: 'x·x 算成 2x', fn: ({ p, a, q, b }) => { const c = 2 * p * q + p * b + a * q;
       return { text: P([[c, 1], [a * b, 0]]), trace: `把 x·x 當成 2x，${p === 1 && q === 1 ? '' : `${M(p, 1)}·${M(q, 1)} 寫成 ${M(2 * p * q, 1)}，`}得 ${M(2 * p * q, 1)}${T(p * b, 1)}${T(a * q, 1)}${T(a * b, 0)}＝${P([[c, 1], [a * b, 0]])}`, fix: `x·x 是兩個 x 相乘，要寫成 x^2，所以 ${M(p, 1)}·${M(q, 1)}＝${M(p * q, 2)}` }; } },
-    PM05: { mis: 'PM05', name: '分配時漏乘項', fn: ({ p, a, q, b }) => ({ text: P([[p * q, 2], [a * b, 0]]), trace: `只乘了頭尾兩項（${M(p, 1)}·${M(q, 1)} 和 ${pr(a)}×${pr(b)}），得 ${P([[p * q, 2], [a * b, 0]])}`, fix: `要有 4 個乘積，中間的 ${M(p * b, 1)} 和 ${M(a * q, 1)} 也要算進去：${prodT(p, a, q, b)}` }) },
+    PM05: { mis: 'PM05', name: '分配時漏乘項', fn: ({ p, a, q, b }) => ({ text: P([[p * q, 2], [a * b, 0]]), trace: `只乘了頭尾兩項 ${M(p, 1)}·${M(q, 1)} 和 ${pr(a)}×${pr(b)}，得 ${P([[p * q, 2], [a * b, 0]])}`, fix: `要有 4 個乘積，中間的 ${M(p * b, 1)} 和 ${M(a * q, 1)} 也要算進去：${prodT(p, a, q, b)}` }) },
     PM13: { mis: 'PM13', name: '負號沒有乘進去', fn: ({ p, a, q, b }) => a * b > 0 ? null :
       { text: P([[p * q, 2], [p * b + a * q, 1], [-a * b, 0]]), trace: `${pr(a)}×${pr(b)} 的負號沒有乘進去，寫成 ${sgn(-a * b)}`, fix: `一正一負相乘得負：${pr(a)}×${pr(b)}＝${sgn(a * b)}` } },
     PM17: { mis: 'PM17', name: '係數相加而不是相乘', fn: ({ p, a, q, b }) => (p === 1 && q === 1) || p + q === p * q ? null :
@@ -13340,7 +13386,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
 
   // PM-pdiv：(A x^2＋B x)÷(D x)，A＝D·p、B＝D·q；商 px＋q
   const pdivRules = {
-    PM14: { mis: 'PM14', name: '沒加括號只除最後一項', fn: ({ D, p, q }) => ({ text: P([[D * p, 2], [q, 0]]), trace: `被除式沒加括號，寫成 ${M(D * p, 2)}${T(D * q, 1)}÷${pm(D)}，只有最後一項除以 ${M(D, 1)}，得 ${P([[D * p, 2], [q, 0]])}`, fix: `被除式要加括號，${M(D * p, 2)} 也要除以 ${M(D, 1)}` }) },
+    PM14: { mis: 'PM14', name: '沒加括號只除最後一項', fn: ({ D, p, q }) => ({ text: P([[D * p, 2], [q, 0]]), trace: `被除式沒加括號，寫成 ${M(D * p, 2)}${T(D * q, 1)}÷${pD(D)}，只有最後一項除以 ${M(D, 1)}，得 ${P([[D * p, 2], [q, 0]])}`, fix: `被除式要加括號，${M(D * p, 2)} 也要除以 ${M(D, 1)}` }) },
     PM04: { mis: 'PM04', name: '只除係數', fn: ({ D, p, q }) => ({ text: P([[p, 2], [q, 1]]), trace: `只除了係數，x 照抄：${M(D * p, 2)}÷${pD(D)} 寫成 ${M(p, 2)}，得 ${P([[p, 2], [q, 1]])}`, fix: `x 也要相除：x^2÷x＝x，x÷x＝1` }) },
     PM04b: { mis: 'PM04', name: '只除字母', fn: ({ D, p, q }) => ({ text: P([[D * p, 1], [D * q, 0]]), trace: `只除了 x，係數 ${sgn(D * p)}、${sgn(D * q)} 沒有除以 ${sgn(D)}，得 ${P([[D * p, 1], [D * q, 0]])}`, fix: `係數也要除：${sgn(D * p)}÷${pr(D)}＝${sgn(p)}、${sgn(D * q)}÷${pr(D)}＝${sgn(q)}` }) }
   };
@@ -13517,7 +13563,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     SR03: { mis: 'SR03', name: '√a 寫成正負兩個', fn: ({ k }) => { const N = dc(k, 1);
       return { text: `±√${N}`, trace: `以為 √${N} 有正負兩個，把邊長寫成 ±√${N}`, fix: `邊長只會是正的，√${N} 本身就是一個正數；「${N} 的平方根」才是 ±√${N}` }; } },
     SR01: { mis: 'SR01', name: '找不到現成的數就不存在', fn: ({ k }) => { const N = dc(k, 1);
-      return { text: `不存在，因為找不到一個數的平方剛好是 ${N}`, trace: `找不到現成的小數，平方剛好是 ${N}，就以為面積 ${N} 的正方形不存在`, fix: `面積 ${N} 的正方形存在，(√${N})^2＝${N}，邊長用 √${N} 表示` }; } }
+      return { text: `不存在，因為找不到一個數的平方剛好是 ${N}`, trace: `找不到現成的${k % 10 ? '' : '整數或'}小數，平方剛好是 ${N}，就以為面積 ${N} 的正方形不存在`, fix: `面積 ${N} 的正方形存在，(√${N})^2＝${N}，邊長用 √${N} 表示` }; } }
   });
 
   // ---------- SR-sqSum：(√p)^2 與 √((−a)^2) 加減（s＝−1 時第一項是 (−√p)^2；o＝1 加、−1 減；f＝1 時 √((−a)^2) 寫在前面）——題庫 P09、P25 ----------
@@ -13551,8 +13597,9 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       fix: `${a}^2 和 (−${a})^2 都是 ${a * a}，不是 −${a * a}；任何數的平方都不會是負數，所以 −${a * a} 沒有平方根` }) },
     SR20: { mis: 'SR20', name: '負數平方算成負數', fn: ({ a }) => ({ text: `−${a} 是 −${a * a} 的平方根`, trace: `把 (−${a})^2 算成 −${a * a}，就說 −${a} 是 −${a * a} 的平方根`,
       fix: `(−${a})^2＝(−${a})×(−${a})，負負得正，等於 ${a * a}，不是 −${a * a}；所以 −${a} 是 ${a * a} 的平方根` }) },
-    SR05: { mis: 'SR05', name: '負號帶出根號', fn: ({ a }) => ({ text: `(−${a})^2 的平方根只有 −${a}`, trace: `以為把平方拿掉就回到 −${a}，所以 (−${a})^2 的平方根只有 −${a}`,
-      fix: `(−${a})^2＝${a * a}，${a}^2 和 (−${a})^2 都是 ${a * a}，所以 (−${a})^2 的平方根是 ${a} 和 −${a}` }) },
+    // v3.94（老師裁定看圖驗收建議）：原本「(−a)^2 的平方根只有 −a」同時犯「只寫一個」和「取負的」；改成 SR05 example 的單一錯法 √((−a)^2)＝−a
+    SR05: { mis: 'SR05', name: '負號帶出根號', fn: ({ a }) => ({ text: `√((−${a})^2)＝−${a}`, trace: `以為把平方和根號一起拿掉，根號內的負號就直接帶出來，寫成 √((−${a})^2)＝−${a}`,
+      fix: `先算根號裡面，(−${a})^2＝${a * a}，√${a * a} 是正的 ${a}，所以 √((−${a})^2)＝${a}` }) },
     SR02: { mis: 'SR02', name: '平方根只寫正的', fn: ({ a }) => ({ text: `${a * a} 的平方根只有 ${a}`, trace: `只想到 ${a}^2＝${a * a}，以為 ${a * a} 的平方根只有 ${a}`,
       fix: `(−${a})^2＝${a * a} 也成立，所以 ${a * a} 的平方根有 ${a} 和 −${a}` }) }
   });
@@ -13572,14 +13619,39 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   });
 
   // ---------- SR-midDown：十分逼近，中點平方比 N 大（√N 在中點左邊）——題庫 P19 ----------
+  // srNear(N)：√N 四捨五入到整數 v 後，v.0 和 √N 的一位小數 L/10 只差 0.1 或 0.2（N 接近平方數 v^2）
+  const srNear = N => { const v = Math.round(Math.sqrt(N)), L = isqrt(100 * N); return Math.abs(10 * v - L) <= 2 ? 1 : 0; };
   add('srMidDown', K.num, {
     SR22: { mis: 'SR22', name: '中點判斷方向弄反', fn: ({ N, L }) => ({ value: (L + 1) / 10, text: d1(L + 1), trace: `算了中點 ${midT(L)}^2＝${midSq(L)}，比 ${N} 大，卻取大的 ${d1(L + 1)}`,
       fix: `${midT(L)}^2 比 ${N} 大，表示 √${N} 比 ${midT(L)} 小，在中點左邊，四捨五入是 ${d1(L)}` }) },
     SR11: { mis: 'SR11', name: '把中點當成近似值', fn: ({ N, L }) => ({ value: (2 * L + 1) / 20, text: midT(L), trace: `算出中點 ${midT(L)}，就把中點當成答案`,
       fix: `中點是用來判斷的，${midT(L)}^2＞${N}，√${N} 在中點左邊，答案只到小數第\u00a01 位，是 ${d1(L)}` }) },
-    SR12: { mis: 'SR12', name: '接近平方數就取那個整數', fn: ({ N, L }) => { const v = Math.round(Math.sqrt(N)); if (v * 10 === L || v * 10 === L + 1) return null;
+    // v3.94（老師裁定看圖驗收建議）：SR12 只在 N 真的接近平方數（v.0 和正解差 0.1、0.2）時出；離很遠的（例如 √70 寫 8.0）誘答力弱，不出（模板 when 用 srNear 擋）
+    SR12: { mis: 'SR12', name: '接近平方數就取那個整數', fn: ({ N, L }) => { const v = Math.round(Math.sqrt(N)); if (v * 10 === L || v * 10 === L + 1 || !srNear(N)) return null;
       return { value: v, text: `${v}.0`, trace: `看 ${N} 接近 ${v * v}，就以為 √${N} 約等於 ${v}.0`, fix: `看表，${d1(L)}^2＝${dc(L * L, 2)}＜${N}＜${d1(L + 1)}^2＝${dc((L + 1) ** 2, 2)}，所以 √${N} 介於 ${d1(L)} 和 ${d1(L + 1)} 之間，不會是 ${v}.0` }; } }
   });
+
+  // ===================== v3.94（2026-12-03）：SR18「以為 0 沒有平方根」（驗算器 rootStmt v3.94 看得懂「X 沒有平方根」「只有正數才有平方根」）——題庫 P22、P24 =====================
+  // SR-zeroStmt：z 決定正解的句型（sameAB），v 決定 SR18 的寫法；SR18 每題都出，其他四條隨機挑兩條
+  const zeroOK = (a, z) => z === 0 ? `−${a} 是 ${a * a} 的平方根` : z === 1 ? `${a * a} 的平方根是 ±${a}` : `0 和 ${a * a} 都有平方根`;
+  const zeroFb = (a, z) => (z === 0 ? `(−${a})^2＝${a * a}，所以 −${a} 是 ${a * a} 的平方根` : z === 1 ? `${a}^2 和 (−${a})^2 都是 ${a * a}，所以 ${a * a} 的平方根是 ±${a}` : `0^2＝0，0 的平方根是 0；${a}^2＝${a * a}，${a * a} 的平方根是 ±${a}，兩個都有平方根`)
+    + '。正數有兩個平方根，0 的平方根只有 0，負數沒有平方根';
+  add('srZeroStmt', K.text, {
+    SR18: { mis: 'SR18', name: '以為 0 沒有平方根', fn: ({ a, v }) => v === 0
+      ? { text: '0 沒有平方根', trace: '以為只有正數才有平方根，把 0 和負數歸在一起，說 0 沒有平方根', fix: '0^2＝0，所以 0 的平方根是 0，只有這一個' }
+      : v === 1
+        ? { text: '只有正數才有平方根', trace: '忘了 0，以為只有正數才有平方根', fix: '0^2＝0，所以 0 也有平方根，就是 0；沒有平方根的只有負數' }
+        : { text: `0 和 −${a * a} 都沒有平方根`, trace: `把 0 和負數歸在一起，以為 0 和 −${a * a} 一樣沒有平方根`, fix: `−${a * a} 確實沒有平方根，但 0^2＝0，所以 0 的平方根是 0` } },
+    SR17: { mis: 'SR17', name: '以為負數有平方根', fn: ({ a }) => ({ text: `−${a * a} 的平方根是 ±${a}`, trace: `沒有檢查平方會不會是負數，就替 −${a * a} 寫出平方根 ±${a}`,
+      fix: `${a}^2 和 (−${a})^2 都是 ${a * a}，不是 −${a * a}；任何數的平方都不會是負數，所以 −${a * a} 沒有平方根` }) },
+    SR04: { mis: 'SR04', name: '平方根方向說反', fn: ({ a }) => ({ text: `${a * a} 是 −${a} 的平方根`, trace: `(−${a})^2＝${a * a}，卻說成「${a * a} 是 −${a} 的平方根」，把方向弄反了`,
+      fix: `平方以後等於 ${a * a} 的數才是 ${a * a} 的平方根，所以是「−${a} 是 ${a * a} 的平方根」` }) },
+    SR02: { mis: 'SR02', name: '平方根只寫正的', fn: ({ a }) => ({ text: `${a * a} 的平方根只有 ${a}`, trace: `只想到 ${a}^2＝${a * a}，以為 ${a * a} 的平方根只有 ${a}`,
+      fix: `(−${a})^2＝${a * a} 也成立，所以 ${a * a} 的平方根有 ${a} 和 −${a}` }) },
+    SR20: { mis: 'SR20', name: '負數平方算成負數', fn: ({ a }) => ({ text: `−${a} 是 −${a * a} 的平方根`, trace: `把 (−${a})^2 算成 −${a * a}，就說 −${a} 是 −${a * a} 的平方根`,
+      fix: `(−${a})^2＝(−${a})×(−${a})，負負得正，等於 ${a * a}，不是 −${a * a}；所以 −${a} 是 ${a * a} 的平方根` }) }
+  });
+  F.registerFn('srZeroOK', zeroOK); F.registerFn('srZeroFb', zeroFb); F.registerFn('srNear', srNear);
 
   F.registerFn('srSqT', sqT); F.registerFn('srOpT', opT); F.registerFn('srSqStem', sqStem); F.registerFn('srSqFin', fin); F.registerFn('srNegOK', negOK); F.registerFn('srPc', pc);
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -13780,8 +13852,10 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   add('roSubK', K.rad, {
     RO17: { mis: 'RO17', name: '係數直接乘進根號', fn: ({ k, s, t, c, A, B }) => { const x = `${radS(k * A)}−${radS(B)}`;
       return { text: x, trace: `把 ${k}√${A} 看成 √${k * A}＝${radS(k * A)}，以為和 ${radS(B)} 不是同類方根，寫成 ${x}`, fix: `${k}√${A} 是 ${k} 乘 √${A}，${k}×${radT(s, c)}＝${radT(k * s, c)}，和 ${radT(t, c)} 是同類方根，相減得 ${radT(k * s - t, c)}` }; } },
-    RO04: { mis: 'RO04', name: '沒化簡就判斷不同類', fn: ({ k, s, t, c, A, B }) => ({ text: `${radT(k, A)}−√${B}`, trace: `看根號內 ${A}、${B} 不同，就以為不能合併，保留原式`,
-      fix: `先化成最簡根式，${k}√${A}＝${radT(k * s, c)}${t > 1 ? `、√${B}＝${radT(t, c)}` : ''}，是同類方根，相減得 ${radT(k * s - t, c)}` }) },
+    // v3.94：不再整個保留原式（誘答會等於題幹）；改成只化簡了第一項，√B 沒化簡就判斷不同類（兩項都能化簡時才出）
+    RO04: { mis: 'RO04', name: '沒化簡就判斷不同類', fn: ({ k, s, t, c, A, B }) => { if (s < 2 || t < 2) return null; const x = `${radT(k * s, c)}−√${B}`;
+      return { text: x, trace: `把 ${k}√${A} 化成 ${radT(k * s, c)}，但 √${B} 沒有化簡，看根號內 ${c}、${B} 不同，就以為不能合併，寫成 ${x}`,
+        fix: `√${B} 也要化成最簡根式，√${B}＝${radT(t, c)}，和 ${radT(k * s, c)} 是同類方根，相減得 ${radT(k * s - t, c)}` }; } },
     RO08: { mis: 'RO08', name: '根號內的數相減', fn: ({ k, s, t, c, A, B }) => { if (A <= B) return null; const x = radS2(k - 1, A - B);
       return { text: x, trace: `把係數 ${k}−1、根號內 ${A}−${B} 一起相減，算成 ${radT(k - 1, A - B)}${x !== radT(k - 1, A - B) ? '＝' + x : ''}`, fix: `根式相減不能把根號內相減。先化簡，${radT(k * s, c)}−${radT(t, c)}＝${radT(k * s - t, c)}` }; } },
     RO11: { mis: 'RO11', name: '平方因數整個提出', fn: ({ k, s, t, c, A, B }) => { const S = s > 1 ? s * s : 1, T = t > 1 ? t * t : 1, v = k * S - T; if (v === 0) return null; const x = radT(v, c);
@@ -13789,24 +13863,33 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       return { text: x, trace: `把 ${w}，平方數沒有開方，${radT(k * S, c)}−${radT(T, c)}＝${x}`, fix: `成對的質因數只提出一個，${[s > 1 ? `√${A}＝${radT(s, c)}` : '', t > 1 ? `√${B}＝${radT(t, c)}` : ''].filter(Boolean).join('、')}，相減得 ${radT(k * s - t, c)}` }; } }
   });
 
+  // v3.94：RO-subK 正解回饋；已經最簡的那一項不再寫「√7＝√7」
+  F.registerFn('roSkF', (k, s, t, c) => { const A = s * s * c, B = t * t * c, P = [];
+    if (s > 1) P.push(`√${A}＝${radT(s, c)}，${k}√${A}＝${radT(k * s, c)}`);
+    if (t > 1) P.push(`√${B}＝${radT(t, c)}`);
+    return (P.length ? P.join('；') + '，' : '') + `${radT(k * s, c)}−${radT(t, c)}＝${radT(k * s - t, c)}`; });
+
   // ---------- RO-addR：√(s²c)＋m/√c（m＝jc）——題庫 P18 ----------
   add('roAddR', K.rad, {
     RO20: { mis: 'RO20', name: '根號內外的數約分', fn: ({ s, c, j, m }) => { const x = `${radT(s, c)}＋${m}`;
       return { text: x, trace: `${m}/√${c}＝(${m}√${c})/${c}，把根號內的 ${c} 和分母 ${c} 約掉，得 ${m}，寫成 ${x}`, fix: `根號內的數不能和分母約分，(${m}√${c})/${c}＝${radT(j, c)}，和 ${radT(s, c)} 合併得 ${radT(s + j, c)}` }; } },
     RO02: { mis: 'RO02', name: '同類方根相加併根號', fn: ({ s, c, j }) => { const x = radT(s + j, 2 * c);
       return { text: x, trace: `化簡成 ${radT(s, c)}＋${radT(j, c)} 是對的，但把根號內的 ${c}＋${c} 也加起來，得 ${x}`, fix: `√${c} 像同類項的 x，${s}x＋${j}x＝${s + j}x，所以是 ${radT(s + j, c)}` }; } },
-    RO04: { mis: 'RO04', name: '沒化簡就判斷不同類', fn: ({ s, c, j, A, m }) => ({ text: `√${A}＋${m}/√${c}`, trace: `看根號內 ${A}、${c} 不同，又有一項在分母，就以為不能合併，保留原式`,
-      fix: `先化成最簡根式，√${A}＝${radT(s, c)}、${m}/√${c}＝${radT(j, c)}，是同類方根，合併得 ${radT(s + j, c)}` }) },
+    // v3.94：不再整個保留原式（誘答會等於題幹）；改成有理化做對了，但 √A 沒化簡就判斷不同類
+    RO04: { mis: 'RO04', name: '沒化簡就判斷不同類', fn: ({ s, c, j, A, m }) => { const x = `√${A}＋${radT(j, c)}`;
+      return { text: x, trace: `把 ${m}/√${c} 有理化成 ${radT(j, c)} 是對的，但 √${A} 沒有化簡，看根號內 ${A}、${c} 不同，就以為不能合併，寫成 ${x}`,
+        fix: `√${A} 也要化成最簡根式，√${A}＝${radT(s, c)}，和 ${radT(j, c)} 是同類方根，合併得 ${radT(s + j, c)}` }; } },
     RO13: { mis: 'RO13', name: '有理化只乘分母', fn: ({ s, c, j, m }) => { const x = `${radT(s, c)}＋${j}`;
       return { text: x, trace: `${m}/√${c} 的分母乘 √${c} 變成 ${c}，分子卻沒有乘，算成 ${m}/${c}＝${j}，寫成 ${x}`, fix: `分子、分母要同乘 √${c}，${m}/√${c}＝(${m}√${c})/${c}＝${radT(j, c)}，和 ${radT(s, c)} 合併得 ${radT(s + j, c)}` }; } }
   });
 
   // ---------- RO-dist：k√a(√b1±√b2)——題庫 P20 ----------
   const dsAns = (k, a, b1, b2, sg) => sumT([[k, a * b1], [sg * k, a * b2]]);
+  const mT = (k, n) => { const r = Math.round(Math.sqrt(n)); return r * r === n ? `${k * r}` : radT(k, n); };   // v3.94：k√25 直接寫 5k（不寫「2√25」）
   add('roDist', K.rad, {
-    RO18: { mis: 'RO18', name: '分配律漏乘', fn: ({ k, a, b1, b2, sg }) => { const x = sumT([[k, a * b1], [sg, b2]]), raw = `${radT(k, a * b1)}${pm(sg)}√${b2}`;
+    RO18: { mis: 'RO18', name: '分配律漏乘', fn: ({ k, a, b1, b2, sg }) => { const x = sumT([[k, a * b1], [sg, b2]]), raw = `${mT(k, a * b1)}${pm(sg)}√${b2}`;
       return { text: x, trace: `只把 ${k}√${a} 乘進第一項，算成 ${k}√${a}×√${b1}${pm(sg)}√${b2}＝${raw}${raw !== x ? '＝' + x : ''}`, fix: `分配律要乘括號內每一項，${k}√${a}×√${b2}＝${radS2(k, a * b2)} 也要乘，答案是 ${dsAns(k, a, b1, b2, sg)}` }; } },
-    RO08: { mis: 'RO08', name: '根號內的數相減', fn: ({ k, a, b1, b2, sg }) => { if (sg > 0 || b1 <= b2) return null; const d = b1 - b2, x = radS2(k, a * d);
+    RO08: { mis: 'RO08', name: '根號內的數相減', fn: ({ k, a, b1, b2, sg }) => { if (sg > 0 || b1 - b2 < 2) return null; const d = b1 - b2, x = radS2(k, a * d);   // v3.94：差 1 時回饋會出現「√1＝1」，不出
       return { text: x, trace: `先把括號內 √${b1}−√${b2} 算成 √${d}${radS(d) !== '√' + d ? '＝' + radS(d) : ''}，再乘 ${k}√${a} 得 ${x}`, fix: `√${b1}−√${b2} 不能把根號內相減，要用分配律，答案是 ${dsAns(k, a, b1, b2, sg)}` }; } },
     RO01: { mis: 'RO01', name: '根號內的數相加', fn: ({ k, a, b1, b2, sg }) => { if (sg < 0) return null; const d = b1 + b2, x = radS2(k, a * d);
       return { text: x, trace: `先把括號內 √${b1}＋√${b2} 算成 √${d}${radS(d) !== '√' + d ? '＝' + radS(d) : ''}，再乘 ${k}√${a} 得 ${x}`, fix: `√${b1}＋√${b2} 不能把根號內相加，要用分配律，答案是 ${dsAns(k, a, b1, b2, sg)}` }; } },
@@ -13814,11 +13897,11 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       const T = [[1, b1], [sg, b2]].map(([g, b]) => { const [o, i] = sqf(a * b); return { g, b, o, i, bad: o > 1 && i > 1 }; });
       if (!T.some(x => x.bad)) return null;
       const x = sumT(T.map(t => [t.g * k * (t.bad ? t.o * t.o : t.o), t.i])), B = T.filter(t => t.bad);
-      return { text: x, trace: `乘開得 ${radT(k, a * b1)}${pm(sg)}${radT(k, a * b2)}，化簡時把 ${B.map(t => `${a * t.b}＝${t.o * t.o}×${t.i} 的 ${t.o * t.o} 整個提出寫成 ${t.o * t.o}√${t.i}`).join('、')}，得 ${x}`,
+      return { text: x, trace: `乘開得 ${mT(k, a * b1)}${pm(sg)}${mT(k, a * b2)}，化簡時把 ${B.map(t => `${a * t.b}＝${t.o * t.o}×${t.i} 的 ${t.o * t.o} 整個提出寫成 ${t.o * t.o}√${t.i}`).join('、')}，得 ${x}`,
         fix: `成對的質因數只提出一個，${B.map(t => `√${a * t.b}＝${radT(t.o, t.i)}`).join('、')}，答案是 ${dsAns(k, a, b1, b2, sg)}` }; } }
   });
   F.registerFn('roDsA', dsAns);
-  F.registerFn('roDsF', (k, a, b1, b2, sg) => `${k}√${a}×√${b1}${pm(sg)}${k}√${a}×√${b2}＝${radT(k, a * b1)}${pm(sg)}${radT(k, a * b2)}＝${dsAns(k, a, b1, b2, sg)}`);
+  F.registerFn('roDsF', (k, a, b1, b2, sg) => { const raw = `${mT(k, a * b1)}${pm(sg)}${mT(k, a * b2)}`, x = dsAns(k, a, b1, b2, sg); return `${k}√${a}×√${b1}${pm(sg)}${k}√${a}×√${b2}＝${raw}${raw !== x ? '＝' + x : ''}`; });
 
   // ---------- RO-distD：(√(a·b1)＋√(a·b2))÷√a，b1、b2 化簡後同類——題庫 P21 ----------
   add('roDistD', K.rad, {
@@ -14036,25 +14119,25 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   const pm = v => v < 0 ? `(−${-v})` : `${v}`;
   const sg = v => v < 0 ? `−${-v}` : `${v}`;
   const num = v => Number.isInteger(v) ? `${v}` : `${+v.toFixed(6)}`;
-  F.registerFn('pyRt', n => sq(n));                                    // 正解回饋用：√72＝6√2
+  F.registerFn('pyRt', n => sq(n));                                    // 正解回饋用，√72＝6√2
   F.registerFn('pySg', v => sg(v));                                    // 正解回饋用：坐標差 −4（不加括號）
 
   // ---------- 直角三角形：斜邊 c、一股 a（另一股 b），求面積（題庫 P19） ----------
-  const bOf = (c, a, b) => `另一股\u2060＝√(${c}^2−${a}^2)＝${sq(c * c - a * a)}`;
+  const bOf = (c, a, b) => `另⁠一⁠股\u2060＝√(${c}^2−${a}^2)＝${sq(c * c - a * a)}`;
   add('pyArea', K.rad, {
-    PY15: { mis: 'PY15', name: '把斜邊當成高算面積', fn: ({ a, b, c }) => ({ value: a * c / 2, trace: `把斜邊 ${c} 當成高，算 ${a}×${c}÷2＝${num(a * c / 2)}`, fix: `斜邊和 ${a} 這一股不垂直，要先求${bOf(c, a, b)}，兩股互相垂直，面積\u2060＝${a}×${b}÷2＝${num(a * b / 2)}` }) },
+    PY15: { mis: 'PY15', name: '把斜邊當成高算面積', fn: ({ a, b, c }) => ({ value: a * c / 2, trace: `把斜邊 ${c} 當成高，算 ${a}×${c}÷2＝${num(a * c / 2)}`, fix: `斜邊和 ${a} 這一⁠股不垂直，要先求${bOf(c, a, b)}，兩股互相垂直，面積\u2060＝${a}×${b}÷2＝${num(a * b / 2)}` }) },
     PY19: { mis: 'PY19', name: '三角形面積忘了除以 2', fn: ({ a, b, c }) => ({ value: a * b, trace: `${bOf(c, a, b)}，面積算成 ${a}×${b}＝${a * b}，忘了除以 2`, fix: `直角三角形是兩股圍成的長方形的一半，面積\u2060＝${a}×${b}÷2＝${num(a * b / 2)}` }) },
-    PY20: { mis: 'PY20', name: '只算到中途的長度', fn: ({ a, b, c }) => ({ value: b, trace: `算出${bOf(c, a, b)} 就停了，把另一股當成答案`, fix: `題目問的是面積，還要算 ${a}×${b}÷2＝${num(a * b / 2)}` }) },
-    PY07: { mis: 'PY07', name: '邊長直接相減', fn: ({ a, b, c }) => ({ value: a * (c - a) / 2, trace: `把另一股算成 ${c}−${a}＝${c - a}，面積 ${a}×${c - a}÷2＝${num(a * (c - a) / 2)}`, fix: `邊長不能直接相減，要先平方再相減：${bOf(c, a, b)}，面積\u2060＝${a}×${b}÷2＝${num(a * b / 2)}` }) },
+    PY20: { mis: 'PY20', name: '只算到中途的長度', fn: ({ a, b, c }) => ({ value: b, trace: `算出${bOf(c, a, b)} 就停了，把另⁠一⁠股當成答案`, fix: `題目問的是面積，還要算 ${a}×${b}÷2＝${num(a * b / 2)}` }) },
+    PY07: { mis: 'PY07', name: '邊長直接相減', fn: ({ a, b, c }) => ({ value: a * (c - a) / 2, trace: `把另⁠一⁠股算成 ${c}−${a}＝${c - a}，面積 ${a}×${c - a}÷2＝${num(a * (c - a) / 2)}`, fix: `邊長不能直接相減，要先平方再相減，${bOf(c, a, b)}，面積\u2060＝${a}×${b}÷2＝${num(a * b / 2)}` }) },
     PY08: { mis: 'PY08', name: '忘了開根號', fn: ({ a, b, c }) => { const N = c * c - a * a;
-      return { value: a * N / 2, trace: `算出 ${c}^2−${a}^2＝${N} 就當成另一股，面積 ${a}×${N}÷2＝${num(a * N / 2)}`, fix: `${N} 是另一股的平方，另一股\u2060＝${sq(N)}，面積\u2060＝${a}×${b}÷2＝${num(a * b / 2)}` }; } }
+      return { value: a * N / 2, trace: `算出 ${c}^2−${a}^2＝${N} 就當成另⁠一⁠股，面積 ${a}×${N}÷2＝${num(a * N / 2)}`, fix: `${N} 是另⁠一⁠股的平方，另⁠一⁠股\u2060＝${sq(N)}，面積\u2060＝${a}×${b}÷2＝${num(a * b / 2)}` }; } }
   });
 
   // ---------- 等腰三角形：兩腰 l、底邊 d＝2h，底邊上的高 √(l^2−h^2)（題庫 P20） ----------
   add('pyIsoH', K.rad, {
     PY17: { mis: 'PY17', name: '等腰三角形底邊沒對半', fn: ({ l, h, d }) => { const M = l * l - d * d; if (M <= 0) return null;
       return { text: rt(M), trace: `用整個底邊 ${d} 當直角三角形的股：高\u2060＝√(${l}^2−${d}^2)＝${sq(M)}`, fix: `底邊上的高把底邊平分成 ${h} 和 ${h}，直角三角形的三邊是腰 ${l}、半個底 ${h}、高：高\u2060＝√(${l}^2−${h}^2)＝${sq(l * l - h * h)}` }; } },
-    PY07: { mis: 'PY07', name: '邊長直接相減', fn: ({ l, h }) => ({ value: l - h, trace: `底邊平分成 ${h} 和 ${h}，但把邊長直接相減：${l}−${h}＝${l - h}`, fix: `要先平方再相減：${l}^2−${h}^2＝${l * l - h * h}，高\u2060＝${sq(l * l - h * h)}` }) },
+    PY07: { mis: 'PY07', name: '邊長直接相減', fn: ({ l, h }) => ({ value: l - h, trace: `底邊平分成 ${h} 和 ${h}，但把邊長直接相減，${l}−${h}＝${l - h}`, fix: `要先平方再相減，${l}^2−${h}^2＝${l * l - h * h}，高\u2060＝${sq(l * l - h * h)}` }) },
     PY08: { mis: 'PY08', name: '忘了開根號', fn: ({ l, h }) => { const N = l * l - h * h;
       return { value: N, trace: `算出 ${l}^2−${h}^2＝${l * l}−${h * h}＝${N} 就停了，把 ${N} 當成高`, fix: `${N} 是高的平方，高\u2060＝${sq(N)}` }; } },
     PY09: { mis: 'PY09', name: '平方當成乘以 2', fn: ({ l, h }) => { const N = l * l - h * h, M = 2 * l - 2 * h;
@@ -14062,19 +14145,19 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     PY01: { mis: 'PY01', name: '把腰當成股', fn: ({ l, h }) => { const M = l * l + h * h;
       return { text: rt(M), trace: `把腰 ${l} 和半個底 ${h} 都當成股：高\u2060＝√(${l}^2＋${h}^2)＝${sq(M)}`, fix: `腰對著直角，是斜邊（最長），高是股：高\u2060＝√(${l}^2−${h}^2)＝${sq(l * l - h * h)}` }; } },
     PY14: { mis: 'PY14', name: '邊長寫成正負兩個值', fn: ({ l, h }) => { const N = l * l - h * h, r = rt(N);
-      return { text: `${r} 或 −${r}`, trace: `解 高^2＝${N} 時寫成 高\u2060＝±${r}，把負的也留下來`, fix: `高是長度，一定是正數，−${r} 不合，高\u2060＝${r}` }; } }
+      return { text: `${r} 或 −${r}`, trace: `高的平方是 ${N}，求高時寫成 高\u2060＝±${r}，把負的也留下來`, fix: `高是長度，一定是正數，−${r} 不合，高\u2060＝${r}` }; } }
   });
 
   // ---------- 等腰三角形面積：兩腰 l、底邊 d＝2h，高 H＝√(l^2−h^2)，面積\u2060＝d×H÷2＝h×H（題庫 P21） ----------
   const Ht = (l, h) => `高\u2060＝√(${l}^2−${h}^2)＝${sq(l * l - h * h)}`;
   const area = (l, h) => radS2(h, l * l - h * h);
   add('pyIsoA', K.rad, {
-    PY15: { mis: 'PY15', name: '把腰當成高算面積', fn: ({ l, h, d }) => ({ value: h * l, trace: `把腰長 ${l} 當成高，算 ${d}×${l}÷2＝${h * l}`, fix: `腰是斜的，不和底邊垂直；底邊上的高把底邊平分，${Ht(l, h)}，面積\u2060＝${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }) },
+    PY15: { mis: 'PY15', name: '把腰當成高算面積', fn: ({ l, h, d }) => ({ value: h * l, trace: `把腰（斜邊）長 ${l} 當成高，算 ${d}×${l}÷2＝${h * l}`, fix: `腰是直角三角形的斜邊，不和底邊垂直；底邊上的高把底邊平分，${Ht(l, h)}，面積\u2060＝${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }) },
     PY17: { mis: 'PY17', name: '等腰三角形底邊沒對半', fn: ({ l, h, d }) => { const M = l * l - d * d; if (M <= 0) return null;
-      return { text: radS2(h, M), trace: `用整個底邊 ${d} 去算高：√(${l}^2−${d}^2)＝${sq(M)}，面積\u2060＝${d}×${rt(M)}÷2＝${radS2(h, M)}`, fix: `高把底邊平分成 ${h} 和 ${h}，${Ht(l, h)}，面積\u2060＝${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }; } },
+      return { text: radS2(h, M), trace: `用整個底邊 ${d} 去算高，√(${l}^2−${d}^2)＝${sq(M)}，面積\u2060＝${d}×${rt(M)}÷2＝${radS2(h, M)}`, fix: `高把底邊平分成 ${h} 和 ${h}，${Ht(l, h)}，面積\u2060＝${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }; } },
     PY19: { mis: 'PY19', name: '三角形面積忘了除以 2', fn: ({ l, h, d }) => ({ text: radS2(2 * h, l * l - h * h), trace: `${Ht(l, h)}，面積算成 ${d}×${rt(l * l - h * h)}＝${radS2(2 * h, l * l - h * h)}，忘了除以 2`, fix: `三角形面積\u2060＝底×高÷2＝${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }) },
     PY20: { mis: 'PY20', name: '只算到中途的長度', fn: ({ l, h, d }) => ({ text: rt(l * l - h * h), trace: `算出底邊上的${Ht(l, h)} 就停了，把高當成答案`, fix: `題目問的是面積，還要算 ${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }) },
-    PY07: { mis: 'PY07', name: '邊長直接相減', fn: ({ l, h, d }) => ({ value: h * (l - h), trace: `把高算成 ${l}−${h}＝${l - h}，面積 ${d}×${l - h}÷2＝${h * (l - h)}`, fix: `邊長不能直接相減，要先平方再相減：${Ht(l, h)}，面積\u2060＝${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }) },
+    PY07: { mis: 'PY07', name: '邊長直接相減', fn: ({ l, h, d }) => ({ value: h * (l - h), trace: `把高算成 ${l}−${h}＝${l - h}，面積 ${d}×${l - h}÷2＝${h * (l - h)}`, fix: `邊長不能直接相減，要先平方再相減，${Ht(l, h)}，面積\u2060＝${d}×${rt(l * l - h * h)}÷2＝${area(l, h)}` }) },
     PY08: { mis: 'PY08', name: '忘了開根號', fn: ({ l, h, d }) => { const N = l * l - h * h;
       return { value: h * N, trace: `算出 ${l}^2−${h}^2＝${N} 就當成高，面積 ${d}×${N}÷2＝${h * N}`, fix: `${N} 是高的平方，高\u2060＝${sq(N)}，面積\u2060＝${d}×${rt(N)}÷2＝${area(l, h)}` }; } }
   });
@@ -14086,14 +14169,14 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       const M = (dx < 0 ? -1 : 1) * dx * dx + (dy < 0 ? -1 : 1) * dy * dy; if (M <= 0) return null;
       const [nm, a, b, ng] = dx < 0 ? ['x', P.x2, P.x1, dx] : ['y', P.y2, P.y1, dy];
       const sum = dx < 0 ? `−${dx * dx}＋${dy * dy}` : `${dx * dx}−${dy * dy}`;
-      return { text: rt(M), trace: `${nm} 坐標差 ${sg(a)}−${pm(b)}＝${sg(ng)}，平方時寫成 −${-ng}^2＝−${ng * ng}，AB\u2060＝√(${sum})＝${sq(M)}`, fix: `負數的平方是正的：(${sg(ng)})^2＝${ng * ng}，AB\u2060＝√(${dx * dx}＋${dy * dy})＝${sq(N)}` }; } },
+      return { text: rt(M), trace: `${nm} 坐標差 ${sg(a)}−${pm(b)}＝${sg(ng)}，平方時寫成 −${-ng}^2＝−${ng * ng}，AB\u2060＝√(${sum})＝${sq(M)}`, fix: `負數的平方是正的，(${sg(ng)})^2＝${ng * ng}，AB\u2060＝√(${dx * dx}＋${dy * dy})＝${sq(N)}` }; } },
     PY13: { mis: 'PY13', name: '負坐標相減漏了負號', fn: ({ x1, y1, x2, y2 }) => { if (Math.min(x1, y1, x2, y2) >= 0) return null; const N = (x2 - x1) ** 2 + (y2 - y1) ** 2;
       const ex = Math.abs(x2) - Math.abs(x1), ey = Math.abs(y2) - Math.abs(y1), M = ex * ex + ey * ey; if (M === N || ex === 0 || ey === 0) return null;
-      return { text: rt(M), trace: `把負號漏掉，兩個坐標差算成 ${Math.abs(x2)}−${Math.abs(x1)}＝${sg(ex)} 和 ${Math.abs(y2)}−${Math.abs(y1)}＝${sg(ey)}，AB\u2060＝√(${pm(ex)}^2＋${pm(ey)}^2)＝${sq(M)}`, fix: `負數相減要加括號：${sg(x2)}−${pm(x1)}＝${sg(x2 - x1)}、${sg(y2)}−${pm(y1)}＝${sg(y2 - y1)}，AB\u2060＝√(${pm(x2 - x1)}^2＋${pm(y2 - y1)}^2)＝${sq(N)}` }; } },
+      return { text: rt(M), trace: `把負號漏掉，兩個坐標差算成 ${Math.abs(x2)}−${Math.abs(x1)}＝${sg(ex)} 和 ${Math.abs(y2)}−${Math.abs(y1)}＝${sg(ey)}，AB\u2060＝√(${pm(ex)}^2＋${pm(ey)}^2)＝${sq(M)}`, fix: `負數相減要加括號，${sg(x2)}−${pm(x1)}＝${sg(x2 - x1)}、${sg(y2)}−${pm(y1)}＝${sg(y2 - y1)}，AB\u2060＝√(${pm(x2 - x1)}^2＋${pm(y2 - y1)}^2)＝${sq(N)}` }; } },
     PY06: { mis: 'PY06', name: '距離公式 x、y 配錯', fn: ({ x1, y1, x2, y2 }) => { const N = (x2 - x1) ** 2 + (y2 - y1) ** 2, M = (x1 - y1) ** 2 + (x2 - y2) ** 2; if (M === N || M === 0) return null;
-      return { text: rt(M), trace: `把同一點的 x、y 相減：(${sg(x1)}−${pm(y1)})^2＋(${sg(x2)}−${pm(y2)})^2＝${M}，AB\u2060＝${sq(M)}`, fix: `要 x 跟 x 減、y 跟 y 減：(${sg(x2)}−${pm(x1)})^2＋(${sg(y2)}−${pm(y1)})^2＝${N}，AB\u2060＝${sq(N)}` }; } },
+      return { text: rt(M), trace: `把同一點的 x、y 相減，(${sg(x1)}−${pm(y1)})^2＋(${sg(x2)}−${pm(y2)})^2＝${M}，AB\u2060＝${sq(M)}`, fix: `要 x 跟 x 減、y 跟 y 減，(${sg(x2)}−${pm(x1)})^2＋(${sg(y2)}−${pm(y1)})^2＝${N}，AB\u2060＝${sq(N)}` }; } },
     PY07: { mis: 'PY07', name: '兩股直接相加', fn: P => { const [dx, dy] = dd(P).map(Math.abs), N = dx * dx + dy * dy;
-      return { value: dx + dy, trace: `x 坐標差 ${dx}、y 坐標差 ${dy}（直角三角形的兩股），直接相加得 ${dx}＋${dy}＝${dx + dy}`, fix: `要先平方再相加：${dx}^2＋${dy}^2＝${N}，AB\u2060＝${sq(N)}` }; } },
+      return { value: dx + dy, trace: `x 坐標差 ${dx}、y 坐標差 ${dy}（直角三角形的兩股），直接相加得 ${dx}＋${dy}＝${dx + dy}`, fix: `要先平方再相加，${dx}^2＋${dy}^2＝${N}，AB\u2060＝${sq(N)}` }; } },
     PY08: { mis: 'PY08', name: '忘了開根號', fn: P => { const [dx, dy] = dd(P), N = dx * dx + dy * dy;
       return { value: N, trace: `算出 (${sg(P.x2)}−${pm(P.x1)})^2＋(${sg(P.y2)}−${pm(P.y1)})^2＝${N} 就停了，忘了開根號`, fix: `${N} 是 AB^2，AB\u2060＝${sq(N)}` }; } }
   });
@@ -14101,26 +14184,27 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   // ---------- 正方形面積（題庫 P09、P13）：w＝0 斜邊上的正方形面積 C、一股上的 A，求另一股上的正方形面積；w＝1 兩股 a、bb，求斜邊上的正方形面積 ----------
   add('pySqA', K.rad, {
     PY18: { mis: 'PY18', name: '正方形面積多開了根號', fn: ({ w, C, A, a, bb }) => { const N = w ? a * a + bb * bb : C - A;
-      return { text: rt(N), trace: w ? `算出 ${a}^2＋${bb}^2＝${N} 後又開根號：${sq(N)}，那是斜邊的長` : `算出 ${C}−${A}＝${N} 後又開根號：${sq(N)}，那是另一股的長`, fix: `題目問的是正方形的面積，面積就是邊長的平方，答案是 ${N}，不必開根號` }; } },
-    PY01: { mis: 'PY01', name: '斜邊、股上的正方形弄錯', fn: ({ w, C, A }) => w ? null : ({ value: C + A, trace: `把兩個面積相加：${C}＋${A}＝${C + A}，把 ${C} 也當成股上的正方形`, fix: `${C} 在斜邊上（最大），兩股上的正方形面積和才等於它：另一股上的正方形面積\u2060＝${C}−${A}＝${C - A}` }) },
-    PY04: { mis: 'PY04', name: '面積再平方', fn: ({ w, C, A, a, bb }) => { if (!w) { const M = C * C - A * A;
-        return { text: rt(M), trace: `把面積再平方相減：√(${C}^2−${A}^2)＝${sq(M)}`, fix: `面積本身就是邊長的平方，直接相減就好：${C}−${A}＝${C - A}` }; }
+      return { text: rt(N), trace: w ? `算出 ${a}^2＋${bb}^2＝${N} 後又開根號，${sq(N)}，那是斜邊的長` : `算出 ${C}−${A}＝${N} 後又開根號，${sq(N)}，那是另⁠一⁠股的長`, fix: `題目問的是正方形的面積，面積就是邊長的平方，答案是 ${N}，不必開根號` }; } },
+    PY01: { mis: 'PY01', name: '斜邊、股上的正方形弄錯', fn: ({ w, C, A }) => w ? null : ({ value: C + A, trace: `把兩個面積相加，${C}＋${A}＝${C + A}，把 ${C} 也當成股上的正方形`, fix: `${C} 在斜邊上（最大），兩股上的正方形面積和才等於它：另⁠一⁠股上的正方形面積\u2060＝${C}−${A}＝${C - A}` }) },
+    PY04: { mis: 'PY04', name: '面積再平方', fn: ({ w, C, A, a, bb }) => { if (!w) { const M = C * C - A * A; if (F.util.sqf(M)[1] > 50) return null;   // v3.94：根號內化簡後超過 50（如 √7259）不像學生會寫出的答案
+        return { text: rt(M), trace: `把面積再平方相減，√(${C}^2−${A}^2)＝${sq(M)}`, fix: `面積本身就是邊長的平方，直接相減就好，${C}−${A}＝${C - A}` }; }
+      if (a !== bb) return null;   // v3.94：只出等腰直角（題庫 P13A），兩股不同時再平方相加的數太大（如 √24641），不像學生會寫出的答案
       const p = a * a, q = bb * bb, M = p * p + q * q;
-      return { text: rt(M), trace: `把兩股上的正方形面積 ${p}、${q} 再平方相加：${p}^2＋${q}^2＝${M}，開根號得 ${rt(M)}`, fix: `兩股上的正方形面積直接相加就是斜邊上的正方形面積：${p}＋${q}＝${p + q}` }; } },
+      return { text: rt(M), trace: `把兩股上的正方形面積 ${p}、${q} 再平方相加，${p}^2＋${q}^2＝${M}，開根號得 ${rt(M)}`, fix: `兩股上的正方形面積直接相加就是斜邊上的正方形面積，${p}＋${q}＝${p + q}` }; } },
     PY09: { mis: 'PY09', name: '平方當成乘以 2', fn: ({ w, a, bb }) => w ? ({ value: 2 * a + 2 * bb, trace: `把 ${a}^2 算成 ${a}×2、${bb}^2 算成 ${bb}×2，得 ${2 * a}＋${2 * bb}＝${2 * a + 2 * bb}`, fix: `${a}^2＝${a}×${a}＝${a * a}、${bb}^2＝${bb}×${bb}＝${bb * bb}，斜邊上的正方形面積\u2060＝${a * a}＋${bb * bb}＝${a * a + bb * bb}` }) : null },
-    PY07: { mis: 'PY07', name: '兩股直接相加', fn: ({ w, a, bb }) => w ? ({ value: (a + bb) ** 2, trace: `把兩股直接相加當成斜邊：${a}＋${bb}＝${a + bb}，斜邊上的正方形面積\u2060＝${a + bb}^2＝${(a + bb) ** 2}`, fix: `斜邊不等於兩股的和；斜邊上的正方形面積\u2060＝兩股上的正方形面積和＝${a}^2＋${bb}^2＝${a * a + bb * bb}` }) : null }
+    PY07: { mis: 'PY07', name: '兩股直接相加', fn: ({ w, a, bb }) => w ? ({ value: (a + bb) ** 2, trace: `把兩股直接相加當成斜邊，${a}＋${bb}＝${a + bb}，斜邊上的正方形面積\u2060＝${a + bb}^2＝${(a + bb) ** 2}`, fix: `斜邊不等於兩股的和；斜邊上的正方形面積\u2060＝兩股上的正方形面積和＝${a}^2＋${bb}^2＝${a * a + bb * bb}` }) : null }
   });
 
   // ---------- 三邊上正方形的周長（題庫 P10）：v＝0 兩股上的周長 4a、4b，求斜邊上的周長；v＝1 斜邊上的周長 4c、一股上的 4g，求另一股上的周長 4o ----------
   const perOf = P => P.v ? { X: 4 * P.c, Y: 4 * P.g, x: P.c, y: P.g, ans: P.o, op: '−' } : { X: 4 * P.a, Y: 4 * P.b, x: P.a, y: P.b, ans: P.c, op: '＋' };
-  const perWhy = (P, q) => P.v ? `斜邊 ${q.X}÷4＝${q.x}、一股 ${q.Y}÷4＝${q.y}，另一股\u2060＝√(${q.x}^2−${q.y}^2)＝${q.ans}` : `兩股 ${q.X}÷4＝${q.x}、${q.Y}÷4＝${q.y}，斜邊\u2060＝√(${q.x}^2＋${q.y}^2)＝${q.ans}`;
+  const perWhy = (P, q) => P.v ? `斜邊 ${q.X}÷4＝${q.x}、一⁠股 ${q.Y}÷4＝${q.y}，另⁠一⁠股\u2060＝√(${q.x}^2−${q.y}^2)＝${q.ans}` : `兩股 ${q.X}÷4＝${q.x}、${q.Y}÷4＝${q.y}，斜邊\u2060＝√(${q.x}^2＋${q.y}^2)＝${q.ans}`;
   add('pyPer', K.rad, {
     PY20: { mis: 'PY20', name: '只算到中途的長度', fn: P => { const q = perOf(P);
       return { value: q.ans, trace: `算出${perWhy(P, q).replace(/^斜邊 /, '斜邊長 ')} 就停了`, fix: `題目問的是正方形的周長，還要乘 4，4×${q.ans}＝${4 * q.ans}` }; } },
     PY05: { mis: 'PY05', name: '周長直接相加減', fn: P => { const q = perOf(P), v = P.v ? q.X - q.Y : q.X + q.Y;
-      return { value: v, trace: `把周長直接${P.v ? '相減' : '相加'}：${q.X}${q.op}${q.Y}＝${v}`, fix: `周長不能直接${P.v ? '相減' : '相加'}，要先求邊長：${perWhy(P, q)}，周長\u2060＝4×${q.ans}＝${4 * q.ans}` }; } },
+      return { value: v, trace: `把周長直接${P.v ? '相減' : '相加'}，${q.X}${q.op}${q.Y}＝${v}`, fix: `周長不能直接${P.v ? '相減' : '相加'}，要先平方再${P.v ? '相減' : '相加'}；可以先求邊長，${perWhy(P, q)}，周長\u2060＝4×${q.ans}＝${4 * q.ans}` }; } },
     PY08: { mis: 'PY08', name: '忘了開根號', fn: P => { const q = perOf(P), N = P.v ? q.X * q.X - q.Y * q.Y : q.X * q.X + q.Y * q.Y;
-      return { value: N, trace: `算了 ${q.X}^2${q.op}${q.Y}^2＝${N}，忘了開根號`, fix: `${N} 是周長的平方，周長是 ${sq(N)}` }; } },
+      return { value: N, trace: `算了 ${q.X}^2${q.op}${q.Y}^2＝${N}，忘了開根號`, fix: `周長和邊長成正比（周長是邊長的 4 倍），所以直接拿周長平方再${P.v ? '相減' : '相加'}也可以，只是 ${N} 是周長的平方，還要開根號，周長\u2060＝${sq(N)}` }; } },
     PY09: { mis: 'PY09', name: '平方當成乘以 2', fn: P => { const q = perOf(P), M = P.v ? 2 * q.X - 2 * q.Y : 2 * q.X + 2 * q.Y, N = P.v ? q.X * q.X - q.Y * q.Y : q.X * q.X + q.Y * q.Y;
       return { text: rt(M), trace: `把 ${q.X}^2 算成 ${q.X}×2、${q.Y}^2 算成 ${q.Y}×2，得 ${2 * q.X}${q.op}${2 * q.Y}＝${M}，周長\u2060＝${sq(M)}`, fix: `${q.X}^2＝${q.X * q.X}、${q.Y}^2＝${q.Y * q.Y}，周長\u2060＝${sq(N)}` }; } }
   });
@@ -14131,13 +14215,13 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     PY19: { mis: 'PY19', name: '三角形面積忘了除以 2', fn: ({ w, a, b }) => { const S = frS(a, b), M = S - 4 * a * b; if (M <= 0) return null;
       return w ? { value: Math.abs(a - b), trace: `大正方形面積 ${a + b}^2＝${S}，4 個三角形算成 4×${a}×${b}＝${4 * a * b}，忘了除以 2，得 ${S}−${4 * a * b}＝${M}，邊長 ${sq(M)}`, fix: `每個三角形是 ${a}×${b}÷2＝${num(a * b / 2)}，中間面積\u2060＝${S}−${2 * a * b}＝${a * a + b * b}，邊長\u2060＝${sq(a * a + b * b)}` }
         : { value: M, trace: `大正方形面積 ${a + b}^2＝${S}，把三角形算成 ${a}×${b}＝${a * b}，忘了除以 2，得 ${S}−4×(${a}×${b})＝${M}`, fix: `每個三角形是 ${a}×${b}÷2＝${num(a * b / 2)}，中間正方形面積\u2060＝${S}−4×${num(a * b / 2)}＝${a * a + b * b}` }; } },
-    PY18: { mis: 'PY18', name: '正方形面積多開了根號', fn: ({ w, a, b }) => w ? null : ({ text: rt(a * a + b * b), trace: `算出中間正方形面積 ${a * a + b * b} 後又開根號：${sq(a * a + b * b)}，那是中間正方形的邊長`, fix: `題目問的是面積，中間正方形面積\u2060＝${frS(a, b)}−4×${num(a * b / 2)}＝${a * a + b * b}，不必開根號` }) },
-    PY07: { mis: 'PY07', name: '兩股直接相加', fn: ({ w, a, b }) => w ? ({ value: a + b, trace: `把中間正方形的邊長算成兩股直接相加：${a}＋${b}＝${a + b}`, fix: `${a + b} 是大正方形的邊長；中間正方形面積\u2060＝${frS(a, b)}−4×${num(a * b / 2)}＝${a * a + b * b}，邊長\u2060＝${sq(a * a + b * b)}` })
-      : ({ value: frS(a, b), trace: `把中間正方形的邊長算成 ${a}＋${b}＝${a + b}，面積 ${a + b}^2＝${frS(a, b)}`, fix: `${frS(a, b)} 是大正方形的面積；斜放的邊不是 ${a}＋${b}，要扣掉四個三角形：${frS(a, b)}−4×${num(a * b / 2)}＝${a * a + b * b}` }) },
+    PY18: { mis: 'PY18', name: '正方形面積多開了根號', fn: ({ w, a, b }) => w ? null : ({ text: rt(a * a + b * b), trace: `算出中間正方形面積 ${a * a + b * b} 後又開根號，${sq(a * a + b * b)}，那是中間正方形的邊長`, fix: `題目問的是面積，中間正方形面積\u2060＝${frS(a, b)}−4×${num(a * b / 2)}＝${a * a + b * b}，不必開根號` }) },
+    PY07: { mis: 'PY07', name: '兩股直接相加', fn: ({ w, a, b }) => w ? ({ value: a + b, trace: `把中間正方形的邊長算成兩股直接相加，${a}＋${b}＝${a + b}`, fix: `${a + b} 是大正方形的邊長；中間正方形面積\u2060＝${frS(a, b)}−4×${num(a * b / 2)}＝${a * a + b * b}，邊長\u2060＝${sq(a * a + b * b)}` })
+      : ({ value: frS(a, b), trace: `把中間正方形的邊長算成 ${a}＋${b}＝${a + b}，面積 ${a + b}^2＝${frS(a, b)}`, fix: `${frS(a, b)} 是大正方形的面積；斜放的邊不是 ${a}＋${b}，要扣掉四個三角形，${frS(a, b)}−4×${num(a * b / 2)}＝${a * a + b * b}` }) },
     PY09: { mis: 'PY09', name: '平方當成乘以 2', fn: ({ w, a, b }) => w ? null : ({ value: 2 * a + 2 * b, trace: `中間正方形面積\u2060＝${a}^2＋${b}^2，又把平方算成乘以 2，得 ${a}×2＋${b}×2＝${2 * a + 2 * b}`, fix: `${a}^2＝${a * a}、${b}^2＝${b * b}，中間正方形面積\u2060＝${a * a}＋${b * b}＝${a * a + b * b}` }) },
     PY08: { mis: 'PY08', name: '忘了開根號', fn: ({ w, a, b }) => w ? ({ value: a * a + b * b, trace: `算出中間正方形面積 ${frS(a, b)}−${2 * a * b}＝${a * a + b * b}，忘了開根號`, fix: `題目問的是邊長，邊長\u2060＝${sq(a * a + b * b)}` }) : null },
     PY14: { mis: 'PY14', name: '邊長寫成正負兩個值', fn: ({ w, a, b }) => { if (!w) return null; const r = rt(a * a + b * b);
-      return { text: `${r} 或 −${r}`, trace: `解 邊長^2＝${a * a + b * b} 時寫成 ±${r}，把負的也留下來`, fix: `邊長一定是正數，−${r} 不合，只取 ${r}` }; } }
+      return { text: `${r} 或 −${r}`, trace: `中間正方形的面積是 ${a * a + b * b}，求邊長時寫成 ±${r}，把負的也留下來`, fix: `邊長一定是正數，−${r} 不合，只取 ${r}` }; } }
   });
 
   // ---------- 玻棒斜插進圓柱形容器（題庫 P17）：底面半徑 r、高 h、容器內長 c＝√(r^2＋h^2)，玻棒長 L，問露出 L−c ----------
