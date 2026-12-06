@@ -3726,6 +3726,7 @@ sup .mf{font-size:.9em}
 .mp>.mp-s:first-child{left:.03em}
 .mp>.mp-s:last-child{right:.03em}
 .ma .mf,.mp .mf{top:0}
+.mp+sup{vertical-align:.9em}
 .mb{margin:0 .15em}
 .mq{margin:0 .08em}
 .mt{margin:0 .12em}
