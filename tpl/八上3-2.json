@@ -293,6 +293,392 @@
         "CX03"
       ],
       "pick": 3
+    },
+    {
+      "tpl": "CX-diff0",
+      "title": "x²−a² 分解（沒有一次項）",
+      "kind": "cxDiff",
+      "bloom": "應用",
+      "lc": "A-8-5",
+      "seg": "八上3-2-S1",
+      "params": {
+        "k": [
+          1
+        ],
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "let": {
+        "AK": "cxDAns(k, a)"
+      },
+      "distinctAB": [
+        "AK"
+      ],
+      "stem": "因式分解 {cxQ(k, 0, -k*a*a)}，結果是哪一個？",
+      "answer": "cxDAns(k, a)",
+      "check": {
+        "type": "factorForm",
+        "expr": "{polyR(k, 0, -k*a*a)}"
+      },
+      "okfb": "正確！一次項看成 0x，找乘積 −{a*a}、和 0 的兩數，就是 {a} 和 −{a}，所以 {cxQ(k, 0, -k*a*a)}＝{cxDAns(k, a)}。",
+      "hint": "找兩數：乘積是常數項，和是一次項係數；寫完乘開和原式比一比。",
+      "distractors": [
+        "CX12",
+        "CX15",
+        "CX15b",
+        "CX01"
+      ],
+      "pick": 3
+    },
+    {
+      "tpl": "CX-diffK",
+      "title": "k(x²−a²) 先提公因數再分解",
+      "kind": "cxDiff",
+      "bloom": "應用",
+      "lc": "A-8-5",
+      "seg": "八上3-2-S3",
+      "params": {
+        "g": [
+          1,
+          -1
+        ],
+        "u": [
+          0,
+          1
+        ],
+        "m": [
+          2,
+          3,
+          5
+        ],
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "let": {
+        "k": "g*(u == 1 ? 1 : m)",
+        "AK": "cxDAns(g*(u == 1 ? 1 : m), a)"
+      },
+      "when": "k != 1",
+      "sameAB": [
+        "g",
+        "u"
+      ],
+      "distinctAB": [
+        "AK",
+        "a"
+      ],
+      "stem": "把 {cxQ(k, 0, -k*a*a)} 分解完全，結果是哪一個？",
+      "answer": "cxDAns(k, a)",
+      "check": {
+        "type": "factorForm",
+        "expr": "{polyR(k, 0, -k*a*a)}"
+      },
+      "okfb": "正確！先提出 {sgn(k)}，得 {cxPre(k)}({cxQ(1, 0, -a*a)})，括號內找乘積 −{a*a}、和 0 的兩數，就是 {a} 和 −{a}，所以是 {cxDAns(k, a)}。",
+      "hint": "先看能不能提出公因數或負號，再分解括號內；寫完乘開和原式比一比。",
+      "distractors": [
+        "CX16",
+        "CX13",
+        "CX05",
+        "CX15",
+        "CX12",
+        "CX01"
+      ],
+      "pick": 3
+    },
+    {
+      "tpl": "CX-sq",
+      "title": "x²±2ax＋a² 分解（完全平方）",
+      "kind": "cxSq",
+      "bloom": "應用",
+      "lc": "A-8-5",
+      "seg": "八上3-2-S1",
+      "params": {
+        "k": [
+          1
+        ],
+        "s": [
+          1,
+          -1
+        ],
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "let": {
+        "AK": "cxSAns(k, s, a)"
+      },
+      "sameAB": [
+        "s"
+      ],
+      "distinctAB": [
+        "AK"
+      ],
+      "stem": "因式分解 {cxQ(k, 2*k*s*a, k*a*a)}，結果是哪一個？",
+      "answer": "cxSAns(k, s, a)",
+      "check": {
+        "type": "factorForm",
+        "expr": "{polyR(k, 2*k*s*a, k*a*a)}"
+      },
+      "okfb": "正確！{negP(s*a)}×{negP(s*a)}＝{a*a}、{sgn(s*a)}＋{negP(s*a)}＝{sgn(2*s*a)}，所以是 {cxSAns(k, s, a)}。",
+      "hint": "找兩數：乘積是 {a*a}，和是 {sgn(2*s*a)}；寫完乘開和原式比一比。",
+      "distractors": [
+        "CX15",
+        "CX03",
+        "CX09",
+        "CX01"
+      ],
+      "pick": 3
+    },
+    {
+      "tpl": "CX-sqK",
+      "title": "k(x±a)² 先提公因數再分解",
+      "kind": "cxSq",
+      "bloom": "應用",
+      "lc": "A-8-5",
+      "seg": "八上3-2-S3",
+      "params": {
+        "k": [
+          2,
+          3,
+          5
+        ],
+        "s": [
+          1,
+          -1
+        ],
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "let": {
+        "AK": "cxSAns(k, s, a)"
+      },
+      "sameAB": [
+        "s"
+      ],
+      "distinctAB": [
+        "AK",
+        "a"
+      ],
+      "stem": "把 {cxQ(k, 2*k*s*a, k*a*a)} 分解完全，結果是哪一個？",
+      "answer": "cxSAns(k, s, a)",
+      "check": {
+        "type": "factorForm",
+        "expr": "{polyR(k, 2*k*s*a, k*a*a)}"
+      },
+      "okfb": "正確！先提出 {k}，得 {k}({cxQ(1, 2*s*a, a*a)})，括號內 {negP(s*a)}×{negP(s*a)}＝{a*a}、{sgn(s*a)}＋{negP(s*a)}＝{sgn(2*s*a)}，所以是 {cxSAns(k, s, a)}。",
+      "hint": "先看各項有沒有公因數可以提出，再分解括號內；寫完乘開和原式比一比。",
+      "distractors": [
+        "CX16",
+        "CX15",
+        "CX03",
+        "CX05",
+        "CX01",
+        "CX09"
+      ],
+      "pick": 3
+    },
+    {
+      "tpl": "CX-negA",
+      "title": "二次項係數為負：先提出 −1 再分解",
+      "kind": "cxNegA",
+      "bloom": "應用",
+      "lc": "A-8-5",
+      "seg": "八上3-2-S3",
+      "params": {
+        "A": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "p": [
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "q": [
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "let": {
+        "AK": "cxNAns(A, p, q)",
+        "AB": "min(abs(p), abs(q))*100 + max(abs(p), abs(q))",
+        "AC": "cxN6Key(A, p, q)"
+      },
+      "when": "gcd(A, abs(p)) == 1 && A*q + p != 0 && p != q && p + q != 0 && abs(p*q) <= 60 && cxNegOk(A, p, q) == 1",
+      "sameAB": [
+        "A"
+      ],
+      "distinctAB": [
+        "AK",
+        "AB",
+        "AC"
+      ],
+      "stem": "因式分解 {cxQ(-A, -(A*q+p), -p*q)}，結果是哪一個？",
+      "answer": "cxNAns(A, p, q)",
+      "check": {
+        "type": "factorForm",
+        "expr": "{polyR(-A, -(A*q+p), -p*q)}"
+      },
+      "okfb": "正確！先提出 −1，得 −({cxQ(A, A*q+p, p*q)})，再分解 {cxQ(A, A*q+p, p*q)}＝{cxP(A, p)}{cxP(1, q)}，所以是 {cxNAns(A, p, q)}。",
+      "hint": "二次項係數是負的，可以先提出 −1；寫完把答案乘開，和原式逐項比。",
+      "distractors": [
+        "CX13",
+        "CX14",
+        "CX06",
+        "CX03"
+      ],
+      "pick": 3
+    },
+    {
+      "tpl": "CX-opp",
+      "title": "ax²＋bx＋c（c＞0，a≠1）分解",
+      "kind": "cxOpp",
+      "bloom": "應用",
+      "lc": "A-8-5",
+      "seg": "八上3-2-S2",
+      "params": {
+        "A": [
+          2,
+          3,
+          5
+        ],
+        "s": [
+          1,
+          -1
+        ],
+        "m": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "let": {
+        "p": "s*m",
+        "q": "s*n",
+        "AK": "cxOAns(A, s*m, s*n)"
+      },
+      "when": "gcd(A, m) == 1 && m*n <= 60 && nPairs(m*n) >= 3 && cxOppOk(A, p, q) == 1",
+      "sameAB": [
+        "s"
+      ],
+      "distinctAB": [
+        "AK"
+      ],
+      "stem": "用十字交乘法分解 {cxQ(A, A*q+p, p*q)}，結果是哪一個？",
+      "answer": "cxOAns(A, p, q)",
+      "check": {
+        "type": "factorForm",
+        "expr": "{polyR(A, A*q+p, p*q)}"
+      },
+      "okfb": "正確！十字圖第一列 {A}x、{sgn(p)}，第二列 x、{sgn(q)}，交叉相乘 {A}x×{negP(q)}＋x×{negP(p)}＝{sgn(A*q+p)}x，橫著讀得 {cxOAns(A, p, q)}。",
+      "hint": "二次項拆成 {A}x、x，常數項拆成兩數，交叉相乘的和要是一次項；寫完乘開看常數項和一次項對不對。",
+      "distractors": [
+        "CX17",
+        "CX03",
+        "CX11",
+        "CX01"
+      ],
+      "pick": 3
     }
   ]
 }
