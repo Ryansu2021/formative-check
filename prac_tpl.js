@@ -3817,7 +3817,7 @@ sup .mf{font-size:.9em}
   const mxBinLeft = t => !!t && (mxOperand(t) || t.t === 'frac' || t.t === 'mix' || (t.t === 'op' && /^[°%′″)\]]$/.test(t.raw)));
   // v3.64：括號裡有上下式（分數、帶分數）時，括號用 SVG 畫、跟著內容長高；隱藏的 ( ) 讓複製與報讀不變
   const MX_PS = d => `<svg class="mp-s" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/></svg>`;
-  const MX_PL = MX_PS('M8 1 Q1 20 8 39'), MX_PR = MX_PS('M2 1 Q9 20 2 39');
+  const MX_PL = MX_PS('M9.5 1 Q-2 20 9.5 39'), MX_PR = MX_PS('M0.5 1 Q12 20 0.5 39');   // v3.98：弧度加大（縮小看像絕對值），寬度不變
   function mxCombine(T, st, src) {
     // 1) 分數：左邊連續的數、字母、括號、根號＝分子；右邊一個數（1/2x＝(1/2)x，和驗算器一致）、一個括號、一個根號或一串字母＝分母
     for (let k = 0; k < T.length; k++) {
@@ -3871,16 +3871,17 @@ sup .mf{font-size:.9em}
   function mxPart(T, st, inM) { const s = mxStrip(T); return s !== null ? mxMath(s, st, true) : mxRender(T, st, inM); }
   let MX_NOWRAP = 0;   // 正在畫已經包成不換行的短括號（v3.42）
   // v3.76（老師 2026-11-22：「91=7x13 和座號不換行也修一下」）：沒有空格的短式子（數、字母、分數、根號、括號＋運算符號，至少一個運算符號）整串不換行
-  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧：]$/;   // v3.84：比的「：」也算（答案是 3：16 不拆行，看圖驗收 2026-12-01）
+  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧：±]$/;   // v3.98：± 也算（x＝−1±5√3 不在 ± 前斷開）   // v3.84：比的「：」也算（答案是 3：16 不拆行，看圖驗收 2026-12-01）
   function mxRuns(T) {
     const isOpd = x => x && /^(num|let|frac|mix|sqrt|grp|abs)$/.test(x.t), isOp = x => x && x.t === 'op' && MX_RUN_OP.test(x.raw);
+    const isPost = x => x && x.t === 'op' && /^[%°]$/.test(x.raw), opdL = x => isOpd(x) || isPost(x);   // v3.98（判斷清單：「84%−8%」被拆兩行）：數後面的 %、° 算在數裡
     const len = x => x.t === 'frac' ? 3 : x.t === 'mix' ? 3 : String(x.raw || '').length + (x.inner ? String(x.inner).length : 0) + (x.rad ? String(x.rad).length : 0) + 1;
     const runs = new Map();
     for (let k = 0; k < T.length;) {
       if (!(isOpd(T[k]) || (isOp(T[k]) && T[k].raw !== '：' && isOpd(T[k + 1])))) { k++; continue; }   // 「：」不當開頭（中文句子的冒號）
-      let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isOp(T[e]))) { L += len(T[e]); e++; }
+      let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isOp(T[e]) || (isPost(T[e]) && opdL(T[e - 1])))) { L += len(T[e]); e++; }
       let last = e - 1; while (last > k && isOp(T[last])) last--;
-      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && isOpd(T[j - 1]) && (isOpd(T[j + 1]) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
+      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && opdL(T[j - 1]) && (isOpd(T[j + 1]) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
       for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') ops++;   // v3.93（看圖驗收：(76＋44)(76−44) 被拆兩行）：括號直接相乘也算運算
       if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
       else for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') { let m = j + 1; while (m < last && T[m + 1].t === 'grp') m++; runs.set(j, m); j = m; }   // v3.93 看圖驗收第 2 輪：長式子 a^2−b^2＝(a＋b)(a−b)＝(76＋44)(76−44) 整串太長不包時，括號相乘那一段自己不拆行
@@ -3944,7 +3945,8 @@ sup .mf{font-size:.9em}
         else if (c === '*' && mxOperand(T[k - 1]) && (mxOperand(T[k + 1]) || (T[k + 1] && T[k + 1].t === 'frac'))) { c = '×'; if (st) st.n.star++; }
         // v3.65（老師 2026-11-21：「x 兩側也加一點空隙」）：式子裡的 ×、÷ 兩側加間距；前後是空格（已經有空隙）就不加
         const sp = x => !x || (x.t === 'op' && /^\s$/.test(x.raw));
-        if ((c === '×' || c === '÷') && !sp(T[k - 1]) && !sp(T[k + 1])) { h += `<span class="mt">${c}</span>` + mxSup(t.sup, st); continue; }
+        if ((c === '×' || c === '÷' || (c === '±' && T[k - 1] && T[k - 1].t !== 'op' && T[k - 1].t !== 'cjk')) && !sp(T[k - 1]) && !sp(T[k + 1]))   // v3.98：± 在兩個數之間也加間距（開頭的 ±5 不加）
+          { h += `<span class="mt">${c}</span>` + mxSup(t.sup, st); continue; }
         h += MX_ESC(c) + mxSup(t.sup, st);
       }
     }
