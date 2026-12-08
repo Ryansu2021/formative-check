@@ -3731,6 +3731,7 @@ sup .mf{font-size:.9em}
 .mq{margin:0 .08em}
 .mt{margin:0 .12em}
 .mq.mqn{margin:0 .18em}
+.mh{letter-spacing:-.5em}
 .mq,.ms{font-family:"PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",sans-serif;font-style:normal}`;
   const MX_ESC = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MX_SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺';
@@ -3970,6 +3971,8 @@ sup .mf{font-size:.9em}
   // v3.90（2026-12-03 看圖驗收：「，√15÷√5」「。」落在行首）：最外層的式子（分數、根號、不換行組）後面緊接的標點，和式子包在同一個不換行組
   // （瀏覽器在 inline-block／nowrap 和後面的標點之間會斷行；用 mg mgr，test_mathview 的 stripRun 會剝掉，比對不受影響）
   const MX_PUN = /^[，。、；：！？）」』,;:!?)]+/;
+  // v3.99.3（判斷清單第 44 項：「售價是 60−x 元。」的「元。」掉到下一行）：式子後面接單位（空一格或不空），單位後面是標點、空白或結尾時，單位連同標點和式子包在一起
+  const MX_UNIT = /^[ \u00a0]?(?:平方公分|立方公分|公分|公尺|公里|公斤|公克|分鐘|小時|元|人|個|度|題|組|頁|張|本|次|顆|支|件|天|年|歲|秒|倍|份|分)(?=[，。、；：！？）」』,;:!?)\s]|$)[，。、；：！？）」』,;:!?)]*/;
   function mxGlue(h) {
     const P = h.match(/<\/?span\b[^>]*>|<[^>]*>|[^<]+/g) || [];   // 只看 span（分數、根號、不換行組）；上標不是 inline-block，瀏覽器本來就不會在它和標點之間斷行
     let out = '', d = 0, start = -1;
@@ -3978,11 +3981,15 @@ sup .mf{font-size:.9em}
       if (open) { if (d === 0) start = out.length; d++; out += x; continue; }
       if (close) {
         d--; out += x;
-        if (d === 0 && start >= 0 && P[i + 1] && P[i + 1][0] !== '<') { const m = P[i + 1].match(MX_PUN); if (m) { out = out.slice(0, start) + '<span class="mg mgr">' + out.slice(start) + m[0] + '</span>'; P[i + 1] = P[i + 1].slice(m[0].length); } }
+        if (d === 0 && start >= 0 && P[i + 1] && P[i + 1][0] !== '<') { const m = P[i + 1].match(MX_UNIT) || P[i + 1].match(MX_PUN); if (m) { out = out.slice(0, start) + '<span class="mg mgr">' + out.slice(start) + m[0] + '</span>'; P[i + 1] = P[i + 1].slice(m[0].length); } }
         continue;
       }
       out += x;
     }
+    // v3.99.3（判斷清單第 43 項：「（含），」兩個全形標點疊在一起像空一格）：右括號後面緊接全形標點時，右括號用半形寬（.mh，letter-spacing −.5em；WebKit 不套用 halt）
+    out = out.replace(/([）」』])(?=(?:<\/span>)*[，。、；：！？])/g, '<span class="mh">$1</span>');
+    // v3.99.3 第二輪驗收：題幹「設降價 x 元，」的 x 和「元，」拆在兩行 → 單獨一個字母（前面是空白、中文或開頭）＋空格＋單位，連同後面的標點包成不換行組
+    out = out.replace(/(^|[\s\u3000-\u9fff\uff00-\uffef])([A-Za-z]) (平方公分|立方公分|公分|公尺|公里|公斤|公克|分鐘|小時|元|人|個|度|題|組|頁|張|本|次|顆|支|件|天|年|歲|秒|倍|份|分)(?=[，。、；：！？）」』\s]|$)([，。、；：！？）」』]*)/g, '$1<span class="mg mgr">$2 $3$4</span>');
     return out;
   }
   // 掃描用（_src/tools/math_scan.js）：同一個排版，回傳各類轉換次數與沒轉換、不確定的原文
