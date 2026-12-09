@@ -8017,6 +8017,32 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     GC04: { mis: 'GC04', name: '短除法沒有除到底', fn: ({ a, b, c }) => { const m = MEET[c % MEET.length], p = smallestFactor(a); if (p === a) return null; const v = a * b / p;
       return Object.assign(num(v, m.u), { trace: `短除法只除 ${p} 就停，得 ${p}×${a / p}×${b / p}＝${v} ${m.u}`, fix: `${a / p} 和 ${b / p} 還有公因數 ${a / p}，要除到兩數互質；最小公倍數是 ${b} ${m.u}` }); } }
   });
+  // ---------- v3.101（2026-12-09 老師「先補七上2-2 的 GC13、GC14 模板規則」） ----------
+  // 判斷互質（題庫 P01、P09）：GC13 一奇一偶就以為互質；GC01 兩個奇數、GC02 有一個質數（照 rules.js gcCoprime 的錯法）
+  const pairKey = t => 'P:' + String(t).split(/與|和/).map(x => x.trim()).sort((x, y) => x - y).join('|');
+  const pr = (x, y) => x < y ? [x, y] : [y, x];
+  add('gc22Cop', pairKey, {
+    GC13: { mis: 'GC13', name: '以為一奇一偶就互質', fn: ({ g, u, v }) => { const [A, B] = pr(g * u, g * v), pa = n => n % 2 === 0 ? '偶數' : '奇數';
+      return { text: `${A} 與 ${B}`, trace: `${A} 是${pa(A)}、${B} 是${pa(B)}，沒有公因數 2，就以為兩數互質`, fix: `${A}＝${fS(A)}、${B}＝${fS(B)}，有共同的質因數 ${g}，最大公因數是 ${g}，不互質` }; } },
+    GC01: { mis: 'GC01', name: '兩個奇數就以為互質', fn: ({ p, m, n }) => { const [A, B] = pr(p * m, p * n);
+      return { text: `${A} 與 ${B}`, trace: `看到 ${A} 與 ${B} 都是奇數，就以為兩數互質`, fix: `${A} 與 ${B} 有公因數 ${gcd2(A, B)}，最大公因數是 ${gcd2(A, B)}，不互質` }; } },
+    GC02: { mis: 'GC02', name: '有一個質數就以為互質', fn: ({ h, k }) => ({ text: `${h} 與 ${h * k}`, trace: `${h} 是質數，就以為 ${h} 與 ${h * k} 互質`, fix: `${h} 是 ${h * k} 的因數，最大公因數是 ${h}，不互質` }) }
+  });
+  // 用標準分解式求最小公倍數（題庫 P21）：GC14 直接抄其中一數（w＝0 抄 b、1 抄 a）的次方；GC06、GC05、GC10 照 rules.js gcPfL 的錯法
+  // 兩數共同質因數 p、q 的次方要交叉（a1＞b1 且 a2＜b2，或相反），抄任一數都和正解、GC05（都取小）不同
+  add('gc22PfL', K.unitNum, {
+    GC14: { mis: 'GC14', name: '只抄其中一數的次方', fn: ({ p, q, a1, a2, b1, b2, r, s, a, b, w }) => { const [c1, c2, nm] = w ? [a1, a2, 'a'] : [b1, b2, 'b'];
+      const t = fT(pow(p, c1) * pow(q, c2) * r * s), L = fT(lcm2(a, b)), [m1, m2] = [Math.max(a1, b1), Math.max(a2, b2)];
+      if (t === L) return null;
+      return { text: t, trace: `沒有逐一比較 a、b 的次方，${p}、${q} 都直接抄 ${nm} 的（${pw(p, c1)}、${pw(q, c2)}），寫成 ${t}`,
+        fix: `每個質因數都要比較 a、b 的次方，取較大的：${p} 取 ${pw(p, m1)}、${q} 取 ${pw(q, m2)}，得 ${L}` }; } },
+    GC06: { mis: 'GC06', name: '只取共同質因數', fn: ({ p, q, a1, a2, b1, b2, r, s, a, b }) => { const t = fT(pow(p, Math.max(a1, b1)) * pow(q, Math.max(a2, b2)));
+      return { text: t, trace: `只取兩數共同的質因數 ${p}、${q}，寫成 ${t}，漏掉 ${[r, s].sort((x, y) => x - y).join('、')}`, fix: `最小公倍數要取所有質因數，${[r, s].sort((x, y) => x - y).join('、')} 也要取進來，得 ${fT(lcm2(a, b))}` }; } },
+    GC05: { mis: 'GC05', name: '次方取小的', fn: ({ p, q, a1, a2, b1, b2, r, s, a, b }) => { const t = fT(pow(p, Math.min(a1, b1)) * pow(q, Math.min(a2, b2)) * r * s);
+      return { text: t, trace: `每個質因數都取了次方較小的，寫成 ${t}`, fix: `最小公倍數要取次方較大的，得 ${fT(lcm2(a, b))}` }; } },
+    GC10: { mis: 'GC10', name: '直接把兩數相乘', fn: ({ a, b }) => { const g = gcd2(a, b), t = fT(a * b); if (g === 1) return null;
+      return { text: t, trace: `直接把 a、b 相乘，寫成 ${t}`, fix: `a、b 有公因數 ${fT(g)}，乘積是公倍數但不是最小的；最小公倍數是 ${fT(lcm2(a, b))}` }; } }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
