@@ -16,9 +16,7 @@
   "min": 10,
   "note": "每個迷思至少能產生 10 種不同題目；SM08 周長題湊不到 3 個代碼不做",
   "exclude": {
-   "SM08": "周長題只能配 SM08（只加標了數字的邊）、SM09（被軸穿過的邊沒乘 2）兩個代碼（題庫 P02 也只有這兩個），湊不到每題 3 個不同代碼（老師 2026-11-12 裁定列 exclude）",
-   "SM16": "只出現在敘述判斷題（題庫 P10、P13：「∠ABC 的頂點是 A」「∠PMB 可以簡寫成 ∠M」），驗算器沒有判斷角的記法、頂點敘述對錯的題型（check 只能 manual）；改成「∠ABC 的頂點是哪一點」也只配得出 SM16 一個代碼",
-   "SM17": "只出現在敘述判斷題（題庫 P10、P13：「M 也是直線 AB 的中點」「M 是直線 L 的中點」），驗算器沒有判斷直線、線段、中點敘述對錯的題型（check 只能 manual），這個迷思也沒有可以算出數值的錯誤算法"
+   "SM08": "周長題只能配 SM08（只加標了數字的邊）、SM09（被軸穿過的邊沒乘 2）兩個代碼（題庫 P02 也只有這兩個），湊不到每題 3 個不同代碼（老師 2026-11-12 裁定列 exclude）"
   }
  },
  "tpls": [
@@ -972,6 +970,127 @@
     "SM22",
     "SM08",
     "SM09"
+   ],
+   "pick": 3
+  },
+  {
+   "tpl": "SM-term",
+   "title": "點、線、角的記法與性質（哪一個敘述正確）",
+   "kind": "sv7Term",
+   "bloom": "理解",
+   "lc": "S-7-1",
+   "seg": "七下6-1-S1",
+   "params": {
+    "sc": [
+     0,
+     1
+    ],
+    "lt": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "tk": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "gl": [
+     0,
+     1
+    ],
+    "jn": [
+     0,
+     1
+    ],
+    "d": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     12
+    ],
+    "ia": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ib": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "rv": [
+     0,
+     1
+    ],
+    "u": [
+     0,
+     1,
+     2
+    ]
+   },
+   "let": {
+    "AK": "gtAns(sc, lt, tk, gl, jn, d, ia, rv, u)"
+   },
+   "when": "gtWhen(sc, tk, gl, jn) && AK != ''",
+   "sameAB": [
+    "sc",
+    "tk",
+    "gl",
+    "jn"
+   ],
+   "distinctAB": [
+    "lt",
+    "AK"
+   ],
+   "stem": "{gtStem(sc, lt, gl, jn, d)}",
+   "answer": "AK",
+   "check": {
+    "type": "geoTerm",
+    "tri": "{gtCk('tri', sc, lt, gl, jn, d)}",
+    "line": "{gtCk('line', sc, lt, gl, jn, d)}",
+    "mid": "{gtCk('mid', sc, lt, gl, jn, d)}",
+    "len": "{gtCk('len', sc, lt, gl, jn, d)}",
+    "join": "{gtCk('join', sc, lt, gl, jn, d)}",
+    "diagMis": {
+     "SM15": "rayFlip|rayEndWrong",
+     "SM16": "vertexWrong|shortAngle",
+     "SM17": "lineMid|rayMid",
+     "SM18": "rayLen|lineLen|rayEnds|lineEnds",
+     "SM19": "raySide"
+    }
+   },
+   "okfb": "{gtOkfb(sc, lt, tk, gl, jn, d, ia, rv, u)}",
+   "hint": "先想：線段、射線、直線各有幾個端點？角的記號中，哪個字母是頂點？同一個頂點有好幾個角時，角要怎麼寫？",
+   "distractors": [
+    "SM16a",
+    "SM16b",
+    "SM17",
+    "SM15",
+    "SM18",
+    "SM19"
    ],
    "pick": 3
   }

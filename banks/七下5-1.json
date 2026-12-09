@@ -640,7 +640,13 @@
    ],
    "answer": "D",
    "check": {
-    "type": "manual"
+    "type": "chartPick",
+    "ask": "data",
+    "chart": "直方圖",
+    "diagMis": {
+     "ST03": "catAsHist|histAsBar|ratioAsHist",
+     "ST09": "lookOnly|ratioAsHist"
+    }
    },
    "hint": "先問：橫軸是一種一種的類別，還是一段一段的數值？想看的是次數、趨勢還是比例？",
    "seg": "七下5-1-S1"
@@ -680,7 +686,13 @@
    ],
    "answer": "B",
    "check": {
-    "type": "manual"
+    "type": "chartPick",
+    "ask": "data",
+    "chart": "直方圖",
+    "diagMis": {
+     "ST03": "catAsHist|histAsBar|ratioAsHist",
+     "ST09": "lookOnly|ratioAsHist"
+    }
    },
    "hint": "先問：橫軸是一種一種的類別，還是一段一段的數值？想看的是次數、趨勢還是比例？",
    "seg": "七下5-1-S1"
@@ -1446,7 +1458,14 @@
    ],
    "answer": "A",
    "check": {
-    "type": "manual"
+    "type": "chartPick",
+    "ask": "chart",
+    "data": "想比較七年級 6 個班（701～706 班）的人數的差距",
+    "diagMis": {
+     "ST03": "catAsHist|histAsBar|ratioAsHist",
+     "ST09": "lookOnly|ratioAsHist",
+     "ST33": "numberedLine"
+    }
    },
    "hint": "先問：資料是類別還是數值？想看的是數量的差距、變化，還是比例？",
    "seg": "七下5-1-S1"
@@ -1486,7 +1505,13 @@
    ],
    "answer": "B",
    "check": {
-    "type": "manual"
+    "type": "chartPick",
+    "ask": "chart",
+    "data": "想讓讀者根據共同的票數刻度，直接比較各候選人的得票數與票數差距",
+    "diagMis": {
+     "ST03": "catAsHist|histAsBar|ratioAsHist",
+     "ST09": "lookOnly|ratioAsHist"
+    }
    },
    "hint": "先問：資料是類別還是數值？想看的是數量的差距、變化，還是比例？",
    "seg": "七下5-1-S1"
@@ -1526,7 +1551,13 @@
    ],
    "answer": "B",
    "check": {
-    "type": "manual"
+    "type": "chartPick",
+    "ask": "stmt",
+    "diagMis": {
+     "ST20": "lowerOut",
+     "ST33": "numberedLine",
+     "ST34": "halfDiff"
+    }
    },
    "hint": "先問：資料有沒有隨時間變化？組中點怎麼算？剛好在組界上的數放哪一組？",
    "seg": "七下5-1-S2"
@@ -1566,7 +1597,13 @@
    ],
    "answer": "A",
    "check": {
-    "type": "manual"
+    "type": "chartPick",
+    "ask": "stmt",
+    "diagMis": {
+     "ST20": "lowerOut",
+     "ST33": "numberedLine",
+     "ST34": "halfDiff"
+    }
    },
    "hint": "先問：資料有沒有隨時間變化？組中點怎麼算？剛好在組界上的數放哪一組？",
    "seg": "七下5-1-S2"

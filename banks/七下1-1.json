@@ -2397,7 +2397,14 @@
    ],
    "answer": "B",
    "check": {
-    "type": "manual"
+    "type": "solJudge",
+    "eq": "3x−2y＝4",
+    "pt": "x＝2、y＝−1",
+    "diagMis": {
+     "LE18": "noCompare",
+     "LE11": "posOnly",
+     "LE19": "dropSign"
+    }
    },
    "hint": "把 x、y 連括號代進左邊算出來，再看是不是等於右邊。",
    "seg": "七下1-1-S3"
@@ -2437,7 +2444,14 @@
    ],
    "answer": "D",
    "check": {
-    "type": "manual"
+    "type": "solJudge",
+    "eq": "2x＋y＝5",
+    "pt": "x＝−1、y＝3",
+    "diagMis": {
+     "LE18": "noCompare",
+     "LE11": "posOnly",
+     "LE19": "dropSign"
+    }
    },
    "hint": "把 x、y 連括號代進左邊算出來，再看是不是等於右邊。",
    "seg": "七下1-1-S3"
@@ -2477,7 +2491,14 @@
    ],
    "answer": "C",
    "check": {
-    "type": "manual"
+    "type": "solJudge",
+    "eq": "x＋y＝5",
+    "ask": "count",
+    "diagMis": {
+     "LE18": "anyPair",
+     "LE11": "nonnegOnly",
+     "LE09": "oneOnly"
+    }
    },
    "hint": "自己選一個 x，能不能算出 y？再換一個 x（負數、分數也可以）試試看。",
    "seg": "七下1-1-S3"
@@ -2517,7 +2538,14 @@
    ],
    "answer": "D",
    "check": {
-    "type": "manual"
+    "type": "solJudge",
+    "eq": "2x＋y＝6",
+    "ask": "count",
+    "diagMis": {
+     "LE18": "anyPair",
+     "LE11": "nonnegOnly",
+     "LE09": "oneOnly"
+    }
    },
    "hint": "自己選一個 x，能不能算出 y？再換一個 x（負數、分數也可以）試試看。",
    "seg": "七下1-1-S3"

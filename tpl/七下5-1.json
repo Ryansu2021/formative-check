@@ -12,12 +12,8 @@
  "note": "每個模板產一組平行題（A、B 卷同一組規則、不同數字）；distractors 是 src/units/七下5-1.js 的規則 id（迷思代碼沿用 題庫_七下5-1_統計圖表與資料分析_路線A.json 的 ST01～ST15）；同代碼的誘答一題只出一個。老師 2026-11-12 裁定（第 9 批規劃全部依建議）：題庫 P03（折點橫坐標）只有 ST01、ST02 兩個代碼，改成 ST-pieG（組界上的人那一組的圓心角，ST01）與 ST-pmean（用折點估平均，ST02）；同一個「用組界代表各組」的錯值，ST-pmean 標 ST02、ST-gmean 標 ST15；ST-pieG 直方圖＋圓形圖同題，不標進階，題幹寫明「每組含下限、不含上限」；ST-mode 改成「依進貨、訂制服的目的選最合適的代表值」（答案是眾數），眾數限定在中間兩個類別；ST-gmean、ST-pmean 的 ST14＝中位數所在組的組中點當平均數；ST-pie、ST-pieP 正解固定第 3 小（數學必然，題庫 P08 同）、ST-wmean 正解很少最小（接受）；附圖是表格時題幹用「如表，」；ST04（沒排序）誘答可能很大或很小（保留）；ST-rep 加極端值偏小（hi＝0）。成績分組最後一組到 90 分（照題庫）。sameAB：ST-rep 的 hi（極端值偏大／偏小）、ST-gmean／ST-pmean 的 k（組數）、ST-pieP 的 m（項目數）。附圖用 src/units/_figs_stat.js 的 table、hist、pie 與 bars（step 1、格線）。v3.16（2026-11-12）新增。v3.83（2026-11-27）新增 13 個模板涵蓋現成題庫擴充的迷思 ST16～ST34（ST33 選圖判斷題 exclude）：ST-pieMix、ST-pieRest、ST-cross、ST-lineInc、ST-grpCnt、ST-histCnt、ST-addMean（optional，照題庫 P19）、ST-addMed、ST-fmed、ST-medOdd、ST-mean0、ST-histMedG、ST-mid；sameAB：ST-cross 的 dir、ST-histCnt 的 dir、ST-addMean 的 hi、ST-addMed 的 n。看圖驗收後（2026-11-30）：ST-histMedG 的 ST14 換成 ST18（累加漏第 1 組），distinctAB G（A、B 卷正解組別不同）；ST-mean0 固定 ST27、ST11、ST07，sameAB k；ST-fmed sameAB x（值域）；ST-cross 的 ST12 不出大於或等於 1 的分數",
  "coverage": {
   "min": 10,
-  "note": "每個迷思至少能產生 10 種不同題目；ST03、ST09 是選哪一種統計圖的判斷題，算不出數值；v3.83 起 ST16～ST34（ST33 除外）由新模板涵蓋",
-  "exclude": {
-   "ST03": "選圖判斷題（題庫 P04 manual），沒有數值可以由規則算出",
-   "ST09": "選圖判斷題（題庫 P04 manual），沒有數值可以由規則算出",
-   "ST33": "選統計圖種類的判斷題（題庫 P13、P14 manual：班級、跑道有編號就選折線圖），選項是圖的種類或敘述，沒有數值可以由規則算出，驗算器也不能判斷敘述對錯"
-  }
+  "note": "每個迷思至少能產生 10 種不同題目；v3.83 起 ST16～ST34（ST33 除外）由新模板涵蓋；v3.100 起 ST03、ST09、ST33（選統計圖）由 CH-pick、CH-stmt 涵蓋（驗算器 chartPick 用受控詞彙表判斷資料種類）",
+  "exclude": {}
  },
  "tpls": [
   {
@@ -3376,6 +3372,157 @@
    ],
    "pick": 3,
    "sameAB": []
+  },
+  {
+   "tpl": "CH-pick",
+   "title": "有編號的類別資料：想比較數量或看比例，選哪一種統計圖",
+   "kind": "ch7Pick",
+   "bloom": "理解",
+   "lc": "D-7-1",
+   "seg": "七下5-1-S1",
+   "params": {
+    "sc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "w": [
+     0,
+     1
+    ]
+   },
+   "let": {
+    "AK": "w"
+   },
+   "when": "true",
+   "stem": "{ch7PkData(sc, w)}，最適合畫成哪一種統計圖？",
+   "answer": "ch7PkAns(w)",
+   "check": {
+    "type": "chartPick",
+    "ask": "chart",
+    "data": "{ch7PkData(sc, w)}",
+    "diagMis": {
+     "ST03": "catAsHist|histAsBar|ratioAsHist",
+     "ST09": "lookOnly|ratioAsHist",
+     "ST33": "numberedLine"
+    }
+   },
+   "okfb": "正確！{ch7PkOk(sc, w)}。",
+   "hint": "先問：資料是類別還是數值？想看的是數量的多少、變化趨勢，還是占全部的比例？",
+   "distractors": [
+    "ST33",
+    "ST03",
+    "ST09"
+   ],
+   "pick": 3,
+   "sameAB": [],
+   "distinctAB": [
+    "AK"
+   ]
+  },
+  {
+   "tpl": "CH-stmt",
+   "title": "哪一句「資料，最適合畫成某種圖」正確",
+   "kind": "ch7Stmt",
+   "bloom": "理解",
+   "lc": "D-7-1",
+   "seg": "七下5-1-S1",
+   "params": {
+    "ct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "s0": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "s33": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "v03": [
+     0,
+     1
+    ],
+    "s03": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "v09": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "s09": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "let": {
+    "AK": "ct"
+   },
+   "when": "ch7StGood(ct, s0, s33, v03, s03, v09, s09)",
+   "stem": "關於選擇統計圖，下列哪一個敘述正確？",
+   "answer": "ch7StAns(ct, s0)",
+   "check": {
+    "type": "chartPick",
+    "ask": "stmt",
+    "diagMis": {
+     "ST03": "catAsHist|histAsBar|ratioAsHist",
+     "ST09": "lookOnly|ratioAsHist",
+     "ST33": "numberedLine"
+    }
+   },
+   "okfb": "正確！{ch7StOk(ct, s0)}。",
+   "hint": "每一句都先問：資料是類別、隨時間變化，還是數值分組？想看的是數量、趨勢還是比例？",
+   "distractors": [
+    "ST33",
+    "ST03",
+    "ST09"
+   ],
+   "pick": 3,
+   "sameAB": [],
+   "distinctAB": [
+    "AK"
+   ]
   }
  ]
 }

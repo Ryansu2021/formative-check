@@ -2866,6 +2866,655 @@ var __PV = window.FAVerify;
     return { judge, scene, parseOpt, condsOf, provable, explain };
   })();
 
+  // @@B20-七下1-1-MOD-BEGIN
+  // ============================================================
+  // solJudge（v3.100，七下1-1 LE18「沒檢驗等號兩邊」；題庫 P26「x＝a、y＝b 是不是 … 的解？」、P27「解有幾組？」）
+  //   check：{ type:'solJudge', eq:'3x−2y＝4', pt:'x＝2、y＝−1'（選填；選項開頭自己寫「x＝…、y＝… 是解，」時可不給）,
+  //            ask:'count'（選填：問解有幾組）, diagMis:{ LE18:'noCompare', LE11:'posOnly', LE19:'dropSign', LE05:'noCoef' }（選填） }
+  //   方程式只收「左邊是 x、y 的一次式（沒有常數項）＝一個數」；係數、右邊驗算器自己代點求，不看模板
+  //   一、是不是解（預設）：驗算器自己代入判斷真假，再把每個選項拆成「結論＋理由」：
+  //     開頭　「是，」「不是，」（點用 check.pt）或「x＝2、y＝1 是解，」「x＝2、y＝1 不是解，」（點寫在選項裡）
+  //     理由（受控寫法，三種）：
+  //       代入比較「代入得 S＝V，等號成立」「代入得 S＝V，等號不成立」「代入得 S＝V，(不)等於(右邊)C」
+  //         S 拆成兩項、依方程式左邊 x、y 項的順序，每項是「係數×值」（係數 ±1 可只寫值；負數值加括號）；
+  //         逐項比對：係數是不是方程式的係數（漏寫係數 → noCoef）、值是不是點的值（負數的負號丟掉 → dropSign；x、y 對調 → swapXY；其他 → badSub）；
+  //         V 要等於 S 算出來的值（calcWrong）、寫的 C 要是右邊（badRight）、等不等要和 V、右邊相符（badCompare）、結論要和比較結果一致（inconsistent）
+  //         全部對 → standard（正解）；只錯一種 → 那一種；兩種以上 → mixed
+  //       算得出數「代入 S 算得出 V，就是解」（「代入後 S 算得出 V，所以就是解」也認得）：代入、計算都對但沒有和右邊比較 → noCompare（LE18；點剛好是解也一樣，理由不成立）
+  //       正整數「y＝−1 是負數，解要是正整數才行」「…，方程式的解一定要是正整數才行」（負數／分數／0）：說的值和點相同、性質屬實 → posOnly（LE11）；不屬實 → badFact
+  //   二、解有幾組（ask:'count'）：
+  //       「無限多組，任選 x 都能算出 y」→ 另一個字母的係數不是 0 → standard
+  //       「無限多組，任何（隨便哪、任意）一組 x、y 都是解」→ 驗算器找一組不是解的數 → anyPair（LE18）
+  //       「N 組，從 x＝a、y＝b 到 x＝c、y＝d」→ N 等於 0 或正整數解的組數、兩端都是這種解 → nonnegOnly（LE11）；等於正整數解組數 → posCount；其他 → wrongCount
+  //       「1 組，例如 x＝a、y＝b」→ 例子是解 → oneOnly（LE09）；不是解 → badExample
+  //   看不懂的寫法一律丟錯：正解 → fail、誘答 → manual（critUnparsable）
+  //   測試 tests/test_verify_b20_七下1-1.js
+  // ============================================================
+  const SOLJ20 = (() => {
+    const nz = s => String(s).replace(/\s+/g, '').replace(/=/g, '＝').replace(/,/g, '，').replace(/[-－–]/g, '−').replace(/\+/g, '＋')
+      .replace(/[*·⋅]/g, '×').replace(/（/g, '(').replace(/）/g, ')').replace(/[。．]$/, '');
+    const NUM = '−?\\d+(?:/\\d+)?';
+    const qOf = s => { const q = evalQ(String(s)); if (q.u) throw new Error('無法計算：' + s); return q; };
+    const F = q => fmtQ(q);
+    const ptOf = s => { const m = new RegExp(`^x＝(${NUM})、y＝(${NUM})$`).exec(nz(s)); if (!m) throw new Error('點要寫成「x＝2、y＝−1」：' + s); return { x: qOf(m[1]), y: qOf(m[2]) }; };
+    function scene(ck) {
+      const r = splitRel(nz(ck.eq)); if (!r || r.op !== '=') throw new Error('solJudge 的 eq 要是「…＝…」：' + ck.eq);
+      const L = r.L, C = qOf(r.R), Lv = normV(L);
+      const vs = compileV(L).vars; if (vs.some(v => v !== 'x' && v !== 'y') || vs.length !== 2) throw new Error('solJudge 的方程式左邊要是 x、y 的一次式：' + ck.eq);
+      const f = (x, y) => { const q = evalV(L, { x: Q(BigInt(x)), y: Q(BigInt(y)) }); if (q.u) throw new Error('無法計算'); return q; };
+      const c0 = f(0, 0), a = qSub(f(1, 0), c0), b = qSub(f(0, 1), c0);
+      if (c0.n !== 0n) throw new Error('solJudge 的方程式左邊不能有常數項：' + ck.eq);
+      if (a.d !== 1n || b.d !== 1n || a.n === 0n || b.n === 0n) throw new Error('solJudge 的係數要是不為 0 的整數：' + ck.eq);
+      for (const [x, y] of [[2, 3], [-5, 7], [4, -9]]) if (!qEq(f(x, y), Q(a.n * BigInt(x) + b.n * BigInt(y)))) throw new Error('solJudge 的方程式要是一次式：' + ck.eq);
+      const order = Lv.indexOf('x') < Lv.indexOf('y') ? ['x', 'y'] : ['y', 'x'];
+      const val = p => qAdd(qMul(a, p.x), qMul(b, p.y));
+      const S = { L, C, a, b, coef: { x: a, y: b }, order, val, isSol: p => qEq(val(p), C), ask: ck.ask || 'sol' };
+      if (ck.pt) { S.pt = ptOf(ck.pt); S.how = `x＝${F(S.pt.x)}、y＝${F(S.pt.y)} 代入左邊得 ${F(val(S.pt))}，${S.isSol(S.pt) ? '等於' : '不等於'}右邊 ${F(C)}，${S.isSol(S.pt) ? '是解' : '不是解'}`; }
+      else S.how = S.ask === 'count' ? '無限多組（任選一個字母的值，都能算出另一個）' : '代入後左右兩邊比較，說法正確的那一個';
+      return S;
+    }
+    // 代入的式子 S → 兩項 {coef|null, t（這一項的值）, w（寫出的值）}
+    function terms(S) {
+      const s = nz(S), out = []; let d = 0, st = 0;
+      for (let i = 0; i < s.length; i++) { const c = s[i];
+        if (c === '(') d++; else if (c === ')') d--;
+        else if ((c === '＋' || c === '−') && d === 0 && i > 0 && s[i - 1] !== '×' && s[i - 1] !== '(') { out.push(s.slice(st, i)); st = i; } }
+      out.push(s.slice(st));
+      return out.map(t => {
+        let sg = 1n, body = t; if (body[0] === '＋') body = body.slice(1); else if (body[0] === '−' && !/^−\d+(?:\/\d+)?$/.test(body) || body.startsWith('−(') || /^−\d+(?:\/\d+)?×/.test(body)) { sg = -1n; body = body.slice(1); }
+        const fs = body.split('×'), fv = x => { const m = /^\((−?\d+(?:\/\d+)?)\)$/.exec(x) || /^(−?\d+(?:\/\d+)?)$/.exec(x); if (!m) throw new Error('看不懂代入的式子：' + S); return qOf(m[1]); };
+        if (fs.length === 1) { const w = fv(fs[0]); return { coef: null, w, t: sg < 0n ? qNeg(w) : w }; }
+        if (fs.length === 2) { if (!/^\d+$/.test(fs[0])) throw new Error('看不懂代入的式子（係數要寫在前面）：' + S); const k = Q(sg * BigInt(fs[0])), w = fv(fs[1]); return { coef: k, w, t: qMul(k, w) }; }
+        throw new Error('看不懂代入的式子：' + S);
+      });
+    }
+    // 代入的寫法判讀：standard／noCoef／dropSign／swapXY／badSub
+    function subDiag(Sx, Sc, p) {
+      const T = terms(Sx); if (T.length !== 2) return { diag: 'badSub', msg: `代入的式子是 ${T.length} 項，方程式左邊是 2 項` };
+      const vals = [], flags = new Set();
+      Sc.order.forEach((v, i) => { const cL = Sc.coef[v], t = T[i], one = cL.n === 1n || cL.n === -1n;
+        if (t.coef === null) { if (!one) flags.add('noCoef'); vals.push(qMul(t.t, Q(cL.n < 0n ? -1n : 1n))); }
+        else { if (!qEq(t.coef, cL)) flags.add('badCoef'); vals.push(t.w); } });
+      const want = Sc.order.map(v => p[v]), eqAll = vals.every((q, i) => qEq(q, want[i]));
+      const drop = vals.every((q, i) => qEq(q, want[i]) || (want[i].n < 0n && qEq(q, qNeg(want[i])))) && !eqAll;
+      const swap = !qEq(want[0], want[1]) && qEq(vals[0], want[1]) && qEq(vals[1], want[0]);
+      if (flags.has('badCoef')) return { diag: 'badSub', msg: '係數和方程式不同' };
+      if (flags.has('noCoef')) return eqAll ? { diag: 'noCoef', msg: '代入時沒有乘係數' } : { diag: 'badSub', msg: '漏乘係數，值也不對' };
+      if (eqAll) return { diag: 'standard', msg: '代入正確' };
+      if (drop) return { diag: 'dropSign', msg: '負數代入時負號丟掉了' };
+      if (swap) return { diag: 'swapXY', msg: 'x、y 的值對調代入' };
+      return { diag: 'badSub', msg: '代入的值不是這一組 x、y' };
+    }
+    const one = errs => errs.length === 0 ? 'standard' : errs.length === 1 ? errs[0] : 'mixed';
+    function judgeSol(t, ck, Sc) {
+      let m, p = Sc.pt, concl, rest;
+      if ((m = new RegExp(`^x＝(${NUM})、y＝(${NUM})(不是|是)(?:這個方程式的|方程式的|它的)?解，(.+)$`).exec(t))) { p = { x: qOf(m[1]), y: qOf(m[2]) }; concl = m[3] === '是'; rest = m[4]; }
+      else if ((m = /^(不是|是)，(.+)$/.exec(t))) { concl = m[1] === '是'; rest = m[2]; }
+      else throw new Error('看不懂的寫法（要以「是，」「不是，」或「x＝…、y＝… 是解，」開頭）');
+      if (!p) throw new Error('選項沒寫 x、y 的值，check 也沒給 pt');
+      const truth = Sc.isSol(p), tv = Sc.val(p), ptT = `x＝${F(p.x)}、y＝${F(p.y)}`;
+      const tail = ` 〔${ptT} 代入左邊得 ${F(tv)}，${truth ? '是' : '不是'}解〕`;
+      // 1. 代入比較
+      if ((m = new RegExp(`^代入(?:後)?得(.+)＝(${NUM})，(等號成立|等號不成立|(不)?等於(?:右邊(?:的)?)?(${NUM}))$`).exec(rest))) {
+        const sd = subDiag(m[1], Sc, p), V = qOf(m[2]), claimEq = m[3] === '等號成立' || (m[5] !== undefined && !m[4]), errs = [], why = [];
+        if (sd.diag !== 'standard') { errs.push(sd.diag); why.push(sd.msg); }
+        let sv; try { sv = qOf(m[1]); } catch (e) { throw new Error('看不懂代入的式子：' + m[1]); }
+        if (!qEq(sv, V)) { errs.push('calcWrong'); why.push(`${m[1]} 是 ${F(sv)}，不是 ${F(V)}`); }
+        if (m[5] !== undefined && !qEq(qOf(m[5]), Sc.C)) { errs.push('badRight'); why.push(`右邊是 ${F(Sc.C)}，不是 ${m[5]}`); }
+        if (claimEq !== qEq(V, Sc.C)) { errs.push('badCompare'); why.push(`${F(V)} ${qEq(V, Sc.C) ? '等於' : '不等於'}右邊 ${F(Sc.C)}`); }
+        if (concl !== claimEq) { errs.push('inconsistent'); why.push(`比較的結果是${claimEq ? '相等' : '不相等'}，結論卻說${concl ? '是' : '不是'}解`); }
+        const d = one(errs); return { ok: d === 'standard', diag: d, msg: (d === 'standard' ? '代入、計算、比較都對' : why.join('；')) + tail };
+      }
+      // 2. 算得出數就說是解
+      if ((m = new RegExp(`^代入(.+?)算得出(${NUM})，(?:所以)?就是解$`).exec(rest))) {
+        if (!concl) throw new Error('「算得出…，就是解」的結論要是「是」');
+        const Sx = m[1].replace(/^(?:得|後)/, ''), sd = subDiag(Sx, Sc, p), V = qOf(m[2]), errs = ['noCompare'];
+        if (sd.diag !== 'standard') errs.push(sd.diag);
+        if (!qEq(qOf(Sx), V)) errs.push('calcWrong');
+        const d = one(errs); return { ok: false, diag: d === 'standard' ? 'noCompare' : d, msg: `只算出左邊 ${F(V)}，沒有和右邊 ${F(Sc.C)} 比較${truth ? '（這組剛好是解，但理由不成立）' : ''}` + tail };
+      }
+      // 3. 以為解要是正整數
+      if ((m = new RegExp(`^([xy])＝(${NUM})是(負數|分數|0)，(?:方程式的|二元一次方程式的)?解(?:一定)?要是正整數(?:才行|才算)?$`).exec(rest))) {
+        if (concl) throw new Error('「解要是正整數」的結論要是「不是」');
+        const v = qOf(m[2]); if (!qEq(v, p[m[1]])) return { ok: false, diag: 'mixed', msg: `${m[1]} 的值是 ${F(p[m[1]])}，不是 ${m[2]}` + tail };
+        const has = m[3] === '負數' ? v.n < 0n : m[3] === '分數' ? v.d !== 1n : v.n === 0n;
+        if (!has) return { ok: false, diag: 'badFact', msg: `${m[2]} 不是${m[3]}` + tail };
+        return { ok: false, diag: 'posOnly', msg: `題目沒有限制正整數，${m[3]}也可以是解；要代入比較兩邊` + tail };
+      }
+      throw new Error('看不懂的理由寫法：' + rest);
+    }
+    // 解有幾組
+    function nonnegSols(Sc) {   // 0 或正整數解（a、b、右邊都是正的才是有限組；其他回傳 null＝無限多組或另算）
+      const a = Sc.a.n, b = Sc.b.n; if (Sc.C.d !== 1n) return []; const c = Sc.C.n;
+      if (a <= 0n || b <= 0n) return null; const o = [];
+      for (let x = 0n; a * x <= c; x++) if ((c - a * x) % b === 0n) o.push({ x: Q(x), y: Q((c - a * x) / b) });
+      return o;
+    }
+    function judgeCount(t, ck, Sc) {
+      let m;
+      if ((m = /^無限多組，任選([xy])都(?:能|可以)算出([xy])$/.exec(t))) {
+        if (m[1] === m[2]) throw new Error('看不懂的寫法：' + t);
+        return Sc.coef[m[2]].n !== 0n ? { ok: true, diag: 'standard', msg: `任選 ${m[1]}，${m[2]} 都能由方程式算出，所以有無限多組` } : { ok: false, diag: 'badReason', msg: `${m[2]} 的係數是 0` };
+      }
+      if (/^無限多組，(?:任何|隨便哪|任意)一組x、y都是解$/.test(t)) {
+        let w = null; for (const [x, y] of [[1, 1], [0, 0], [1, 0], [0, 1], [2, 1]]) { const p = { x: Q(BigInt(x)), y: Q(BigInt(y)) }; if (!Sc.isSol(p)) { w = p; break; } }
+        return { ok: false, diag: 'anyPair', msg: `x＝${F(w.x)}、y＝${F(w.y)} 代入得 ${F(Sc.val(w))}，不等於 ${F(Sc.C)}，不是解；組數對了但理由不成立` };
+      }
+      if ((m = new RegExp(`^(\\d+)組，從x＝(${NUM})、y＝(${NUM})到x＝(${NUM})、y＝(${NUM})$`).exec(t))) {
+        const n = +m[1], ends = [{ x: qOf(m[2]), y: qOf(m[3]) }, { x: qOf(m[4]), y: qOf(m[5]) }], L = nonnegSols(Sc);
+        if (!L) return { ok: false, diag: 'wrongCount', msg: '0 或正整數解有無限多組' };
+        const inL = p => L.some(q => qEq(q.x, p.x) && qEq(q.y, p.y)), pos = L.filter(q => q.x.n > 0n && q.y.n > 0n);
+        if (n === L.length && ends.every(inL)) return { ok: false, diag: 'nonnegOnly', msg: `只數了 0 或正整數解 ${L.length} 組；題目沒有限制，負數、分數也可以，有無限多組` };
+        if (n === pos.length && ends.every(p => pos.some(q => qEq(q.x, p.x) && qEq(q.y, p.y)))) return { ok: false, diag: 'posCount', msg: `只數了正整數解 ${pos.length} 組；題目沒有限制，有無限多組` };
+        return { ok: false, diag: 'wrongCount', msg: `0 或正整數解是 ${L.length} 組，寫的是 ${n} 組` };
+      }
+      if ((m = new RegExp(`^1組，例如x＝(${NUM})、y＝(${NUM})$`).exec(t))) {
+        const p = { x: qOf(m[1]), y: qOf(m[2]) };
+        return Sc.isSol(p) ? { ok: false, diag: 'oneOnly', msg: `x＝${m[1]}、y＝${m[2]} 是一組解，但不只一組` } : { ok: false, diag: 'badExample', msg: `x＝${m[1]}、y＝${m[2]} 不是解` };
+      }
+      throw new Error('看不懂的寫法：' + t);
+    }
+    const judge = (text, ck, S) => { const Sc = S || scene(ck), t = nz(text); return Sc.ask === 'count' ? judgeCount(t, ck, Sc) : judgeSol(t, ck, Sc); };
+    return { scene, judge, terms, subDiag };
+  })();
+  for (const [k, v] of Object.entries({ noCompare: '沒有比較等號兩邊', posOnly: '以為解要是正整數', dropSign: '代入負數漏掉負號', noCoef: '代入時漏乘係數',
+    swapXY: 'x、y 的值對調代入', badSub: '代入的式子不對', badRight: '右邊的數寫錯', badCompare: '等號兩邊比較錯', inconsistent: '結論和比較結果矛盾',
+    badFact: '理由說的不是事實', anyPair: '以為任何一組都是解', nonnegOnly: '只數 0 或正整數解', posCount: '只數正整數解', oneOnly: '以為只有一組解',
+    badExample: '舉的例子不是解', wrongCount: '組數不對', badReason: '理由不成立' })) if (!(k in DIAG_LABEL)) DIAG_LABEL[k] = v;
+  // @@B20-七下1-1-MOD-END
+  // @@B20-七下1-2-MOD-BEGIN
+  // ============================================================
+  // 第 20 批（v3.100，七下1-2 SY12）：代入消去法的說法判斷 subsStmt（見 SUBS20）
+  //   check：{ type:'subsStmt', eqs:['x＋y＝5', '2x−y＝4']（依序是①②）, method:'subs'（選填，只收代入消去法）,
+  //            diagMis:{ SY12:'subDiff', SY13:'subSign', SY17:'subSame', SY09:'subMove', SY02:'subParen' }（選填） }
+  //   驗算器自己解聯立（要恰好一組解），選項拆成受控的步驟句（用「，」分開）逐步判斷；不比對整句、不看出題規則。看不懂的寫法丟錯（正解 → fail、誘答 → manual）
+  //   受控寫法：
+  //     A. 代入鏈（依序）：「由①得 y＝式子」→「代入②得 方程式」（動詞可寫 代入／再代入／代回／再代回）→「x＝數」→「y＝數」→（選填）「就能求出 x」
+  //        - 由①得 V＝E：E 只能含另一個字母；V＝E 代回①要恆成立才對。錯的分類：E 正負整個相反 → subSign（−y 的負號漏掉）；
+  //          只有另一字母那一項正負相反 → subMove（移項沒變號）；其他 → subIsol
+  //        - 代入②得 W：W 只能含另一個字母；代入的是同一式 → subSame（代回原來那一式）；W 要和「把 V＝E 代入②」同解（一次式成比例）；
+  //          不同解時，若等於「只有 E 的第一項乘上係數」→ subParen（沒加括號），否則 subWrong
+  //        - U＝數 要是 W 的解；V＝數 要等於 E 在 U＝數 的值（都照學生自己的前一步檢查，每一步的錯分開記）→ subCalc
+  //        - 就能求出 U：把 E 代入那一式後要只有一個解（代回同一式是恆等式，求不出；已記 subSame 就不再記）→ subCant
+  //     B. 回代：「求出 x＝3 後，代入①和代入②求出的 y 不一樣，要以①為準」（或「以②為準」）：驗算器把 x＝3 實際回代兩式比較；
+  //          兩式得到一樣的值 → subDiff（以為回代不同式會不同：SY12）；x＝3 本身不是解 → subVal
+  //        「求出 x＝3 後，代入①或代入②求出的 y 都一樣」（可加「，都是 y＝2」）：兩式的值相同（x 是解）且 y 寫對才成立
+  //   一個選項有兩個以上的錯 → subMixed（沒有對應的迷思，模板用了會被 diagMis 擋下）
+  // ============================================================
+  const SUBS20 = (() => {
+    const CIR = { '①': 0, '②': 1 };
+    const nz = t => String(t).replace(/\s+/g, '').replace(/=/g, '＝').replace(/,/g, '，').replace(/\+/g, '＋').replace(/[-－–]/g, '−').replace(/（/g, '(').replace(/）/g, ')');
+    const other = v => v === 'x' ? 'y' : 'x';
+    const q0 = Q(0n), q1 = Q(1n);
+    // 方程式（字串）→ L−R 的函式與用到的字母
+    function rowOf(src) {
+      const r = splitRel(src); if (!r || r.op !== '=') throw new Error('不是方程式：' + src);
+      const L = compileV(r.L), R = compileV(r.R);
+      return { f: env => { const a = L.f(env), b = R.f(env); if (a.u || b.u) throw new Error('無法計算：' + src); return qSub(a, b); }, vars: [...new Set(L.vars.concat(R.vars))] };
+    }
+    // 一元一次（g(t)＝K t＋C）：給函式 g，取 0、1 求 K、C，另驗兩點確認是一次
+    function lin1(g, src) {
+      const C = g(q0), K = qSub(g(q1), C);
+      [Q(7n, 3n), Q(-5n, 2n)].forEach(t => { if (!qEq(g(t), qAdd(qMul(K, t), C))) throw new Error('不是一次式：' + src); });
+      return { K, C };
+    }
+    const sameLin = (a, b) => { const za = a.K.n === 0n && a.C.n === 0n, zb = b.K.n === 0n && b.C.n === 0n; if (za || zb) return za === zb; return qSub(qMul(a.K, b.C), qMul(b.K, a.C)).n === 0n; };
+    const envOf = (V, U, vv, uv) => ({ [V]: vv, [U]: uv });
+    // 式子 E（只含字母 U）→ { g(t), k, m }（E＝k·U＋m）
+    function exprOf(E, U) {
+      const c = compileV(E); if (c.vars.some(v => v !== U)) throw new Error(`式子 ${E} 只能有 ${U}`);
+      const g = t => { const v = c.f({ [U]: t }); if (v.u) throw new Error('無法計算：' + E); return v; };
+      const L = lin1(g, E); return { g, k: L.K, m: L.C };
+    }
+    // E 最外層的第一項與其餘（「2x−4」→ 2x、−4；「4−2x」→ 4、−2x）
+    function firstTerm(E) {
+      const s = nz(E); let d = 0;
+      for (let i = 1; i < s.length; i++) { const c = s[i]; if (c === '(') d++; else if (c === ')') d--; else if (d === 0 && (c === '＋' || c === '−') && !/[×÷*/^]/.test(s[i - 1])) return [s.slice(0, i), s.slice(i)]; }
+      return [s, ''];
+    }
+    function scene(ck) {
+      const eqs = eqList(ck.eqs); if (eqs.length !== 2) throw new Error('subsStmt 的 eqs 要剛好兩個方程式（①②）');
+      if (ck.method && ck.method !== 'subs') throw new Error('subsStmt 只收代入消去法（method:\'subs\'）');
+      const rows = eqs.map(rowOf); if (rows.some(r => r.vars.some(v => v !== 'x' && v !== 'y'))) throw new Error('subsStmt 的方程式只能有 x、y');
+      const S = solveLinear(eqs, ['x', 'y']); if (S.kind !== 'one') throw new Error('聯立方程式不是恰好一組解（' + (S.kind === 'none' ? '無解' : '無限多組解') + '）');
+      const co = rows.map((r, i) => { const C = r.f({ x: q0, y: q0 }), A = qSub(r.f({ x: q1, y: q0 }), C), B = qSub(r.f({ x: q0, y: q1 }), C);
+        [[2n, 3n], [-5n, 7n]].forEach(([a, b]) => { const X = Q(a), Y = Q(b); if (!qEq(r.f({ x: X, y: Y }), qAdd(qAdd(qMul(A, X), qMul(B, Y)), C))) throw new Error('不是一次方程式：' + eqs[i]); });
+        return { A, B, C }; });
+      return { eqs, rows, co, sol: S.sol };
+    }
+    // 由第 i 式、U＝t 求 V（V 的係數是 0 時丟錯）
+    function backV(S, i, U, V, t) {
+      const c = S.co[i], kv = V === 'x' ? c.A : c.B, ku = U === 'x' ? c.A : c.B;
+      if (kv.n === 0n) throw new Error(`第 ${i + 1} 式沒有 ${V}，回代求不出 ${V}`);
+      return qDiv(qNeg(qAdd(qMul(ku, t), c.C)), kv);
+    }
+    const NUM = '[−-]?\\d+(?:\\/\\d+)?(?:\\.\\d+)?';
+    const RE_BACK_NEG = new RegExp(`^求出([xy])＝(${NUM})後，代入([①②])(?:和|與)代入([①②])求出的([xy])(?:會)?不一樣，(?:要)?以([①②])為準$`);
+    const RE_BACK_POS = new RegExp(`^求出([xy])＝(${NUM})後，代入([①②])(?:或|和|與)代入([①②])求出的([xy])都(?:會)?一樣(?:，都是([xy])＝(${NUM}))?$`);
+    const numQ = t => { const v = evalQ(String(t).replace(/−/g, '-')); if (v.u) throw new Error('看不懂的數：' + t); return v; };
+    function judgeBack(t, S) {
+      let m, neg = true;
+      if (!(m = RE_BACK_NEG.exec(t))) { m = RE_BACK_POS.exec(t); neg = false; }
+      if (!m) return null;
+      const U = m[1], N = numQ(m[2]), i = CIR[m[3]], j = CIR[m[4]], V = m[5];
+      if (U === V) throw new Error('求出的和回代求的是同一個字母');
+      if (i === j) throw new Error('回代要比較①和②兩式');
+      const vi = backV(S, i, U, V, N), vj = backV(S, j, U, V, N), same = qEq(vi, vj);
+      const isSol = qEq(N, S.sol[U]);
+      const how = `${U}＝${fmtQ(N)} 代入${m[3]}得 ${V}＝${fmtQ(vi)}，代入${m[4]}得 ${V}＝${fmtQ(vj)}`;
+      if (neg) {
+        if (!isSol) return { ok: false, diag: 'subVal', msg: `${U}＝${fmtQ(N)} 不是聯立的解（${U}＝${fmtQ(S.sol[U])}）：${how}` };
+        return { ok: false, diag: same ? 'subDiff' : 'subVal', msg: `${how}，兩式求出的 ${V} 一樣，共同解只有一組，回代哪一式都可以` };
+      }
+      if (!same || !isSol) return { ok: false, diag: 'subVal', msg: `${U}＝${fmtQ(N)} 不是聯立的解：${how}` };
+      if (m[6] !== undefined) { if (m[6] !== V) throw new Error('「都是」後面的字母要是 ' + V); if (!qEq(numQ(m[7]), vi)) return { ok: false, diag: 'subCalc', msg: `${how}，不是 ${V}＝${m[7]}` }; }
+      return { ok: true, diag: 'standard', msg: `${how}，兩式一樣` };
+    }
+    const RE_ISO = /^由([①②])得([xy])＝(.+)$/, RE_SUB = /^(?:再)?(代入|代回)([①②])得(.+)$/, RE_VAL = new RegExp(`^([xy])＝(${NUM})$`), RE_CAN = /^就(?:能|可以)求出([xy])$/;
+    function judgeChain(t, S) {
+      const cl = t.split('，'); if (!cl.length) return null;
+      const m1 = RE_ISO.exec(cl[0]); if (!m1) return null;
+      const i = CIR[m1[1]], V = m1[2], U = other(V), E = m1[3];
+      const errs = [], msgs = [], err = (d, s) => { if (!errs.includes(d)) errs.push(d); msgs.push(s); };
+      // 1. 由第 i 式得 V＝E
+      const ex = exprOf(E, U), c = S.co[i], kv = V === 'x' ? c.A : c.B, ku = U === 'x' ? c.A : c.B;
+      if (kv.n === 0n) throw new Error(`第 ${i + 1} 式沒有 ${V}`);
+      const kS = qNeg(qDiv(ku, kv)), mS = qNeg(qDiv(c.C, kv));                 // 正確：V＝kS·U＋mS
+      if (!(qEq(ex.k, kS) && qEq(ex.m, mS))) {
+        const kT = fmtQ(kS), want = `${V}＝${kS.n === 0n ? '' : (kT === '1' ? '' : /^[-−]1$/.test(kT) ? '−' : kT) + U}${mS.n === 0n ? '' : (kS.n === 0n ? '' : '＋') + fmtQ(mS)}${kS.n === 0n && mS.n === 0n ? '0' : ''}`.replace(/＋[-−]/g, '−');
+        if (mS.n !== 0n && kS.n !== 0n && qEq(ex.k, qNeg(kS)) && qEq(ex.m, qNeg(mS))) err('subSign', `由${m1[1]}得 ${V}＝${E}，正負整個相反（應是 ${want}）`);
+        else if (mS.n !== 0n && kS.n !== 0n && qEq(ex.k, qNeg(kS)) && qEq(ex.m, mS)) err('subMove', `由${m1[1]}得 ${V}＝${E}，${U} 那一項移項沒有變號（應是 ${want}）`);
+        else err('subIsol', `由${m1[1]}得 ${V}＝${E} 不對（應是 ${want}）`);
+      }
+      let j = null, W = null, uVal = null, vSeen = false, idx = 1;
+      // 2. 代入第 j 式得 W
+      const m2 = cl[idx] !== undefined && RE_SUB.exec(cl[idx]);
+      if (!m2) throw new Error('「由…得」後面要接「代入…得」');
+      idx++; j = CIR[m2[2]];
+      const rw = rowOf(m2[3]); if (rw.vars.some(v => v !== U)) throw new Error(`代入後的式子 ${m2[3]} 只能有 ${U}`);
+      W = lin1(t0 => rw.f({ [U]: t0 }), m2[3]);
+      const real = lin1(t0 => S.rows[j].f(envOf(V, U, ex.g(t0), t0)), S.eqs[j]);
+      if (j === i) err('subSame', `由${m1[1]}得到的式子又${m2[1]}${m2[2]}（同一式），${U} 會消掉，得到恆等式，求不出 ${U}`);
+      if (!sameLin(W, real)) {
+        const [T1, Rst] = firstTerm(E); let paren = false;
+        try {
+          const t1 = exprOf(T1, U), rs = Rst ? exprOf(Rst, U) : { g: () => q0 };
+          const cj = S.co[j], ev = V === 'x' ? cj.A : cj.B, eu = U === 'x' ? cj.A : cj.B;
+          if (!qEq(ev, q1)) paren = sameLin(W, lin1(t0 => qAdd(qAdd(qAdd(qMul(eu, t0), qMul(ev, t1.g(t0))), rs.g(t0)), cj.C), 'noParen'));
+        } catch (e) { paren = false; }
+        if (paren) err('subParen', `把 ${V}＝${E} 代入${m2[2]}時沒加括號，係數只乘到第一項`);
+        else err('subWrong', `把 ${V}＝${E} 代入${m2[2]}，得到的不是 ${m2[3]}`);
+      }
+      // 3. 其餘：U＝數、V＝數、就能求出 U
+      for (; idx < cl.length; idx++) {
+        const s = cl[idx]; let m;
+        if ((m = RE_VAL.exec(s))) {
+          const N = numQ(m[2]);
+          if (m[1] === U) {
+            if (uVal !== null || vSeen) throw new Error('步驟順序看不懂：' + s);
+            uVal = N;
+            if (W.K.n === 0n) err('subCalc', `${m2[3]} 沒有 ${U}，求不出 ${U}＝${m[2]}`);
+            else { const w = qNeg(qDiv(W.C, W.K)); if (!qEq(w, N)) err('subCalc', `${m2[3]} 的解是 ${U}＝${fmtQ(w)}，不是 ${m[2]}`); }
+          } else {
+            if (uVal === null || vSeen) throw new Error('步驟順序看不懂：' + s);
+            vSeen = true; const w = ex.g(uVal); if (!qEq(w, N)) err('subCalc', `${U}＝${fmtQ(uVal)} 代入 ${V}＝${E} 得 ${fmtQ(w)}，不是 ${m[2]}`);
+          }
+          continue;
+        }
+        if ((m = RE_CAN.exec(s))) {
+          if (m[1] !== U || idx !== cl.length - 1) throw new Error('看不懂：' + s);
+          if (real.K.n === 0n && j !== i) err('subCant', `代入後 ${U} 消掉了，求不出 ${U}`);
+          continue;
+        }
+        throw new Error('看不懂的步驟：' + s);
+      }
+      if (!errs.length) return { ok: true, diag: 'standard', msg: '每一步都對' + (uVal !== null ? `（${U}＝${fmtQ(uVal)}）` : '') };
+      return { ok: false, diag: errs.length === 1 ? errs[0] : 'subMixed', errs, msg: msgs.join('；') };
+    }
+    function judge(text, ck, S) {
+      S = S || scene(ck); const t = nz(text);
+      const r = judgeBack(t, S) || judgeChain(t, S);
+      if (!r) throw new Error('看不懂的說法');
+      return r;
+    }
+    return { judge, scene };
+  })();
+  Object.assign(DIAG_LABEL, { subSign: '移項時漏了負號（整個式子正負相反）', subMove: '移項沒有變號', subIsol: '由一式改寫時算錯', subSame: '代回原來那一式', subParen: '代入時沒加括號',
+    subWrong: '代入後的式子不對', subCalc: '解一元方程式或算值算錯', subCant: '代入後求不出', subDiff: '以為回代兩式求出的值不同', subVal: '回代用的值不是解', subMixed: '兩種錯同時有' });
+  // @@B20-七下1-2-MOD-END
+  // @@B20-七下5-1-MOD-BEGIN
+  // ============================================================
+  // v3.100（七下5-1，2026-12-09）：chartPick 選統計圖（ST03 長條圖直方圖混用、ST09 選圖不看想看什麼、ST33 有編號就畫折線圖）
+  //   驗算器用受控詞彙表自己判斷「資料描述」是哪一種、想看什麼，再推最適合的圖；模板只給資料描述的原文，不給答案。
+  //   資料種類（CHART20.kind）：依序判斷，第一個成立的就是；同時出現互相衝突的線索、或一個都不成立 → 丟錯（看不懂）
+  //     1. 數值分組 group（想看分布）：「每 N 單位（為）一組」＋「一組的人數／各組人數」，單位限 公分、公斤、分鐘、小時、分、元、歲、公尺、次、本、頁 → 直方圖
+  //        （同時有「占…百分率」或「變化」→ 丟錯）
+  //     2. 各部分占全部 ratio：「占」＋「百分率／比例／百分比」，而且看得出類別（類別詞或編號）→ 圓形圖（同時有「變化」→ 丟錯）
+  //     3. 隨時間變化 trend：「變化／增減／起伏／趨勢」＋時間詞（一年 12 個月、1～12 月、每月、每天、一週、星期、每 N 小時、一天中、近 N 年、N 年來、每年、上午、下午）→ 折線圖
+  //        （有「變化」但沒有時間詞 → 丟錯）
+  //     4. 類別的數量 compare（想比較多少）：數量詞（人數、件數、票數、數量、份數、個數、球數、本數、金額、營業額、銷售量、幾人、幾件、幾票、幾份、幾個、幾本、幾球、幾次、多少）
+  //        ＋類別詞或編號 → 長條圖；同時有時間詞（例：1～12 月各月的營業額）→ 丟錯（長條、折線都有人用，有爭議）
+  //        有寫「比較／差距」→ compare；沒寫想看什麼（例：最喜歡的季節與人數）→ count（長條圖最適合，但畫成圓形圖不判錯：丟錯「有爭議」）
+  //     有編號（num）：「a～b 號」「a～b 班」「三位數＋班」「N 號」「編號」「號碼」「座號」→ 有編號的類別（只對 ratio、compare 有意義）
+  //   選某一種圖 X 給資料 d（d 最適合的圖是 best）：X＝best → 對；否則判讀
+  //     X＝直方圖、d 是類別的數量（compare、count）→ catAsHist（ST03）；d 是占全部的比例（ratio）→ ratioAsHist（ST03、ST09 兩種讀法都通：題庫 P04 標 ST09，diagMis 兩個都收）；X＝長條圖、d 是數值分組 → histAsBar（ST03）
+  //     X＝折線圖、d 是有編號的類別（compare、ratio）→ numberedLine（ST33）
+  //     X＝折線圖、d 是數值分組 → 丟錯（次數分配折線圖也可以，有爭議）；X＝長條圖、d 是隨時間變化 → 丟錯（各時間的數量也常畫長條圖，有爭議）；X＝圓形圖、d 是 count → 丟錯（有爭議）
+  //     其他（圓形圖看數量、長條圖看比例、直方圖或圓形圖看趨勢、沒編號的類別畫折線圖…）→ lookOnly（ST09）
+  //   check：{ type:'chartPick', ask:'chart'|'data'|'stmt', data（ask:'chart'：題幹裡的資料描述原文，要逐字出現在題幹）, chart（ask:'data'：要畫的圖，要出現在題幹）, diagMis（選填） }
+  //     ask:'chart'：選項是「長條圖／折線圖／圓形圖／直方圖」；ask:'data'：選項是資料描述；
+  //     ask:'stmt'：選項是敘述，收四種句型（其他寫法 → 看不懂）：
+  //       (1) 選圖「<資料描述>，（<名稱>有編號，）（所以）（最）（適合）（要）畫（成）<圖>」：<名稱>要出現在資料描述裡、而且資料真的有編號
+  //       (2) 組界「（<量>）剛好 N <單位>的同學，（不）算在 a～b <單位>這一組」（含下限、不含上限）：說錯時 N＝a 說不算 → lowerOut（ST20）、N＝b 說算 → upperIn（ST19）
+  //       (3) 組中點「a～b <單位>這一組的組中點是 <算式>＝v <單位>」：算式要等於 v、v＝(a＋b)÷2 才對；v＝(b−a)÷2 → halfDiff（ST34）、v＝a 或 b → boundMid（ST02）
+  //       (4) 圖的性質（白名單 CHART20.FACT 六句，見下）
+  // ============================================================
+  const CHART20 = (() => {
+    const CHARTS = ['長條圖', '折線圖', '圓形圖', '直方圖'];
+    const BEST = { compare: '長條圖', count: '長條圖', trend: '折線圖', ratio: '圓形圖', group: '直方圖' };
+    const WANT = { compare: '比較各類別數量的多少', count: '看各類別的數量', trend: '看隨時間的變化趨勢', ratio: '看各部分占全部的比例', group: '看數值分組後各組的人數（分布）' };
+    const nz = s => String(s).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[\s ⁠]+/g, '').replace(/~/g, '～').replace(/（/g, '(').replace(/）/g, ')')
+      .replace(/,/g, '，').replace(/[「」『』]/g, '').replace(/[。．.]$/, '');
+    const GROUP = /每(\d+(?:\.\d+)?)(公分|公斤|分鐘|小時|分|元|歲|公尺|次|本|頁)(?:為)?一組/;
+    const GROUPN = /一組的?(?:人數|次數|個數)|各組的?(?:人數|次數)/;
+    const RATIO = /(?:百分率|比例|百分比)/;
+    const TREND = /變化|增減|起伏|趨勢/;
+    const TIME = /一年12個月|\d+～\d+月|每個?月|每一?天|一週|星期[一二三四五六日]|每\d*小時|一天中|近\d+年|\d+年來|每年|上午|下午/;
+    const COUNT = /人數|件數|票數|數量|份數|個數|球數|本數|金額|營業額|銷售量|幾人|幾件|幾票|幾份|幾個|幾本|幾球|幾次|多少/;
+    const CAT = /各班|各(?:種|項|類|個|位|號)|最喜歡的|候選人|血型|季節|飲料|水果|社團|交通方式|運動項目|班級|跑道|球衣|攤位|選手|項目|用途|科目|寵物|顏色|口味/;
+    const NUM = /\d+～\d+號|\d+～\d+班|\d{3}班|\d+號|編號|號碼|座號/;
+    // 資料描述 → { kind:'group'|'ratio'|'trend'|'compare', num, best, why }；看不懂丟錯
+    function kind(text) {
+      const t = nz(text);
+      if (!t) throw new Error('沒有資料描述');
+      const num = NUM.test(t), cat = CAT.test(t) || num;
+      if (GROUP.test(t)) {
+        if (!GROUPN.test(t)) throw new Error('有「每 N 單位一組」，但沒說是各組的人數');
+        if ((/占/.test(t) && RATIO.test(t)) || TREND.test(t)) throw new Error('數值分組又寫了比例或變化，看不懂想看什麼');
+        return { kind: 'group', num: false, best: BEST.group, why: '是數值資料分組（' + t.match(GROUP)[0] + '）' };
+      }
+      if (/占/.test(t) && RATIO.test(t)) {
+        if (TREND.test(t)) throw new Error('比例又寫了變化，看不懂想看什麼');
+        if (!cat) throw new Error('看不出是哪些部分占全部（類別詞不在詞彙表）');
+        return { kind: 'ratio', num, best: BEST.ratio, why: '想看各部分占全部的比例' };
+      }
+      if (TREND.test(t)) {
+        if (!TIME.test(t)) throw new Error('寫了變化，但看不出是隨時間（時間詞不在詞彙表）');
+        return { kind: 'trend', num: false, best: BEST.trend, why: '想看隨時間（' + t.match(TIME)[0] + '）的變化趨勢' };
+      }
+      if (COUNT.test(t) && cat) {
+        if (TIME.test(t)) throw new Error('各時間的數量，長條圖、折線圖都有人用，有爭議');
+        const cmp = /比較|差距/.test(t);   // 有寫「比較」才算想比較多少；只寫「…與人數」（沒說想看什麼）→ count：長條圖最適合，但圓形圖也常用（有爭議）
+        return { kind: cmp ? 'compare' : 'count', num, best: BEST.compare, why: (num ? '是有編號的類別（編號只是名稱）' : '是類別資料') + (cmp ? '，想比較各類別數量的多少' : '，要看各類別的數量') };
+      }
+      throw new Error('資料描述看不懂（詞彙表外）：' + String(text));
+    }
+    // 資料 d 畫成 X → { ok, diag, msg }；有爭議丟錯
+    function pick(d, X) {
+      if (!CHARTS.includes(X)) throw new Error('不是統計圖的名稱：' + X);
+      if (X === d.best) return { ok: true, diag: 'standard', msg: `資料${d.why}，最適合畫${d.best}` };
+      const isCat = d.kind === 'compare' || d.kind === 'count' || d.kind === 'ratio';
+      if (X === '折線圖' && d.kind === 'group') throw new Error('數值分組也可以畫次數分配折線圖，有爭議');
+      if (X === '長條圖' && d.kind === 'trend') throw new Error('各時間的數量也常畫長條圖，有爭議');
+      if (X === '圓形圖' && d.kind === 'count') throw new Error('只寫各類別的數量、沒寫想比較多少，圓形圖也常用，有爭議');
+      if (X === '直方圖' && (d.kind === 'compare' || d.kind === 'count')) return { ok: false, diag: 'catAsHist', msg: `資料${d.why}，不是數值分組，不畫直方圖；應畫${d.best}` };
+      if (X === '直方圖' && d.kind === 'ratio') return { ok: false, diag: 'ratioAsHist', msg: `資料${d.why}，各部分是類別、不是數值分組，不畫直方圖；應畫${d.best}` };   // 兩種讀法都通（類別當數值 ST03、沒想到要看比例 ST09），diagMis 兩個都收
+      if (X === '長條圖' && d.kind === 'group') return { ok: false, diag: 'histAsBar', msg: `資料${d.why}，各組是相連的數值範圍，畫直方圖，不是分開的長條圖` };
+      if (X === '折線圖' && isCat && d.num) return { ok: false, diag: 'numberedLine', msg: `編號只是類別的名稱，沒有時間先後，不畫折線圖；應畫${d.best}` };
+      return { ok: false, diag: 'lookOnly', msg: `${X}不是用來${WANT[d.kind]}；資料${d.why}，應畫${d.best}` };
+    }
+    // ---------- ask:'stmt' 的四種句型 ----------
+    const FACT = {   // 圖的性質白名單（正規化後逐字）：true＝對；false 的 diag
+      '直方圖中每個長方形的高，表示那一組有幾人': { ok: true },
+      '直方圖中每個長方形的高，表示那一組的次數': { ok: true },
+      '直方圖各組數值範圍相接，長方形要相連': { ok: true },
+      '長條圖的長條之間要分開': { ok: true },
+      '直方圖的長方形之間要分開': { ok: false, diag: 'histGap' },
+      '長條圖的長條要相連': { ok: false, diag: 'barJoin' }
+    };
+    const RE_PICK = /^(.+?)，(?:([^，]{1,10})有編號，)?(?:所以)?(?:最)?(?:適合)?(?:要)?(?:畫成?|用)(長條圖|折線圖|圓形圖|直方圖)(?:來?表示)?$/;
+    const RE_BND = /^(?:[^，\d]{0,6})剛好(\d+(?:\.\d+)?)([^\d，]{0,3})的(?:同學|人)，(不)?算在(\d+(?:\.\d+)?)～(\d+(?:\.\d+)?)([^\d，]{0,3})這一組$/;
+    const RE_MID = /^(\d+(?:\.\d+)?)～(\d+(?:\.\d+)?)([^\d，]{0,3})這一組的組中點是(.+?)＝(\d+(?:\.\d+)?)([^\d，]{0,3})$/;
+    const q = s => evalQ(String(s));
+    function stmt(text) {
+      const t = nz(text);
+      if (FACT[t]) { const f = FACT[t]; return f.ok ? { ok: true, diag: 'standard', msg: '圖的性質正確' } : { ok: false, diag: f.diag, msg: f.diag === 'histGap' ? '直方圖各組數值範圍相接，長方形要相連' : '長條圖的類別一個一個分開，長條要分開' }; }
+      let m = RE_PICK.exec(t);
+      if (m) {
+        const d = kind(m[1]);
+        if (m[2] !== undefined) { if (!d.num || !m[1].includes(m[2])) throw new Error(`理由「${m[2]}有編號」和資料描述對不起來`); }
+        return pick(d, m[3]);
+      }
+      m = RE_BND.exec(t);
+      if (m) {
+        const [, x, u1, neg, a, b, u2] = m; if (u1 !== u2) throw new Error('組界敘述的單位前後不同');
+        const X = q(x), A = q(a), B = q(b); if (qCmp(A, B) >= 0) throw new Error('組界 a～b 要 a＜b');
+        const inG = qCmp(X, A) >= 0 && qCmp(X, B) < 0, claimIn = !neg, ok = inG === claimIn;
+        if (ok) return { ok: true, diag: 'standard', msg: `含下限、不含上限，${x} ${inG ? '' : '不'}在 ${a}～${b} 這一組` };
+        const diag = qEq(X, A) && !claimIn ? 'lowerOut' : qEq(X, B) && claimIn ? 'upperIn' : 'other';
+        return { ok: false, diag, msg: `分組含下限、不含上限，${x} ${inG ? '要算在' : '不算在'} ${a}～${b} 這一組` };
+      }
+      m = RE_MID.exec(t);
+      if (m) {
+        const [, a, b, u1, ex, v, u2] = m; if (u1 !== u2 && u2 !== '') throw new Error('組中點敘述的單位前後不同');
+        const A = q(a), B = q(b), V = q(v), E = q(ex.replace(/[\s]/g, '')); if (qCmp(A, B) >= 0) throw new Error('組界 a～b 要 a＜b');
+        if (E.u) throw new Error('算式看不懂');
+        const mid = q(`(${a}+${b})/2`), half = q(`(${b}-${a})/2`);
+        if (!qEq(E, V)) return { ok: false, diag: 'other', msg: `${ex} 算出來是 ${fmtQ(E)}，不是 ${v}` };
+        if (qEq(V, mid)) return { ok: true, diag: 'standard', msg: `組中點＝(${a}＋${b})÷2＝${fmtQ(mid)}` };
+        const diag = qEq(V, half) ? 'halfDiff' : (qEq(V, A) || qEq(V, B)) ? 'boundMid' : 'other';
+        return { ok: false, diag, msg: `組中點是上限與下限的平均 (${a}＋${b})÷2＝${fmtQ(mid)}，不是 ${v}` };
+      }
+      throw new Error('敘述的寫法看不懂（不在四種句型裡）：' + String(text));
+    }
+    // 單一選項（verifyItem 用）
+    function judge(o, ck, stem) {
+      const ask = ck.ask || 'chart';
+      if (ask === 'chart') return pick(scene(ck, stem).d, nz(o));
+      if (ask === 'data') return pick(kind(o), scene(ck, stem).X);
+      if (ask === 'stmt') return stmt(o);
+      throw new Error('chartPick 的 ask 只能是 chart、data、stmt');
+    }
+    function scene(ck, stem) {
+      const ask = ck.ask || 'chart', s = nz(stem || '');
+      if (ask === 'chart') { if (!ck.data) throw new Error('ask:chart 要寫 data（題幹裡的資料描述）'); if (stem !== undefined && !s.includes(nz(ck.data))) throw new Error('data 沒有出現在題幹裡'); return { d: kind(ck.data) }; }
+      if (ask === 'data') { const X = nz(ck.chart || ''); if (!CHARTS.includes(X)) throw new Error('ask:data 要寫 chart（長條圖、折線圖、圓形圖、直方圖）'); if (stem !== undefined && !s.includes(X)) throw new Error('chart 沒有出現在題幹裡'); return { X }; }
+      if (ask === 'stmt') return {};
+      throw new Error('chartPick 的 ask 只能是 chart、data、stmt');
+    }
+    return { kind, pick, stmt, judge, scene, CHARTS, FACT };
+  })();
+  Object.assign(DIAG_LABEL, {
+    catAsHist: '類別資料畫成直方圖', ratioAsHist: '占全部比例的類別資料畫成直方圖', histAsBar: '數值分組畫成分開的長條圖', numberedLine: '有編號的類別當成有先後順序，畫折線圖', lookOnly: '沒有先想要看次數、趨勢還是比例',
+    lowerOut: '剛好在下限的數沒算進這一組', upperIn: '剛好在上限的數算進這一組', halfDiff: '組中點算成上下限差的一半', boundMid: '把組界當組中點',
+    histGap: '直方圖的長方形畫成分開', barJoin: '長條圖的長條畫成相連'
+  });
+  G.FAChart20 = CHART20;   // 測試用（G.FAVerify 的匯出清單不改）
+  // @@B20-七下5-1-MOD-END
+  // @@B20-七下6-1-MOD-BEGIN
+  // ============================================================
+  // geoTerm（v3.100，七下6-1 SM15～SM19：點、線段、射線、直線、角的記法與性質敘述）
+  //   check：{ type:'geoTerm',
+  //            tri:'ABC'（選填：三角形三個頂點，畫出三邊）, line:'L:AMB'（選填：直線 L 上依序的點；直線兩頭無限延伸）,
+  //            mid:'M:AB'（選填：題目說 M 是線段 AB 的中點；M 插進 A、B 之間）, len:'AM＝4，MB＝4'（選填：題目給的線段長，公分）,
+  //            join:'PA，PM，PB'（選填：另外連接的線段；不在同一條線上的點一律當成不共線＝一般位置）, diagMis:{ SM16:'vertexWrong|shortAngle', … }（選填） }
+  //   驗算器自己建出每條「線」（三角形的邊、直線、連接的線段；同一條線上的點依序），由線推出：
+  //     射線 XY＝X 和 X 往 Y 那一邊（同一條線、同一邊）；X 點的角＝從 X 出發、經過圖上已命名的點的兩條射線（不同一條線；平角不算）
+  //     線段長：同一條線上的點，用 len 與中點關係（帶偏移量的 union-find）推相對位置；推不出來 → 丟錯
+  //   受控句型（空白、不換行空白不計；句尾「。」可有可無；「也是」「也在」同「是」「在」）：
+  //     ∠XYZ 的頂點是 W                     W＝Y 成立；W 是 X 或 Z → vertexWrong（SM16）
+  //     ∠XYZ 可以簡寫成 ∠W                  W≠Y → vertexWrong；W＝Y：Y 點只有一個角 → 成立，好幾個角 → shortAngle（SM16）；
+  //                                          Y 在直線上、只有一個「已命名」的角但直線另一頭還有沒命名的射線 → 有爭議，丟錯
+  //     ∠XYZ 和 ∠UVW 是同一個角             頂點相同、兩邊是同樣兩條射線 → 成立；頂點不同 → vertexWrong；頂點相同邊不同 → diffAngle
+  //     M（也）是直線 XY／直線 L 的中點       一定不成立 → lineMid（SM17）；射線 → rayMid（SM17）
+  //     M（也）是線段 XY 的中點               M 在 XY 之間且（題目說是中點，或 XM＝MY 推得出來）→ 成立；否則 notMid；推不出長度 → 丟錯
+  //     直線 XY／直線 L 沒有端點（，往兩邊無限延伸）  成立
+  //     射線 XY 只有一個端點 W               W＝X 成立；W＝Y → rayEndWrong（SM15）
+  //     線段／射線／直線 XY 有兩個端點 X、Y   線段成立；射線 → rayEnds、直線 → lineEnds（SM18）
+  //     射線 XY 和射線 UV 是同一條射線       X＝U 且 Y、V 在 X 的同一邊 → 成立；X＝V、Y＝U → rayFlip（SM15）；
+  //                                          X＝U 但 V 在另一邊 → raySide（SM19）；其他 → diffRay
+  //     射線 XY／直線 XY／直線 L 的長是 N 公分 → rayLen／lineLen（SM18）；線段 XY 的長是 N 公分：推得出長度且相等 → 成立，否則 segLen
+  //     Z（也）在射線 XY 上                  Z＝X 或 Z 在 X 往 Y 那一邊 → 成立；在另一邊 → raySide（SM19）；不在那條線上 → offLine
+  //     Z（也）在直線 XY／線段 XY 上          同一條線上（線段要在兩點之間）→ 成立；否則 offLine
+  //   用到的兩個字母都要在圖上同一條線上（「直線 XY」「射線 XY」「線段 XY」）；角的兩邊都要是圖上的線；看不懂 → 丟錯（正解 fail、誘答 manual）
+  //   測試 tests/test_verify_b20_七下6-1.js
+  // ============================================================
+  const GTERM20 = (() => {
+    const EPS = 1e-9;
+    const nz = s => String(s).replace(/\s+/g, '').replace(/=/g, '＝').replace(/,/g, '，').replace(/[。．.]$/, '').replace(/也(?=是|在)/, '');
+    const letters = s => String(s || '').replace(/\s+/g, '');
+    function scene(ck) {
+      const chains = [];   // { pts:[…], inf, name }
+      const addChain = (pts, inf, name) => { if (pts.length < 2 || new Set(pts).size !== pts.length) throw new Error('geoTerm：線上的點要兩個以上、不重複：' + pts.join('')); chains.push({ pts, inf: !!inf, name: name || '' }); };
+      const mids = [];
+      String(ck.mid || '').split(/[，,；;]/).map(letters).filter(Boolean).forEach(m => { const r = /^([A-Z]):([A-Z])([A-Z])$/.exec(m); if (!r) throw new Error('geoTerm 的 mid 要寫成 M:AB：' + m); mids.push(r.slice(1)); });
+      const tri = letters(ck.tri);
+      if (tri) {
+        if (!/^[A-Z]{3}$/.test(tri) || new Set(tri).size !== 3) throw new Error('geoTerm 的 tri 要是三個不同的大寫字母：' + tri);
+        [[tri[0], tri[1]], [tri[1], tri[2]], [tri[2], tri[0]]].forEach(([a, b]) => {
+          const m = mids.find(x => (x[1] === a && x[2] === b) || (x[1] === b && x[2] === a));
+          addChain(m ? [a, m[0], b] : [a, b], false);
+        });
+      }
+      const ln = letters(ck.line);
+      if (ln) { const r = /^([A-Za-z]?):?([A-Z]{2,})$/.exec(ln); if (!r) throw new Error('geoTerm 的 line 要寫成 L:AMB：' + ln); addChain([...r[2]], true, r[1]); }
+      String(ck.join || '').split(/[，,、；;]/).map(letters).filter(Boolean).forEach(j => { if (!/^[A-Z]{2,}$/.test(j)) throw new Error('geoTerm 的 join 看不懂：' + j); addChain([...j], false); });
+      if (!chains.length) throw new Error('geoTerm 要給 tri 或 line');
+      const pts = new Set(); chains.forEach(c => c.pts.forEach(p => pts.add(p)));
+      // 兩條線最多共用一個點（一般位置）
+      chains.forEach((c, i) => chains.forEach((d, j) => { if (j > i && c.pts.filter(p => d.pts.includes(p)).length > 1) throw new Error('geoTerm：兩條線共用兩個點（應該是同一條線）：' + c.pts.join('') + '、' + d.pts.join('')); }));
+      const chainOf = (a, b) => chains.findIndex(c => c.pts.includes(a) && c.pts.includes(b));
+      // 相對位置：key＝'線號:點'；pos[b]−pos[a]
+      const par = {}, w = {};
+      const find = x => { if (!(x in par)) { par[x] = x; w[x] = 0; } if (par[x] === x) return [x, 0]; const [r, o] = find(par[x]); return [r, o + w[x]]; };
+      const unite = (a, b, v) => { const [ra, oa] = find(a), [rb, ob] = find(b); if (ra === rb) { if (Math.abs(ob - oa - v) > EPS) throw new Error('geoTerm：線段長互相矛盾'); return false; } par[rb] = ra; w[rb] = oa + v - ob; return true; };
+      const K = (c, p) => c + ':' + p, ix = (c, p) => chains[c].pts.indexOf(p);
+      String(ck.len || '').split(/[，,；;]/).map(letters).filter(Boolean).forEach(e => {
+        const r = /^([A-Z])([A-Z])＝(\d+(?:\.\d+)?)$/.exec(e.replace(/=/g, '＝').replace(/公分$/, '')); if (!r) throw new Error('geoTerm 的 len 要寫成 AM＝4：' + e);
+        const c = chainOf(r[1], r[2]); if (c < 0 || r[1] === r[2]) throw new Error('geoTerm 的 len：' + r[1] + r[2] + ' 不在同一條線上');
+        const v = +r[3]; if (!(v > 0)) throw new Error('geoTerm 的 len 要是正數：' + e);
+        unite(K(c, r[1]), K(c, r[2]), ix(c, r[2]) > ix(c, r[1]) ? v : -v);
+      });
+      mids.forEach(([m, a, b]) => { const c = chainOf(a, b); if (c < 0 || !chains[c].pts.includes(m)) throw new Error('geoTerm 的 mid：' + m + ' 不在 ' + a + b + ' 上'); const im = ix(c, m); if (!((ix(c, a) - im) * (ix(c, b) - im) < 0)) throw new Error('geoTerm 的 mid：' + m + ' 不在 ' + a + b + ' 之間'); });
+      for (let ch = true, t = 0; ch && t < 50; t++) { ch = false;
+        mids.forEach(([m, a, b]) => { const c = chainOf(a, b), A = K(c, a), B = K(c, b), M = K(c, m), [ra, oa] = find(A), [rb, ob] = find(B), [rm, om] = find(M);
+          if (ra === rb) ch = unite(A, M, (ob - oa) / 2) || ch; else if (ra === rm) ch = unite(A, B, 2 * (om - oa)) || ch; else if (rb === rm) ch = unite(B, A, 2 * (om - ob)) || ch; }); }
+      const dist = (a, b) => { const c = chainOf(a, b); if (c < 0) return null; const [ra, oa] = find(K(c, a)), [rb, ob] = find(K(c, b)); return ra === rb ? Math.abs(ob - oa) : null; };
+      // 推得出的位置要和點的順序一致
+      chains.forEach((c, ci) => c.pts.forEach((p, i) => c.pts.forEach((q, j) => { if (j > i) { const [rp, op] = find(K(ci, p)), [rq, oq] = find(K(ci, q)); if (rp === rq && !(oq - op > EPS)) throw new Error('geoTerm：線段長和點的順序不合：' + p + q); } })));
+      const isMid = (m, a, b) => mids.some(x => x[0] === m && ((x[1] === a && x[2] === b) || (x[1] === b && x[2] === a)));
+      return { chains, pts, chainOf, ix, dist, isMid, mids };
+    }
+    // 從 Y 往 X 的方向：{ c, s }（同一條線上、X 在 Y 的哪一邊）
+    const dirOf = (S, y, x) => { if (x === y) return null; const c = S.chainOf(y, x); if (c < 0) return null; return { c, s: Math.sign(S.ix(c, x) - S.ix(c, y)) }; };
+    const needPt = (S, p) => { if (!S.pts.has(p)) throw new Error('圖上沒有 ' + p + ' 點'); };
+    const needLine = (S, a, b) => { needPt(S, a); needPt(S, b); if (a === b) throw new Error('兩個字母相同：' + a + b); const c = S.chainOf(a, b); if (c < 0) throw new Error('圖上 ' + a + '、' + b + ' 沒有連起來'); return c; };
+    const lineByName = (S, n) => { const c = S.chains.findIndex(x => x.name === n); if (c < 0) throw new Error('圖上沒有直線 ' + n); return c; };
+    function angle(S, a, y, b) {
+      [a, y, b].forEach(p => needPt(S, p));
+      const da = dirOf(S, y, a), db = dirOf(S, y, b);
+      if (!da || !db) throw new Error(`圖上沒有 ∠${a}${y}${b}（${y}${!da ? a : b} 沒有連起來）`);
+      if (da.c === db.c) throw new Error(da.s === db.s ? `∠${a}${y}${b} 的兩邊是同一條射線，不是角` : `∠${a}${y}${b} 是平角，這個題型不出`);
+      return [da, db];
+    }
+    // Y 點的角：已命名的射線兩兩一組（不同一條線）；unnamed：直線在 Y 外側沒有命名點的那一頭
+    function anglesAt(S, y) {
+      const named = [], un = [];
+      S.chains.forEach((c, ci) => { const i = c.pts.indexOf(y); if (i < 0) return;
+        [-1, 1].forEach(s => { const q = c.pts[i + s]; if (q) named.push({ c: ci, s, q }); else if (c.inf) un.push({ c: ci, s }); }); });
+      const pairs = []; named.forEach((d, i) => named.forEach((e, j) => { if (j > i && d.c !== e.c) pairs.push(`∠${d.q}${y}${e.q}`); }));
+      const unPairs = un.filter(u => named.some(d => d.c !== u.c)).length;
+      return { pairs, unPairs };
+    }
+    const sameDir = (d, e) => d.c === e.c && d.s === e.s;
+    const R = (ok, diag, msg) => ({ ok, diag: ok ? 'standard' : diag, msg });
+    function judge(text, ck, S0) {
+      const S = S0 || scene(ck), t = nz(text); let m;
+      if ((m = /^∠([A-Z])([A-Z])([A-Z])的頂點是([A-Z])$/.exec(t))) {
+        const [, a, y, b, wv] = m; angle(S, a, y, b);
+        if (wv === y) return R(true, '', `∠${a}${y}${b} 的頂點是中間的字母 ${y}`);
+        if (wv === a || wv === b) return R(false, 'vertexWrong', `∠${a}${y}${b} 的頂點是中間的字母 ${y}，不是 ${wv}`);
+        throw new Error(`${wv} 不是 ∠${a}${y}${b} 的字母`);
+      }
+      if ((m = /^∠([A-Z])([A-Z])([A-Z])可以簡寫成∠([A-Z])$/.exec(t))) {
+        const [, a, y, b, wv] = m; angle(S, a, y, b);
+        if (wv !== y) { if (wv === a || wv === b) return R(false, 'vertexWrong', `∠${a}${y}${b} 的頂點是 ${y}，不是 ${wv}`); throw new Error(`${wv} 不是 ∠${a}${y}${b} 的字母`); }
+        const A = anglesAt(S, y);
+        if (A.pairs.length >= 2) return R(false, 'shortAngle', `${y} 點有 ${A.pairs.join('、')} 好幾個角，只寫 ∠${y} 分不出是哪一個`);
+        if (A.unPairs) throw new Error(`${y} 點在直線上，直線另一頭還有沒命名的射線，∠${y} 指哪一個角有爭議`);
+        return R(true, '', `${y} 點只有 ∠${a}${y}${b} 一個角，可以簡寫成 ∠${y}`);
+      }
+      if ((m = /^∠([A-Z])([A-Z])([A-Z])和∠([A-Z])([A-Z])([A-Z])是同一個角$/.exec(t))) {
+        const [, a, y, b, c, v, d] = m, [p1, p2] = angle(S, a, y, b), [q1, q2] = angle(S, c, v, d);
+        if (y !== v) return R(false, 'vertexWrong', `∠${a}${y}${b} 的頂點是 ${y}，∠${c}${v}${d} 的頂點是 ${v}，不是同一個角`);
+        const same = (sameDir(p1, q1) && sameDir(p2, q2)) || (sameDir(p1, q2) && sameDir(p2, q1));
+        return R(same, 'diffAngle', same ? `頂點都是 ${y}，兩邊是同樣兩條射線` : `頂點都是 ${y}，但兩邊的射線不同`);
+      }
+      if ((m = /^([A-Z])是(直線|線段|射線)([A-Za-z]{1,2})的中點$/.exec(t))) {
+        const [, p, kind, nm] = m; needPt(S, p);
+        if (nm.length === 1) { if (kind !== '直線') throw new Error(kind + '要寫兩個字母'); const c = lineByName(S, nm); if (!S.chains[c].pts.includes(p)) throw new Error(p + ' 不在直線 ' + nm + ' 上'); return R(false, 'lineMid', `直線 ${nm} 往兩邊無限延伸、沒有端點，沒有中點`); }
+        const [x, y] = nm, c = needLine(S, x, y);
+        if (kind === '直線') { if (!S.chains[c].pts.includes(p)) throw new Error(p + ' 不在直線 ' + nm + ' 上'); return R(false, 'lineMid', `直線 ${nm} 往兩邊無限延伸、沒有端點，沒有中點`); }
+        if (kind === '射線') { if (!S.chains[c].pts.includes(p)) throw new Error(p + ' 不在射線 ' + nm + ' 上'); return R(false, 'rayMid', `射線 ${nm} 往 ${y} 那一邊無限延伸，沒有中點`); }
+        if (p === x || p === y) return R(false, 'notMid', `${p} 是線段 ${nm} 的端點，不是中點`);
+        const i = S.ix(c, p); if (i < 0 || !((S.ix(c, x) - i) * (S.ix(c, y) - i) < 0)) return R(false, 'notMid', `${p} 不在線段 ${nm} 上`);
+        if (S.isMid(p, x, y)) return R(true, '', `題目說 ${p} 是線段 ${nm} 的中點`);
+        const d1 = S.dist(x, p), d2 = S.dist(p, y); if (d1 === null || d2 === null) throw new Error(`推不出 ${x}${p}、${p}${y} 的長，判斷不了 ${p} 是不是中點`);
+        return Math.abs(d1 - d2) < EPS ? R(true, '', `${x}${p}＝${p}${y}＝${d1} 公分，${p} 是線段 ${nm} 的中點`) : R(false, 'notMid', `${x}${p}＝${d1}、${p}${y}＝${d2}，不相等`);
+      }
+      if ((m = /^直線([A-Za-z]{1,2})沒有端點(?:，往兩邊無限延伸)?$/.exec(t))) {
+        const nm = m[1]; if (nm.length === 1) lineByName(S, nm); else needLine(S, nm[0], nm[1]);
+        return R(true, '', `直線 ${nm} 往兩邊無限延伸，沒有端點`);
+      }
+      if ((m = /^射線([A-Z])([A-Z])只有一個端點([A-Z])$/.exec(t))) {
+        const [, x, y, e] = m; needLine(S, x, y);
+        if (e === x) return R(true, '', `射線 ${x}${y} 只有一個端點 ${x}`);
+        if (e === y) return R(false, 'rayEndWrong', `射線 ${x}${y} 的端點是第一個字母 ${x}，不是 ${y}`);
+        throw new Error(e + ' 不是射線 ' + x + y + ' 的字母');
+      }
+      if ((m = /^(直線|射線|線段)([A-Z])([A-Z])有兩個端點([A-Z])、([A-Z])$/.exec(t))) {
+        const [, kind, x, y, e1, e2] = m; needLine(S, x, y);
+        if ([e1, e2].sort().join() !== [x, y].sort().join()) throw new Error('端點寫的字母和名稱不同');
+        if (kind === '線段') return R(true, '', `線段 ${x}${y} 有兩個端點 ${x}、${y}`);
+        return kind === '射線' ? R(false, 'rayEnds', `射線 ${x}${y} 只有一個端點 ${x}`) : R(false, 'lineEnds', `直線 ${x}${y} 沒有端點`);
+      }
+      if ((m = /^射線([A-Z])([A-Z])和射線([A-Z])([A-Z])是同一條射線$/.exec(t))) {
+        const [, x, y, u, v] = m; needLine(S, x, y); needLine(S, u, v);
+        if (x === u) { const d = dirOf(S, x, y), e = dirOf(S, u, v);
+          if (sameDir(d, e)) return R(true, '', `端點都是 ${x}，${y}、${v} 在 ${x} 的同一邊`);
+          if (d.c === e.c) return R(false, 'raySide', `端點都是 ${x}，但 ${y}、${v} 在 ${x} 的兩邊，方向相反`);
+          return R(false, 'diffRay', `射線 ${x}${y}、${u}${v} 不在同一條線上`); }
+        if (x === v && y === u) return R(false, 'rayFlip', `射線 ${x}${y} 從 ${x} 出發、射線 ${u}${v} 從 ${u} 出發，端點和方向都不同`);
+        return R(false, 'diffRay', `射線 ${x}${y}、${u}${v} 的端點不同`);
+      }
+      if ((m = /^(射線|直線|線段)([A-Za-z]{1,2})的長是(\d+(?:\.\d+)?)公分$/.exec(t))) {
+        const [, kind, nm, nv] = m;
+        if (nm.length === 1) { if (kind !== '直線') throw new Error(kind + '要寫兩個字母'); lineByName(S, nm); return R(false, 'lineLen', `直線 ${nm} 無限延伸，沒有長度`); }
+        const [x, y] = nm; needLine(S, x, y);
+        if (kind === '射線') return R(false, 'rayLen', `射線 ${nm} 一直延伸下去，沒有長度`);
+        if (kind === '直線') return R(false, 'lineLen', `直線 ${nm} 無限延伸，沒有長度`);
+        const d = S.dist(x, y); if (d === null) throw new Error(`推不出線段 ${nm} 的長`);
+        return Math.abs(d - +nv) < EPS ? R(true, '', `線段 ${nm}＝${d} 公分`) : R(false, 'segLen', `線段 ${nm}＝${d} 公分，不是 ${nv} 公分`);
+      }
+      if ((m = /^([A-Z])在(射線|直線|線段)([A-Z])([A-Z])上$/.exec(t))) {
+        const [, z, kind, x, y] = m; needPt(S, z); const c = needLine(S, x, y);
+        if (kind === '射線') { if (z === x) return R(true, '', `${z} 是射線 ${x}${y} 的端點`); const d = dirOf(S, x, y), e = dirOf(S, x, z);
+          if (e && sameDir(d, e)) return R(true, '', `${z} 在 ${x} 往 ${y} 的那一邊`);
+          if (e && e.c === d.c) return R(false, 'raySide', `${z} 在 ${x} 的另一邊，不在射線 ${x}${y} 上`);
+          return R(false, 'offLine', `${z} 不在直線 ${x}${y} 上`); }
+        const i = S.ix(c, z); if (i < 0) return R(false, 'offLine', `${z} 不在${kind} ${x}${y} 上`);
+        if (kind === '直線') return R(true, '', `${z} 在直線 ${x}${y} 上`);
+        const ok = (S.ix(c, x) - i) * (S.ix(c, y) - i) <= 0; return R(ok, 'offLine', ok ? `${z} 在 ${x}、${y} 之間` : `${z} 在線段 ${x}${y} 外面`);
+      }
+      throw new Error('看不懂的敘述：' + text);
+    }
+    return { scene, judge, anglesAt };
+  })();
+  Object.assign(DIAG_LABEL, { vertexWrong: '角的頂點認錯（頂點是中間的字母）', shortAngle: '頂點有好幾個角，卻只寫一個字母', diffAngle: '不是同一個角', rayMid: '射線沒有中點', notMid: '不是線段的中點',
+    rayFlip: '把射線 AB、BA 當成同一條', raySide: '把射線當成直線（另一邊的點也算）', diffRay: '不是同一條射線', rayEndWrong: '射線的端點認錯', rayEnds: '以為射線有兩個端點', lineEnds: '以為直線有兩個端點',
+    rayLen: '以為射線有長度', lineLen: '以為直線有長度', segLen: '線段的長算錯', offLine: '點不在這條線上' });
+  G.FAGeoTerm20 = GTERM20;   // 測試用（tests/test_verify_b20_七下6-1.js）
+  // @@B20-七下6-1-MOD-END
   // ---------- 單題驗算 ----------
   // 回傳 { status: 'pass'|'fail'|'manual', msgs:[...], perOption:{A:{diag,msg,ok}}, computedAnswer }
   function verifyItem(item, misMap) {
@@ -3581,6 +4230,47 @@ var __PV = window.FAVerify;
           if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
           break;
         }
+        // @@B20-七下1-1-CASE-BEGIN
+        case 'solJudge': {                    // v3.100：是不是解（理由）、解有幾組（見 SOLJ20）；驗算器自己代入判真假，選項拆成「結論＋理由」再判斷；看不懂：正解 → fail、誘答 → manual；diagMis：誘答判讀要和標的迷思一致
+          const S = SOLJ20.scene(ck); out.computedAnswer = S.how;
+          opts.forEach(o => { let r; try { r = SOLJ20.judge(o.text, ck, S); } catch (e) { out.perOption[o.key] = { diag: 'unparsable', msg: e.message }; return; }
+            out.perOption[o.key] = { diag: r.diag, msg: r.msg }; if (r.ok) correctKeys.push(o.key); });
+          critUnparsable(out, opts, item.answer, fail);
+          if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
+          break;
+        }
+        // @@B20-七下1-1-CASE-END
+        // @@B20-七下1-2-CASE-BEGIN
+        case 'subsStmt': {                    // 第 20 批（七下1-2 SY12）：代入消去法的說法判斷（見 SUBS20）；驗算器自己解聯立，選項拆成步驟句逐步重算；看不懂：正解 → fail、誘答 → manual；diagMis：誘答判讀要和標的迷思一致
+          const S = SUBS20.scene(ck); out.computedAnswer = `每一步都對的說法（解是 x＝${fmtQ(S.sol.x)}，y＝${fmtQ(S.sol.y)}）`;
+          opts.forEach(o => { let r; try { r = SUBS20.judge(o.text, ck, S); } catch (e) { out.perOption[o.key] = { diag: 'unparsable', msg: e.message }; return; }
+            out.perOption[o.key] = { diag: r.diag, msg: r.msg }; if (r.ok) correctKeys.push(o.key); });
+          critUnparsable(out, opts, item.answer, fail);
+          if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
+          break;
+        }
+        // @@B20-七下1-2-CASE-END
+        // @@B20-七下5-1-CASE-BEGIN
+        case 'chartPick': {                   // v3.100 七下5-1：選統計圖（ask:'chart' 給情境選圖、'data' 給圖選資料、'stmt' 敘述題；見 CHART20）；資料種類驗算器自己用受控詞彙表判斷；看不懂：正解 → fail、誘答 → manual；diagMis：誘答判讀要和標的迷思一致
+          const ask = ck.ask || 'chart', S = CHART20.scene(ck, item.stem);
+          out.computedAnswer = ask === 'chart' ? `資料${S.d.why}，畫${S.d.best}` : ask === 'data' ? `最適合畫${S.X}的資料` : '唯一正確的敘述';
+          opts.forEach(o => { let r; try { r = CHART20.judge(o.text, ck, item.stem); } catch (e) { out.perOption[o.key] = { diag: 'unparsable', msg: e.message }; return; }
+            out.perOption[o.key] = { diag: r.diag, msg: r.msg }; if (r.ok) correctKeys.push(o.key); });
+          critUnparsable(out, opts, item.answer, fail);
+          if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
+          break;
+        }
+        // @@B20-七下5-1-CASE-END
+        // @@B20-七下6-1-CASE-BEGIN
+        case 'geoTerm': {                     // v3.100（七下6-1）：點、線段、射線、直線、角的記法與性質敘述（tri／line／mid／len／join，見 GTERM20）；驗算器自己建出線、射線、角與線段長，逐句判斷；唯一成立的是正解；看不懂：正解 → fail、誘答 → manual；diagMis：誘答判讀要和標的迷思一致
+          const S = GTERM20.scene(ck); out.computedAnswer = '唯一成立的敘述';
+          opts.forEach(o => { let r; try { r = GTERM20.judge(o.text, ck, S); } catch (e) { out.perOption[o.key] = { diag: 'unparsable', msg: e.message }; return; }
+            out.perOption[o.key] = { diag: r.diag, msg: r.msg }; if (r.ok) correctKeys.push(o.key); });
+          critUnparsable(out, opts, item.answer, fail);
+          if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
+          break;
+        }
+        // @@B20-七下6-1-CASE-END
         case 'radValue': {                    // 根式（v3.2）：選項是含 √ 的數，唯一和 expr 精確相等；form:true 時還要是最簡根式（分母有理化）
           const target = evalR(ck.expr); const form = !!ck.form;
           out.computedAnswer = fmtR(target) + (form ? '（最簡根式）' : '');
@@ -8211,6 +8901,58 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     LE12: { mis: 'LE12', name: '數量與單價配錯', fn: P => { const N = dfN(P); if (P.m === P.n) return null; const t = lin2(P.m + P.n, N.s * P.m);
       return { text: t, trace: `把 ${P.m} ${N.ua}乘到${N.B}的價錢、${P.n} ${N.ub}乘到${N.A}的價錢：${P.n}x＋${P.m}${dfB(N.s)}＝${t}`, fix: `${P.m} ${N.ua}${N.A}是 ${P.m}x 元、${P.n} ${N.ub}${N.B}是 ${P.n}${dfB(N.s)} 元：${dfOk(P)}` }; } }
   });
+  // ===================================================== v3.100：LE18 沒檢驗等號兩邊（驗算器新題型 solJudge） =====================================================
+  // 題庫 P26：「x＝2、y＝−1 是不是 3x−2y＝4 的解？」選項是「是／不是＋理由」；正解一定是「不是」（是解的題 LE18 選項的結論也對，學生選它不算錯，見 LE-isSol 說明）
+  // 另出 LE-solSay「關於方程式 …，下列哪一個說法正確？」四個選項各講一組 x、y，正解可以是「是解」或「不是解」，避免正解總是「不是」
+  const sjTerm = (c, v, first) => (c < 0 ? '−' : first ? '' : '＋') + (Math.abs(c) === 1 ? '' : Math.abs(c) + '×') + negP(v);
+  const sjSub = (a, b, x, y) => sjTerm(a, x, true) + sjTerm(b, y, false);                         // 正確代入：3×2−2×(−1)
+  const sjNo = (a, b, x, y) => sjTerm(Math.sign(a), x, true) + sjTerm(Math.sign(b), y, false);    // 漏乘係數：(−2)−5
+  const sjBig = (a, b) => [[a, 'x'], [b, 'y']].filter(([c]) => Math.abs(c) > 1);
+  const sjNoW = (a, b) => { const L = sjBig(a, b); return `把 ${L.map(([c, v]) => coefX(Math.abs(c), v)).join('、')} 當成 ${L.map(([, v]) => v).join('、')}`; };   // 把 3x、2y 當成 x、y
+  const sjNoF = (a, b) => sjBig(a, b).map(([c, v]) => `${coefX(Math.abs(c), v)} 是 ${Math.abs(c)}×${v}`).join('、');                                      // 3x 是 3×x、2y 是 2×y
+  const sjPT = (x, y) => `x＝${sgn(x)}、y＝${sgn(y)}`;
+  const sjNeg = (x, y) => x < 0 ? `x＝${sgn(x)}` : `y＝${sgn(y)}`;                                // 有負數的那一個
+  const sjL18 = (h, S, T, g) => g ? `${h}，代入後 ${S} 算得出 ${sgn(T)}，所以就是解` : `${h}，代入 ${S} 算得出 ${sgn(T)}，就是解`;   // 兩種說法（g），正解才不會總是最長
+  const sjL11 = g => g ? '解要是正整數才行' : '方程式的解一定要是正整數才行';   // g＝0 時 LE18 用短說法、LE11 用長說法
+  const sjNoT = (w, c) => w === 0 ? `不等於 ${sgn(c)}` : '等號不成立';
+  // LE-isSol：點 (x0, y0) 一定有一個負數、不是解；m＝0 時右邊 c＝漏掉負號算出的值（LE19 剛好等號成立），m＝1 時 c＝漏乘係數算出的值（LE05）
+  F.registerFn('leSJAns', (a, b, x0, y0, c, w) => `不是，代入得 ${sjSub(a, b, x0, y0)}＝${sgn(a * x0 + b * y0)}，${sjNoT(w, c)}`);
+  add('leSJ', K.text, {
+    LE18: { mis: 'LE18', name: '沒檢驗等號兩邊', fn: ({ a, b, x0, y0, c, g }) => { const T = a * x0 + b * y0, S = sjSub(a, b, x0, y0);
+      return { text: sjL18('是', S, T, g), trace: `代入算出左邊 ${S}＝${sgn(T)}，算得出 ${sgn(T)} 就以為是解，沒有和右邊比較`, fix: `還要看等號兩邊，左邊 ${sgn(T)}、右邊 ${sgn(c)}，不相等，所以不是解` }; } },
+    LE11: { mis: 'LE11', name: '以為解要是正整數', fn: ({ a, b, x0, y0, c, g }) => { const T = a * x0 + b * y0, nv = sjNeg(x0, y0); if (x0 >= 0 && y0 >= 0) return null;
+      return { text: `不是，${nv} 是負數，${sjL11(g)}`, trace: `看到 ${nv} 是負數就說不是解，題目並沒有限制解要是正整數`, fix: `負數也可以是解；要代入比較，左邊 ${sjSub(a, b, x0, y0)}＝${sgn(T)}，不等於右邊 ${sgn(c)}，所以不是解` }; } },
+    LE19: { mis: 'LE19', name: '代入負數漏掉負號', fn: ({ a, b, x0, y0, c }) => { const D = a * Math.abs(x0) + b * Math.abs(y0), T = a * x0 + b * y0, nv = sjNeg(x0, y0); if (D !== c || D === T) return null;
+      return { text: `是，代入得 ${sjSub(a, b, Math.abs(x0), Math.abs(y0))}＝${sgn(c)}，等號成立`, trace: `代入時漏了 ${nv.slice(0, 1)} 的負號，算成 ${sjSub(a, b, Math.abs(x0), Math.abs(y0))}＝${sgn(c)}，就以為等號成立`, fix: `${nv} 要連負號加括號，左邊 ${sjSub(a, b, x0, y0)}＝${sgn(T)}，不等於 ${sgn(c)}，所以不是解` }; } },
+    LE05: { mis: 'LE05', name: '代入時漏乘係數', fn: ({ a, b, x0, y0, c }) => { const N = Math.sign(a) * x0 + Math.sign(b) * y0, T = a * x0 + b * y0; if (N !== c || N === T || (Math.abs(a) === 1 && Math.abs(b) === 1)) return null;
+      return { text: `是，代入得 ${sjNo(a, b, x0, y0)}＝${sgn(c)}，等號成立`, trace: `代入時沒有乘係數，${sjNoW(a, b)}，算成 ${sjNo(a, b, x0, y0)}＝${sgn(c)}，就以為等號成立`, fix: `${sjNoF(a, b)}，要乘上係數，左邊 ${sjSub(a, b, x0, y0)}＝${sgn(T)}，不等於 ${sgn(c)}，所以不是解` }; } }
+  });
+  // LE-solSay：四個選項各講一組 x、y。基本解 (p, q) 是正整數解（不出現在選項），c＝ap＋bq；ok＝1 正解是另一組解 (p＋bt0, q−at0)，ok＝0 正解是不是解的 (p＋e2, q＋e1)
+  //   ok＝0 時一定出 LE11（另一個說「不是解」的選項），LE19、LE05 由 r 選一個（r 列入 sameAB），正解才不會是唯一說「不是解」的；ok＝1 時四條任選三條
+  //   LE18：不是解的 (p＋e1, q＋e2) 說「算得出數就是解」；LE11：有負數的解 (p＋bt1, q−at1) 說「有負數不是解」；LE19：(−p, q) 或 (p, −q) 漏掉負號剛好＝c；LE05：(k, ±(c−k)) 漏乘係數剛好＝c
+  const sj2 = P => { const { a, b, p, q, ok, t0, t1, e1, e2, z, k } = P, c = a * p + b * q;
+    return { c, cor: ok ? [p + b * t0, q - a * t0] : [p + e2, q + e1], n2: [p + e1, q + e2], s2: [p + b * t1, q - a * t1], d19: z === 0 ? [-p, q] : [p, -q], p05: [k, Math.sign(b) * (c - k)] }; };
+  const sjVal = (a, b, [x, y]) => a * x + b * y;
+  F.registerFn('leSJ2OK', (a, b, p, q, ok, t0, t1, e1, e2, z, k) => { const P = { a, b, p, q, ok, t0, t1, e1, e2, z, k }, S = sj2(P), c = S.c, L = [S.cor, S.n2, S.s2, S.d19, S.p05];
+    if (L.some(([x, y]) => Math.abs(x) > 12 || Math.abs(y) > 12)) return false;
+    if (new Set(L.map(String)).size !== L.length) return false;
+    if (L.some(([x, y]) => x === 0 && y === 0)) return false;                    // 不出 x＝0、y＝0（代入算出 0，太容易看出來）
+    if ((sjVal(a, b, S.cor) === c) !== (ok === 1) || sjVal(a, b, S.n2) === c || sjVal(a, b, S.p05) === c) return false;
+    return S.s2[0] < 0 || S.s2[1] < 0; });
+  F.registerFn('leSJ2Ans', (a, b, p, q, ok, t0, e1, e2, w) => { const { c, cor } = sj2({ a, b, p, q, ok, t0, t1: 0, e1, e2, z: 0, k: 0 }), [x, y] = cor, V = a * x + b * y;
+    return ok ? `${sjPT(x, y)} 是解，代入得 ${sjSub(a, b, x, y)}＝${sgn(c)}，等號成立` : `${sjPT(x, y)} 不是解，代入得 ${sjSub(a, b, x, y)}＝${sgn(V)}，${sjNoT(w, c)}`; });
+  F.registerFn('leSJ2Fb', (a, b, p, q, ok, t0, e1, e2) => { const { c, cor } = sj2({ a, b, p, q, ok, t0, t1: 0, e1, e2, z: 0, k: 0 }), [x, y] = cor, V = a * x + b * y;
+    return ok ? `${sjPT(x, y)} 代入後左邊是 ${sgn(c)}，等於右邊，所以是解` : `${sjPT(x, y)} 代入後左邊是 ${sgn(V)}、右邊是 ${sgn(c)}，等號不成立，所以不是解`; });
+  add('leSJ2', K.text, {
+    LE18: { mis: 'LE18', name: '沒檢驗等號兩邊', fn: P => { const { a, b } = P, S = sj2(P), [x, y] = S.n2, V = a * x + b * y, sub = sjSub(a, b, x, y);
+      return { text: sjL18(`${sjPT(x, y)} 是解`, sub, V, P.g), trace: `把 ${sjPT(x, y)} 代入算出左邊 ${sub}＝${sgn(V)}，算得出 ${sgn(V)} 就以為是解，沒有和右邊比較`, fix: `還要看等號兩邊，左邊 ${sgn(V)}、右邊 ${sgn(S.c)}，不相等，所以 ${sjPT(x, y)} 不是解` }; } },
+    LE11: { mis: 'LE11', name: '以為解要是正整數', fn: P => { const { a, b } = P, S = sj2(P), [x, y] = S.s2, nv = sjNeg(x, y); if (x >= 0 && y >= 0) return null;
+      return { text: `${sjPT(x, y)} 不是解，${nv} 是負數，${sjL11(P.g)}`, trace: `看到 ${nv} 是負數就說不是解，題目並沒有限制解要是正整數`, fix: `負數也可以是解；代入後左邊 ${sjSub(a, b, x, y)}＝${sgn(S.c)}，等於右邊，所以 ${sjPT(x, y)} 是解` }; } },
+    LE19: { mis: 'LE19', name: '代入負數漏掉負號', fn: P => { if (!P.ok && P.r === 1) return null; const { a, b } = P, S = sj2(P), [x, y] = S.d19, V = a * x + b * y, nv = sjNeg(x, y), ab = sjSub(a, b, Math.abs(x), Math.abs(y));
+      return { text: `${sjPT(x, y)} 是解，代入得 ${ab}＝${sgn(S.c)}，等號成立`, trace: `代入時漏了 ${nv.slice(0, 1)} 的負號，算成 ${ab}＝${sgn(S.c)}，就以為等號成立`, fix: `${nv} 要連負號加括號，左邊 ${sjSub(a, b, x, y)}＝${sgn(V)}，不等於 ${sgn(S.c)}，所以 ${sjPT(x, y)} 不是解` }; } },
+    LE05: { mis: 'LE05', name: '代入時漏乘係數', fn: P => { if (!P.ok && P.r === 0) return null; const { a, b } = P, S = sj2(P), [x, y] = S.p05, V = a * x + b * y; if (V === S.c || (Math.abs(a) === 1 && Math.abs(b) === 1)) return null;
+      return { text: `${sjPT(x, y)} 是解，代入得 ${sjNo(a, b, x, y)}＝${sgn(S.c)}，等號成立`, trace: `代入時沒有乘係數，${sjNoW(a, b)}，算成 ${sjNo(a, b, x, y)}＝${sgn(S.c)}，就以為等號成立`, fix: `${sjNoF(a, b)}，要乘上係數，左邊 ${sjSub(a, b, x, y)}＝${sgn(V)}，不等於 ${sgn(S.c)}，所以 ${sjPT(x, y)} 不是解` }; } }
+  });
 })(globalThis);
 
 /* ============================================================
@@ -8414,6 +9156,58 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     SY03: { mis: 'SY03', name: '相減時符號出錯', fn: ({ k, p, b, t, c1, c2 }) => { if (t >= 0 || b + t === 0) return null; const R = c1 - k * p - c2;
       return { text: v1(b + t, 'y', R), trace: `${coefX(b, 'y')} 減 ${coefX(t, 'y')} 時負數沒有變號，算成 ${sgn(b)}−${-t}＝${sgn(b + t)}：${v1(b + t, 'y', R)}`,
         fix: `減去 ${coefX(t, 'y')} 要變成加 ${coefX(-t, 'y')}：${coefX(b, 'y')}−(${coefX(t, 'y')})＝${coefX(b - t, 'y')}，${v1(b - t, 'y', R)}` }; } }
+  });
+  // ===================== v3.100（2026-12-09）：SS-stmt 代入消去法的說法判斷（SY12，驗算器題型 subsStmt） =====================
+  // 現成題庫 P13：用代入消去法解①②，哪一個說法正確？正解＝「由②得 y＝…，代入①得 …，x＝…，y＝…」；
+  //   選項裡的式子一律 x（或 y）項在前（SY13 的 y＝4−2x 寫成 y＝−2x＋4，免得「常數在前的是錯的」變成規律）；
+  //   誘答 SY12「求出 x＝3 後，代入①和代入②求出的 y 不一樣，要以①為準」一定出，另外兩個由參數 cb 決定（同一組 A、B 卷相同，sameAB）：
+  //   SY13（−y 的負號漏掉，y＝c−kx）、SY09（移項沒變號，y＝−kx−c）、SY02（代入沒加括號）、SY17（代回原來那一式）
+  // 參數：iv＝0 由一式得 y（那一式寫 kx−y＝c）、1 得 x（那一式寫 −x＋ky＝c）；io＝那一式是①或②；另一式 U 的係數 d、V 的係數 e；解 x0、y0
+  const ST_CB = [['SY13', 'SY17'], ['SY13', 'SY02'], ['SY13', 'SY09'], ['SY09', 'SY17'], ['SY09', 'SY02'], ['SY02', 'SY17']];
+  const stC = P => { const { iv, io, k, c, d, e, f, x0, y0 } = P, V = iv === 0 ? 'y' : 'x', U = iv === 0 ? 'x' : 'y';
+    const Li = io === 1 ? '①' : '②', Lj = io === 1 ? '②' : '①', U0 = iv === 0 ? x0 : y0, V0 = iv === 0 ? y0 : x0;
+    const iso = iv === 0 ? eqT(k, -1, c) : eqT(-1, k, c), oth = iv === 0 ? eqT(d, e, f) : eqT(e, d, f);
+    // 另一式把 V 換成 (inner)：iv0 → dx＋e(inner)＝f；iv1 → e(inner)＋dy＝f
+    const sub = inner => iv === 0 ? subT(d, e, inner, f) : `${e === 1 ? '' : e === -1 ? '−' : e < 0 ? '−' + Math.abs(e) : e}(${inner})${trm(d, 'y')}＝${sgn(f)}`;
+    const self = inner => iv === 0 ? `${coefX(k, 'x')}−(${inner})＝${sgn(c)}` : `−(${inner})${trm(k, 'y')}＝${sgn(c)}`;
+    const np = iv === 0 ? `${coefX(d, 'x')}${trm(e * k, 'x')}${pm(-c)}＝${sgn(f)}` : `${coefX(e * k, 'y')}${pm(-c)}${trm(d, 'y')}＝${sgn(f)}`;   // 沒加括號：e 只乘到第一項
+    return { V, U, Li, Lj, U0, V0, iso, oth, sub, self, np, ex: polyT(k, -c, U) };
+  };
+  const stDiv = (a, b) => b !== 0 && a % b === 0 ? a / b : null;
+  // 錯的做法算出來的 U、V（不是整數回傳 null）
+  const stW = (id, P) => { const { k, c, d, e, f } = P;
+    if (id === 'SY13') { const u = stDiv(f - e * c, d - e * k); return u === null ? null : { u, v: c - k * u, ex: polyT(-k, c, P.iv === 0 ? 'x' : 'y'), raw: cf(c, -k, P.iv === 0 ? 'x' : 'y') }; }
+    if (id === 'SY09') { const u = stDiv(f + e * c, d - e * k); return u === null ? null : { u, v: -k * u - c, ex: polyT(-k, -c, P.iv === 0 ? 'x' : 'y') }; }
+    if (id === 'SY02') { if (e === 1) return null; const u = stDiv(f + c, d + e * k); return u === null ? null : { u, v: k * u - c }; }
+    return null; };
+  const stOn = (id, P) => ST_CB[P.cb] && ST_CB[P.cb].includes(id);
+  F.registerFn('ssStEq', (iv, io, n, k, c, d, e, f) => { const C = stC({ iv, io, k, c, d, e, f, x0: 0, y0: 0 }); return (n === 1) === (io === 1) ? C.iso : C.oth; });
+  F.registerFn('ssStA', (iv, io, k, c, d, e, f, x0, y0) => { const C = stC({ iv, io, k, c, d, e, f, x0, y0 }); return `由${C.Li}得 ${C.V}＝${C.ex}，代入${C.Lj}得 ${C.sub(C.ex)}，${C.U}＝${sgn(C.U0)}，${C.V}＝${sgn(C.V0)}`; });
+  F.registerFn('ssStOk', (iv, io, k, c, d, e, f, x0, y0) => { const C = stC({ iv, io, k, c, d, e, f, x0, y0 });
+    return `由${C.Li}移項得 ${C.V}＝${C.ex}，代入另一式${C.Lj}，得 ${C.sub(C.ex)}，解得 ${C.U}＝${sgn(C.U0)}，${C.V}＝${sgn(C.V0)}；${C.U}＝${sgn(C.U0)} 回代①或②求出的 ${C.V} 都是 ${sgn(C.V0)}`; });
+  // when 用：cb 用到的錯法都算得出整數，而且數字不要太大
+  F.registerFn('ssStW', (cb, iv, k, c, d, e, f) => (ST_CB[cb] || []).every(id => { if (id === 'SY17') return true; const w = stW(id, { iv, k, c, d, e, f }); return w && Math.abs(w.u) <= 15 && Math.abs(w.v) <= 30; }));
+  add('ssStmt', K.text, {
+    SY12: { mis: 'SY12', name: '以為回代不同式會不同', fn: P => { const C = stC(P), pr = P.pr === 1 ? '①' : '②';
+      return { text: `求出 ${C.U}＝${sgn(C.U0)} 後，代入①和代入②求出的 ${C.V} 不一樣，要以${pr}為準`,
+        trace: `以為 ${C.U}＝${sgn(C.U0)} 代入①和代入②求出的 ${C.V} 不一樣，要挑${pr}那一式`,
+        fix: `${C.U}＝${sgn(C.U0)} 代入①、代入②都得 ${C.V}＝${sgn(C.V0)}，一樣；①②的共同解只有一組，回代哪一式都可以` }; } },
+    SY13: { mis: 'SY13', name: '−y 的負號被忽略', fn: P => { if (!stOn('SY13', P)) return null; const C = stC(P), w = stW('SY13', P); if (!w) return null;
+      return { text: `由${C.Li}得 ${C.V}＝${w.ex}，代入${C.Lj}得 ${C.sub(w.ex)}，${C.U}＝${sgn(w.u)}，${C.V}＝${sgn(w.v)}`,
+        trace: `由${C.Li}移項得 −${C.V}＝${w.raw}，直接寫成 ${C.V}＝${w.ex}，漏了 −${C.V} 的負號`,
+        fix: `−${C.V} 的負號要留著，兩邊同乘 −1，每一項都變號，得 ${C.V}＝${C.ex}，代入${C.Lj}得 ${C.U}＝${sgn(C.U0)}，${C.V}＝${sgn(C.V0)}` }; } },
+    SY09: { mis: 'SY09', name: '移項沒有變號', fn: P => { if (!stOn('SY09', P)) return null; const C = stC(P), w = stW('SY09', P); if (!w) return null; const kU = coefX(P.k, C.U);
+      return { text: `由${C.Li}得 ${C.V}＝${w.ex}，代入${C.Lj}得 ${C.sub(w.ex)}，${C.U}＝${sgn(w.u)}，${C.V}＝${sgn(w.v)}`,
+        trace: `由${C.Li}把 ${kU} 移到右邊沒有變號，寫成 −${C.V}＝${cf(P.c, P.k, C.U)}，${C.V}＝${w.ex}`,
+        fix: `${kU} 移到右邊要變成 ${coefX(-P.k, C.U)}，得 −${C.V}＝${cf(P.c, -P.k, C.U)}，${C.V}＝${C.ex}，代入${C.Lj}得 ${C.U}＝${sgn(C.U0)}，${C.V}＝${sgn(C.V0)}` }; } },
+    SY02: { mis: 'SY02', name: '代入時漏括號', fn: P => { if (!stOn('SY02', P)) return null; const C = stC(P), w = stW('SY02', P); if (!w) return null; const e = P.e;
+      return { text: `由${C.Li}得 ${C.V}＝${C.ex}，代入${C.Lj}得 ${C.np}，${C.U}＝${sgn(w.u)}，${C.V}＝${sgn(w.v)}`,
+        trace: `把 ${C.V}＝${C.ex} 代入${C.Lj}時沒加括號，寫成 ${C.np}，${e === -1 ? '減號只作用' : sgn(e) + ' 只乘'}到 ${coefX(P.k, C.U)}，沒有${e === -1 ? '作用' : '乘'}到 ${sgn(-P.c)}`,
+        fix: `要整個加括號，寫成 ${C.sub(C.ex)}，解得 ${C.U}＝${sgn(C.U0)}，${C.V}＝${sgn(C.V0)}` }; } },
+    SY17: { mis: 'SY17', name: '代回原來那一式', fn: P => { if (!stOn('SY17', P)) return null; const C = stC(P);
+      return { text: `由${C.Li}得 ${C.V}＝${C.ex}，再代回${C.Li}得 ${C.self(C.ex)}，就能求出 ${C.U}`,
+        trace: `由${C.Li}得 ${C.V}＝${C.ex}，又代回${C.Li}，得 ${C.self(C.ex)}，展開後 ${C.U} 消掉了，得 ${sgn(P.c)}＝${sgn(P.c)}，求不出 ${C.U}`,
+        fix: `由${C.Li}得到的 ${C.V}＝${C.ex} 要代入另一式${C.Lj}，得 ${C.sub(C.ex)}，${C.U}＝${sgn(C.U0)}` }; } }
   });
 })(globalThis);
 
@@ -10313,6 +11107,99 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     ST02u: { mis: 'ST02', name: '折點畫在組界上（上限）', fn: P => { const D = mpD(P), v = D.X + D.w;
       return { value: v, text: n2(v), trace: `${D.X} 屬於 ${D.lab(P.j)} 組，卻把點畫在這組的上限 ${v}`, fix: `點要畫在組中點：(${D.X}＋${v})÷2＝${n2(D.ok)}` }; } }
   });
+
+  // ======================================================================
+  // v3.100（2026-12-09）：選統計圖（ST03、ST09、ST33；題庫 P13、P04、P14 原為 manual）。驗算器新題型 chartPick 自己用受控詞彙表判斷資料種類（見 verify.js CHART20），
+  //   模板只給資料描述的原文。資料描述的寫法要在 CHART20 的詞彙表裡（每句都由 test_verify_b20_七下5-1 逐句確認判得出來）。
+  //   數字＋單位用不換行空白（nb）
+  // ======================================================================
+  const nb = s => String(s).replace(/(\d) (?=[^\d\s＋−×÷＝～])/g, '$1 ');
+  // ---------- CH-pick：有編號的類別資料，想比較數量（長條圖）或想看比例（圓形圖），選哪一種圖（題庫 P13A）----------
+  //   四個選項就是四種圖：正解、折線圖＝ST33（有編號以為有順序）、直方圖＝ST03（類別當數值分組）、圓形圖／長條圖＝ST09（沒想要看數量還是比例）
+  const PKC = [
+    { nm: '701～706 班', q: '人數', cmp: '想比較七年級 701～706 班各班人數的多少', rat: '想看七年級 701～706 班各班人數占全年級人數的百分率' },
+    { nm: '1～6 號跑道', q: '報名人數', cmp: '想比較操場 1～6 號跑道各有幾人報名', rat: '想看操場 1～6 號跑道的報名人數各占全部報名人數的比例' },
+    { nm: '1～5 號球衣', q: '件數', cmp: '想比較 1～5 號球衣各賣出幾件', rat: '想看 1～5 號球衣賣出的件數各占全部件數的百分率' },
+    { nm: '1～4 號候選人', q: '得票數', cmp: '想比較 1～4 號候選人得票數的差距', rat: '想看 1～4 號候選人的得票數各占總票數的比例' },
+    { nm: '801～805 班', q: '回收量', cmp: '想比較 801～805 班回收寶特瓶的數量', rat: '想看 801～805 班回收的寶特瓶數量各占全年級回收量的百分率' },
+    { nm: '1～6 號攤位', q: '份數', cmp: '想比較園遊會 1～6 號攤位各賣出幾份餐點', rat: '想看園遊會 1～6 號攤位賣出的份數各占全部份數的比例' },
+    { nm: '1～5 號選手', q: '球數', cmp: '想比較籃球隊 1～5 號選手各投進幾球', rat: '想看籃球隊 1～5 號選手投進的球數各占全隊總球數的百分率' },
+    { nm: '901～906 班', q: '捐款金額', cmp: '想比較 901～906 班捐款金額的多少', rat: '想看 901～906 班的捐款金額各占全年級捐款總額的比例' },
+    { nm: '座號 1～6 號的同學', q: '借書本數', cmp: '想比較座號 1～6 號同學各借了幾本書', rat: '想看座號 1～6 號同學借書的本數各占這 6 人借書總本數的百分率' }
+  ].map(c => ({ nm: nb(c.nm), q: c.q, cmp: nb(c.cmp), rat: nb(c.rat) }));
+  const pkD = P => { const c = PKC[P.sc]; return { c, d: P.w ? c.rat : c.cmp, ans: P.w ? '圓形圖' : '長條圖', use: P.w ? '想看各部分占全部的比例，用圓形圖' : '想比較數量的多少，用長條圖，長條用同一個刻度最容易比較' }; };
+  F.registerFn('ch7PkData', (sc, w) => pkD({ sc, w }).d);
+  F.registerFn('ch7PkAns', w => w ? '圓形圖' : '長條圖');
+  F.registerFn('ch7PkOk', (sc, w) => { const D = pkD({ sc, w }); return `${D.c.nm}是一個一個的類別，編號只是名稱，${D.use}`; });
+  add('ch7Pick', K.text, {
+    ST33: { mis: 'ST33', name: '有編號就選折線圖', fn: P => { const D = pkD(P);
+      return { text: '折線圖', trace: `看到${sp(D.c.nm)}有編號，以為有先後順序，選了折線圖`, fix: `${D.c.nm}的編號只是名稱，${D.c.q}不是隨時間變化；折線圖用在看變化趨勢，這題${D.use}` }; } },
+    ST03: { mis: 'ST03', name: '類別資料選直方圖', fn: P => { const D = pkD(P);
+      return { text: '直方圖', trace: `把${sp(D.c.nm)}當成一段一段的數值範圍，選了直方圖`, fix: `${D.c.nm}是一個一個的類別，不是數值分組；直方圖用在數值分組（長方形相連），這題${D.use}` }; } },
+    ST09: { mis: 'ST09', name: '沒先想要看數量還是比例', fn: P => { const D = pkD(P);
+      return P.w
+        ? { text: '長條圖', trace: `只看到要把${sp(D.c.nm)}各自的${D.c.q}畫出來，沒有先想要看的是比例，選了長條圖`, fix: '長條圖用在比較數量的多少；這題想看各部分占全部的比例，用圓形圖' }
+        : { text: '圓形圖', trace: '只想到要把各部分畫出來，沒有先想要看的是數量的多少，選了圓形圖', fix: `圓形圖看各部分占全部的比例；這題想比較${D.c.q}的多少，用長條圖` }; } }
+  });
+
+  // ---------- CH-stmt：四句「資料，最適合畫成某種圖」，選正確的一句（題庫 P14 的 ST33 句型）----------
+  //   正解 ct：0 類別比較→長條圖、1 隨時間→折線圖、2 占全部的比例→圓形圖、3 數值分組→直方圖
+  //   誘答：ST33＝有編號的類別說要畫折線圖；ST03＝類別說要畫直方圖（v03＝0）或數值分組說要畫長條圖（v03＝1）；
+  //         ST09＝想看的和圖不合（v09：0 隨時間→圓形圖、1 隨時間→直方圖〔迷思表 example〕、2 比例→長條圖、3 數值分組→圓形圖）
+  //   四句的主題（th）都不同；正解不是唯一最長、也不是唯一最短
+  const DC = [   // 類別、比較數量（nm＝類別名稱；寫明「比較」，驗算器才判圓形圖錯）
+    { th: 'season', d: '想比較全班同學最喜歡各季節的人數', nm: '季節' }, { th: 'drink', d: '想比較全班同學最喜歡各種飲料的人數', nm: '飲料' },
+    { th: 'club', d: '想比較七年級各種社團參加的人數', nm: '社團' }, { th: 'traffic', d: '想比較全班同學各種上學交通方式的人數', nm: '交通方式' },
+    { th: 'fruit', d: '想比較全班同學最喜歡各種水果的人數', nm: '水果' },
+    { th: 'cls', d: '想比較七年級 701～706 班各班的人數', nm: '701～706 班', num: 1, q: '人數' }, { th: 'run', d: '想比較操場 1～6 號跑道各有幾人報名', nm: '1～6 號跑道', num: 1, q: '報名人數' },
+    { th: 'shirt', d: '想比較 1～5 號球衣各賣出幾件', nm: '1～5 號球衣', num: 1, q: '件數' }, { th: 'vote', d: '想比較 1～4 號候選人各得到幾票', nm: '1～4 號候選人', num: 1, q: '得票數' },
+    { th: 'stall', d: '想比較園遊會 1～6 號攤位各賣出幾份餐點', nm: '1～6 號攤位', num: 1, q: '份數' }];
+  const DT = [   // 隨時間變化
+    { th: 'shop', d: '想看某商店一年 12 個月營業額的變化' }, { th: 'temp', d: '想看一天中每 2 小時量一次的氣溫變化' }, { th: 'grow', d: '想看小明近 6 年身高的變化' },
+    { th: 'temp', d: '想看一週 7 天每天最高氣溫的變化' }, { th: 'rain', d: '想看某地 1～12 月雨量的變化' }];
+  const DR = [   // 各部分占全部的比例
+    { th: 'home', d: '想看家庭每月支出中各項目占的百分率' }, { th: 'blood', d: '想看各種血型占全班人數的百分率' }, { th: 'money', d: '想看零用錢花在各種用途各占的比例' },
+    { th: 'traffic', d: '想看全校同學上學的交通方式各占的百分率' },
+    { th: 'vote', d: '想看 1～4 號候選人的得票數各占總票數的百分率', nm: '1～4 號候選人', num: 1, q: '得票數' }, { th: 'cls', d: '想看七年級 701～706 班各班人數占全年級人數的比例', nm: '701～706 班', num: 1, q: '人數' }];
+  const DH = [   // 數值分組（at＝量的名稱）
+    { th: 'net', d: '全班每人一週上網時數每 2 小時一組，想看各組的人數', at: '上網時數' }, { th: 'height', d: '全班身高每 5 公分一組，想看各組的人數', at: '身高' },
+    { th: 'math', d: '全班數學成績每 10 分一組，想看各組的人數', at: '數學成績' }, { th: 'weight', d: '全校七年級同學的體重每 5 公斤一組，想看各組的人數', at: '體重' },
+    { th: 'sleep', d: '全班每天的睡眠時間每 1 小時一組，想看各組的人數', at: '睡眠時間' }];
+  [DC, DT, DR, DH].forEach(L => L.forEach(x => { x.d = nb(x.d); if (x.nm) x.nm = nb(x.nm); }));
+  const DN = DC.filter(x => x.num).concat(DR.filter(x => x.num));   // 有編號的類別（比較數量或比例）
+  const at = (L, i) => L[i % L.length];
+  const WHY = { C: x => `${x.num ? '是有編號的類別，編號只是名稱' : '是一種一種的類別'}，想比較數量的多少，用長條圖`, T: () => '是隨時間變化的資料，想看變化趨勢，用折線圖',
+    R: () => '想看各部分占全部的比例，用圓形圖', H: () => '是數值資料分組，各組範圍相接，用直方圖，長方形相連' };
+  const S = (x, ch) => `${x.d}，最適合畫成${ch}`;
+  function stD(P) {
+    const cor = [[DC, 'C', '長條圖'], [DT, 'T', '折線圖'], [DR, 'R', '圓形圖'], [DH, 'H', '直方圖']][P.ct];
+    const c = { x: at(cor[0], P.s0), k: cor[1], ch: cor[2] };
+    const s33 = { x: at(DN, P.s33), ch: '折線圖' };
+    const s03 = P.v03 ? { x: at(DH, P.s03), k: 'H', ch: '長條圖' } : { x: at(DC, P.s03), k: 'C', ch: '直方圖' };
+    const v9 = [[DT, 'T', '圓形圖'], [DT, 'T', '直方圖'], [DR, 'R', '長條圖'], [DH, 'H', '圓形圖']][P.v09];
+    const s09 = { x: at(v9[0], P.s09), k: v9[1], ch: v9[2] };
+    [c, s33, s03, s09].forEach(o => { o.t = S(o.x, o.ch); });
+    s33.k = DC.includes(s33.x) ? 'C' : 'R';
+    return { c, s33, s03, s09 };
+  }
+  F.registerFn('ch7StGood', (ct, s0, s33, v03, s03, v09, s09) => { const D = stD({ ct, s0, s33, v03, s03, v09, s09 }), all = [D.c, D.s33, D.s03, D.s09];
+    if (new Set(all.map(o => o.x.th)).size !== 4) return false;
+    const L = all.map(o => o.t.length), mx = Math.max(...L), mn = Math.min(...L);
+    if (L[0] === mx && L.filter(v => v === mx).length === 1) return false;
+    if (L[0] === mn && L.filter(v => v === mn).length === 1) return false;
+    return true; });
+  F.registerFn('ch7StAns', (ct, s0) => { const D = stD({ ct, s0, s33: 0, v03: 0, s03: 0, v09: 0, s09: 0 }); return D.c.t; });
+  F.registerFn('ch7StOk', (ct, s0) => { const D = stD({ ct, s0, s33: 0, v03: 0, s03: 0, v09: 0, s09: 0 }); return `這筆資料${WHY[D.c.k](D.c.x)}`; });
+  add('ch7Stmt', K.text, {
+    ST33: { mis: 'ST33', name: '有編號就說要畫折線圖', fn: P => { const o = stD(P).s33;
+      return { text: o.t, trace: `看到${sp(o.x.nm)}有編號，以為有先後順序，說要畫折線圖`, fix: `${o.x.nm}的編號只是名稱，${o.x.q}不是隨時間變化；${o.k === 'C' ? '想比較數量的多少，用長條圖' : '想看各部分占全部的比例，用圓形圖'}` }; } },
+    ST03: { mis: 'ST03', name: '分不清長條圖和直方圖', fn: P => { const o = stD(P).s03;
+      return o.k === 'H'
+        ? { text: o.t, trace: `${o.x.at}分組是一段接一段的數值範圍，卻說要畫長條圖`, fix: '數值分組的各組範圍相接，要畫直方圖，長方形相連；長條圖用在一種一種的類別，長條要分開' }
+        : { text: o.t, trace: `把${sp(o.x.nm)}當成一段一段的數值範圍，說要畫直方圖`, fix: `${o.x.nm}是一個一個的類別，不是數值分組；比較各類別的數量用長條圖，長條要分開` }; } },
+    ST09: { mis: 'ST09', name: '選圖沒先想要看什麼', fn: P => { const o = stD(P).s09;
+      return { text: o.t, trace: `只看圖的樣子，沒有先想這筆資料想看的是次數、趨勢還是比例，說要畫${o.ch}`, fix: `這筆資料${WHY[o.k](o.x)}` }; } }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -10550,6 +11437,90 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   F.registerFn('sv7PeriFb', (sh, a, c, p) => fixP({ sh, a, c, p }));
   F.registerFn('sv7PeriOk', (sh, a, h, c, p) => { const P = { sh, a, h, c, p }, ans = peri(P).ok;
     const vs = ['SM22', 'SM08', 'SM09'].map(id => F.runRule('sv7Peri', id, P).value); return new Set([ans, ...vs]).size === 4 ? 1 : 0; });
+  /* ============================================================
+     v3.100（2026-12-09）：SM16「角的頂點認錯」、SM17「以為直線有中點」→ 敘述判斷題 SM-term（kind sv7Term，驗算 geoTerm）
+     - 題庫 P10（△ 與中點）、P13（直線上三點＋線外一點）的延伸：sc＝0 三角形（M 是一邊的中點，可給邊長 gl、可連中線 jn）、
+       sc＝1 直線 L 上依序 X、M、Y（XM＝MY＝d），線外一點連到三點（jn＝0）或只連到 M（jn＝1）
+     - 正解句型 tk 輪流（1 直線沒有端點、2 射線只有一個端點、3 線段長、4 角的頂點、5 角可以簡寫（三角形單一角的頂點）、
+       6 M 是線段的中點（直線題，由 XM＝MY 推）、7 兩條射線相同、8 點在射線上、9 ∠abc 和 ∠cba 是同一個角）
+     - 誘答：SM16a 角的頂點寫成第一（或最後）個字母、SM16b 有好幾個角的頂點只寫一個字母、SM17 直線的中點、
+       SM15 射線 AB、BA 當同一條、SM18 射線的長（或射線有兩個端點）、SM19 另一邊的點也在射線上
+     - tk＝3（線段長）照題庫 P13 只配 SM16、SM17、SM18（射線的長），正解才不會是唯一有數字的；tk＝5 不出 SM16a
+     ============================================================ */
+  const GTL = ['ABCMP', 'PQRNS', 'DEFGK', 'CDEKQ', 'EFGHP', 'GHKTP', 'BCDEA'];   // X、Y、Z、中點、線外一點；中點字母各組不同（A、B 卷不會出現同一句）
+  const NB = ' ';
+  const gtS = ({ sc, lt, gl, jn, d }) => { const s = GTL[lt], X = s[0], Y = s[1], Z = s[2], M = s[3], Pp = s[4];
+    const lens = sc === 1 || gl === 1;
+    let all, single, multi, rays;
+    if (sc === 0) {
+      all = [[Y, X, Z], [X, Y, Z], [X, Z, Y], [M, X, Z], [Z, Y, M], [Y, Z, X]];
+      single = jn ? [[Y, X, Z], [X, Y, Z], [M, X, Z], [Z, Y, M]] : all.slice();
+      multi = jn ? [[X, Z, M], [M, Z, Y], [Z, M, Y], [X, M, Z], [X, Z, Y]] : [];
+      if (jn) all = all.concat([[X, Z, M], [M, Z, Y], [Z, M, Y], [X, M, Z]]);
+      rays = [[X, Y], [Y, Z], [Z, X]];
+    } else {
+      all = jn ? [[Pp, M, Y], [Pp, M, X], [Y, M, Pp], [X, M, Pp]] : [[Pp, M, Y], [Pp, M, X], [X, Pp, M], [M, Pp, Y], [X, Pp, Y], [Pp, X, M], [Pp, Y, M]];
+      single = [];
+      multi = jn ? [[Pp, M, Y], [Pp, M, X], [Y, M, Pp], [X, M, Pp]] : [[Pp, M, Y], [Pp, M, X], [X, Pp, M], [M, Pp, Y], [X, Pp, Y]];
+      rays = [[M, Y], [X, M], [Pp, M]];
+    }
+    return { sc, X, Y, Z, M, Pp, d, gl, jn, lens, all, single, multi, rays };
+  };
+  const ang = a => `∠${a.join('')}`;
+  const sameAng = (a, b) => a[1] === b[1] && ((a[0] === b[0] && a[2] === b[2]) || (a[0] === b[2] && a[2] === b[0]));
+  const pickA = (L, i, avoid) => { if (!L.length) return null; let a = L[i % L.length]; if (avoid && sameAng(a, avoid)) a = L[(i + 1) % L.length]; return avoid && sameAng(a, avoid) ? null : a; };
+  // 正解句型
+  const gtTrue = P => { const S = gtS(P), { X, Y, Z, M, Pp, d } = S, tk = P.tk, rv = P.rv, u = P.u;
+    switch (tk) {
+      case 1: { if (S.sc === 1 && u === 0) return { t: `直線 L 沒有端點`, f: `直線 L 往兩邊無限延伸，沒有端點；線段才有兩個端點` };
+        const [a, b] = S.sc === 0 ? S.rays[u % 3] : (u === 1 ? [X, Y] : [M, Y]); return { t: `直線 ${a}${b} 沒有端點`, f: `直線 ${a}${b} 通過 ${a}、${b} 兩點，往兩邊無限延伸，沒有端點；線段 ${a}${b} 才有 ${a}、${b} 兩個端點` }; }
+      case 2: { const [a, b] = S.rays[u % 3]; return { t: `射線 ${a}${b} 只有一個端點 ${a}`, f: `射線 ${a}${b} 從端點 ${a} 出發，經過 ${b} 往同一邊無限延伸，只有一個端點 ${a}` }; }
+      case 3: { if (S.sc === 1) return { t: `線段 ${X}${Y} 的長是 ${2 * d}${NB}公分`, f: `線段 ${X}${Y} 有兩個端點 ${X}、${Y}，長＝${X}${M}＋${M}${Y}＝${d}＋${d}＝${2 * d} 公分` };
+        const [a, b] = rv ? [M, Y] : [X, M]; return { t: `線段 ${a}${b} 的長是 ${d}${NB}公分`, f: `${M} 是線段 ${X}${Y} 的中點，${a}${b}＝${X}${Y}÷2＝${2 * d}÷2＝${d} 公分` }; }
+      case 4: { const a = pickA(S.all, P.ia); return { t: `${ang(a)} 的頂點是 ${a[1]}`, f: `${ang(a)} 的頂點是中間的字母 ${a[1]}，兩邊是射線 ${a[1]}${a[0]} 和射線 ${a[1]}${a[2]}`, a }; }
+      case 5: { const a = pickA(S.single, P.ia); if (!a) return null; return { t: `${ang(a)} 可以簡寫成 ∠${a[1]}`, f: `${a[1]} 點只有 ${ang(a)} 這一個角，不會弄混，所以可以簡寫成 ∠${a[1]}`, a }; }
+      case 6: return S.sc === 1 ? { t: `${M} 是線段 ${X}${Y} 的中點`, f: `${M} 在線段 ${X}${Y} 上，而且 ${X}${M}＝${M}${Y}＝${d} 公分，所以 ${M} 是線段 ${X}${Y} 的中點` } : null;
+      case 7: { const [e, o] = rv ? [Y, X] : [X, Y]; return { t: `射線 ${e}${M} 和射線 ${e}${o} 是同一條射線`, f: `射線 ${e}${M} 和射線 ${e}${o} 的端點都是 ${e}，${M}、${o} 在 ${e} 的同一邊，方向相同，是同一條射線` }; }
+      case 8: { const [e, o] = rv ? [Y, X] : [X, Y]; return { t: `${o} 在射線 ${e}${M} 上`, f: `射線 ${e}${M} 從 ${e} 出發往 ${M} 的方向一直延伸，${o} 和 ${M} 在 ${e} 的同一邊，所以 ${o} 在射線 ${e}${M} 上` }; }
+      case 9: { const a = pickA(S.all, P.ia), b = [a[2], a[1], a[0]]; return { t: `${ang(a)} 和 ${ang(b)} 是同一個角`, f: `${ang(a)} 和 ${ang(b)} 的頂點都是 ${a[1]}，兩邊都是射線 ${a[1]}${a[0]}、${a[1]}${a[2]}，是同一個角`, a }; }
+    }
+    return null; };
+  F.registerFn('gtAns', (sc, lt, tk, gl, jn, d, ia, rv, u) => { const o = gtTrue({ sc, lt, tk, gl, jn, d, ia, rv, u }); return o ? o.t : ''; });
+  F.registerFn('gtOkfb', (sc, lt, tk, gl, jn, d, ia, rv, u) => { const o = gtTrue({ sc, lt, tk, gl, jn, d, ia, rv, u }); return o ? `正確！${o.f}。` : ''; });
+  F.registerFn('gtWhen', (sc, tk, gl, jn) => {
+    if (sc === 1 && gl) return 0;                       // 直線題本來就有長度，gl 不用
+    if (tk === 3 && sc === 0 && !gl) return 0;          // 線段長要有長度
+    if (tk === 5 && sc !== 0) return 0;                 // 直線題沒有「只有一個角」的頂點
+    if (tk === 6 && sc !== 1) return 0;                 // 三角形題的中點題目已經說了
+    return 1; });
+  F.registerFn('gtStem', (sc, lt, gl, jn, d) => { const S = gtS({ sc, lt, gl, jn, d }), { X, Y, Z, M, Pp } = S;
+    return sc === 0 ? `△${X}${Y}${Z} 中，${M} 是線段 ${X}${Y} 的中點${gl ? `，${X}${Y}＝${2 * d}${NB}公分` : ''}${jn ? `，連接 ${Z}${M}` : ''}。下列敘述哪一個正確？`
+      : `直線 L 上依序有 ${X}、${M}、${Y} 三點，${X}${M}＝${M}${Y}＝${d}${NB}公分；${Pp} 點不在 L 上，連接 ${jn ? `${Pp}${M}` : `${Pp}${X}、${Pp}${M}、${Pp}${Y}`}。下列敘述哪一個正確？`; });
+  F.registerFn('gtCk', (f, sc, lt, gl, jn, d) => { const S = gtS({ sc, lt, gl, jn, d }), { X, Y, Z, M, Pp } = S;
+    if (sc === 0) return { tri: `${X}${Y}${Z}`, line: '', mid: `${M}:${X}${Y}`, len: gl ? `${X}${Y}＝${2 * d}` : '', join: jn ? `${Z}${M}` : '' }[f];
+    return { tri: '', line: `L:${X}${M}${Y}`, mid: '', len: `${X}${M}＝${d}，${M}${Y}＝${d}`, join: jn ? `${Pp}${M}` : `${Pp}${X}，${Pp}${M}，${Pp}${Y}` }[f]; });
+  const avoidOf = P => { const o = gtTrue(P); return o && o.a; };
+  add('sv7Term', K.text, {
+    SM16a: { mis: 'SM16', name: '角的頂點認錯', fn: P => { if (P.tk === 5) return null; const S = gtS(P), a = pickA(S.all, P.ib, avoidOf(P)); if (!a) return null; const w = P.rv ? a[2] : a[0];
+      return { text: `${ang(a)} 的頂點是 ${w}`, trace: `看到 ${ang(a)} 就把${P.rv ? '最後一' : '第一'}個字母 ${w} 當成頂點`, fix: `${ang(a)} 的頂點是中間的字母 ${a[1]}，兩邊是射線 ${a[1]}${a[0]} 和射線 ${a[1]}${a[2]}` }; } },
+    SM16b: { mis: 'SM16', name: '角的頂點認錯', fn: P => { const S = gtS(P), a = pickA(S.multi, P.ib, avoidOf(P)); if (!a) return null; const y = a[1];
+      const others = S.all.filter(b => b[1] === y && !sameAng(b, a)).filter((b, i, A) => A.findIndex(c => sameAng(c, b)) === i).map(ang);   // v3.100 驗收：∠PMB、∠BMP 是同一個角，不重複列
+      const L = [ang(a)].concat(others).slice(0, 3);
+      return { text: `${ang(a)} 可以簡寫成 ∠${y}`, trace: `以為頂點是 ${y} 就能寫成 ∠${y}`, fix: `${y} 點有 ${L.join('、')} 好幾個角，只寫 ∠${y} 分不出是哪一個，要寫三個字母` }; } },
+    SM17: { mis: 'SM17', name: '以為直線有中點', fn: P => { const S = gtS(P), { X, Y, M } = S;
+      if (S.sc === 0) { const [a, b] = P.rv ? [Y, X] : [X, Y]; return { text: `${M} 也是直線 ${a}${b} 的中點`, trace: `以為直線 ${a}${b} 也有中點`, fix: `直線往兩邊無限延伸、沒有端點，沒有中點；${M} 只是線段 ${X}${Y} 的中點` }; }
+      const nm = P.rv ? `${X}${Y}` : 'L';
+      return { text: `${M} 是直線 ${nm} 的中點`, trace: `以為直線 ${nm} 也有中點`, fix: `直線往兩邊無限延伸、沒有端點，沒有中點；${M} 是線段 ${X}${Y} 的中點` }; } },
+    SM15: { mis: 'SM15', name: '射線 AB、BA 當同一條', fn: P => { if (P.tk === 3) return null; const S = gtS(P), [a, b] = S.rays[(P.u + 1) % 3];
+      return { text: `射線 ${a}${b} 和射線 ${b}${a} 是同一條射線`, trace: '以為射線和線段一樣，字母對調也相同', fix: `射線 ${a}${b} 從 ${a} 出發往 ${b} 延伸，射線 ${b}${a} 從 ${b} 出發往 ${a} 延伸，端點和方向都不同` }; } },
+    SM18: { mis: 'SM18', name: '直線、射線當成線段', fn: P => { const S = gtS(P), { X, Y, M, d } = S;
+      if (S.lens) { const [a, b] = P.rv ? [X, M] : [M, Y];
+        return { text: `射線 ${a}${b} 的長是 ${d}${NB}公分`, trace: `把射線 ${a}${b} 當成線段 ${a}${b}，長算成 ${d} 公分`, fix: `射線從 ${a} 經過 ${b} 一直延伸下去，沒有長度可以量；線段 ${a}${b} 才是 ${d} 公分` }; }
+      const [a, b] = S.rays[(P.u + 2) % 3];
+      return { text: `射線 ${a}${b} 有兩個端點 ${a}、${b}`, trace: `把射線 ${a}${b} 當成線段 ${a}${b}，以為 ${a}、${b} 都是端點`, fix: `射線 ${a}${b} 只有一個端點 ${a}，經過 ${b} 之後往同一邊一直延伸下去` }; } },
+    SM19: { mis: 'SM19', name: '射線當成直線', fn: P => { if (P.tk === 3) return null; const S = gtS(P), { X, Y, M } = S, [z, e] = P.rv ? [Y, X] : [X, Y];
+      return { text: `${z} 在射線 ${M}${e} 上`, trace: `把射線 ${M}${e} 當成往兩邊延伸的直線，以為 ${z} 也在上面`, fix: `射線 ${M}${e} 從 ${M} 出發，只往 ${e} 的方向延伸；${z} 在 ${M} 的另一邊，不在射線 ${M}${e} 上` }; } }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================

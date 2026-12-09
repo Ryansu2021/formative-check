@@ -1256,7 +1256,18 @@
    ],
    "answer": "A",
    "check": {
-    "type": "manual"
+    "type": "subsStmt",
+    "eqs": [
+     "x＋y＝5",
+     "2x−y＝4"
+    ],
+    "diagMis": {
+     "SY12": "subDiff",
+     "SY13": "subSign",
+     "SY17": "subSame",
+     "SY09": "subMove",
+     "SY02": "subParen"
+    }
    },
    "hint": "代入要代進「另一式」；求出 x 後回代①、②各算一次 y 比比看。",
    "seg": "七下1-2-S1"
@@ -1296,7 +1307,18 @@
    ],
    "answer": "C",
    "check": {
-    "type": "manual"
+    "type": "subsStmt",
+    "eqs": [
+     "x＋y＝10",
+     "3x−y＝6"
+    ],
+    "diagMis": {
+     "SY12": "subDiff",
+     "SY13": "subSign",
+     "SY17": "subSame",
+     "SY09": "subMove",
+     "SY02": "subParen"
+    }
    },
    "hint": "代入要代進「另一式」；求出 x 後回代①、②各算一次 y 比比看。",
    "seg": "七下1-2-S1"

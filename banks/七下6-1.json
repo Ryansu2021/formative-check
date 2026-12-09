@@ -1014,7 +1014,16 @@
    ],
    "answer": "C",
    "check": {
-    "type": "manual"
+    "type": "geoTerm",
+    "tri": "ABC",
+    "mid": "M:AB",
+    "diagMis": {
+     "SM15": "rayFlip|rayEndWrong",
+     "SM16": "vertexWrong|shortAngle",
+     "SM17": "lineMid|rayMid",
+     "SM18": "rayLen|lineLen|rayEnds|lineEnds",
+     "SM19": "raySide"
+    }
    },
    "hint": "先想：線段、射線、直線各有幾個端點？角的記號中，哪個字母是頂點？",
    "seg": "七下6-1-S1",
@@ -1055,7 +1064,16 @@
    ],
    "answer": "A",
    "check": {
-    "type": "manual"
+    "type": "geoTerm",
+    "tri": "PQR",
+    "mid": "N:PQ",
+    "diagMis": {
+     "SM15": "rayFlip|rayEndWrong",
+     "SM16": "vertexWrong|shortAngle",
+     "SM17": "lineMid|rayMid",
+     "SM18": "rayLen|lineLen|rayEnds|lineEnds",
+     "SM19": "raySide"
+    }
    },
    "hint": "先想：線段、射線、直線各有幾個端點？角的記號中，哪個字母是頂點？",
    "seg": "七下6-1-S1",
@@ -1262,7 +1280,17 @@
    ],
    "answer": "D",
    "check": {
-    "type": "manual"
+    "type": "geoTerm",
+    "line": "L:AMB",
+    "len": "AM＝4，MB＝4",
+    "join": "PA，PM，PB",
+    "diagMis": {
+     "SM15": "rayFlip|rayEndWrong",
+     "SM16": "vertexWrong|shortAngle",
+     "SM17": "lineMid|rayMid",
+     "SM18": "rayLen|lineLen|rayEnds|lineEnds",
+     "SM19": "raySide"
+    }
    },
    "hint": "直線、射線哪一頭會一直延伸？同一個頂點有好幾個角時，角要怎麼寫？",
    "seg": "七下6-1-S1",
@@ -1303,7 +1331,17 @@
    ],
    "answer": "A",
    "check": {
-    "type": "manual"
+    "type": "geoTerm",
+    "line": "L:CND",
+    "len": "CN＝6，ND＝6",
+    "join": "QC，QN，QD",
+    "diagMis": {
+     "SM15": "rayFlip|rayEndWrong",
+     "SM16": "vertexWrong|shortAngle",
+     "SM17": "lineMid|rayMid",
+     "SM18": "rayLen|lineLen|rayEnds|lineEnds",
+     "SM19": "raySide"
+    }
    },
    "hint": "直線、射線哪一頭會一直延伸？同一個頂點有好幾個角時，角要怎麼寫？",
    "seg": "七下6-1-S1",
