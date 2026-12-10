@@ -80,7 +80,7 @@
   {
    "code": "IA07",
    "name": "內角外角代錯式",
-   "desc": "內角、外角代錯公式：求外角卻停在相鄰內角、把內角代入外角和 360°，或把多邊形內角和寫成 360°",
+   "desc": "內角、外角代錯公式，例如求外角卻停在相鄰內角、把內角代入外角和 360°，或把多邊形內角和寫成 360°",
    "example": "∠A＝50°、∠B＝60°，求 C 點外角時寫 360°－50°－60°＝250°",
    "remedy": "列式前先問「這個式子裡放的是內角還是外角？」：內角和 180° 只放內角，外角和 360° 只放外角。",
    "source": "依教學經驗"
@@ -160,6 +160,62 @@
    "desc": "以為 n 邊形可以分成 n 個三角形，內角和直接用 n×180°",
    "example": "五邊形內角和寫成 5×180°＝900°",
    "remedy": "請學生實際從一個頂點畫對角線數三角形，填表對照邊數與三角形個數，看出三角形總是比邊數少 2 個。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "IA16",
+   "name": "平角周角混用",
+   "desc": "把一直線上的角（平角 180°）和繞一點一圈的角（周角 360°）弄混：該用 180° 時用 360°，或該扣 360° 時只扣 180°",
+   "example": "A、O、B 共線，列成∠AOC＋∠BOC＝360°",
+   "remedy": "請學生用手臂比出平角和周角：一直線上相鄰的角拼成半圈 180°，繞一點一整圈才是 360°；列式前先問「這些角拼成半圈還是一圈？」",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "IA17",
+   "name": "硬套四邊形內角和",
+   "desc": "鏢形、8 字形不是凸四邊形，卻把四個角當成四邊形的內角，用 360° 減其他三個角",
+   "example": "鏢形∠A＋∠ABD＋∠ACD＝107°，說∠BDC＝360°－107°＝253°",
+   "remedy": "在圖上描出要求的角，問它是不是四邊形的內角；改用外角定理（連線或延長線分成三角形）或對頂角求角。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "IA18",
+   "name": "以為外角大內角也大",
+   "desc": "以為內角最大的頂點外角也最大（內角最小的外角也最小），忘了外角＝180°－內角，內角愈大外角愈小",
+   "example": "三個外角 96°、120°、144°，說最小的內角是 180°－96°＝84°",
+   "remedy": "把三組「內角＋外角＝180°」並排寫出來，讓學生看出一個變大、另一個就變小。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "IA19",
+   "name": "鏢形少加頂角",
+   "desc": "求鏢形凹進去的角時，只把兩個底角相加，漏掉頂角∠A",
+   "example": "∠A＝52°、∠ABD＝24°、∠ACD＝31°，說∠BDC＝24°＋31°＝55°",
+   "remedy": "延長 BD 交 AC 於 E，先用外角定理寫∠BEC＝∠A＋∠ABD，再寫∠BDC＝∠BEC＋∠ACD，讓學生看到∠A 也在式子裡。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "IA20",
+   "name": "沒依據就當兩角相等",
+   "desc": "題目沒說相等，只因圖上位置對齊或看起來一樣，就認定兩角相等（例如以為 AD 平分∠BAC、8 字形上下兩角相等）",
+   "example": "題目沒說 AD 平分∠BAC，就說∠DAC＝∠BAD",
+   "remedy": "請學生每寫一個「＝」就說出依據（題目給的、對頂角、內角和、外角定理），說不出依據的就不能用。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "IA21",
+   "name": "相鄰頂點也算對角線",
+   "desc": "從一個頂點畫對角線時，把連到相鄰兩個頂點的邊也算進去，以為有 n－1 條",
+   "example": "十邊形從一個頂點畫出 9 條對角線",
+   "remedy": "請學生在圖上實際畫：自己不算，連到相鄰兩個頂點的是邊，不是對角線，所以是 n－3 條。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "IA22",
+   "name": "以為內角和與邊數成正比",
+   "desc": "以為邊數變成幾倍（或幾分之一），內角和也跟著變成幾倍",
+   "example": "十五邊形內角和 2340°，說五邊形內角和是 2340°÷3＝780°",
+   "remedy": "請學生用 (n－2)×180° 分別算兩個多邊形，比較三角形個數（13 個和 3 個），看出不是同樣的倍數關係。",
    "source": "依教學經驗"
   }
  ],
@@ -821,8 +877,1654 @@
    },
    "hint": "設正 n 邊形，內角和可以寫成 (n－2)×180°，也可以寫成 n×每個內角。",
    "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "如圖，A、O、B 在同一直線上，∠AOC＝(2x＋10)°、∠BOC＝(3x−20)°。∠AOC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "70°",
+     "mis": "IA20",
+     "feedback": "你列了 2x＋10＝3x−20，得 x＝30、∠AOC＝70°，題目沒說兩角相等，卻當成相等來列式。∠AOC、∠BOC 共用 OC、合成一直線，依據是和為 180°。"
+    },
+    {
+     "key": "B",
+     "text": "50°",
+     "mis": "IA01",
+     "feedback": "你列了 (2x＋10)＋(3x−20)＝90，得 x＝20、∠AOC＝50°，把互補記成和為 90°。拼成一直線的兩角互補，和是 180°。"
+    },
+    {
+     "key": "C",
+     "text": "86°",
+     "mis": null,
+     "feedback": "正確！∠AOC＋∠BOC＝180°，(2x＋10)＋(3x−20)＝180，5x−10＝180，x＝38，∠AOC＝86°。"
+    },
+    {
+     "key": "D",
+     "text": "158°",
+     "mis": "IA16",
+     "feedback": "你列了 (2x＋10)＋(3x−20)＝360，得 x＝74、∠AOC＝158°，把平角當成周角。A、O、B 共線，兩角合起來是平角 180°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "2*((180-(-10))/5)+(10)"
+   },
+   "hint": "A、O、B 在同一直線上，∠AOC 和∠BOC 合起來是幾度？先解出 x。",
+   "seg": "八下3-1-S1",
+   "fig": "<svg viewBox=\"0 0 260 140\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20.0\" y1=\"115.0\" x2=\"240.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"130.0\" y1=\"115.0\" x2=\"80.0\" y2=\"28.4\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M120.0,97.7 A20,20 0 0 0 110.0,115.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M158.0,115.0 A28,28 0 0 0 116.0,90.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"79.8\" y=\"90.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(2x＋10)°</text><text x=\"159.0\" y=\"69.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(3x−20)°</text><text x=\"12.0\" y=\"119.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"248.0\" y=\"119.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"130.0\" y=\"133.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"74.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>"
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "如圖，A、O、B 在同一直線上，∠AOC＝(4x−6)°、∠BOC＝(2x＋18)°。∠AOC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "42°",
+     "mis": "IA20",
+     "feedback": "你列了 4x−6＝2x＋18，得 x＝12、∠AOC＝42°，題目沒說兩角相等，卻當成相等來列式。∠AOC、∠BOC 共用 OC、合成一直線，依據是和為 180°。"
+    },
+    {
+     "key": "B",
+     "text": "226°",
+     "mis": "IA16",
+     "feedback": "你列了 (4x−6)＋(2x＋18)＝360，得 x＝58、∠AOC＝226°，把平角當成周角。A、O、B 共線，兩角合起來是平角 180°。"
+    },
+    {
+     "key": "C",
+     "text": "46°",
+     "mis": "IA01",
+     "feedback": "你列了 (4x−6)＋(2x＋18)＝90，得 x＝13、∠AOC＝46°，把互補記成和為 90°。拼成一直線的兩角互補，和是 180°。"
+    },
+    {
+     "key": "D",
+     "text": "106°",
+     "mis": null,
+     "feedback": "正確！∠AOC＋∠BOC＝180°，(4x−6)＋(2x＋18)＝180，6x＋12＝180，x＝28，∠AOC＝106°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "4*((180-(12))/6)+(-6)"
+   },
+   "hint": "A、O、B 在同一直線上，∠AOC 和∠BOC 合起來是幾度？先解出 x。",
+   "seg": "八下3-1-S1",
+   "fig": "<svg viewBox=\"0 0 260 140\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20.0\" y1=\"115.0\" x2=\"240.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"130.0\" y1=\"115.0\" x2=\"180.0\" y2=\"28.4\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M140.0,97.7 A20,20 0 0 0 110.0,115.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M158.0,115.0 A28,28 0 0 0 144.0,90.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"104.0\" y=\"74.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(4x−6)°</text><text x=\"180.2\" y=\"90.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(2x＋18)°</text><text x=\"12.0\" y=\"119.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"248.0\" y=\"119.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"130.0\" y=\"133.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"186.0\" y=\"22.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>"
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "如圖，A、O、B 在同一直線上，OC⊥OD，∠AOC＝(x＋14)°、∠BOD＝(2x−32)°。∠AOC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "50°",
+     "mis": null,
+     "feedback": "正確！∠AOC＋∠COD＋∠BOD＝180°，∠COD＝90°，所以 (x＋14)＋(2x−32)＝90，3x−18＝90，x＝36，∠AOC＝50°。"
+    },
+    {
+     "key": "B",
+     "text": "60°",
+     "mis": "IA02",
+     "feedback": "你列了 x＋14＝2x−32，得 x＝46、∠AOC＝60°，把位置相對的∠AOC、∠BOD 當成對頂角相等。OC、OD 不是兩條直線相交，兩角不一定相等，要用三個角合成平角來列式。"
+    },
+    {
+     "key": "C",
+     "text": "80°",
+     "mis": "IA01",
+     "feedback": "你列了 (x＋14)＋(2x−32)＝180，得 x＝66、∠AOC＝80°，把互餘的兩角當成互補。中間的∠COD 已經占了 90°，∠AOC 和∠BOD 互餘，和是 90°。"
+    },
+    {
+     "key": "D",
+     "text": "110°",
+     "mis": "IA16",
+     "feedback": "你列了 (x＋14)＋90＋(2x−32)＝360，得 x＝96、∠AOC＝110°，把平角當成周角。A、O、B 共線，三個角合起來是 180°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "1*((90-(-18))/3)+(14)"
+   },
+   "hint": "∠AOC、∠COD、∠BOD 合起來是幾度？∠COD 是幾度？",
+   "seg": "八下3-1-S1",
+   "fig": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20.0\" y1=\"125.0\" x2=\"240.0\" y2=\"125.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"130.0\" y1=\"125.0\" x2=\"49.1\" y2=\"66.2\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"130.0\" y1=\"125.0\" x2=\"188.8\" y2=\"44.1\" stroke=\"#333\" stroke-width=\"1.5\"/><polyline points=\"121.9,119.1 127.8,111.0 135.9,116.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M112.2,112.1 A22,22 0 0 0 108.0,125.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M152.0,125.0 A22,22 0 0 0 142.9,107.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"65.3\" y=\"108.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(x＋14)°</text><text x=\"190.6\" y=\"98.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(2x−32)°</text><text x=\"12.0\" y=\"129.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"248.0\" y=\"129.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"130.0\" y=\"143.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"39.4\" y=\"64.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"195.8\" y=\"39.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "如圖，A、O、B 在同一直線上，OC⊥OD，∠AOC＝(2x−36)°、∠BOD＝(x＋15)°。∠AOC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "66°",
+     "mis": "IA02",
+     "feedback": "你列了 2x−36＝x＋15，得 x＝51、∠AOC＝66°，把位置相對的∠AOC、∠BOD 當成對頂角相等。OC、OD 不是兩條直線相交，兩角不一定相等，要用三個角合成平角來列式。"
+    },
+    {
+     "key": "B",
+     "text": "158°",
+     "mis": "IA16",
+     "feedback": "你列了 (2x−36)＋90＋(x＋15)＝360，得 x＝97、∠AOC＝158°，把平角當成周角。A、O、B 共線，三個角合起來是 180°。"
+    },
+    {
+     "key": "C",
+     "text": "38°",
+     "mis": null,
+     "feedback": "正確！∠AOC＋∠COD＋∠BOD＝180°，∠COD＝90°，所以 (2x−36)＋(x＋15)＝90，3x−21＝90，x＝37，∠AOC＝38°。"
+    },
+    {
+     "key": "D",
+     "text": "98°",
+     "mis": "IA01",
+     "feedback": "你列了 (2x−36)＋(x＋15)＝180，得 x＝67、∠AOC＝98°，把互餘的兩角當成互補。中間的∠COD 已經占了 90°，∠AOC 和∠BOD 互餘，和是 90°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "2*((90-(-21))/3)+(-36)"
+   },
+   "hint": "∠AOC、∠COD、∠BOD 合起來是幾度？∠COD 是幾度？",
+   "seg": "八下3-1-S1",
+   "fig": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20.0\" y1=\"125.0\" x2=\"240.0\" y2=\"125.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"130.0\" y1=\"125.0\" x2=\"68.4\" y2=\"46.2\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"130.0\" y1=\"125.0\" x2=\"208.8\" y2=\"63.4\" stroke=\"#333\" stroke-width=\"1.5\"/><polyline points=\"123.8,117.1 131.7,111.0 137.9,118.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M116.5,107.7 A22,22 0 0 0 108.0,125.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M152.0,125.0 A22,22 0 0 0 147.3,111.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"68.9\" y=\"99.4\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(2x−36)°</text><text x=\"194.3\" y=\"107.1\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">(x＋15)°</text><text x=\"12.0\" y=\"129.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"248.0\" y=\"129.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"130.0\" y=\"143.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"61.0\" y=\"41.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"218.3\" y=\"60.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "兩條直線 AB、CD 交於 O 點，形成四個角，其中∠AOC＝(3x−20)°、∠BOD＝(x＋40)°。∠AOD 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "70°",
+     "mis": "IA02",
+     "feedback": "你解出∠AOC＝70°，又說∠AOD＝∠AOC＝70°，把共用 OA 的相鄰兩角當成對頂角。∠AOD 和∠AOC 拼成一直線，和是 180°。"
+    },
+    {
+     "key": "B",
+     "text": "290°",
+     "mis": "IA16",
+     "feedback": "你解出∠AOC＝70°，再用 360°−70°＝290°，把平角當成周角。∠AOD 和∠AOC 拼成一直線，∠AOD＝180°−70°。"
+    },
+    {
+     "key": "C",
+     "text": "80°",
+     "mis": "IA04",
+     "feedback": "你列了 (3x−20)＋(x＋40)＝180，得 x＝40、∠AOC＝100°，∠AOD＝180°−100°＝80°，把對頂角當成互補。∠AOC 和∠BOD 是對頂角，要列相等。"
+    },
+    {
+     "key": "D",
+     "text": "110°",
+     "mis": null,
+     "feedback": "正確！∠AOC 和∠BOD 是對頂角，3x−20＝x＋40，x＝30，∠AOC＝70°；∠AOD 和∠AOC 拼成平角，∠AOD＝180°−70°＝110°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "180-(3*((40)-(-20))/(3-1)+(-20))"
+   },
+   "hint": "哪兩個角是對頂角？先用它們解出 x。",
+   "seg": "八下3-1-S1"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "兩條直線 AB、CD 交於 O 點，形成四個角，其中∠AOC＝(4x−30)°、∠BOD＝(x＋30)°。∠AOD 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "50°",
+     "mis": "IA02",
+     "feedback": "你解出∠AOC＝50°，又說∠AOD＝∠AOC＝50°，把共用 OA 的相鄰兩角當成對頂角。∠AOD 和∠AOC 拼成一直線，和是 180°。"
+    },
+    {
+     "key": "B",
+     "text": "66°",
+     "mis": "IA04",
+     "feedback": "你列了 (4x−30)＋(x＋30)＝180，得 x＝36、∠AOC＝114°，∠AOD＝180°−114°＝66°，把對頂角當成互補。∠AOC 和∠BOD 是對頂角，要列相等。"
+    },
+    {
+     "key": "C",
+     "text": "130°",
+     "mis": null,
+     "feedback": "正確！∠AOC 和∠BOD 是對頂角，4x−30＝x＋30，x＝20，∠AOC＝50°；∠AOD 和∠AOC 拼成平角，∠AOD＝180°−50°＝130°。"
+    },
+    {
+     "key": "D",
+     "text": "310°",
+     "mis": "IA16",
+     "feedback": "你解出∠AOC＝50°，再用 360°−50°＝310°，把平角當成周角。∠AOD 和∠AOC 拼成一直線，∠AOD＝180°−50°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "180-(4*((30)-(-30))/(4-1)+(-30))"
+   },
+   "hint": "哪兩個角是對頂角？先用它們解出 x。",
+   "seg": "八下3-1-S1"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-8-1",
+   "stem": "已知∠AOC＝118°、∠BOC＝62°。小明說：「A、O、B 一定在同一直線上。」下列哪一個判斷正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "一定；因為 118°＋62°＝180°，兩角和是 180° 就共線。",
+     "mis": "IA03",
+     "feedback": "你只看 118°＋62°＝180°，就說共線。OA、OB 可能在 OC 的同一側，這時∠AOB＝118°−62°＝56°，不在同一直線上；畫兩種圖比比看。"
+    },
+    {
+     "key": "B",
+     "text": "不一定；OA、OB 要在 OC 的兩側，兩角相鄰拼成平角，才共線。",
+     "mis": null,
+     "feedback": "正確！OA、OB 如果在 OC 的同一側，∠AOB＝118°−62°＝56°，A、O、B 不共線；要兩角相鄰、拼成平角才共線。"
+    },
+    {
+     "key": "C",
+     "text": "一定；兩角互補，所以∠AOC 和∠BOC 是對頂角，A、O、B 共線。",
+     "mis": "IA04",
+     "feedback": "你以為對頂角互補，看到和是 180° 就當成對頂角。對頂角是兩直線相交的相對角，大小相等；118° 和 62° 不相等，兩角又共用 OC，不是對頂角。"
+    },
+    {
+     "key": "D",
+     "text": "不一定；兩個角的和要是 360°，A、O、B 才共線。",
+     "mis": "IA16",
+     "feedback": "你以為兩角和要 360° 才共線，把平角當成周角。一直線是平角 180°；這題要看 OA、OB 在不在 OC 的兩側。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "畫畫看：OA、OB 都在 OC 的同一側時，A、O、B 會在同一直線上嗎？",
+   "seg": "八下3-1-S1",
+   "optional": true
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-8-1",
+   "stem": "已知∠DOE＝96°、∠FOE＝84°。小明說：「D、O、F 一定在同一直線上。」下列哪一個判斷正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "一定；因為 96°＋84°＝180°，兩角和是 180° 就共線。",
+     "mis": "IA03",
+     "feedback": "你只看 96°＋84°＝180°，就說共線。OD、OF 可能在 OE 的同一側，這時∠DOF＝96°−84°＝12°，不在同一直線上；畫兩種圖比比看。"
+    },
+    {
+     "key": "B",
+     "text": "不一定；兩個角的和要是 360°，D、O、F 才共線。",
+     "mis": "IA16",
+     "feedback": "你以為兩角和要 360° 才共線，把平角當成周角。一直線是平角 180°；這題要看 OD、OF 在不在 OE 的兩側。"
+    },
+    {
+     "key": "C",
+     "text": "一定；兩角互補，所以∠DOE 和∠FOE 是對頂角，D、O、F 共線。",
+     "mis": "IA04",
+     "feedback": "你以為對頂角互補，看到和是 180° 就當成對頂角。對頂角是兩直線相交的相對角，大小相等；96° 和 84° 不相等，兩角又共用 OE，不是對頂角。"
+    },
+    {
+     "key": "D",
+     "text": "不一定；OD、OF 要在 OE 的兩側，兩角相鄰拼成平角，才共線。",
+     "mis": null,
+     "feedback": "正確！OD、OF 如果在 OE 的同一側，∠DOF＝96°−84°＝12°，D、O、F 不共線；要兩角相鄰、拼成平角才共線。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "畫畫看：OD、OF 都在 OE 的同一側時，D、O、F 會在同一直線上嗎？",
+   "seg": "八下3-1-S1",
+   "optional": true
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "△ABC 三個頂點各取一個外角，這三個外角的比是 4：5：6。△ABC 最小的內角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "36°",
+     "mis": null,
+     "feedback": "正確！一組外角和是 360°，三個外角是 96°、120°、144°；內角＝180°−外角，最小的內角是 180°−144°＝36°。"
+    },
+    {
+     "key": "B",
+     "text": "48°",
+     "mis": "IA07",
+     "feedback": "你把 4：5：6 當成內角的比，算 180°×4/15＝48°。題目給的是外角的比，要用外角和 360° 來分，再用 180° 減。"
+    },
+    {
+     "key": "C",
+     "text": "84°",
+     "mis": "IA18",
+     "feedback": "你算出外角 96°、120°、144° 後，用 180°−96°＝84°，以為外角最小的頂點內角也最小。內角＝180°−外角，外角最大的那個頂點內角才最小。"
+    },
+    {
+     "key": "D",
+     "text": "108°",
+     "mis": "IA09",
+     "feedback": "你把三個外角的和當成 180°，算出外角 48°、60°、72°，最小內角變成 180°−72°＝108°。三角形每個頂點取一個外角，和是 360°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180-360*6/(4+5+6)"
+   },
+   "hint": "三角形一組外角的和是多少？內角和它的外角有什麼關係？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "△ABC 三個頂點各取一個外角，這三個外角的比是 5：6：7。△ABC 最小的內角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "50°",
+     "mis": "IA07",
+     "feedback": "你把 5：6：7 當成內角的比，算 180°×5/18＝50°。題目給的是外角的比，要用外角和 360° 來分，再用 180° 減。"
+    },
+    {
+     "key": "B",
+     "text": "40°",
+     "mis": null,
+     "feedback": "正確！一組外角和是 360°，三個外角是 100°、120°、140°；內角＝180°−外角，最小的內角是 180°−140°＝40°。"
+    },
+    {
+     "key": "C",
+     "text": "110°",
+     "mis": "IA09",
+     "feedback": "你把三個外角的和當成 180°，算出外角 50°、60°、70°，最小內角變成 180°−70°＝110°。三角形每個頂點取一個外角，和是 360°。"
+    },
+    {
+     "key": "D",
+     "text": "80°",
+     "mis": "IA18",
+     "feedback": "你算出外角 100°、120°、140° 後，用 180°−100°＝80°，以為外角最小的頂點內角也最小。內角＝180°−外角，外角最大的那個頂點內角才最小。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180-360*7/(5+6+7)"
+   },
+   "hint": "三角形一組外角的和是多少？內角和它的外角有什麼關係？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "一臺掃地機器人沿著三角形 ABC 的三邊走一圈，回到出發點。∠A＝35°、∠B＝105°，它在 C 點轉了多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "75°",
+     "mis": "IA06",
+     "feedback": "你用 180°−105°＝75°，把∠B 當成和 C 點外角相鄰的內角。和 C 點外角拼成一直線的是∠C；∠A、∠B 是內對角，外角＝∠A＋∠B。"
+    },
+    {
+     "key": "B",
+     "text": "40°",
+     "mis": "IA08",
+     "feedback": "你算出∠C＝180°−35°−105°＝40°，把 C 點轉的角當成內角。轉彎轉過的是外角，180°−40°＝140°。"
+    },
+    {
+     "key": "C",
+     "text": "220°",
+     "mis": "IA07",
+     "feedback": "你用 360°−35°−105°＝220°，把內角 35°、105° 放進外角和 360° 的式子。外角和 360° 只能放外角，A 點轉 145°、B 點轉 75°，C 點轉 360°−145°−75°＝140°。"
+    },
+    {
+     "key": "D",
+     "text": "140°",
+     "mis": null,
+     "feedback": "正確！C 點轉的角是∠C 的外角，等於兩個內對角的和∠A＋∠B＝35°＋105°＝140°（也就是 180°−∠C）。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "35+105"
+   },
+   "hint": "機器人轉彎轉過的是內角還是外角？C 點的外角和哪兩個內角有關？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "一臺掃地機器人沿著三角形 ABC 的三邊走一圈，回到出發點。∠A＝25°、∠B＝98°，它在 C 點轉了多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "82°",
+     "mis": "IA06",
+     "feedback": "你用 180°−98°＝82°，把∠B 當成和 C 點外角相鄰的內角。和 C 點外角拼成一直線的是∠C；∠A、∠B 是內對角，外角＝∠A＋∠B。"
+    },
+    {
+     "key": "B",
+     "text": "237°",
+     "mis": "IA07",
+     "feedback": "你用 360°−25°−98°＝237°，把內角 25°、98° 放進外角和 360° 的式子。外角和 360° 只能放外角，A 點轉 155°、B 點轉 82°，C 點轉 360°−155°−82°＝123°。"
+    },
+    {
+     "key": "C",
+     "text": "123°",
+     "mis": null,
+     "feedback": "正確！C 點轉的角是∠C 的外角，等於兩個內對角的和∠A＋∠B＝25°＋98°＝123°（也就是 180°−∠C）。"
+    },
+    {
+     "key": "D",
+     "text": "57°",
+     "mis": "IA08",
+     "feedback": "你算出∠C＝180°−25°−98°＝57°，把 C 點轉的角當成內角。轉彎轉過的是外角，180°−57°＝123°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "25+98"
+   },
+   "hint": "機器人轉彎轉過的是內角還是外角？C 點的外角和哪兩個內角有關？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "△ABC 中，∠A＝50°，∠B 的外角是∠B 的 4 倍。∠C 的外角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "130°",
+     "mis": "IA06",
+     "feedback": "你用 180°−50°＝130°，把∠A 當成和∠C 外角相鄰的內角。和∠C 外角拼成一直線的是∠C；∠A、∠B 是內對角，∠C 的外角＝∠A＋∠B＝86°。"
+    },
+    {
+     "key": "B",
+     "text": "86°",
+     "mis": null,
+     "feedback": "正確！∠B＋4∠B＝180°，∠B＝36°；∠C 的外角＝∠A＋∠B＝50°＋36°＝86°。"
+    },
+    {
+     "key": "C",
+     "text": "122°",
+     "mis": "IA09",
+     "feedback": "你列了 360°−∠B＝4∠B，得∠B＝72°、∠C＝58°，外角算成 122°，把周角減內角當成外角。外角和∠B 拼成一直線，∠B＋4∠B＝180°。"
+    },
+    {
+     "key": "D",
+     "text": "68°",
+     "mis": "IA01",
+     "feedback": "你列了∠B＋4∠B＝90°，得∠B＝18°、∠C＝112°，外角算成 68°，把互補當成互餘。∠B 和它的外角拼成一直線，和是 180°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "50+180/(4+1)"
+   },
+   "hint": "∠B 和它的外角合起來是幾度？∠C 的外角等於哪兩個角的和？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "△ABC 中，∠A＝40°，∠B 的外角是∠B 的 5 倍。∠C 的外角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "70°",
+     "mis": null,
+     "feedback": "正確！∠B＋5∠B＝180°，∠B＝30°；∠C 的外角＝∠A＋∠B＝40°＋30°＝70°。"
+    },
+    {
+     "key": "B",
+     "text": "140°",
+     "mis": "IA06",
+     "feedback": "你用 180°−40°＝140°，把∠A 當成和∠C 外角相鄰的內角。和∠C 外角拼成一直線的是∠C；∠A、∠B 是內對角，∠C 的外角＝∠A＋∠B＝70°。"
+    },
+    {
+     "key": "C",
+     "text": "55°",
+     "mis": "IA01",
+     "feedback": "你列了∠B＋5∠B＝90°，得∠B＝15°、∠C＝125°，外角算成 55°，把互補當成互餘。∠B 和它的外角拼成一直線，和是 180°。"
+    },
+    {
+     "key": "D",
+     "text": "100°",
+     "mis": "IA09",
+     "feedback": "你列了 360°−∠B＝5∠B，得∠B＝60°、∠C＝80°，外角算成 100°，把周角減內角當成外角。外角和∠B 拼成一直線，∠B＋5∠B＝180°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "40+180/(5+1)"
+   },
+   "hint": "∠B 和它的外角合起來是幾度？∠C 的外角等於哪兩個角的和？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "如圖，D 點在△ABC 內部，延長 BD 交 AC 於 E 點。∠A＝52°、∠ABD＝24°、∠ACD＝31°，圖中標示的∠BDC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "159°",
+     "mis": "IA06",
+     "feedback": "你把∠BEC 算成 180°−52°＝128°，再加 31° 得 159°，用 180° 減內對角求外角。∠BEC 是△ABE 的外角，等於兩個內對角的和∠A＋∠ABD。"
+    },
+    {
+     "key": "B",
+     "text": "253°",
+     "mis": "IA17",
+     "feedback": "你用 360°−52°−24°−31°＝253°，把 ABDC 當成四邊形，求出的是 D 點凹進去那一側的角。圖中標示的∠BDC 小於 180°，要用外角定理求出∠BDC＝∠A＋∠ABD＋∠ACD。"
+    },
+    {
+     "key": "C",
+     "text": "107°",
+     "mis": null,
+     "feedback": "正確！∠BEC 是△ABE 的外角，∠BEC＝52°＋24°＝76°；∠BDC 是△DEC 的外角，∠BDC＝76°＋31°＝107°。"
+    },
+    {
+     "key": "D",
+     "text": "55°",
+     "mis": "IA19",
+     "feedback": "你只算 24°＋31°＝55°，漏掉了頂角∠A。先寫∠BEC＝∠A＋∠ABD，再加∠ACD，∠A 也要算進去。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(52+24)+31"
+   },
+   "hint": "∠BEC 是哪個三角形的外角？∠BDC 又是哪個三角形的外角？",
+   "seg": "八下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"105.0\" y1=\"20.0\" x2=\"25.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"105.0\" y1=\"20.0\" x2=\"215.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"25.0\" y1=\"170.0\" x2=\"100.0\" y2=\"132.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"100.0\" y1=\"132.0\" x2=\"215.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"100.0\" y1=\"132.0\" x2=\"163.5\" y2=\"99.8\" stroke=\"#333\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><path d=\"M97.5,34.1 A16,16 0 0 0 114.5,32.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"107.3\" y=\"56.1\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">52°</text><path d=\"M48.2,158.2 A26,26 0 0 0 37.2,147.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"57.9\" y=\"142.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">24°</text><path d=\"M199.6,149.0 A26,26 0 0 0 190.3,161.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"177.8\" y=\"147.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">31°</text><path d=\"M88.4,137.9 A13,13 0 0 0 112.3,136.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"105.0\" y=\"11.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"16.0\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"224.0\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"100.0\" y=\"123.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"174.5\" y=\"98.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "如圖，D 點在△ABC 內部，延長 BD 交 AC 於 E 點。∠A＝58°、∠ABD＝21°、∠ACD＝35°，圖中標示的∠BDC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "157°",
+     "mis": "IA06",
+     "feedback": "你把∠BEC 算成 180°−58°＝122°，再加 35° 得 157°，用 180° 減內對角求外角。∠BEC 是△ABE 的外角，等於兩個內對角的和∠A＋∠ABD。"
+    },
+    {
+     "key": "B",
+     "text": "56°",
+     "mis": "IA19",
+     "feedback": "你只算 21°＋35°＝56°，漏掉了頂角∠A。先寫∠BEC＝∠A＋∠ABD，再加∠ACD，∠A 也要算進去。"
+    },
+    {
+     "key": "C",
+     "text": "246°",
+     "mis": "IA17",
+     "feedback": "你用 360°−58°−21°−35°＝246°，把 ABDC 當成四邊形，求出的是 D 點凹進去那一側的角。圖中標示的∠BDC 小於 180°，要用外角定理求出∠BDC＝∠A＋∠ABD＋∠ACD。"
+    },
+    {
+     "key": "D",
+     "text": "114°",
+     "mis": null,
+     "feedback": "正確！∠BEC 是△ABE 的外角，∠BEC＝58°＋21°＝79°；∠BDC 是△DEC 的外角，∠BDC＝79°＋35°＝114°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(58+21)+35"
+   },
+   "hint": "∠BEC 是哪個三角形的外角？∠BDC 又是哪個三角形的外角？",
+   "seg": "八下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"20.0\" x2=\"25.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"120.0\" y1=\"20.0\" x2=\"215.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"25.0\" y1=\"170.0\" x2=\"105.0\" y2=\"136.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"105.0\" y1=\"136.0\" x2=\"215.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"105.0\" y1=\"136.0\" x2=\"174.7\" y2=\"106.4\" stroke=\"#333\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><path d=\"M111.4,33.5 A16,16 0 0 0 128.6,33.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"120.0\" y=\"56.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">58°</text><path d=\"M48.9,159.8 A26,26 0 0 0 38.9,148.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"60.1\" y=\"144.4\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">21°</text><path d=\"M201.1,148.0 A26,26 0 0 0 190.2,162.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"178.5\" y=\"146.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">35°</text><path d=\"M93.0,141.1 A13,13 0 0 0 117.4,139.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"120.0\" y=\"11.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"16.0\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"224.0\" y=\"180.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"105.0\" y=\"127.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"185.7\" y=\"105.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "如圖，AC 和 BD 相交於 O 點，∠CAB＝40°、∠ABD＝35°、∠ACD＝50°。∠BDC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "235°",
+     "mis": "IA17",
+     "feedback": "你用 360°−40°−35°−50°＝235°，把 A、B、D、C 當成四邊形的四個頂點。AC 和 BD 交叉，ABDC 不是四邊形；要用對頂角∠AOB＝∠COD 和兩個三角形的內角和。"
+    },
+    {
+     "key": "B",
+     "text": "40°",
+     "mis": "IA20",
+     "feedback": "你說∠BDC＝∠CAB＝40°，只因為兩個角在圖上看起來位置相對。題目沒有說它們相等；要用對頂角∠AOB＝∠COD 和三角形內角和來算。"
+    },
+    {
+     "key": "C",
+     "text": "55°",
+     "mis": "IA04",
+     "feedback": "你先算∠AOB＝180°−40°−35°＝105°，再用 180°−105°＝75° 當∠COD，得 180°−50°−75°＝55°，以為對頂角互補。∠COD 和∠AOB 是對頂角，應該相等。"
+    },
+    {
+     "key": "D",
+     "text": "25°",
+     "mis": null,
+     "feedback": "正確！∠AOB＝∠COD（對頂角），所以∠CAB＋∠ABD＝∠ACD＋∠BDC，40°＋35°＝50°＋∠BDC，∠BDC＝25°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "40+35-50"
+   },
+   "hint": "兩個三角形在 O 點的兩個角有什麼關係？",
+   "seg": "八下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"34.8\" y1=\"36.9\" x2=\"140.5\" y2=\"29.5\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"200.3\" y1=\"166.2\" x2=\"52.0\" y2=\"118.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"34.8\" y1=\"36.9\" x2=\"200.3\" y2=\"166.2\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"140.5\" y1=\"29.5\" x2=\"52.0\" y2=\"118.0\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M44.3,44.3 A12,12 0 0 0 46.8,36.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"63.5\" y=\"49.9\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">40°</text><path d=\"M128.5,30.4 A12,12 0 0 0 132.0,38.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"107.7\" y=\"48.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">35°</text><path d=\"M190.9,158.8 A12,12 0 0 0 188.9,162.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"142.1\" y=\"139.4\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">50°</text><path d=\"M63.4,121.7 A12,12 0 0 0 60.5,109.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"24.8\" y=\"33.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"150.5\" y=\"26.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"210.3\" y=\"179.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"42.0\" y=\"130.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"104.0\" y=\"84.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "如圖，AC 和 BD 相交於 O 點，∠CAB＝46°、∠ABD＝32°、∠ACD＝48°。∠BDC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "234°",
+     "mis": "IA17",
+     "feedback": "你用 360°−46°−32°−48°＝234°，把 A、B、D、C 當成四邊形的四個頂點。AC 和 BD 交叉，ABDC 不是四邊形；要用對頂角∠AOB＝∠COD 和兩個三角形的內角和。"
+    },
+    {
+     "key": "B",
+     "text": "30°",
+     "mis": null,
+     "feedback": "正確！∠AOB＝∠COD（對頂角），所以∠CAB＋∠ABD＝∠ACD＋∠BDC，46°＋32°＝48°＋∠BDC，∠BDC＝30°。"
+    },
+    {
+     "key": "C",
+     "text": "54°",
+     "mis": "IA04",
+     "feedback": "你先算∠AOB＝180°−46°−32°＝102°，再用 180°−102°＝78° 當∠COD，得 180°−48°−78°＝54°，以為對頂角互補。∠COD 和∠AOB 是對頂角，應該相等。"
+    },
+    {
+     "key": "D",
+     "text": "46°",
+     "mis": "IA20",
+     "feedback": "你說∠BDC＝∠CAB＝46°，只因為兩個角在圖上看起來位置相對。題目沒有說它們相等；要用對頂角∠AOB＝∠COD 和三角形內角和來算。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "46+32-48"
+   },
+   "hint": "兩個三角形在 O 點的兩個角有什麼關係？",
+   "seg": "八下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"34.8\" y1=\"36.9\" x2=\"149.2\" y2=\"20.8\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"200.3\" y1=\"166.2\" x2=\"49.8\" y2=\"120.2\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"34.8\" y1=\"36.9\" x2=\"200.3\" y2=\"166.2\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"149.2\" y1=\"20.8\" x2=\"49.8\" y2=\"120.2\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M44.3,44.3 A12,12 0 0 0 46.7,35.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"63.8\" y=\"48.9\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">46°</text><path d=\"M137.3,22.5 A12,12 0 0 0 140.7,29.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"111.6\" y=\"43.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">32°</text><path d=\"M190.9,158.8 A12,12 0 0 0 188.8,162.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"141.8\" y=\"139.9\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">48°</text><path d=\"M61.3,123.7 A12,12 0 0 0 58.3,111.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"24.8\" y=\"33.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"159.2\" y=\"17.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"210.3\" y=\"179.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"39.8\" y=\"133.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"104.0\" y=\"84.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "直角△ABC 中，∠C＝90°，∠A：∠B＝2：3。∠B 的外角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "126°",
+     "mis": null,
+     "feedback": "正確！∠A＋∠B＝90°，∠A＝36°、∠B＝54°；∠B 的外角＝∠A＋∠C＝36°＋90°＝126°（也是 180°−54°）。"
+    },
+    {
+     "key": "B",
+     "text": "144°",
+     "mis": "IA06",
+     "feedback": "你用 180°−36°＝144°，把∠A 當成和∠B 外角相鄰的內角。和∠B 的外角拼成一直線的是∠B；外角等於兩個內對角∠A＋∠C。"
+    },
+    {
+     "key": "C",
+     "text": "54°",
+     "mis": "IA07",
+     "feedback": "你算出∠B＝54° 就停了，54° 是內角。題目問的是∠B 的外角，和∠B 拼成一直線，要再算 180°−54°＝126°。"
+    },
+    {
+     "key": "D",
+     "text": "306°",
+     "mis": "IA09",
+     "feedback": "你先算出∠B＝54°，再用 360°−54°＝306°，把周角減內角當成外角。外角和相鄰的內角拼成一直線，外角＝180°−54°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180-90*3/(2+3)"
+   },
+   "hint": "直角三角形的兩個銳角加起來是幾度？外角和相鄰的內角有什麼關係？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "直角△ABC 中，∠C＝90°，∠A：∠B＝4：5。∠B 的外角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "140°",
+     "mis": "IA06",
+     "feedback": "你用 180°−40°＝140°，把∠A 當成和∠B 外角相鄰的內角。和∠B 的外角拼成一直線的是∠B；外角等於兩個內對角∠A＋∠C。"
+    },
+    {
+     "key": "B",
+     "text": "130°",
+     "mis": null,
+     "feedback": "正確！∠A＋∠B＝90°，∠A＝40°、∠B＝50°；∠B 的外角＝∠A＋∠C＝40°＋90°＝130°（也是 180°−50°）。"
+    },
+    {
+     "key": "C",
+     "text": "310°",
+     "mis": "IA09",
+     "feedback": "你先算出∠B＝50°，再用 360°−50°＝310°，把周角減內角當成外角。外角和相鄰的內角拼成一直線，外角＝180°−50°。"
+    },
+    {
+     "key": "D",
+     "text": "50°",
+     "mis": "IA07",
+     "feedback": "你算出∠B＝50° 就停了，50° 是內角。題目問的是∠B 的外角，和∠B 拼成一直線，要再算 180°−50°＝130°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180-90*5/(4+5)"
+   },
+   "hint": "直角三角形的兩個銳角加起來是幾度？外角和相鄰的內角有什麼關係？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "如圖，D 點在△ABC 的邊 BC 上，∠B＝50°、∠BAD＝25°、∠C＝35°。∠DAC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "40°",
+     "mis": "IA07",
+     "feedback": "你算出∠ADB＝105° 就把它當成∠ADC，得 180°−105°−35°＝40°，停在相鄰的內角。∠ADC 和∠ADB 拼成一直線，∠ADC＝180°−105°＝75°。"
+    },
+    {
+     "key": "B",
+     "text": "25°",
+     "mis": "IA20",
+     "feedback": "你說∠DAC＝∠BAD＝25°，以為 AD 平分∠BAC，但題目沒有這個條件。先用外角定理求∠ADC，再用△ADC 的內角和。"
+    },
+    {
+     "key": "C",
+     "text": "70°",
+     "mis": null,
+     "feedback": "正確！∠ADC 是△ABD 的外角，∠ADC＝50°＋25°＝75°；在△ADC 中，∠DAC＝180°−75°−35°＝70°。"
+    },
+    {
+     "key": "D",
+     "text": "15°",
+     "mis": "IA06",
+     "feedback": "你把∠ADC 當成 180°−50°＝130°，用 180° 減內對角求外角，再算 180°−130°−35°＝15°。∠ADC 是△ABD 的外角，等於兩個內對角的和∠B＋∠BAD＝75°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "180-(50+25)-35"
+   },
+   "hint": "∠ADC 是哪個三角形的外角？它的內對角是哪兩個角？",
+   "seg": "八下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"159.0\" y1=\"71.0\" x2=\"25.0\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"159.0\" y1=\"71.0\" x2=\"215.0\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"25.0\" y1=\"155.0\" x2=\"215.0\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"159.0\" y1=\"71.0\" x2=\"135.0\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M45.0,155.0 A20,20 0 0 0 41.9,144.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"67.3\" y=\"147.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">50°</text><path d=\"M143.7,80.6 A18,18 0 0 0 154.1,88.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"136.2\" y=\"105.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">25°</text><path d=\"M203.9,138.4 A20,20 0 0 0 195.0,155.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"185.0\" y=\"143.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">35°</text><path d=\"M151.9,96.0 A26,26 0 0 0 173.4,92.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"159.0\" y=\"62.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"16.0\" y=\"165.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"224.0\" y=\"165.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"135.0\" y=\"173.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "如圖，D 點在△ABC 的邊 BC 上，∠B＝58°、∠BAD＝24°、∠C＝36°。∠DAC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "62°",
+     "mis": null,
+     "feedback": "正確！∠ADC 是△ABD 的外角，∠ADC＝58°＋24°＝82°；在△ADC 中，∠DAC＝180°−82°−36°＝62°。"
+    },
+    {
+     "key": "B",
+     "text": "46°",
+     "mis": "IA07",
+     "feedback": "你算出∠ADB＝98° 就把它當成∠ADC，得 180°−98°−36°＝46°，停在相鄰的內角。∠ADC 和∠ADB 拼成一直線，∠ADC＝180°−98°＝82°。"
+    },
+    {
+     "key": "C",
+     "text": "22°",
+     "mis": "IA06",
+     "feedback": "你把∠ADC 當成 180°−58°＝122°，用 180° 減內對角求外角，再算 180°−122°−36°＝22°。∠ADC 是△ABD 的外角，等於兩個內對角的和∠B＋∠BAD＝82°。"
+    },
+    {
+     "key": "D",
+     "text": "24°",
+     "mis": "IA20",
+     "feedback": "你說∠DAC＝∠BAD＝24°，以為 AD 平分∠BAC，但題目沒有這個條件。先用外角定理求∠ADC，再用△ADC 的內角和。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180-(58+24)-36"
+   },
+   "hint": "∠ADC 是哪個三角形的外角？它的內對角是哪兩個角？",
+   "seg": "八下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"178.0\" y1=\"27.0\" x2=\"25.0\" y2=\"165.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"178.0\" y1=\"27.0\" x2=\"355.0\" y2=\"165.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"25.0\" y1=\"165.0\" x2=\"355.0\" y2=\"165.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"178.0\" y1=\"27.0\" x2=\"120.0\" y2=\"165.0\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M45.0,165.0 A20,20 0 0 0 39.9,151.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"56.7\" y=\"157.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">58°</text><path d=\"M164.6,39.1 A18,18 0 0 0 171.0,43.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"142.1\" y=\"81.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">24°</text><path d=\"M339.2,152.7 A20,20 0 0 0 335.0,165.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"319.1\" y=\"156.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">36°</text><path d=\"M167.9,51.0 A26,26 0 0 0 198.5,43.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"178.0\" y=\"18.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"16.0\" y=\"175.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"364.0\" y=\"175.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"120.0\" y=\"183.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "△ABC 中，∠A＝(x＋10)°、∠B＝2x°、∠C＝(3x＋20)°。△ABC 最小的外角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "265°",
+     "mis": "IA09",
+     "feedback": "你用 360°−95°＝265°，把周角減內角當成外角。外角和相鄰內角拼成一直線，是 180°−95°。"
+    },
+    {
+     "key": "B",
+     "text": "85°",
+     "mis": null,
+     "feedback": "正確！三個內角和 180°，6x＋30＝180，x＝25，三個內角是 35°、50°、95°；最大的內角 95° 旁的外角最小，180°−95°＝85°。"
+    },
+    {
+     "key": "C",
+     "text": "95°",
+     "mis": "IA07",
+     "feedback": "你找到最大的內角 95° 就停了，95° 是內角。最小的外角在它旁邊，要再算 180°−95°＝85°。"
+    },
+    {
+     "key": "D",
+     "text": "145°",
+     "mis": "IA18",
+     "feedback": "你用 180°−35°＝145°，以為內角最小的頂點外角也最小。外角＝180°−內角，內角愈大外角愈小，要用最大的內角 95°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180-(3*((180-(30))/6)+(20))"
+   },
+   "hint": "先用內角和解出 x；哪一個內角旁邊的外角最小？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "△ABC 中，∠A＝(x＋15)°、∠B＝(4x−5)°、∠C＝(x−10)°。△ABC 最小的外角是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "65°",
+     "mis": null,
+     "feedback": "正確！三個內角和 180°，6x＝180，x＝30，三個內角是 45°、115°、20°；最大的內角 115° 旁的外角最小，180°−115°＝65°。"
+    },
+    {
+     "key": "B",
+     "text": "245°",
+     "mis": "IA09",
+     "feedback": "你用 360°−115°＝245°，把周角減內角當成外角。外角和相鄰內角拼成一直線，是 180°−115°。"
+    },
+    {
+     "key": "C",
+     "text": "160°",
+     "mis": "IA18",
+     "feedback": "你用 180°−20°＝160°，以為內角最小的頂點外角也最小。外角＝180°−內角，內角愈大外角愈小，要用最大的內角 115°。"
+    },
+    {
+     "key": "D",
+     "text": "115°",
+     "mis": "IA07",
+     "feedback": "你找到最大的內角 115° 就停了，115° 是內角。最小的外角在它旁邊，要再算 180°−115°＝65°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180-(4*((180-(0))/6)+(-5))"
+   },
+   "hint": "先用內角和解出 x；哪一個內角旁邊的外角最小？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "理解",
+   "lc": "S-8-2",
+   "stem": "△ABC 中，∠A＝25°、∠B＝45°、∠C＝110°。下列關於外角的敘述，哪一個正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "三角形的外角一定比相鄰的內角大，所以∠C 的外角比 110° 大。",
+     "mis": "IA05",
+     "feedback": "你以為外角一定比相鄰的內角大。∠C 的外角＝180°−110°＝70°，比∠C 小；內角是鈍角時，外角是銳角。"
+    },
+    {
+     "key": "B",
+     "text": "∠C 的外角是 70°，比∠C 小。",
+     "mis": null,
+     "feedback": "正確！∠C 的外角＝180°−110°＝70°（也等於∠A＋∠B＝25°＋45°），鈍角旁的外角是銳角，比內角小。"
+    },
+    {
+     "key": "C",
+     "text": "∠C 是最大的內角，所以∠C 的外角也是最大的外角。",
+     "mis": "IA18",
+     "feedback": "你以為內角最大，外角也最大。外角＝180°−內角，所以∠A 的外角 155° 最大、∠C 的外角 70° 最小。"
+    },
+    {
+     "key": "D",
+     "text": "∠C 的外角是 360°−110°＝250°。",
+     "mis": "IA09",
+     "feedback": "你用 360°−110°＝250°，把周角減內角當成外角。外角是延長一邊得到的角，和內角拼成一直線，180°−110°＝70°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "外角和相鄰的內角拼成什麼角？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "理解",
+   "lc": "S-8-2",
+   "stem": "△DEF 中，∠D＝20°、∠E＝60°、∠F＝100°。下列關於外角的敘述，哪一個正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠F 的外角是 80°，比∠F 小。",
+     "mis": null,
+     "feedback": "正確！∠F 的外角＝180°−100°＝80°（也等於∠D＋∠E＝20°＋60°），鈍角旁的外角是銳角，比內角小。"
+    },
+    {
+     "key": "B",
+     "text": "三角形的外角一定比相鄰的內角大，所以∠F 的外角比 100° 大。",
+     "mis": "IA05",
+     "feedback": "你以為外角一定比相鄰的內角大。∠F 的外角＝180°−100°＝80°，比∠F 小；內角是鈍角時，外角是銳角。"
+    },
+    {
+     "key": "C",
+     "text": "∠F 的外角是 360°−100°＝260°。",
+     "mis": "IA09",
+     "feedback": "你用 360°−100°＝260°，把周角減內角當成外角。外角是延長一邊得到的角，和內角拼成一直線，180°−100°＝80°。"
+    },
+    {
+     "key": "D",
+     "text": "∠F 是最大的內角，所以∠F 的外角也是最大的外角。",
+     "mis": "IA18",
+     "feedback": "你以為內角最大，外角也最大。外角＝180°−內角，所以∠D 的外角 160° 最大、∠F 的外角 80° 最小。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "外角和相鄰的內角拼成什麼角？",
+   "seg": "八下3-1-S2"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "一個多邊形的內角和是 1440°。從它的一個頂點，可以畫出幾條對角線？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9 條",
+     "mis": "IA21",
+     "feedback": "你算出 n＝10，再說連到其他 9 個頂點，有 9 條，把相鄰頂點也算進去。連到相鄰兩個頂點的是邊，對角線是 10−3＝7 條。"
+    },
+    {
+     "key": "B",
+     "text": "6 條",
+     "mis": "IA13",
+     "feedback": "你用 (n−1)×180＝1440，得 n＝9，再算 9−3＝6 條，以為 n 邊形分成 n−1 個三角形。從一個頂點畫對角線，只分成 n−2 個三角形。"
+    },
+    {
+     "key": "C",
+     "text": "8 條",
+     "mis": "IA11",
+     "feedback": "你用 (n−3)×180＝1440，得 n−3＝8，就說有 8 條對角線，把對角線條數 n−3 當成三角形個數。從一個頂點畫 n−3 條對角線，會分成 n−2 個三角形，n−2＝8，n＝10，對角線有 7 條。"
+    },
+    {
+     "key": "D",
+     "text": "7 條",
+     "mis": null,
+     "feedback": "正確！(n−2)×180＝1440，n−2＝8，n＝10；從一個頂點可以畫 10−3＝7 條對角線。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "1440/180+2-3"
+   },
+   "hint": "先求邊數 n；從一個頂點連到哪些頂點才是對角線？",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "一個多邊形的內角和是 2700°。從它的一個頂點，可以畫出幾條對角線？",
+   "options": [
+    {
+     "key": "A",
+     "text": "16 條",
+     "mis": "IA21",
+     "feedback": "你算出 n＝17，再說連到其他 16 個頂點，有 16 條，把相鄰頂點也算進去。連到相鄰兩個頂點的是邊，對角線是 17−3＝14 條。"
+    },
+    {
+     "key": "B",
+     "text": "14 條",
+     "mis": null,
+     "feedback": "正確！(n−2)×180＝2700，n−2＝15，n＝17；從一個頂點可以畫 17−3＝14 條對角線。"
+    },
+    {
+     "key": "C",
+     "text": "15 條",
+     "mis": "IA11",
+     "feedback": "你用 (n−3)×180＝2700，得 n−3＝15，就說有 15 條對角線，把對角線條數 n−3 當成三角形個數。從一個頂點畫 n−3 條對角線，會分成 n−2 個三角形，n−2＝15，n＝17，對角線有 14 條。"
+    },
+    {
+     "key": "D",
+     "text": "13 條",
+     "mis": "IA13",
+     "feedback": "你用 (n−1)×180＝2700，得 n＝16，再算 16−3＝13 條，以為 n 邊形分成 n−1 個三角形。從一個頂點畫對角線，只分成 n−2 個三角形。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "2700/180+2-3"
+   },
+   "hint": "先求邊數 n；從一個頂點連到哪些頂點才是對角線？",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "六邊形 ABCDEF 中，∠A、∠B、∠C、∠D 都是 115°，而且∠E＝∠F。∠E 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "130°",
+     "mis": null,
+     "feedback": "正確！內角和 (6−2)×180°＝720°，∠E＋∠F＝720°−4×115°＝260°，∠E＝130°。"
+    },
+    {
+     "key": "B",
+     "text": "40°",
+     "mis": "IA11",
+     "feedback": "你用 (6−3)×180°＝540° 當內角和，得 (540°−460°)÷2＝40°，把對角線條數 3 當成三角形個數。三角形有 6−2＝4 個。"
+    },
+    {
+     "key": "C",
+     "text": "310°",
+     "mis": "IA15",
+     "feedback": "你用 6×180°＝1080° 當內角和，得 (1080°−460°)÷2＝310°，以為 6 邊形分成 6 個三角形。內角和是 (6−2)×180°＝720°。"
+    },
+    {
+     "key": "D",
+     "text": "120°",
+     "mis": "IA12",
+     "feedback": "你用 720°÷6＝120°，以為每個內角都相等。題目不是正多邊形，要先扣掉已知的 4 個角，再平分給兩個相等的角。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "((6-2)*180-4*115)/2"
+   },
+   "hint": "先求出多邊形的內角和，再扣掉已知的角。",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "八邊形 ABCDEFGH 中，∠A～∠F 都是 145°，而且∠G＝∠H。∠G 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "15°",
+     "mis": "IA11",
+     "feedback": "你用 (8−3)×180°＝900° 當內角和，得 (900°−870°)÷2＝15°，把對角線條數 5 當成三角形個數。三角形有 8−2＝6 個。"
+    },
+    {
+     "key": "B",
+     "text": "105°",
+     "mis": null,
+     "feedback": "正確！內角和 (8−2)×180°＝1080°，∠G＋∠H＝1080°−6×145°＝210°，∠G＝105°。"
+    },
+    {
+     "key": "C",
+     "text": "135°",
+     "mis": "IA12",
+     "feedback": "你用 1080°÷8＝135°，以為每個內角都相等。題目不是正多邊形，要先扣掉已知的 6 個角，再平分給兩個相等的角。"
+    },
+    {
+     "key": "D",
+     "text": "285°",
+     "mis": "IA15",
+     "feedback": "你用 8×180°＝1440° 當內角和，得 (1440°−870°)÷2＝285°，以為 8 邊形分成 8 個三角形。內角和是 (8−2)×180°＝1080°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "((8-2)*180-6*145)/2"
+   },
+   "hint": "先求出多邊形的內角和，再扣掉已知的角。",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "理解",
+   "lc": "S-8-2",
+   "stem": "十五邊形的內角和是 2340°。五邊形的內角和是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "780°",
+     "mis": "IA22",
+     "feedback": "你用 2340°÷3＝780°，以為邊數變成原來的 1/3，內角和也跟著變成 1/3。內角和看的是三角形個數 n−2，十五邊形 13 個、五邊形 3 個，不是 3 倍關係。"
+    },
+    {
+     "key": "B",
+     "text": "900°",
+     "mis": "IA15",
+     "feedback": "你用 5×180°＝900°，以為五邊形分成 5 個三角形。從一個頂點畫 2 條對角線，只分成 3 個三角形。"
+    },
+    {
+     "key": "C",
+     "text": "540°",
+     "mis": null,
+     "feedback": "正確！五邊形從一個頂點分成 5−2＝3 個三角形，內角和 3×180°＝540°。邊數 15 變成 5，三角形卻是 13 個變成 3 個。"
+    },
+    {
+     "key": "D",
+     "text": "720°",
+     "mis": "IA13",
+     "feedback": "你用 (5−1)×180°＝720°，以為五邊形分成 4 個三角形。從一個頂點畫對角線，只分成 5−2＝3 個三角形。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(5-2)*180"
+   },
+   "hint": "用 (n−2)×180° 直接算，比較兩個多邊形各分成幾個三角形。",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "理解",
+   "lc": "S-8-2",
+   "stem": "二十四邊形的內角和是 3960°。八邊形的內角和是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "1080°",
+     "mis": null,
+     "feedback": "正確！八邊形從一個頂點分成 8−2＝6 個三角形，內角和 6×180°＝1080°。邊數 24 變成 8，三角形卻是 22 個變成 6 個。"
+    },
+    {
+     "key": "B",
+     "text": "1320°",
+     "mis": "IA22",
+     "feedback": "你用 3960°÷3＝1320°，以為邊數變成原來的 1/3，內角和也跟著變成 1/3。內角和看的是三角形個數 n−2，二十四邊形 22 個、八邊形 6 個，不是 3 倍關係。"
+    },
+    {
+     "key": "C",
+     "text": "1260°",
+     "mis": "IA13",
+     "feedback": "你用 (8−1)×180°＝1260°，以為八邊形分成 7 個三角形。從一個頂點畫對角線，只分成 8−2＝6 個三角形。"
+    },
+    {
+     "key": "D",
+     "text": "1440°",
+     "mis": "IA15",
+     "feedback": "你用 8×180°＝1440°，以為八邊形分成 8 個三角形。從一個頂點畫 5 條對角線，只分成 6 個三角形。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(8-2)*180"
+   },
+   "hint": "用 (n−2)×180° 直接算，比較兩個多邊形各分成幾個三角形。",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "直線 AB 和直線 CD 相交於 O 點，∠AOC 的補角比∠AOC 的 2 倍多 30°。∠BOD 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "50°",
+     "mis": null,
+     "feedback": "正確！設∠AOC＝x°，補角是 (180−x)°，180−x＝2x＋30，x＝50°；∠BOD 和∠AOC 是對頂角，∠BOD＝50°。"
+    },
+    {
+     "key": "B",
+     "text": "130°",
+     "mis": "IA04",
+     "feedback": "你解出∠AOC＝50°，再說∠BOD＝180°−50°＝130°，以為對頂角互補。∠BOD 和∠AOC 是對頂角，大小相等。"
+    },
+    {
+     "key": "C",
+     "text": "110°",
+     "mis": "IA16",
+     "feedback": "你把∠AOC 的補角寫成 (360−x)°，列 360−x＝2x＋30，得 110°，把平角當成周角。互補的兩角合起來是平角 180°。"
+    },
+    {
+     "key": "D",
+     "text": "20°",
+     "mis": "IA01",
+     "feedback": "你把∠AOC 的補角寫成 (90−x)°，列 90−x＝2x＋30，得 20°，把補角當成餘角。補角是和 x 合起來 180° 的角，要列 180−x＝2x＋30。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(180-30)/(2+1)"
+   },
+   "hint": "設∠AOC＝x°，它的補角怎麼用 x 表示？∠BOD 和∠AOC 有什麼關係？",
+   "seg": "八下3-1-S1"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-1",
+   "stem": "直線 AB 和直線 CD 相交於 O 點，∠AOC 的補角比∠AOC 的 4 倍多 10°。∠BOD 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "146°",
+     "mis": "IA04",
+     "feedback": "你解出∠AOC＝34°，再說∠BOD＝180°−34°＝146°，以為對頂角互補。∠BOD 和∠AOC 是對頂角，大小相等。"
+    },
+    {
+     "key": "B",
+     "text": "16°",
+     "mis": "IA01",
+     "feedback": "你把∠AOC 的補角寫成 (90−x)°，列 90−x＝4x＋10，得 16°，把補角當成餘角。補角是和 x 合起來 180° 的角，要列 180−x＝4x＋10。"
+    },
+    {
+     "key": "C",
+     "text": "70°",
+     "mis": "IA16",
+     "feedback": "你把∠AOC 的補角寫成 (360−x)°，列 360−x＝4x＋10，得 70°，把平角當成周角。互補的兩角合起來是平角 180°。"
+    },
+    {
+     "key": "D",
+     "text": "34°",
+     "mis": null,
+     "feedback": "正確！設∠AOC＝x°，補角是 (180−x)°，180−x＝4x＋10，x＝34°；∠BOD 和∠AOC 是對頂角，∠BOD＝34°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(180-10)/(4+1)"
+   },
+   "hint": "設∠AOC＝x°，它的補角怎麼用 x 表示？∠BOD 和∠AOC 有什麼關係？",
+   "seg": "八下3-1-S1"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "一個多邊形從一個頂點可以畫出 5 條對角線。它的內角和是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "720°",
+     "mis": "IA21",
+     "feedback": "你以為 5 條對角線就是連到其他 5 個頂點，n−1＝5、n＝6，內角和算成 720°，把相鄰頂點也算成對角線。不能連自己和相鄰兩點，n−3＝5，n＝8。"
+    },
+    {
+     "key": "B",
+     "text": "1080°",
+     "mis": null,
+     "feedback": "正確！n−3＝5，n＝8；內角和 (8−2)×180°＝1080°。"
+    },
+    {
+     "key": "C",
+     "text": "900°",
+     "mis": "IA11",
+     "feedback": "你用 5×180°＝900°，把 5 條對角線當成 5 個三角形。5 條對角線把多邊形分成 6 個三角形。"
+    },
+    {
+     "key": "D",
+     "text": "1440°",
+     "mis": "IA15",
+     "feedback": "你算出 n＝8 後用 8×180°＝1440°，以為 8 邊形分成 8 個三角形。內角和是 (8−2)×180°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(5+3-2)*180"
+   },
+   "hint": "從一個頂點畫對角線，n 邊形可以畫幾條？分成幾個三角形？",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-8-2",
+   "stem": "一個多邊形從一個頂點可以畫出 11 條對角線。它的內角和是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "1800°",
+     "mis": "IA21",
+     "feedback": "你以為 11 條對角線就是連到其他 11 個頂點，n−1＝11、n＝12，內角和算成 1800°，把相鄰頂點也算成對角線。不能連自己和相鄰兩點，n−3＝11，n＝14。"
+    },
+    {
+     "key": "B",
+     "text": "2520°",
+     "mis": "IA15",
+     "feedback": "你算出 n＝14 後用 14×180°＝2520°，以為 14 邊形分成 14 個三角形。內角和是 (14−2)×180°。"
+    },
+    {
+     "key": "C",
+     "text": "2160°",
+     "mis": null,
+     "feedback": "正確！n−3＝11，n＝14；內角和 (14−2)×180°＝2160°。"
+    },
+    {
+     "key": "D",
+     "text": "1980°",
+     "mis": "IA11",
+     "feedback": "你用 11×180°＝1980°，把 11 條對角線當成 11 個三角形。11 條對角線把多邊形分成 12 個三角形。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(11+3-2)*180"
+   },
+   "hint": "從一個頂點畫對角線，n 邊形可以畫幾條？分成幾個三角形？",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "一個正多邊形的每個內角都是 165°。從它的一個頂點可以畫出幾條對角線？",
+   "options": [
+    {
+     "key": "A",
+     "text": "19 條",
+     "mis": "IA14",
+     "feedback": "你解出 22 個三角形，就把 22 當成邊數，算 22−3＝19 條。22 是三角形個數 n−2，邊數 n＝24。"
+    },
+    {
+     "key": "B",
+     "text": "23 條",
+     "mis": "IA21",
+     "feedback": "你算出 n＝24 後，說可以連到其他 23 個頂點，有 23 條，把相鄰頂點也算進去。相鄰頂點連起來是邊，對角線是 24−3＝21 條。"
+    },
+    {
+     "key": "C",
+     "text": "33 條",
+     "mis": "IA11",
+     "feedback": "你用 (n−3)×180＝165n，得 15n＝540，n＝36，算成 36−3＝33 條，把對角線條數 n−3 當成三角形個數。內角和是 (n−2)×180，15n＝360，n＝24。"
+    },
+    {
+     "key": "D",
+     "text": "21 條",
+     "mis": null,
+     "feedback": "正確！(n−2)×180＝165n，15n＝360，n＝24；對角線 24−3＝21 條。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "360/(180-165)-3"
+   },
+   "hint": "先用每個內角求邊數 n。",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-2",
+   "stem": "一個正多邊形的每個內角都是 160°。從它的一個頂點可以畫出幾條對角線？",
+   "options": [
+    {
+     "key": "A",
+     "text": "15 條",
+     "mis": null,
+     "feedback": "正確！(n−2)×180＝160n，20n＝360，n＝18；對角線 18−3＝15 條。"
+    },
+    {
+     "key": "B",
+     "text": "13 條",
+     "mis": "IA14",
+     "feedback": "你解出 16 個三角形，就把 16 當成邊數，算 16−3＝13 條。16 是三角形個數 n−2，邊數 n＝18。"
+    },
+    {
+     "key": "C",
+     "text": "24 條",
+     "mis": "IA11",
+     "feedback": "你用 (n−3)×180＝160n，得 20n＝540，n＝27，算成 27−3＝24 條，把對角線條數 n−3 當成三角形個數。內角和是 (n−2)×180，20n＝360，n＝18。"
+    },
+    {
+     "key": "D",
+     "text": "17 條",
+     "mis": "IA21",
+     "feedback": "你算出 n＝18 後，說可以連到其他 17 個頂點，有 17 條，把相鄰頂點也算進去。相鄰頂點連起來是邊，對角線是 18−3＝15 條。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "360/(180-160)-3"
+   },
+   "hint": "先用每個內角求邊數 n。",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "理解",
+   "lc": "S-8-2",
+   "stem": "小美在五邊形內部取一點 O，連接 O 和 5 個頂點，分成 5 個三角形，她說五邊形的內角和是 5×180°＝900°。下列哪一個說法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "對，五邊形的內角和本來就是 5×180°。",
+     "mis": "IA15",
+     "feedback": "你以為五邊形的內角和是 5×180°。從一個頂點分割，五邊形只分成 3 個三角形，內角和 (5−2)×180°＝540°。"
+    },
+    {
+     "key": "B",
+     "text": "對，5 個三角形的內角合起來就是五邊形的內角和。",
+     "mis": "IA10",
+     "feedback": "你把 5 個三角形的內角全部算進來。900° 裡包含 O 點周圍的 360°，那些不是五邊形的內角，要扣掉。"
+    },
+    {
+     "key": "C",
+     "text": "不對，要扣掉 O 點周圍的 360°，內角和是 540°。",
+     "mis": null,
+     "feedback": "正確！5 個三角形共 900°，其中 O 點周圍的角合起來是 360°，不是五邊形的內角，900°−360°＝540°。"
+    },
+    {
+     "key": "D",
+     "text": "不對，五邊形只能分成 4 個三角形，內角和是 720°。",
+     "mis": "IA13",
+     "feedback": "你以為五邊形分成 4 個三角形，用 (5−1)×180°＝720°。從一個頂點分割，五邊形只分成 5−2＝3 個三角形；用小美的分法，要從 900° 扣掉 O 點周圍的 360°，得 540°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "5 個三角形的角裡，有哪些不是五邊形的內角？",
+   "seg": "八下3-1-S3"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "理解",
+   "lc": "S-8-2",
+   "stem": "小美在七邊形內部取一點 O，連接 O 和 7 個頂點，分成 7 個三角形，她說七邊形的內角和是 7×180°＝1260°。下列哪一個說法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "不對，要扣掉 O 點周圍的 360°，內角和是 900°。",
+     "mis": null,
+     "feedback": "正確！7 個三角形共 1260°，其中 O 點周圍的角合起來是 360°，不是七邊形的內角，1260°−360°＝900°。"
+    },
+    {
+     "key": "B",
+     "text": "對，七邊形的內角和本來就是 7×180°。",
+     "mis": "IA15",
+     "feedback": "你以為七邊形的內角和是 7×180°。從一個頂點分割，七邊形只分成 5 個三角形，內角和 (7−2)×180°＝900°。"
+    },
+    {
+     "key": "C",
+     "text": "不對，七邊形只能分成 6 個三角形，內角和是 1080°。",
+     "mis": "IA13",
+     "feedback": "你以為七邊形分成 6 個三角形，用 (7−1)×180°＝1080°。從一個頂點分割，七邊形只分成 7−2＝5 個三角形；用小美的分法，要從 1260° 扣掉 O 點周圍的 360°，得 900°。"
+    },
+    {
+     "key": "D",
+     "text": "對，7 個三角形的內角合起來就是七邊形的內角和。",
+     "mis": "IA10",
+     "feedback": "你把 7 個三角形的內角全部算進來。1260° 裡包含 O 點周圍的 360°，那些不是七邊形的內角，要扣掉。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "7 個三角形的角裡，有哪些不是七邊形的內角？",
+   "seg": "八下3-1-S3"
   }
  ],
- "note": "每組平行題（P01～P08）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境",
- "updated": "2026-11-05T01:42"
+ "note": "P01～P08 原題；P09～P28 為 2026-12-09 擴充。每組平行題：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境",
+ "updated": "2026-12-10T08:46"
 }
