@@ -147,6 +147,86 @@
    "example": "AB＝10、高 6，▱ 面積寫成 10×6÷2＝30",
    "remedy": "請學生用一條對角線把平行四邊形切成兩個三角形，說明為什麼不必除以 2。",
    "source": "依教學經驗"
+  },
+  {
+   "code": "PG14",
+   "name": "忽略頂點順序找第四點",
+   "desc": "找第四個頂點時不管題目指定的頂點順序，找到的是另一個平行四邊形（例如 ABDC），或只想到一個位置",
+   "example": "A(0, 0)、B(5, 0)、C(6, 3)，ABCD 依序是平行四邊形，卻寫 D＝(11, 3)（那是 ABDC）",
+   "remedy": "請學生先照順序寫出 ABCD 的四條邊，說出 AB 的對邊是哪一條，再在方格紙上找出三個可能的第四點，比較哪一個符合題目的順序。",
+   "source": "知識卡迷思：康軒 p.201 隨堂方格紙找第四頂點（答案 D1、D2）、南一學生課本未見（p.185 隨堂指定頂點順序）、翰林 p.209 隨堂（ABCD、ABEC 兩個答案）（✓／–／✓）",
+   "card": "找第四個頂點時只想到一個答案（忽略頂點順序）",
+   "tiers": [
+    "八下4-2-S3T1"
+   ]
+  },
+  {
+   "code": "PG15",
+   "name": "對角相等硬湊全等",
+   "desc": "要說明兩組對角分別相等的四邊形是平行四邊形時，連對角線想用全等，但條件不夠",
+   "example": "連 AC，∠B＝∠D、AC＝CA，就說 △ABC≅△CDA",
+   "remedy": "請學生列出連 AC 後真正知道的條件，對照 ASA、AAS 缺哪一個；再改用內角和 360° 推出同側內角互補。",
+   "source": "知識卡迷思：康軒 p.199 例4 直接用內角和 360°、南一 p.182 例7 用內角和、翰林備課 p.289 眉批（只在備課用書）（–／–／備）",
+   "card": "兩組對角相等時想連對角線用全等說明，但條件不夠"
+  },
+  {
+   "code": "PG16",
+   "name": "周長只加兩邊",
+   "desc": "把相鄰兩邊的和當成平行四邊形的周長，忘了乘 2",
+   "example": "AB＝13、BC＝9，周長寫成 22",
+   "remedy": "請學生在圖上把四條邊逐一描一遍，說出 AB、BC、CD、DA，再寫成 2×(AB＋BC)。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PG17",
+   "name": "以為鄰邊相等",
+   "desc": "以為平行四邊形相鄰兩邊也一樣長，把鄰邊當成對邊列式或計算",
+   "example": "AB＝x＋5、BC＝x＋1、CD＝2x−3，列成 BC＝CD",
+   "remedy": "請學生用同一種顏色標出對邊 AB、CD，另一種顏色標出 AD、BC，只有同色的兩邊才一定相等。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PG18",
+   "name": "角平分線交點當中點",
+   "desc": "角平分線交對邊於一點時，以為那一點是對邊的中點，沒有用等腰三角形找長度",
+   "example": "∠B 的平分線交 AD 於 E，ED＝3，就說 AD＝6",
+   "remedy": "請學生標出 AD∥BC 的內錯角和角平分線分出的兩個等角，找出等腰三角形，說出哪兩邊相等。",
+   "source": "依教學經驗（題型見知識卡南一教學順序「結合角平分線與等腰三角形（p.178）」）"
+  },
+  {
+   "code": "PG20",
+   "name": "底和高沒對應",
+   "desc": "算面積或求高時，用的底和高不互相垂直（那條高是另一邊上的高）",
+   "example": "AB＝10、AE⊥BC、AE＝8，面積寫成 10×8",
+   "remedy": "請學生先說出高垂直於哪一條邊，用同一種顏色描出那條底和高，再相乘或相除。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PG21",
+   "name": "鄰角和當成 360°",
+   "desc": "把四邊形內角和 360° 套到兩個鄰角上，以為鄰角相加是 360°",
+   "example": "∠A 與 ∠B 的比是 2：3，算成 ∠A＝360°÷5×2＝144°",
+   "remedy": "請學生畫出 ∠A、∠B 的位置，說出它們是 AD∥BC 的同側內角，相加是 180°；360° 是四個角的和。",
+   "source": "依教學經驗",
+   "tiers": [
+    "八下4-2-S1T2"
+   ]
+  },
+  {
+   "code": "PG22",
+   "name": "半個周長當三角形周長",
+   "desc": "求三角形周長時，只取平行四邊形周長的一半，漏掉了對角線那一邊",
+   "example": "▱ABCD 的周長 40、對角線 AC＝14，△ABC 的周長寫成 20",
+   "remedy": "請學生用兩種顏色描出三角形的三條邊，說出哪兩條是平行四邊形的邊、哪一條是對角線，再三段相加。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PG23",
+   "name": "對角線等長就判別",
+   "desc": "以為兩條對角線等長（或再加上互相垂直）的四邊形就是平行四邊形",
+   "example": "四邊形 ABCD 中 AC＝BD，就說 ABCD 是平行四邊形",
+   "remedy": "畫等腰梯形和對角線等長又垂直的箏形，量對角線，再檢查對邊是否平行；判別要看對角線「互相平分」，不是等長。",
+   "source": "依教學經驗"
   }
  ],
  "items": [
@@ -643,8 +723,1830 @@
    "hint": "對角線互相平分，哪兩段相等？BD 是哪兩段加起來？",
    "seg": "八下4-2-S2",
    "fig": "<svg viewBox=\"0 0 260 170\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"35.0,135.0 170.0,135.0 220.0,40.0 85.0,40.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"35.0\" y1=\"135.0\" x2=\"220.0\" y2=\"40.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"170.0\" y1=\"135.0\" x2=\"85.0\" y2=\"40.0\" stroke=\"#333\" stroke-width=\"1.3\"/><circle cx=\"127.5\" cy=\"87.5\" r=\"2.4\" fill=\"#333\"/><text x=\"127.5\" y=\"105.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"25.0\" y=\"147.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"180.0\" y=\"147.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.0\" y=\"36.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"75.0\" y=\"36.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P07A",
+   "set": "A",
+   "pair": "P07",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，延長 BC 到 E。若 ∠DCE＝(x＋10)°，∠A＝(3x−10)°，則 ∠B 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "45°",
+     "mis": "PG13",
+     "feedback": "你解出 x＝45 就當成答案。45 是 x 的值，要代回去算 ∠DCE＝45＋10＝55°，再由 ∠B＝∠DCE 得到答案。"
+    },
+    {
+     "key": "B",
+     "text": "125°",
+     "mis": "PG04",
+     "feedback": "你解出 x＝45，∠A＝3×45−10＝125°，又以為鄰角 ∠B 和 ∠A 相等，得 ∠B＝125°。∠A、∠B 是鄰角，要互補，∠B＝180°−125°＝55°。"
+    },
+    {
+     "key": "C",
+     "text": "55°",
+     "mis": null,
+     "feedback": "正確！∠BCD＝180°−∠DCE，而 ∠A＝∠BCD（對角），所以 3x−10＝180−(x＋10)，x＝45，∠DCE＝55°。AB∥DC，∠B＝∠DCE＝55°（同位角）。"
+    },
+    {
+     "key": "D",
+     "text": "100°",
+     "mis": "PG21",
+     "feedback": "你把鄰角 ∠A＋∠B 當成 360°，由 (3x−10)＋(x＋10)＝360 得 x＝90，∠B＝100°。四個角的和才是 360°，鄰角相加是 180°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(180−10＋10)÷4＋10"
+   },
+   "hint": "∠A 和哪一個角相等？那個角和 ∠DCE 合起來是多少度？∠B 和 ∠DCE 是什麼角？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P07B",
+   "set": "B",
+   "pair": "P07",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，延長 BC 到 E。若 ∠DCE＝(x−10)°，∠A＝(2x−50)°，則 ∠B 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "70°",
+     "mis": null,
+     "feedback": "正確！∠BCD＝180°−∠DCE，而 ∠A＝∠BCD（對角），所以 2x−50＝180−(x−10)，x＝80，∠DCE＝70°。AB∥DC，∠B＝∠DCE＝70°（同位角）。"
+    },
+    {
+     "key": "B",
+     "text": "110°",
+     "mis": "PG04",
+     "feedback": "你解出 x＝80，∠A＝2×80−50＝110°，又以為鄰角 ∠B 和 ∠A 相等，得 ∠B＝110°。∠A、∠B 是鄰角，要互補，∠B＝180°−110°＝70°。"
+    },
+    {
+     "key": "C",
+     "text": "130°",
+     "mis": "PG21",
+     "feedback": "你把鄰角 ∠A＋∠B 當成 360°，由 (2x−50)＋(x−10)＝360 得 x＝140，∠B＝130°。四個角的和才是 360°，鄰角相加是 180°。"
+    },
+    {
+     "key": "D",
+     "text": "80°",
+     "mis": "PG13",
+     "feedback": "你解出 x＝80 就當成答案。80 是 x 的值，要代回去算 ∠DCE＝80−10＝70°，再由 ∠B＝∠DCE 得到答案。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(180＋10＋50)÷3−10"
+   },
+   "hint": "∠A 和哪一個角相等？那個角和 ∠DCE 合起來是多少度？∠B 和 ∠DCE 是什麼角？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P08A",
+   "set": "A",
+   "pair": "P08",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，AB＝x＋5，CD＝2x−3，BC＝x＋1，則 ▱ABCD 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "22",
+     "mis": "PG16",
+     "feedback": "你求出 AB＝13、BC＝9，就把 13＋9＝22 當成周長。周長是四條邊的和，AB＋BC 只是一半，要乘 2，得 44。"
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "mis": "PG13",
+     "feedback": "你解出 x＝8 就當成答案。8 是 x 的值，要代回去求 AB＝13、BC＝9，再算周長。"
+    },
+    {
+     "key": "C",
+     "text": "28",
+     "mis": "PG17",
+     "feedback": "你把鄰邊 BC、CD 當成相等，由 x＋1＝2x−3 得 x＝4，AB＝9，BC＝5，周長＝2×(9＋5)＝28。相等的是對邊 AB 和 CD，應該列 x＋5＝2x−3。"
+    },
+    {
+     "key": "D",
+     "text": "44",
+     "mis": null,
+     "feedback": "正確！對邊相等，x＋5＝2x−3，x＝8，AB＝13，BC＝9，周長＝2×(13＋9)＝44。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "2×(((5＋3)＋5)＋((5＋3)＋1))"
+   },
+   "hint": "哪兩條邊一定相等？先求出 x，再算四條邊的和。",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P08B",
+   "set": "B",
+   "pair": "P08",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，AD＝x＋6，BC＝2x−1，AB＝x＋9，則 ▱ABCD 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "70",
+     "mis": "PG17",
+     "feedback": "你把鄰邊 AB、BC 當成相等，由 x＋9＝2x−1 得 x＝10，AB＝19，AD＝16，周長＝2×(19＋16)＝70。相等的是對邊 AD 和 BC，應該列 x＋6＝2x−1。"
+    },
+    {
+     "key": "B",
+     "text": "58",
+     "mis": null,
+     "feedback": "正確！對邊相等，x＋6＝2x−1，x＝7，AD＝13，AB＝16，周長＝2×(16＋13)＝58。"
+    },
+    {
+     "key": "C",
+     "text": "29",
+     "mis": "PG16",
+     "feedback": "你求出 AB＝16、AD＝13，就把 16＋13＝29 當成周長。周長是四條邊的和，AB＋AD 只是一半，要乘 2，得 58。"
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "mis": "PG13",
+     "feedback": "你解出 x＝7 就當成答案。7 是 x 的值，要代回去求 AD＝13、AB＝16，再算周長。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "2×(((6＋1)＋9)＋((6＋1)＋6))"
+   },
+   "hint": "哪兩條邊一定相等？先求出 x，再算四條邊的和。",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的周長是 34，∠B 的平分線交 AD 於 E。若 AB＝7，則 ED 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5",
+     "mis": "PG18",
+     "feedback": "你以為 E 是 AD 的中點，算成 ED＝10÷2＝5。BE 平分 ∠B，又 AD∥BC，得 ∠ABE＝∠AEB，所以 AE＝AB＝7，ED＝3，E 不一定是中點。"
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "mis": null,
+     "feedback": "正確！AD∥BC，∠AEB＝∠EBC＝∠ABE，所以 AE＝AB＝7。AD＝34÷2−7＝10，ED＝10−7＝3。"
+    },
+    {
+     "key": "C",
+     "text": "20",
+     "mis": "PG16",
+     "feedback": "你把 AB＋AD 當成周長 34，算成 AD＝34−7＝27，ED＝27−7＝20。周長是四條邊的和，AB＋AD 只有一半，AD＝17−7＝10。"
+    },
+    {
+     "key": "D",
+     "text": "1.5",
+     "mis": "PG17",
+     "feedback": "你以為四條邊一樣長，算成 AD＝34÷4＝8.5，ED＝8.5−7＝1.5。平行四邊形只有對邊相等，AD＝34÷2−7＝10。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(34÷2−7)−7"
+   },
+   "hint": "先由周長求 AD。BE 平分 ∠B，又 AD∥BC，△ABE 的哪兩條邊相等？",
+   "seg": "八下4-2-S1",
+   "optional": true
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的周長是 42，∠A 的平分線交 BC 於 E。若 AB＝6，則 EC 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "30",
+     "mis": "PG16",
+     "feedback": "你把 AB＋BC 當成周長 42，算成 BC＝42−6＝36，EC＝36−6＝30。周長是四條邊的和，AB＋BC 只有一半，BC＝21−6＝15。"
+    },
+    {
+     "key": "B",
+     "text": "4.5",
+     "mis": "PG17",
+     "feedback": "你以為四條邊一樣長，算成 BC＝42÷4＝10.5，EC＝10.5−6＝4.5。平行四邊形只有對邊相等，BC＝42÷2−6＝15。"
+    },
+    {
+     "key": "C",
+     "text": "7.5",
+     "mis": "PG18",
+     "feedback": "你以為 E 是 BC 的中點，算成 EC＝15÷2＝7.5。AE 平分 ∠A，又 AD∥BC，得 ∠BAE＝∠BEA，所以 BE＝AB＝6，EC＝9，E 不一定是中點。"
+    },
+    {
+     "key": "D",
+     "text": "9",
+     "mis": null,
+     "feedback": "正確！AD∥BC，∠BEA＝∠EAD＝∠BAE，所以 BE＝AB＝6。BC＝42÷2−6＝15，EC＝15−6＝9。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(42÷2−6)−6"
+   },
+   "hint": "先由周長求 BC。AE 平分 ∠A，又 AD∥BC，△ABE 的哪兩條邊相等？",
+   "seg": "八下4-2-S1",
+   "optional": true
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，∠B＝(2x−5)°，∠C＝(x＋35)°，則 ∠A 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "145°",
+     "mis": "PG21",
+     "feedback": "你把鄰角 ∠B＋∠C 當成 360°，由 (2x−5)＋(x＋35)＝360 得 x＝110，∠A＝∠C＝145°。四個角的和才是 360°，∠B、∠C 是鄰角，相加是 180°。"
+    },
+    {
+     "key": "B",
+     "text": "85°",
+     "mis": null,
+     "feedback": "正確！∠B、∠C 是鄰角，相加是 180°，(2x−5)＋(x＋35)＝180，x＝50，∠C＝85°。∠A 和 ∠C 是對角，所以 ∠A＝85°。"
+    },
+    {
+     "key": "C",
+     "text": "75°",
+     "mis": "PG04",
+     "feedback": "你把鄰角當成相等，由 2x−5＝x＋35 得 x＝40，∠A＝∠C＝75°。∠B、∠C 是鄰角，要互補，不一定相等。"
+    },
+    {
+     "key": "D",
+     "text": "50°",
+     "mis": "PG13",
+     "feedback": "你解出 x＝50 就當成答案。50 是 x 的值，要代回去算 ∠C＝50＋35＝85°，再由對角相等得到 ∠A。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180−(2×((180−30)÷3)−5)"
+   },
+   "hint": "∠B、∠C 是鄰角還是對角？相加是多少度？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，∠D＝(x＋75)°，∠A＝(3x−15)°，則 ∠B 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "120°",
+     "mis": "PG04",
+     "feedback": "你把鄰角當成相等，由 x＋75＝3x−15 得 x＝45，∠B＝∠D＝120°。∠A、∠D 是鄰角，要互補，不一定相等。"
+    },
+    {
+     "key": "B",
+     "text": "30°",
+     "mis": "PG13",
+     "feedback": "你解出 x＝30 就當成答案。30 是 x 的值，要代回去算 ∠D＝30＋75＝105°，再由對角相等得到 ∠B。"
+    },
+    {
+     "key": "C",
+     "text": "105°",
+     "mis": null,
+     "feedback": "正確！∠A、∠D 是鄰角，相加是 180°，(x＋75)＋(3x−15)＝180，x＝30，∠D＝105°。∠B 和 ∠D 是對角，所以 ∠B＝105°。"
+    },
+    {
+     "key": "D",
+     "text": "150°",
+     "mis": "PG21",
+     "feedback": "你把鄰角 ∠A＋∠D 當成 360°，由 (x＋75)＋(3x−15)＝360 得 x＝75，∠B＝∠D＝150°。四個角的和才是 360°，∠A、∠D 是鄰角，相加是 180°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(180−60)÷4＋75"
+   },
+   "hint": "∠A、∠D 是鄰角還是對角？相加是多少度？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的周長是 40，AB＝8，對角線 AC＝14，則 △ACD 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "20",
+     "mis": "PG22",
+     "feedback": "你把 ▱ 的周長平分給三角形，算成 40÷2＝20，忘了 △ACD 還有一邊是對角線 AC。△ACD 的周長＝8＋12＋14＝34。"
+    },
+    {
+     "key": "B",
+     "text": "27",
+     "mis": "PG09",
+     "feedback": "你把對角線的一半當成三角形的邊，算成 8＋12＋14÷2＝27。△ACD 的一邊是整條 AC＝14，不是一半。"
+    },
+    {
+     "key": "C",
+     "text": "30",
+     "mis": "PG17",
+     "feedback": "你以為鄰邊 AD 和 AB 一樣長，AD＝8，算成 8＋8＋14＝30。AD 要由周長求，AD＝40÷2−8＝12。"
+    },
+    {
+     "key": "D",
+     "text": "34",
+     "mis": null,
+     "feedback": "正確！CD＝AB＝8，AD＝40÷2−8＝12，△ACD 的周長＝CD＋AD＋AC＝8＋12＋14＝34。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "8＋(40÷2−8)＋14"
+   },
+   "hint": "△ACD 的三邊是哪三條？CD、AD 各和哪一條邊有關？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的周長是 48，AB＝9，對角線 BD＝13，則 △ABD 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "37",
+     "mis": null,
+     "feedback": "正確！AD＝48÷2−9＝15，△ABD 的周長＝AB＋AD＋BD＝9＋15＋13＝37。"
+    },
+    {
+     "key": "B",
+     "text": "30.5",
+     "mis": "PG09",
+     "feedback": "你把對角線的一半當成三角形的邊，算成 9＋15＋13÷2＝30.5。△ABD 的一邊是整條 BD＝13，不是一半。"
+    },
+    {
+     "key": "C",
+     "text": "31",
+     "mis": "PG17",
+     "feedback": "你以為鄰邊 AD 和 AB 一樣長，AD＝9，算成 9＋9＋13＝31。AD 要由周長求，AD＝48÷2−9＝15。"
+    },
+    {
+     "key": "D",
+     "text": "24",
+     "mis": "PG22",
+     "feedback": "你把 ▱ 的周長平分給三角形，算成 48÷2＝24，忘了 △ABD 還有一邊是對角線 BD。△ABD 的周長＝9＋15＋13＝37。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "9＋(48÷2−9)＋13"
+   },
+   "hint": "△ABD 的三邊是哪三條？AD 要怎麼由周長求？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，∠A 與 ∠B 的度數比是 2：3，則 ∠C 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "36°",
+     "mis": "PG13",
+     "feedback": "你設 ∠A＝2x°、∠B＝3x°，解出 x＝36 就停了。36 是一份，∠A＝2×36°＝72°，∠C＝∠A＝72°。"
+    },
+    {
+     "key": "B",
+     "text": "144°",
+     "mis": "PG21",
+     "feedback": "你把 ∠A＋∠B 當成 360°，算成 360°÷5×2＝144°，∠C＝144°。360° 是四個角的和，∠A、∠B 是鄰角，相加是 180°。"
+    },
+    {
+     "key": "C",
+     "text": "72°",
+     "mis": null,
+     "feedback": "正確！鄰角互補，∠A＋∠B＝180°，∠A＝180°÷5×2＝72°。∠C 和 ∠A 是對角，所以 ∠C＝72°。"
+    },
+    {
+     "key": "D",
+     "text": "108°",
+     "mis": "PG07",
+     "feedback": "你算出 ∠A＝72° 後，以為對角 ∠C 和 ∠A 互補，得 180°−72°＝108°。平行四邊形的對角相等，∠C＝72°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "180÷(2＋3)×2"
+   },
+   "hint": "∠A、∠B 是鄰角，相加是多少度？∠C 和哪一個角相等？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，∠B 與 ∠C 的度數比是 4：5，則 ∠D 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "100°",
+     "mis": "PG07",
+     "feedback": "你算出 ∠B＝80° 後，以為對角 ∠D 和 ∠B 互補，得 180°−80°＝100°。平行四邊形的對角相等，∠D＝80°。"
+    },
+    {
+     "key": "B",
+     "text": "80°",
+     "mis": null,
+     "feedback": "正確！鄰角互補，∠B＋∠C＝180°，∠B＝180°÷9×4＝80°。∠D 和 ∠B 是對角，所以 ∠D＝80°。"
+    },
+    {
+     "key": "C",
+     "text": "20°",
+     "mis": "PG13",
+     "feedback": "你設 ∠B＝4x°、∠C＝5x°，解出 x＝20 就停了。20 是一份，∠B＝4×20°＝80°，∠D＝∠B＝80°。"
+    },
+    {
+     "key": "D",
+     "text": "160°",
+     "mis": "PG21",
+     "feedback": "你把 ∠B＋∠C 當成 360°，算成 360°÷9×4＝160°，∠D＝160°。360° 是四個角的和，∠B、∠C 是鄰角，相加是 180°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180÷(4＋5)×4"
+   },
+   "hint": "∠B、∠C 是鄰角，相加是多少度？∠D 和哪一個角相等？",
+   "seg": "八下4-2-S1"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，∠A 的平分線交 BC 於 E。若 AB＝x＋3，BE＝2x−1，EC＝5，則 ▱ABCD 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "32",
+     "mis": "PG18",
+     "feedback": "你以為 E 是 BC 的中點，由 2x−1＝5 得 x＝3，AB＝6，BC＝10，周長＝2×(6＋10)＝32。AE 平分 ∠A，又 AD∥BC，相等的是 BE 和 AB，E 不一定是中點。"
+    },
+    {
+     "key": "B",
+     "text": "38",
+     "mis": null,
+     "feedback": "正確！AD∥BC，∠BEA＝∠EAD＝∠BAE，所以 BE＝AB，2x−1＝x＋3，x＝4，AB＝7，BC＝7＋5＝12，周長＝2×(7＋12)＝38。"
+    },
+    {
+     "key": "C",
+     "text": "19",
+     "mis": "PG16",
+     "feedback": "你求出 AB＝7、BC＝12，就把 7＋12＝19 當成周長。周長是四條邊的和，要乘 2，得 38。"
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "mis": "PG13",
+     "feedback": "你解出 x＝4 就當成答案。4 是 x 的值，要代回去求 AB＝7、BC＝12，再算周長。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "2×((4＋3)＋(2×4−1)＋5)"
+   },
+   "hint": "AE 平分 ∠A，又 AD∥BC，△ABE 的哪兩條邊相等？",
+   "seg": "八下4-2-S1",
+   "optional": true
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 中，∠D 的平分線交 BC 於 F。若 CD＝2x−2，CF＝x＋4，BF＝7，則 ▱ABCD 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "mis": "PG13",
+     "feedback": "你解出 x＝6 就當成答案。6 是 x 的值，要代回去求 CD＝10、BC＝17，再算周長。"
+    },
+    {
+     "key": "B",
+     "text": "36",
+     "mis": "PG18",
+     "feedback": "你以為 F 是 BC 的中點，由 x＋4＝7 得 x＝3，CD＝4，BC＝14，周長＝2×(4＋14)＝36。DF 平分 ∠D，又 AD∥BC，相等的是 CF 和 CD，F 不一定是中點。"
+    },
+    {
+     "key": "C",
+     "text": "27",
+     "mis": "PG16",
+     "feedback": "你求出 CD＝10、BC＝17，就把 10＋17＝27 當成周長。周長是四條邊的和，要乘 2，得 54。"
+    },
+    {
+     "key": "D",
+     "text": "54",
+     "mis": null,
+     "feedback": "正確！AD∥BC，∠DFC＝∠ADF＝∠FDC，所以 CF＝CD，x＋4＝2x−2，x＝6，CD＝10，BC＝7＋10＝17，周長＝2×(10＋17)＝54。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "2×((2×6−2)＋7＋(6＋4))"
+   },
+   "hint": "DF 平分 ∠D，又 AD∥BC，△DFC 的哪兩條邊相等？",
+   "seg": "八下4-2-S1",
+   "optional": true
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 中，BE 平分 ∠ABC，交 AD 於 E。若 ∠A＝110°，則 ∠AEB 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "35°",
+     "mis": null,
+     "feedback": "正確！鄰角互補，∠ABC＝180°−110°＝70°，∠EBC＝70°÷2＝35°。AD∥BC，∠AEB＝∠EBC＝35°（內錯角）。"
+    },
+    {
+     "key": "B",
+     "text": "55°",
+     "mis": "PG04",
+     "feedback": "你把鄰角當成相等，∠ABC＝∠A＝110°，算成 ∠AEB＝110°÷2＝55°。∠A、∠ABC 是鄰角，要互補，∠ABC＝70°。"
+    },
+    {
+     "key": "C",
+     "text": "125°",
+     "mis": "PG21",
+     "feedback": "你把鄰角 ∠A＋∠ABC 當成 360°，∠ABC＝360°−110°＝250°，算成 ∠AEB＝125°。四個角的和才是 360°，鄰角相加是 180°，∠ABC＝70°。"
+    },
+    {
+     "key": "D",
+     "text": "145°",
+     "mis": "PG08",
+     "feedback": "你把 ∠DEB 和 ∠EBC 當成內錯角，∠DEB＝35°，∠AEB＝180°−35°＝145°。AD∥BC 時，和 ∠EBC 是內錯角的是 ∠AEB，所以 ∠AEB＝35°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(180−110)÷2"
+   },
+   "hint": "∠A 和 ∠ABC 是什麼關係？AD∥BC，∠AEB 和哪一個角是內錯角？",
+   "seg": "八下4-2-S1",
+   "fig": "<svg viewBox=\"0 0 260 120\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"90.8,33.9 18.0,95.0 166.0,95.0 238.8,33.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"18.0\" y1=\"95.0\" x2=\"185.8\" y2=\"33.9\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M37.9,78.3 A26,26 0 0 1 42.4,86.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"37.1\" y1=\"84.0\" x2=\"44.0\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M48.1,84.1 A32,32 0 0 1 50.0,95.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"45.6\" y1=\"90.1\" x2=\"53.5\" y2=\"88.7\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M100.8,33.9 A10,10 0 0 1 83.1,40.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"115.2\" y=\"49.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">110°</text><text x=\"82.8\" y=\"28.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"10.0\" y=\"109.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"174.0\" y=\"109.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"247.8\" y=\"28.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"185.8\" y=\"26.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 中，DF 平分 ∠ADC，交 BC 於 F。若 ∠C＝80°，則 ∠DFC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "40°",
+     "mis": "PG04",
+     "feedback": "你把鄰角當成相等，∠ADC＝∠C＝80°，算成 ∠DFC＝80°÷2＝40°。∠C、∠ADC 是鄰角，要互補，∠ADC＝100°。"
+    },
+    {
+     "key": "B",
+     "text": "140°",
+     "mis": "PG21",
+     "feedback": "你把鄰角 ∠C＋∠ADC 當成 360°，∠ADC＝360°−80°＝280°，算成 ∠DFC＝140°。四個角的和才是 360°，鄰角相加是 180°，∠ADC＝100°。"
+    },
+    {
+     "key": "C",
+     "text": "50°",
+     "mis": null,
+     "feedback": "正確！鄰角互補，∠ADC＝180°−80°＝100°，∠ADF＝100°÷2＝50°。AD∥BC，∠DFC＝∠ADF＝50°（內錯角）。"
+    },
+    {
+     "key": "D",
+     "text": "130°",
+     "mis": "PG08",
+     "feedback": "你把 ∠BFD 和 ∠ADF 當成內錯角，∠BFD＝50°，∠DFC＝180°−50°＝130°。AD∥BC 時，和 ∠ADF 是內錯角的是 ∠DFC，所以 ∠DFC＝50°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(180−80)÷2"
+   },
+   "hint": "∠C 和 ∠ADC 是什麼關係？AD∥BC，∠DFC 和哪一個角是內錯角？",
+   "seg": "八下4-2-S1",
+   "fig": "<svg viewBox=\"0 0 260 120\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,34.9 81.8,85.1 238.0,85.1 178.2,34.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"178.2\" y1=\"34.9\" x2=\"159.9\" y2=\"85.1\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M156.2,34.9 A22,22 0 0 0 170.7,55.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"163.4\" y1=\"45.2\" x2=\"156.9\" y2=\"49.8\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M168.6,61.2 A28,28 0 0 0 199.6,52.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"184.4\" y1=\"58.1\" x2=\"186.5\" y2=\"65.8\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M226.5,75.5 A15,15 0 0 0 223.0,85.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"208.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">80°</text><text x=\"14.0\" y=\"29.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"75.8\" y=\"102.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"248.0\" y=\"98.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"188.2\" y=\"29.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"159.9\" y=\"104.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的對角線交於 O。若 AC＝18，OB＝x＋3，OD＝2x−1，BC＝14，CD＝8，則 △AOB 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "30",
+     "mis": "PG17",
+     "feedback": "你以為 AB 和鄰邊 BC 一樣長，算成 9＋7＋14＝30。和 AB 相等的是對邊 CD＝8，周長＝9＋7＋8＝24。"
+    },
+    {
+     "key": "B",
+     "text": "26",
+     "mis": "PG03",
+     "feedback": "你以為對角線一樣長、交點到四個頂點一樣遠，列 x＋3＝9 得 OB＝9，算成 9＋9＋8＝26。對角線只互相平分，要由 OB＝OD 列 x＋3＝2x−1，OB＝7。"
+    },
+    {
+     "key": "C",
+     "text": "40",
+     "mis": "PG09",
+     "feedback": "你用整條對角線算，AC＋BD＋AB＝18＋14＋8＝40。△AOB 的邊是 OA、OB，只有對角線的一半，周長＝9＋7＋8＝24。"
+    },
+    {
+     "key": "D",
+     "text": "24",
+     "mis": null,
+     "feedback": "正確！對角線互相平分，OA＝18÷2＝9；x＋3＝2x−1，x＝4，OB＝7；對邊相等，AB＝CD＝8。周長＝9＋7＋8＝24。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "18÷2＋(4＋3)＋8"
+   },
+   "hint": "△AOB 的三邊是哪三段？OB 和哪一段相等？AB 和哪一邊相等？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的對角線交於 O。若 BD＝24，OA＝2x−1，OC＝x＋5，AB＝13，AD＝19，則 △COD 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "59",
+     "mis": "PG09",
+     "feedback": "你用整條對角線算，AC＋BD＋CD＝22＋24＋13＝59。△COD 的邊是 OC、OD，只有對角線的一半，周長＝11＋12＋13＝36。"
+    },
+    {
+     "key": "B",
+     "text": "37",
+     "mis": "PG03",
+     "feedback": "你以為對角線一樣長、交點到四個頂點一樣遠，列 x＋5＝12 得 OC＝12，算成 12＋12＋13＝37。對角線只互相平分，要由 OA＝OC 列 2x−1＝x＋5，OC＝11。"
+    },
+    {
+     "key": "C",
+     "text": "36",
+     "mis": null,
+     "feedback": "正確！對角線互相平分，OD＝24÷2＝12；2x−1＝x＋5，x＝6，OC＝11；對邊相等，CD＝AB＝13。周長＝11＋12＋13＝36。"
+    },
+    {
+     "key": "D",
+     "text": "42",
+     "mis": "PG17",
+     "feedback": "你以為 CD 和鄰邊 AD 一樣長，算成 11＋12＋19＝42。和 CD 相等的是對邊 AB＝13，周長＝11＋12＋13＝36。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(6＋5)＋24÷2＋13"
+   },
+   "hint": "△COD 的三邊是哪三段？OC 和哪一段相等？CD 和哪一邊相等？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 中，BC＝15，AB＝10，AE⊥BC 於 E，AE＝8，則 ▱ABCD 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "150",
+     "mis": "PG11",
+     "feedback": "你用斜邊 AB 當高，算成 15×10＝150。高要和底 BC 垂直，是 AE＝8，面積＝15×8＝120。"
+    },
+    {
+     "key": "B",
+     "text": "120",
+     "mis": null,
+     "feedback": "正確！BC 當底，高是和 BC 垂直的 AE，面積＝15×8＝120。"
+    },
+    {
+     "key": "C",
+     "text": "80",
+     "mis": "PG20",
+     "feedback": "你把 AB 和 AE 相乘，算成 10×8＝80。AE 是 BC 邊上的高，要配底 BC，面積＝15×8＝120。"
+    },
+    {
+     "key": "D",
+     "text": "60",
+     "mis": "PG12",
+     "feedback": "你用三角形的公式，算成 15×8÷2＝60。平行四邊形面積＝底×高＝120，不必除以 2。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "15×8"
+   },
+   "hint": "AE 和哪一條邊垂直？那一條邊就是底。",
+   "seg": "八下4-2-S2",
+   "fig": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"84.6,34.6 24.0,115.4 175.4,115.4 236.0,34.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"84.6\" y1=\"34.6\" x2=\"84.6\" y2=\"115.4\" stroke=\"#333\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><polyline points=\"84.6,108.4 91.6,108.4 91.6,115.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"78.6\" y=\"29.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"14.0\" y=\"128.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"185.4\" y=\"128.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"244.0\" y=\"29.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"84.6\" y=\"134.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"121.7\" y=\"133.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">15</text><text x=\"38.5\" y=\"79.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">10</text><text x=\"93.6\" y=\"79.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">8</text></svg>"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 中，AB＝11，BC＝13，CE⊥AB 於 E，CE＝9，則 ▱ABCD 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "49.5",
+     "mis": "PG12",
+     "feedback": "你用三角形的公式，算成 11×9÷2＝49.5。平行四邊形面積＝底×高＝99，不必除以 2。"
+    },
+    {
+     "key": "B",
+     "text": "143",
+     "mis": "PG11",
+     "feedback": "你用斜邊 BC 當高，算成 11×13＝143。高要和底 AB 垂直，是 CE＝9，面積＝11×9＝99。"
+    },
+    {
+     "key": "C",
+     "text": "99",
+     "mis": null,
+     "feedback": "正確！AB 當底，高是和 AB 垂直的 CE，面積＝11×9＝99。"
+    },
+    {
+     "key": "D",
+     "text": "117",
+     "mis": "PG20",
+     "feedback": "你把 BC 和 CE 相乘，算成 13×9＝117。CE 是 AB 邊上的高，要配底 AB，面積＝11×9＝99。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "11×9"
+   },
+   "hint": "CE 和哪一條邊垂直？那一條邊就是底。",
+   "seg": "八下4-2-S2",
+   "fig": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"121.6,121.8 236.0,121.8 138.4,28.2 24.0,28.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"138.4\" y1=\"28.2\" x2=\"138.4\" y2=\"121.8\" stroke=\"#333\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><polyline points=\"138.4,114.8 145.4,114.8 145.4,121.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"113.6\" y=\"134.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"246.0\" y=\"134.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"146.4\" y=\"23.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"16.0\" y=\"23.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"138.4\" y=\"140.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"200.8\" y=\"139.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">11</text><text x=\"205.5\" y=\"79.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">13</text><text x=\"129.4\" y=\"79.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">9</text></svg>"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的面積是 96，AB＝12，AD＝10，則 AB 邊上的高是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "16",
+     "mis": "PG12",
+     "feedback": "你用三角形的公式，由 12×高÷2＝96 得高＝16。平行四邊形面積＝底×高，高＝96÷12＝8。"
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "mis": "PG11",
+     "feedback": "你把斜邊 AD＝10 當成高。高要和 AB 垂直，比斜邊短，高＝96÷12＝8。"
+    },
+    {
+     "key": "C",
+     "text": "8",
+     "mis": null,
+     "feedback": "正確！面積＝底×高，AB 邊上的高＝96÷12＝8。"
+    },
+    {
+     "key": "D",
+     "text": "9.6",
+     "mis": "PG20",
+     "feedback": "你用 AD 去除，96÷10＝9.6 是 AD 邊上的高。AB 邊上的高要用 96÷12＝8。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "96÷12"
+   },
+   "hint": "面積＝底×高。題目問的是哪一條邊上的高？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的面積是 126，BC＝14，AB＝12，則 BC 邊上的高是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.5",
+     "mis": "PG20",
+     "feedback": "你用 AB 去除，126÷12＝10.5 是 AB 邊上的高。BC 邊上的高要用 126÷14＝9。"
+    },
+    {
+     "key": "B",
+     "text": "18",
+     "mis": "PG12",
+     "feedback": "你用三角形的公式，由 14×高÷2＝126 得高＝18。平行四邊形面積＝底×高，高＝126÷14＝9。"
+    },
+    {
+     "key": "C",
+     "text": "12",
+     "mis": "PG11",
+     "feedback": "你把斜邊 AB＝12 當成高。高要和 BC 垂直，比斜邊短，高＝126÷14＝9。"
+    },
+    {
+     "key": "D",
+     "text": "9",
+     "mis": null,
+     "feedback": "正確！面積＝底×高，BC 邊上的高＝126÷14＝9。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "126÷14"
+   },
+   "hint": "面積＝底×高。題目問的是哪一條邊上的高？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的對角線交於 O，△AOB 的面積是 18。若 AB＝16，AD＝10，則 AD 邊上的高是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "7.2",
+     "mis": null,
+     "feedback": "正確！兩條對角線把面積四等分，▱ABCD＝18×4＝72，AD 邊上的高＝72÷10＝7.2。"
+    },
+    {
+     "key": "B",
+     "text": "4.5",
+     "mis": "PG20",
+     "feedback": "你用 AB 去除，72÷16＝4.5 是 AB 邊上的高。AD 邊上的高要用 72÷10＝7.2。"
+    },
+    {
+     "key": "C",
+     "text": "3.6",
+     "mis": "PG10",
+     "feedback": "你把 △AOB 當成 ▱ 的一半，▱＝18×2＝36，高＝36÷10＝3.6。兩條對角線把 ▱ 分成四塊，▱＝18×4＝72。"
+    },
+    {
+     "key": "D",
+     "text": "14.4",
+     "mis": "PG12",
+     "feedback": "你用三角形的公式，由 10×高÷2＝72 得高＝14.4。平行四邊形面積＝底×高，高＝72÷10＝7.2。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "18×4÷10"
+   },
+   "hint": "△AOB 是 ▱ABCD 的幾分之幾？算出面積後，底要用哪一條？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的對角線交於 O，△BOC 的面積是 30。若 BC＝15，AB＝12，則 BC 邊上的高是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "16",
+     "mis": "PG12",
+     "feedback": "你用三角形的公式，由 15×高÷2＝120 得高＝16。平行四邊形面積＝底×高，高＝120÷15＝8。"
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "mis": null,
+     "feedback": "正確！兩條對角線把面積四等分，▱ABCD＝30×4＝120，BC 邊上的高＝120÷15＝8。"
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "mis": "PG10",
+     "feedback": "你把 △BOC 當成 ▱ 的一半，▱＝30×2＝60，高＝60÷15＝4。兩條對角線把 ▱ 分成四塊，▱＝30×4＝120。"
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "mis": "PG20",
+     "feedback": "你用 AB 去除，120÷12＝10 是 AB 邊上的高。BC 邊上的高要用 120÷15＝8。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "30×4÷15"
+   },
+   "hint": "△BOC 是 ▱ABCD 的幾分之幾？算出面積後，底要用哪一條？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "理解",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 的對角線交於 O。△AOB 和 △BOC 的面積一定相等，理由是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "因為 BD 平分 ∠ABC，切出來的兩個三角形一樣大",
+     "mis": "PG02",
+     "feedback": "平行四邊形的對角線不一定平分內角，沿 BD 摺，兩邊的角疊不起來，這不能當理由。"
+    },
+    {
+     "key": "B",
+     "text": "因為兩條對角線等長，OA＝OB＝OC，兩個三角形全等",
+     "mis": "PG03",
+     "feedback": "平行四邊形的對角線不一定等長，OA 不一定等於 OB，這不能當理由。"
+    },
+    {
+     "key": "C",
+     "text": "因為 △AOB、△BOC 的面積都是 ▱ABCD 的一半",
+     "mis": "PG10",
+     "feedback": "一條對角線才把 ▱ 分成兩半；△AOB、△BOC 是兩條對角線分出的四塊，各是四分之一。"
+    },
+    {
+     "key": "D",
+     "text": "因為 OA＝OC，兩個三角形從 B 到 AC 的高也相同",
+     "mis": null,
+     "feedback": "正確！OA、OC 當底，對角線互相平分所以相等；兩個三角形的高都是 B 到 AC 的距離，所以面積相等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "兩個三角形的底各是哪一段？高是從哪一點畫到哪一條線？",
+   "seg": "八下4-2-S2",
+   "fig": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"26.0,118.8 179.3,118.8 234.0,31.2 80.7,31.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"118.8\" x2=\"234.0\" y2=\"31.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"179.3\" y1=\"118.8\" x2=\"80.7\" y2=\"31.2\" stroke=\"#333\" stroke-width=\"1.3\"/><circle cx=\"130.0\" cy=\"75.0\" r=\"2.4\" fill=\"#333\"/><text x=\"130.0\" y=\"93.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"16.0\" y=\"131.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"189.3\" y=\"131.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"244.0\" y=\"26.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"70.7\" y=\"26.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "理解",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 的對角線交於 O。△BOC 和 △COD 的面積一定相等，理由是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "因為 OB＝OD，兩個三角形從 C 到 BD 的高也相同",
+     "mis": null,
+     "feedback": "正確！OB、OD 當底，對角線互相平分所以相等；兩個三角形的高都是 C 到 BD 的距離，所以面積相等。"
+    },
+    {
+     "key": "B",
+     "text": "因為 △BOC、△COD 的面積都是 ▱ABCD 的一半",
+     "mis": "PG10",
+     "feedback": "一條對角線才把 ▱ 分成兩半；△BOC、△COD 是兩條對角線分出的四塊，各是四分之一。"
+    },
+    {
+     "key": "C",
+     "text": "因為 AC 平分 ∠BCD，切出來的兩個三角形一樣大",
+     "mis": "PG02",
+     "feedback": "平行四邊形的對角線不一定平分內角，沿 AC 摺，兩邊的角疊不起來，這不能當理由。"
+    },
+    {
+     "key": "D",
+     "text": "因為兩條對角線等長，OB＝OC＝OD，兩個三角形全等",
+     "mis": "PG03",
+     "feedback": "平行四邊形的對角線不一定等長，OB 不一定等於 OC，這不能當理由。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "兩個三角形的底各是哪一段？高是從哪一點畫到哪一條線？",
+   "seg": "八下4-2-S2",
+   "fig": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"26.0,110.7 184.5,110.7 234.0,39.3 75.5,39.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"110.7\" x2=\"234.0\" y2=\"39.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"184.5\" y1=\"110.7\" x2=\"75.5\" y2=\"39.3\" stroke=\"#333\" stroke-width=\"1.3\"/><circle cx=\"130.0\" cy=\"75.0\" r=\"2.4\" fill=\"#333\"/><text x=\"130.0\" y=\"93.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"16.0\" y=\"123.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"194.5\" y=\"123.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"244.0\" y=\"34.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"65.5\" y=\"34.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 中，AB＝15，AD＝9，DH⊥AB 於 H，DH＝8，對角線交於 O，則 △AOB 與 △COD 的面積和是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "36",
+     "mis": "PG20",
+     "feedback": "你把 AD 和 DH 相乘，平行四邊形面積算成 9×8＝72，取一半得 36。DH 是 AB 邊上的高，要配底 AB，平行四邊形面積＝15×8＝120，面積和＝60。"
+    },
+    {
+     "key": "B",
+     "text": "120",
+     "mis": "PG10",
+     "feedback": "你把 △AOB、△COD 各當成 ▱ 的一半，算成 60＋60＝120。兩條對角線分成四塊，每塊是 120÷4＝30，面積和＝60。"
+    },
+    {
+     "key": "C",
+     "text": "60",
+     "mis": null,
+     "feedback": "正確！▱ABCD＝15×8＝120，對角線把面積四等分，△AOB＋△COD＝120÷4×2＝60。"
+    },
+    {
+     "key": "D",
+     "text": "67.5",
+     "mis": "PG11",
+     "feedback": "你用斜邊 AD 當高，平行四邊形面積算成 15×9＝135，取一半得 67.5。高要和 AB 垂直，是 DH＝8，平行四邊形面積＝15×8＝120，面積和＝60。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "15×8÷2"
+   },
+   "hint": "先算 ▱ABCD 的面積，底是哪一條？高是哪一條？再想 △AOB、△COD 各是幾分之幾。",
+   "seg": "八下4-2-S2",
+   "fig": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"26.0,123.5 189.2,123.5 234.0,36.5 70.8,36.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"26.0\" y1=\"123.5\" x2=\"234.0\" y2=\"36.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"189.2\" y1=\"123.5\" x2=\"70.8\" y2=\"36.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"70.8\" y1=\"36.5\" x2=\"70.8\" y2=\"123.5\" stroke=\"#333\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><polyline points=\"70.8,116.5 77.8,116.5 77.8,123.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"130.0\" cy=\"80.0\" r=\"2.4\" fill=\"#333\"/><text x=\"134.0\" y=\"71.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"16.0\" y=\"136.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"199.2\" y=\"136.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"244.0\" y=\"31.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"62.8\" y=\"31.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"62.8\" y=\"142.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text><text x=\"137.6\" y=\"143.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">15</text><text x=\"37.4\" y=\"84.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"61.8\" y=\"100.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">8</text></svg>"
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，▱ABCD 中，BC＝13，AB＝15，AE⊥BC 於 E，AE＝12，對角線交於 O，則 △BOC 與 △AOD 的面積和是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "97.5",
+     "mis": "PG11",
+     "feedback": "你用斜邊 AB 當高，平行四邊形面積算成 13×15＝195，取一半得 97.5。高要和 BC 垂直，是 AE＝12，平行四邊形面積＝13×12＝156，面積和＝78。"
+    },
+    {
+     "key": "B",
+     "text": "78",
+     "mis": null,
+     "feedback": "正確！▱ABCD＝13×12＝156，對角線把面積四等分，△BOC＋△AOD＝156÷4×2＝78。"
+    },
+    {
+     "key": "C",
+     "text": "156",
+     "mis": "PG10",
+     "feedback": "你把 △BOC、△AOD 各當成 ▱ 的一半，算成 78＋78＝156。兩條對角線分成四塊，每塊是 156÷4＝39，面積和＝78。"
+    },
+    {
+     "key": "D",
+     "text": "90",
+     "mis": "PG20",
+     "feedback": "你把 AB 和 AE 相乘，平行四邊形面積算成 15×12＝180，取一半得 90。AE 是 BC 邊上的高，要配底 BC，平行四邊形面積＝13×12＝156，面積和＝78。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "13×12÷2"
+   },
+   "hint": "先算 ▱ABCD 的面積，底是哪一條？高是哪一條？再想 △BOC、△AOD 各是幾分之幾。",
+   "seg": "八下4-2-S2",
+   "fig": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"112.0,26.0 31.0,134.0 148.0,134.0 229.0,26.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><line x1=\"112.0\" y1=\"26.0\" x2=\"148.0\" y2=\"134.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"31.0\" y1=\"134.0\" x2=\"229.0\" y2=\"26.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"112.0\" y1=\"26.0\" x2=\"112.0\" y2=\"134.0\" stroke=\"#333\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><polyline points=\"112.0,127.0 105.0,127.0 105.0,134.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"130.0\" cy=\"80.0\" r=\"2.4\" fill=\"#333\"/><text x=\"140.0\" y=\"62.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"106.0\" y=\"21.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"21.0\" y=\"147.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"158.0\" y=\"147.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"237.0\" y=\"21.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"112.0\" y=\"153.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"65.5\" y=\"154.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">13</text><text x=\"57.5\" y=\"84.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">15</text><text x=\"125.5\" y=\"118.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">12</text></svg>"
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的對角線交於 O，OA＝7，BD＝10，▱ABCD 的周長是 30，則 △AOB 與 △BOC 的周長和是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "63",
+     "mis": "PG09",
+     "feedback": "你用整條對角線算，(14＋10＋AB)＋(10＋14＋BC)＝48＋15＝63。三角形的邊是 OA、OB、OC，只有對角線的一半，周長和＝24＋15＝39。"
+    },
+    {
+     "key": "B",
+     "text": "39",
+     "mis": null,
+     "feedback": "正確！OC＝OA＝7，OB＝10÷2＝5，AB＋BC＝30÷2＝15，周長和＝(7＋5＋AB)＋(5＋7＋BC)＝24＋15＝39。"
+    },
+    {
+     "key": "C",
+     "text": "43",
+     "mis": "PG03",
+     "feedback": "你以為交點到四個頂點一樣遠，OB 也當成 7，算成 (7＋7＋AB)＋(7＋7＋BC)＝28＋15＝43。對角線只互相平分，OB＝10÷2＝5。"
+    },
+    {
+     "key": "D",
+     "text": "54",
+     "mis": "PG16",
+     "feedback": "你以為 AB＋BC 就是周長 30，算成 24＋30＝54。周長 30 是四條邊的和，AB＋BC＝15，周長和＝39。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "30÷2＋2×(7＋10÷2)"
+   },
+   "hint": "兩個三角形的邊各是哪幾段？OB 是 BD 的幾分之幾？AB＋BC 是周長的幾分之幾？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "▱ABCD 的對角線交於 O，OB＝5，AC＝16，▱ABCD 的周長是 36，則 △BOC 與 △COD 的周長和是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "62",
+     "mis": "PG16",
+     "feedback": "你以為 BC＋CD 就是周長 36，算成 26＋36＝62。周長 36 是四條邊的和，BC＋CD＝18，周長和＝44。"
+    },
+    {
+     "key": "B",
+     "text": "38",
+     "mis": "PG03",
+     "feedback": "你以為交點到四個頂點一樣遠，OC 也當成 5，算成 (5＋5＋BC)＋(5＋5＋CD)＝20＋18＝38。對角線只互相平分，OC＝16÷2＝8。"
+    },
+    {
+     "key": "C",
+     "text": "70",
+     "mis": "PG09",
+     "feedback": "你用整條對角線算，(10＋16＋BC)＋(16＋10＋CD)＝52＋18＝70。三角形的邊是 OB、OC、OD，只有對角線的一半，周長和＝26＋18＝44。"
+    },
+    {
+     "key": "D",
+     "text": "44",
+     "mis": null,
+     "feedback": "正確！OD＝OB＝5，OC＝16÷2＝8，BC＋CD＝36÷2＝18，周長和＝(5＋8＋BC)＋(8＋5＋CD)＝26＋18＝44。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "36÷2＋2×(5＋16÷2)"
+   },
+   "hint": "兩個三角形的邊各是哪幾段？OC 是 AC 的幾分之幾？BC＋CD 是周長的幾分之幾？",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "記憶",
+   "lc": "S-8-9",
+   "stem": "下列關於平行四邊形的敘述，哪一個正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "平行四邊形的兩條對角線互相平分",
+     "mis": null,
+     "feedback": "正確！平行四邊形的兩條對角線互相平分，交點是兩條對角線的中點。"
+    },
+    {
+     "key": "B",
+     "text": "平行四邊形的四邊等長",
+     "mis": "PG17",
+     "feedback": "平行四邊形只保證對邊相等，相鄰兩邊不一定一樣長；四邊等長的是菱形。"
+    },
+    {
+     "key": "C",
+     "text": "平行四邊形的兩條對角線等長",
+     "mis": "PG03",
+     "feedback": "很斜的平行四邊形，兩條對角線一長一短；對角線等長是長方形才有的。"
+    },
+    {
+     "key": "D",
+     "text": "平行四邊形的對角線平分它的頂角",
+     "mis": "PG02",
+     "feedback": "一般平行四邊形沿對角線摺，兩邊的角疊不起來；對角線平分內角是菱形才有的。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "quadStmt"
+   },
+   "hint": "每一句都想一個很斜、兩邊長度差很多的平行四邊形，看看成不成立。",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "記憶",
+   "lc": "S-8-9",
+   "stem": "下列關於平行四邊形的敘述，哪一個正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "平行四邊形的四邊一定等長",
+     "mis": "PG17",
+     "feedback": "平行四邊形只保證對邊相等，相鄰兩邊不一定一樣長。畫一個長 8、寬 3 的斜平行四邊形就看得出來。"
+    },
+    {
+     "key": "B",
+     "text": "平行四邊形的一條對角線是它的對稱軸",
+     "mis": "PG02",
+     "feedback": "一般平行四邊形的對角線不平分內角，沿任何一條對角線摺，兩邊的角都疊不起來，所以對角線不是它的對稱軸。"
+    },
+    {
+     "key": "C",
+     "text": "平行四邊形的兩條對角線一定等長",
+     "mis": "PG03",
+     "feedback": "很斜的平行四邊形，兩條對角線一長一短，交點到四個頂點也不一樣遠。平行四邊形的對角線只保證互相平分。"
+    },
+    {
+     "key": "D",
+     "text": "平行四邊形的兩組對邊分別等長",
+     "mis": null,
+     "feedback": "正確！平行四邊形的兩組對邊分別相等，可以連對角線用 ASA 說明兩個三角形全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "quadStmt"
+   },
+   "hint": "想一個很斜、兩邊長度差很多的平行四邊形，每一句都拿它來檢查。",
+   "seg": "八下4-2-S2"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，A(0, 0)、B(5, 0)、C(2, 3)。若四邊形 ABDC 依序是平行四邊形（頂點順序是 A→B→D→C），則 D 點坐標是？",
+   "options": [
+    {
+     "key": "A",
+     "text": "(−3, 3)",
+     "mis": "PG14",
+     "feedback": "D＝(−3, 3) 時，平行四邊形是 ABCD，不是題目指定的 ABDC。照 A→B→D→C 的順序，D 要和 B 相鄰，D 應在 B 的右上方。"
+    },
+    {
+     "key": "B",
+     "text": "(5, 3)",
+     "mis": "PG06",
+     "feedback": "D＝(5, 3) 時只有 AB∥DC，BD 和 CA 不平行，是梯形。只有一組對邊平行不夠，兩組對邊都要平行。"
+    },
+    {
+     "key": "C",
+     "text": "(7, 3)",
+     "mis": null,
+     "feedback": "正確！ABDC 依序，AB 的對邊是 DC，BD 的對邊是 CA。從 A 到 C 是向右 2 格、向上 3 格，從 B 也照樣走，D＝(7, 3)。"
+    },
+    {
+     "key": "D",
+     "text": "(3, 3)",
+     "mis": "PG01",
+     "feedback": "D＝(3, 3) 時 AB∥DC、BD＝CA，但 DC＝1，和 AB＝5 不等長，是等腰梯形。要同一組對邊 AB、DC 平行又等長。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "pointOn",
+    "eqs": [
+     "x＝5＋2−0",
+     "y＝0＋3−0"
+    ]
+   },
+   "hint": "照 A→B→D→C 的順序寫出四條邊，AB 的對邊是哪一條？從 A 走到 C，從 B 也要照樣走。",
+   "seg": "八下4-2-S3",
+   "fig": "<svg viewBox=\"0 0 228 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"12.0\" y1=\"114.0\" x2=\"12.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"29.0\" y1=\"114.0\" x2=\"29.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"46.0\" y1=\"114.0\" x2=\"46.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"63.0\" y1=\"114.0\" x2=\"63.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"114.0\" x2=\"80.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"97.0\" y1=\"114.0\" x2=\"97.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"114.0\" y1=\"114.0\" x2=\"114.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"131.0\" y1=\"114.0\" x2=\"131.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"148.0\" y1=\"114.0\" x2=\"148.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"165.0\" y1=\"114.0\" x2=\"165.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"182.0\" y1=\"114.0\" x2=\"182.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"199.0\" y1=\"114.0\" x2=\"199.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"216.0\" y1=\"114.0\" x2=\"216.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"114.0\" x2=\"216.0\" y2=\"114.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"97.0\" x2=\"216.0\" y2=\"97.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"80.0\" x2=\"216.0\" y2=\"80.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"63.0\" x2=\"216.0\" y2=\"63.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"46.0\" x2=\"216.0\" y2=\"46.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"29.0\" x2=\"216.0\" y2=\"29.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"12.0\" x2=\"216.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"97.0\" x2=\"216.0\" y2=\"97.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"114.0\" x2=\"80.0\" y2=\"12.0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"212.0\" y=\"92.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#333\">x</text><text x=\"85.0\" y=\"24.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">y</text><circle cx=\"80.0\" cy=\"97.0\" r=\"3\" fill=\"#333\"/><text x=\"72.0\" y=\"112.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><circle cx=\"165.0\" cy=\"97.0\" r=\"3\" fill=\"#333\"/><text x=\"165.0\" y=\"112.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><circle cx=\"114.0\" cy=\"46.0\" r=\"3\" fill=\"#333\"/><text x=\"106.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，A(0, 0)、B(4, 0)、C(−2, 3)。若四邊形 ABDC 依序是平行四邊形（頂點順序是 A→B→D→C），則 D 點坐標是？",
+   "options": [
+    {
+     "key": "A",
+     "text": "(2, 3)",
+     "mis": null,
+     "feedback": "正確！ABDC 依序，AB 的對邊是 DC，BD 的對邊是 CA。從 A 到 C 是向左 2 格、向上 3 格，從 B 也照樣走，D＝(2, 3)。"
+    },
+    {
+     "key": "B",
+     "text": "(6, 3)",
+     "mis": "PG01",
+     "feedback": "D＝(6, 3) 時 AB∥DC、BD＝CA，但 DC＝8，和 AB＝4 不等長，是等腰梯形。要同一組對邊 AB、DC 平行又等長。"
+    },
+    {
+     "key": "C",
+     "text": "(4, 3)",
+     "mis": "PG06",
+     "feedback": "D＝(4, 3) 時只有 AB∥DC，BD 和 CA 不平行，是梯形。只有一組對邊平行不夠，兩組對邊都要平行。"
+    },
+    {
+     "key": "D",
+     "text": "(−6, 3)",
+     "mis": "PG14",
+     "feedback": "D＝(−6, 3) 時，平行四邊形是 ABCD，不是題目指定的 ABDC。照 A→B→D→C 的順序，D 要和 B 相鄰，D 應在 B 的左上方、C 的右邊。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "pointOn",
+    "eqs": [
+     "x＝4＋(−2)−0",
+     "y＝0＋3−0"
+    ]
+   },
+   "hint": "照 A→B→D→C 的順序寫出四條邊，AB 的對邊是哪一條？從 A 走到 C，從 B 也要照樣走。",
+   "seg": "八下4-2-S3",
+   "fig": "<svg viewBox=\"0 0 262 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"12.0\" y1=\"114.0\" x2=\"12.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"29.0\" y1=\"114.0\" x2=\"29.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"46.0\" y1=\"114.0\" x2=\"46.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"63.0\" y1=\"114.0\" x2=\"63.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"114.0\" x2=\"80.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"97.0\" y1=\"114.0\" x2=\"97.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"114.0\" y1=\"114.0\" x2=\"114.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"131.0\" y1=\"114.0\" x2=\"131.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"148.0\" y1=\"114.0\" x2=\"148.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"165.0\" y1=\"114.0\" x2=\"165.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"182.0\" y1=\"114.0\" x2=\"182.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"199.0\" y1=\"114.0\" x2=\"199.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"216.0\" y1=\"114.0\" x2=\"216.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"233.0\" y1=\"114.0\" x2=\"233.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"250.0\" y1=\"114.0\" x2=\"250.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"114.0\" x2=\"250.0\" y2=\"114.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"97.0\" x2=\"250.0\" y2=\"97.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"80.0\" x2=\"250.0\" y2=\"80.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"63.0\" x2=\"250.0\" y2=\"63.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"46.0\" x2=\"250.0\" y2=\"46.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"29.0\" x2=\"250.0\" y2=\"29.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"12.0\" x2=\"250.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"97.0\" x2=\"250.0\" y2=\"97.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"131.0\" y1=\"114.0\" x2=\"131.0\" y2=\"12.0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"246.0\" y=\"92.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#333\">x</text><text x=\"136.0\" y=\"24.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">y</text><circle cx=\"131.0\" cy=\"97.0\" r=\"3\" fill=\"#333\"/><text x=\"139.0\" y=\"112.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><circle cx=\"199.0\" cy=\"97.0\" r=\"3\" fill=\"#333\"/><text x=\"199.0\" y=\"112.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><circle cx=\"97.0\" cy=\"46.0\" r=\"3\" fill=\"#333\"/><text x=\"89.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "下列哪一組條件，一定能判別四邊形 PQRS 是平行四邊形？",
+   "options": [
+    {
+     "key": "A",
+     "text": "PQ＝QR，RS＝SP",
+     "mis": "PG05",
+     "feedback": "PQ、QR 相鄰，RS、SP 相鄰，相等的是鄰邊，這可能是箏形。要兩組「對邊」分別等長。"
+    },
+    {
+     "key": "B",
+     "text": "PQ∥RS，QR＝SP＝7，PQ＝10",
+     "mis": "PG01",
+     "feedback": "一組平行、另一組等長不夠，等腰梯形也有 PQ∥RS、QR＝SP。要「同一組」對邊平行又等長。"
+    },
+    {
+     "key": "C",
+     "text": "∠Q＝∠S",
+     "mis": "PG06",
+     "feedback": "只有一組對角相等不夠，箏形也可能有 ∠Q＝∠S。要兩組對角分別相等。"
+    },
+    {
+     "key": "D",
+     "text": "對角線交於 O，OP＝OR，OQ＝OS",
+     "mis": null,
+     "feedback": "正確！兩條對角線互相平分的四邊形是平行四邊形（可用 SAS 說明 △OPQ≅△ORS）。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "pgCrit",
+    "v": "PQRS"
+   },
+   "hint": "每一組條件都試著畫一個「符合條件、卻不是平行四邊形」的圖，畫得出來就不一定。",
+   "seg": "八下4-2-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "下列哪一組條件，一定能判別四邊形 PQRS 是平行四邊形？",
+   "options": [
+    {
+     "key": "A",
+     "text": "PQ＝PS＝8，QR＝RS＝11",
+     "mis": "PG05",
+     "feedback": "PQ、PS 相鄰，QR、RS 相鄰，相等的是鄰邊，這可能是箏形。要兩組「對邊」分別等長。"
+    },
+    {
+     "key": "B",
+     "text": "PQ＝RS＝8，PS＝QR＝11",
+     "mis": null,
+     "feedback": "正確！PQ、RS 是對邊，PS、QR 也是對邊，兩組對邊分別等長，連 PR 用 SSS 可說明 △PQR≅△RSP，所以是平行四邊形。"
+    },
+    {
+     "key": "C",
+     "text": "PQ∥RS，PS＝11，QR＝11",
+     "mis": "PG01",
+     "feedback": "一組對邊平行、另一組對邊等長不夠，等腰梯形也有 PQ∥RS、PS＝QR。要「同一組」對邊平行又等長。"
+    },
+    {
+     "key": "D",
+     "text": "∠P＝∠R",
+     "mis": "PG06",
+     "feedback": "只有一組對角相等不夠，箏形也可能有 ∠P＝∠R。要兩組對角分別相等。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "pgCrit",
+    "v": "PQRS"
+   },
+   "hint": "每一組條件都試著畫一個「符合條件、卻不是平行四邊形」的圖，畫得出來就不一定。",
+   "seg": "八下4-2-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "下列哪一個說明「四邊形 ABCD 是平行四邊形」的推理是正確的？",
+   "options": [
+    {
+     "key": "A",
+     "text": "已知 ∠A＝∠C、∠B＝∠D。連 BD，由 ∠A＝∠C、BD＝DB 得 △ABD≅△CDB，所以對邊相等，ABCD 是平行四邊形",
+     "mis": "PG15",
+     "feedback": "連 BD 後只知道一組角相等和共用邊 BD，兩個條件不夠判定全等。這個條件要改用內角和 360° 推出 ∠A＋∠B＝180°。"
+    },
+    {
+     "key": "B",
+     "text": "已知 AB＝CD、AD＝BC。連 AC，由 SSS 得 △ABC≅△CDA，所以 ∠BAC＝∠DCA，AB∥CD；同理 AD∥BC",
+     "mis": null,
+     "feedback": "正確！三組邊都有根據（AC 是共用邊），SSS 成立；全等後的內錯角相等推出平行，兩組對邊平行就是平行四邊形。"
+    },
+    {
+     "key": "C",
+     "text": "已知 AB∥CD、AD＝BC。連 AC，由 ∠BAC＝∠DCA、BC＝DA、AC＝CA，用 SAS 得 △ABC≅△CDA，所以是平行四邊形",
+     "mis": "PG01",
+     "feedback": "∠BAC、∠DCA 不是 BC、DA 和 AC 的夾角，這是「兩邊一對角」，不能判定全等；一組平行、另一組等長可能是等腰梯形。"
+    },
+    {
+     "key": "D",
+     "text": "已知 AB＝AD、CB＝CD。連 AC，由 SSS 得 △ABC≅△ADC，兩組邊都相等，所以 ABCD 是平行四邊形",
+     "mis": "PG05",
+     "feedback": "△ABC≅△ADC 是對的，但相等的是鄰邊，這是箏形，得不到對邊平行。要兩組「對邊」分別等長。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "每一個推理都檢查兩件事，全等的條件夠不夠？全等之後真的推得出對邊平行嗎？",
+   "seg": "八下4-2-S3"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "四邊形 PQRS 的對角線交於 O。下列哪一個說明「四邊形 PQRS 是平行四邊形」的推理是正確的？",
+   "options": [
+    {
+     "key": "A",
+     "text": "已知 OP＝OR、OQ＝OS，又 ∠POQ＝∠ROS（對⁠頂⁠角），由 SAS 得 △OPQ≅△ORS，所以 ∠OPQ＝∠ORS，PQ∥RS；同理 PS∥QR",
+     "mis": null,
+     "feedback": "正確！對⁠頂⁠角是兩組等邊的夾角，SAS 成立；全等後的內錯角相等推出平行，兩組對邊平行就是平行四邊形。"
+    },
+    {
+     "key": "B",
+     "text": "已知 PQ＝PS、RQ＝RS。連 PR，PR 是共用邊，由 SSS 得 △PQR≅△PSR，兩組邊都相等，所以 PQRS 是平行四邊形",
+     "mis": "PG05",
+     "feedback": "△PQR≅△PSR 是對的，但相等的是鄰邊，這是箏形，得不到對邊平行。要兩組「對邊」分別等長。"
+    },
+    {
+     "key": "C",
+     "text": "已知 ∠P＝∠R、∠Q＝∠S。連 PR，PR 是共用邊，由 ∠Q＝∠S、PR＝RP 得 △PQR≅△RSP，所以對邊相等，PQRS 是平行四邊形",
+     "mis": "PG15",
+     "feedback": "連 PR 後只知道一組角相等和共用邊 PR，兩個條件不夠判定全等。這個條件要改用內角和 360° 推出 ∠P＋∠Q＝180°。"
+    },
+    {
+     "key": "D",
+     "text": "已知 PQ∥RS、PS＝QR。連 PR，由 ∠QPR＝∠SRP（內錯角）、QR＝SP、PR＝RP，用 SAS 得 △PQR≅△RSP，所以 PQRS 是平行四邊形",
+     "mis": "PG01",
+     "feedback": "∠QPR、∠SRP 不是 QR、SP 和 PR 的夾角，這是「兩邊一對角」，不能判定全等；一組平行、另一組等長可能是等腰梯形。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "每一個推理都檢查兩件事，全等的條件夠不夠？全等之後真的推得出對邊平行嗎？",
+   "seg": "八下4-2-S3"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，A(0, 0)、B(5, 0)、C(6, 3)。若 ABCD 依序是平行四邊形，則 D 點坐標是？",
+   "options": [
+    {
+     "key": "A",
+     "text": "(1, 3)",
+     "mis": null,
+     "feedback": "正確！ABCD 依序，AB 的對邊是 DC。從 B 到 A 向左 5 格，從 C 也向左 5 格，D＝(1, 3)。"
+    },
+    {
+     "key": "B",
+     "text": "(3, 4)",
+     "mis": "PG05",
+     "feedback": "D＝(3, 4) 時 AB＝AD＝5、CB＝CD，相等的是鄰邊，ABCD 是箏形，不是平行四邊形。"
+    },
+    {
+     "key": "C",
+     "text": "(11, 3)",
+     "mis": "PG14",
+     "feedback": "D＝(11, 3) 時，平行四邊形是 ABDC，不是依序的 ABCD。題目指定頂點順序，AB 的對邊要是 CD，D 應在 C 的左邊。"
+    },
+    {
+     "key": "D",
+     "text": "(−1, 3)",
+     "mis": "PG01",
+     "feedback": "D＝(−1, 3) 時 AB∥CD、AD＝BC，但 CD＝7，和 AB＝5 不等長，是等腰梯形。要 AB∥CD 而⁠且 AB＝CD。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "pointOn",
+    "eqs": [
+     "x＝0＋6−5",
+     "y＝0＋3−0"
+    ]
+   },
+   "hint": "ABCD 依序時，AB 的對邊是哪一條？從 B 走到 A，從 C 也要照樣走。",
+   "seg": "八下4-2-S3",
+   "fig": "<svg viewBox=\"0 0 262 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"12.0\" y1=\"114.0\" x2=\"12.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"29.0\" y1=\"114.0\" x2=\"29.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"46.0\" y1=\"114.0\" x2=\"46.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"63.0\" y1=\"114.0\" x2=\"63.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"114.0\" x2=\"80.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"97.0\" y1=\"114.0\" x2=\"97.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"114.0\" y1=\"114.0\" x2=\"114.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"131.0\" y1=\"114.0\" x2=\"131.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"148.0\" y1=\"114.0\" x2=\"148.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"165.0\" y1=\"114.0\" x2=\"165.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"182.0\" y1=\"114.0\" x2=\"182.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"199.0\" y1=\"114.0\" x2=\"199.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"216.0\" y1=\"114.0\" x2=\"216.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"233.0\" y1=\"114.0\" x2=\"233.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"250.0\" y1=\"114.0\" x2=\"250.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"114.0\" x2=\"250.0\" y2=\"114.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"97.0\" x2=\"250.0\" y2=\"97.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"80.0\" x2=\"250.0\" y2=\"80.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"63.0\" x2=\"250.0\" y2=\"63.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"46.0\" x2=\"250.0\" y2=\"46.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"29.0\" x2=\"250.0\" y2=\"29.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"12.0\" x2=\"250.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"97.0\" x2=\"250.0\" y2=\"97.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"46.0\" y1=\"114.0\" x2=\"46.0\" y2=\"12.0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"246.0\" y=\"92.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#333\">x</text><text x=\"51.0\" y=\"24.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">y</text><circle cx=\"46.0\" cy=\"97.0\" r=\"3\" fill=\"#333\"/><text x=\"38.0\" y=\"112.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><circle cx=\"131.0\" cy=\"97.0\" r=\"3\" fill=\"#333\"/><text x=\"131.0\" y=\"112.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><circle cx=\"148.0\" cy=\"46.0\" r=\"3\" fill=\"#333\"/><text x=\"156.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-8-9",
+   "stem": "如圖，A(0, 0)、B(6, 0)、C(4, 4)。若 ABCD 依序是平行四邊形，則 D 點坐標是？",
+   "options": [
+    {
+     "key": "A",
+     "text": "(2, 4)",
+     "mis": "PG01",
+     "feedback": "D＝(2, 4) 時 AB∥CD、AD＝BC，但 CD＝2，和 AB＝6 不等長，是等腰梯形。要 AB∥CD 而⁠且 AB＝CD。"
+    },
+    {
+     "key": "B",
+     "text": "(0, 6)",
+     "mis": "PG05",
+     "feedback": "D＝(0, 6) 時 AB＝AD＝6、CB＝CD，相等的是鄰邊，ABCD 是箏形，不是平行四邊形。"
+    },
+    {
+     "key": "C",
+     "text": "(−2, 4)",
+     "mis": null,
+     "feedback": "正確！ABCD 依序，AB 的對邊是 DC。從 B 到 A 向左 6 格，從 C 也向左 6 格，D＝(−2, 4)。"
+    },
+    {
+     "key": "D",
+     "text": "(10, 4)",
+     "mis": "PG14",
+     "feedback": "D＝(10, 4) 時，平行四邊形是 ABDC，不是依序的 ABCD。題目指定頂點順序，AB 的對邊要是 CD，D 應在 C 的左邊。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "pointOn",
+    "eqs": [
+     "x＝0＋4−6",
+     "y＝0＋4−0"
+    ]
+   },
+   "hint": "ABCD 依序時，AB 的對邊是哪一條？從 B 走到 A，從 C 也要照樣走。",
+   "seg": "八下4-2-S3",
+   "fig": "<svg viewBox=\"0 0 262 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"12.0\" y1=\"148.0\" x2=\"12.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"29.0\" y1=\"148.0\" x2=\"29.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"46.0\" y1=\"148.0\" x2=\"46.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"63.0\" y1=\"148.0\" x2=\"63.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"148.0\" x2=\"80.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"97.0\" y1=\"148.0\" x2=\"97.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"114.0\" y1=\"148.0\" x2=\"114.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"131.0\" y1=\"148.0\" x2=\"131.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"148.0\" y1=\"148.0\" x2=\"148.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"165.0\" y1=\"148.0\" x2=\"165.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"182.0\" y1=\"148.0\" x2=\"182.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"199.0\" y1=\"148.0\" x2=\"199.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"216.0\" y1=\"148.0\" x2=\"216.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"233.0\" y1=\"148.0\" x2=\"233.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"250.0\" y1=\"148.0\" x2=\"250.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"148.0\" x2=\"250.0\" y2=\"148.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"131.0\" x2=\"250.0\" y2=\"131.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"114.0\" x2=\"250.0\" y2=\"114.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"97.0\" x2=\"250.0\" y2=\"97.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"80.0\" x2=\"250.0\" y2=\"80.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"63.0\" x2=\"250.0\" y2=\"63.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"46.0\" x2=\"250.0\" y2=\"46.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"29.0\" x2=\"250.0\" y2=\"29.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"12.0\" x2=\"250.0\" y2=\"12.0\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"12.0\" y1=\"131.0\" x2=\"250.0\" y2=\"131.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"63.0\" y1=\"148.0\" x2=\"63.0\" y2=\"12.0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"246.0\" y=\"126.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#333\">x</text><text x=\"68.0\" y=\"24.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">y</text><circle cx=\"63.0\" cy=\"131.0\" r=\"3\" fill=\"#333\"/><text x=\"55.0\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><circle cx=\"165.0\" cy=\"131.0\" r=\"3\" fill=\"#333\"/><text x=\"165.0\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><circle cx=\"131.0\" cy=\"63.0\" r=\"3\" fill=\"#333\"/><text x=\"139.0\" y=\"57.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "下列哪一個敘述正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "四邊形 ABCD 中，AD∥BC、AB＝CD，則 ABCD 一定是平行四邊形",
+     "mis": "PG01",
+     "feedback": "一組對邊 AD∥BC、另一組 AB＝CD 不夠，等腰梯形也是這樣。要「同一組」對邊平行又等長。"
+    },
+    {
+     "key": "B",
+     "text": "四邊形 ABCD 中，AB＝AD、CB＝CD，則 ABCD 一定是平行四邊形",
+     "mis": "PG05",
+     "feedback": "AB、AD 相鄰，CB、CD 也相鄰，相等的是鄰邊，這可能是箏形。要兩組「對邊」分別等長。"
+    },
+    {
+     "key": "C",
+     "text": "四邊形 ABCD 中，AB∥CD、AB＝CD，則 ABCD 一定是平行四邊形",
+     "mis": null,
+     "feedback": "正確！同一組對邊 AB、CD 平行又等長，連 AC 用 SAS 可說明 △ABC≅△CDA，得 AD∥BC，所以是平行四邊形。"
+    },
+    {
+     "key": "D",
+     "text": "四邊形 ABCD 中，AC⊥BD、AC＝BD，則 ABCD 一定是平行四邊形",
+     "mis": "PG23",
+     "feedback": "對角線等長又垂直也不能判別，例如對角線等長又垂直、卻沒有互相平分的箏形。判別要看對角線是否互相平分。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "quadStmt"
+   },
+   "hint": "每一句都試著畫一個符合條件、卻不是平行四邊形的四邊形，畫得出來就是錯的。",
+   "seg": "八下4-2-S3"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "下列哪一個敘述正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "兩組對邊分別等長的四邊形，一定是平行四邊形",
+     "mis": null,
+     "feedback": "正確！兩組對邊分別等長，連一條對角線用 SSS 可說明兩個三角形全等，得兩組對邊分別平行，所以是平行四邊形。"
+    },
+    {
+     "key": "B",
+     "text": "兩條對角線等長的四邊形，一定是平行四邊形",
+     "mis": "PG23",
+     "feedback": "對角線等長不能判別平行四邊形，等腰梯形的對角線也等長。判別要看對角線是否互相平分。"
+    },
+    {
+     "key": "C",
+     "text": "兩組鄰邊分別等長的四邊形，一定是平行四邊形",
+     "mis": "PG05",
+     "feedback": "兩組相等的是鄰邊，這可能是箏形。要兩組「對邊」分別等長。"
+    },
+    {
+     "key": "D",
+     "text": "一組對邊平行、另一組對邊等長的四邊形，一定是平行四邊形",
+     "mis": "PG01",
+     "feedback": "一組對邊平行、另一組對邊等長不夠，等腰梯形也是這樣。要「同一組」對邊平行又等長。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "quadStmt"
+   },
+   "hint": "每一句都試著畫一個符合條件、卻不是平行四邊形的四邊形，畫得出來就是錯的。",
+   "seg": "八下4-2-S3"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "四邊形 ABCD 中，∠A＝∠C，∠B＝∠D。要說明 ABCD 是平行四邊形，下列哪一個說明正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠A、∠C 是一組內錯角，已知 ∠A＝∠C，內錯角相等，所以 AB∥CD；同理 AD∥BC",
+     "mis": "PG08",
+     "feedback": "∠A、∠C 不是同一條截線截出的內錯角，不能由 ∠A＝∠C 得到平行。要用 ∠A＋∠B＝180°（同側內角互補）。"
+    },
+    {
+     "key": "B",
+     "text": "∠A＋∠B＋∠C＋∠D＝360°，所以 ∠A＋∠B＝180°，得 AD∥BC；同理 AB∥CD",
+     "mis": null,
+     "feedback": "正確！∠A＋∠B＝360°÷2＝180°，∠A、∠B 是同側內角，所以 AD∥BC；同理 ∠A＋∠D＝180°，AB∥CD。"
+    },
+    {
+     "key": "C",
+     "text": "連 AC，因為 ∠B＝∠D，AC＝CA 是共用邊，所以 △ABC≅△CDA，對邊相等，是平行四邊形",
+     "mis": "PG15",
+     "feedback": "連 AC 後只知道 ∠B＝∠D 和共用邊 AC，條件不夠判定全等。改從內角和 360° 著手。"
+    },
+    {
+     "key": "D",
+     "text": "只要用 ∠A＝∠C 就夠了，一組對角相等的四邊形就是平行四邊形，不必再看 ∠B、∠D",
+     "mis": "PG06",
+     "feedback": "只有一組對角相等不夠，箏形也有 ∠A＝∠C。要用到兩組對角都相等。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "四個角的和是多少？∠A＋∠B 會是多少？∠A、∠B 是哪兩條線被截出的同側內角？",
+   "seg": "八下4-2-S3"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-8-9",
+   "stem": "四邊形 PQRS 中，∠P＝∠R，∠Q＝∠S。要說明 PQRS 是平行四邊形，下列哪一個說明正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "只要用 ∠Q＝∠S 就夠了，一組對角相等的四邊形就是平行四邊形，不必再看 ∠P、∠R",
+     "mis": "PG06",
+     "feedback": "只有一組對角相等不夠，箏形也有 ∠Q＝∠S。要用到兩組對角都相等。"
+    },
+    {
+     "key": "B",
+     "text": "連 QS，因為 ∠P＝∠R，QS＝SQ 是共用邊，所以 △PQS≅△RSQ，對邊相等，是平行四邊形",
+     "mis": "PG15",
+     "feedback": "連 QS 後只知道 ∠P＝∠R 和共用邊 QS，條件不夠判定全等。改從內角和 360° 著手。"
+    },
+    {
+     "key": "C",
+     "text": "∠P＋∠Q＋∠R＋∠S＝360°，所以 ∠P＋∠Q＝180°，得 PS∥QR；同理 PQ∥SR",
+     "mis": null,
+     "feedback": "正確！∠P＋∠Q＝360°÷2＝180°，∠P、∠Q 是同側內角，所以 PS∥QR；同理 ∠P＋∠S＝180°，PQ∥SR。"
+    },
+    {
+     "key": "D",
+     "text": "∠Q、∠S 是一組內錯角，已知 ∠Q＝∠S，內錯角相等，所以 PQ∥RS；同理 PS∥QR",
+     "mis": "PG08",
+     "feedback": "∠Q、∠S 不是同一條截線截出的內錯角，不能由 ∠Q＝∠S 得到平行。要用 ∠P＋∠Q＝180°（同側內角互補）。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "四個角的和是多少？∠P＋∠Q 會是多少？∠P、∠Q 是哪兩條線被截出的同側內角？",
+   "seg": "八下4-2-S3"
   }
  ],
- "note": "每組平行題（P01～P06）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或圖形",
- "updated": "2026-11-05T01:31"
+ "note": "P01～P06 原題；之後為 2026-12-09 擴充（P07～P28）。每組平行題 A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或圖形",
+ "updated": "2026-12-11T17:00"
 }
