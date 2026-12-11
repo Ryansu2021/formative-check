@@ -145,6 +145,67 @@
    "example": "∠AOC 要算 45°，卻答剛複製的∠BOC＝25°",
    "remedy": "請學生先在圖上把題目要的角描色，再寫出它由哪幾個角組成。",
    "source": "依教學經驗"
+  },
+  {
+   "code": "RC14",
+   "name": "以為只有一種垂線作法",
+   "desc": "過直線上一點作垂線時，以為只有「作 AB 的中垂線」一種作法，不知道把∠APB 看成平角作角平分線，作出的也是同一條垂線",
+   "example": "說「平分平角作出來的不是垂線，只有作中垂線才對」",
+   "remedy": "請學生寫出平角平分後每一半的度數（90°），再對照 PA＝PB 時 AB 的中垂線也通過 P，發現兩種作法畫出同一條線。",
+   "source": "知識卡迷思：康軒學生課本未見（p.116 例7 只用等腰三角形說理）、南一 p.103 只用等腰三角形說理，備課 p.147 眉批「亦可視為平角∠P 的角平分線作圖」、翰林 p.118 兩位學生分別作中垂線與平分平角，小博士：兩人方法其實都對（–／備／✓）",
+   "card": "以為過線上一點作垂線只有一種作法（中垂線作法與平角的角平分線其實相同）",
+   "tiers": [
+    "八下3-2-S3T2"
+   ]
+  },
+  {
+   "code": "RC15",
+   "name": "線段和差截錯方向",
+   "desc": "作線段的和或差時，第二段截取的方向弄反：該往回截（作差）卻往外截成和，或該往外截（作和）卻往回截成差",
+   "example": "在 AP＝a 上以 P 為圓心、b 為半徑畫弧，Q 和 A 在 P 的同側（往回截），卻算成 AQ＝a＋b",
+   "remedy": "請學生用兩種顏色在直線上描出 a、b，指出第二段是接在第一段外面（和）還是疊回裡面（差），再對照兩角和差作圖的同側、兩側。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "RC16",
+   "name": "以為兩次取中點得三等分",
+   "desc": "連續作兩次中垂線取中點時，以為兩個中點把線段分成三等分（作 n 次就分成 n＋1 等分），沒注意第二次只把其中一段再分成一半",
+   "example": "AQ＝24，M 是 AQ 的中點、N 是 MQ 的中點，以為 AN＝24÷3×2＝16",
+   "remedy": "請學生每取一次中點，就把各段長寫在線段上（12、6、6），再比一比各段是不是一樣長。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "RC17",
+   "name": "認錯作圖結果的線段",
+   "desc": "作完線段的和差或取中點後，把中間步驟得到的線段（例如第一次取中點得到的一半），當成題目要的線段",
+   "example": "題目問 AN，卻回答第一次取中點得到的 AM",
+   "remedy": "請學生先用色筆描出題目要的線段，標出兩個端點各是哪一步作出來的，再一步一步算。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "RC18",
+   "name": "以為交點到頂點也等距",
+   "desc": "角平分線作圖時，以為第二次畫弧的交點 P 到角的頂點 A、到邊上的點 B（或 C）一樣遠，寫出 AP＝BP",
+   "example": "以 A 為圓心畫弧交兩邊於 B、C，再以 B、C 為圓心畫弧交於 P，說 AP＝BP",
+   "remedy": "請學生在圖上標出每條線段是哪一次畫弧的半徑：AB、AC 是第一次，PB、PC 是第二次；AP 不是任何一次的半徑，沒有理由和 BP 相等，再量一量比較。",
+   "source": "知識卡迷思：康軒 p.120 自評 4（依角平分線作圖結果判斷 AP＝BP，×）；南一、翰林學生課本未見",
+   "card": "誤讀角平分線作圖的結果（以為 AP＝BP，或以為連續平分可得任意等分，例如 150° 分出 50°）"
+  },
+  {
+   "code": "RC19",
+   "name": "讀錯角的頂點",
+   "desc": "角的名稱讀錯頂點：題目問∠EAC（頂點 A），卻算成∠AEC（頂點 E）這類同一個三角形裡另一個頂點的角",
+   "example": "題目問∠EAC，答成△AEC 中∠AEC 的度數",
+   "remedy": "請學生先把題目要的角用色筆描出來，說出中間那個字母是頂點，再找這個角在哪一個三角形裡。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "RC20",
+   "name": "把高當成角平分線",
+   "desc": "以為三角形的高（過頂點作的垂線）也平分那個頂點的角，用「頂角的一半」當成高和邊的夾角",
+   "example": "鈍角△ABC 中過 A 作高 AH，把∠BAH 算成∠BAC÷2",
+   "remedy": "請學生把高和角平分線用兩種顏色分別畫出來，比較兩條線是不是同一條；只有等腰三角形頂角的高才同時是角平分線。",
+   "source": "依教學經驗"
   }
  ],
  "items": [
@@ -721,8 +782,1738 @@
    "hint": "把每一塊角的度數寫在圖上，再看∠DOB 由哪幾塊組成。",
    "seg": "八下3-2-S3",
    "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"15.0\" y1=\"140.0\" x2=\"225.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M80.9 148.3 A40.0 40.0 0 0 1 80.9 131.7\" stroke=\"#333\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M159.1 131.7 A40.0 40.0 0 0 1 159.1 148.3\" stroke=\"#333\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M104.9 74.6 A70.0 70.0 0 0 1 132.7 93.9\" stroke=\"#333\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M107.3 93.9 A70.0 70.0 0 0 1 135.1 74.6\" stroke=\"#333\" stroke-width=\"1.4\" fill=\"none\"/><line x1=\"120.0\" y1=\"140.0\" x2=\"120.0\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M86.2 143.6 A34.0 34.0 0 0 1 123.6 106.2\" stroke=\"#333\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M93.1 119.3 A30.0 30.0 0 0 1 90.4 100.9\" stroke=\"#333\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M80.9 110.4 A30.0 30.0 0 0 1 99.3 113.1\" stroke=\"#333\" stroke-width=\"1.4\" fill=\"none\"/><line x1=\"120.0\" y1=\"140.0\" x2=\"40.8\" y2=\"60.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"120.0\" cy=\"140.0\" r=\"2.5\" fill=\"#333\"/><text x=\"120.0\" y=\"157.0\" font-size=\"14\" fill=\"#333\" text-anchor=\"middle\">O</text><circle cx=\"15.0\" cy=\"140.0\" r=\"2.5\" fill=\"#333\"/><text x=\"15.0\" y=\"157.0\" font-size=\"14\" fill=\"#333\" text-anchor=\"middle\">A</text><circle cx=\"225.0\" cy=\"140.0\" r=\"2.5\" fill=\"#333\"/><text x=\"225.0\" y=\"157.0\" font-size=\"14\" fill=\"#333\" text-anchor=\"middle\">B</text><circle cx=\"120.0\" cy=\"22.0\" r=\"2.5\" fill=\"#333\"/><text x=\"120.0\" y=\"16.0\" font-size=\"14\" fill=\"#333\" text-anchor=\"middle\">C</text><circle cx=\"40.8\" cy=\"60.8\" r=\"2.5\" fill=\"#333\"/><text x=\"32.8\" y=\"56.8\" font-size=\"14\" fill=\"#333\" text-anchor=\"middle\">D</text></svg>"
+  },
+  {
+   "id": "P08A",
+   "set": "A",
+   "pair": "P08",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "小妍要過直線 L 上一點 O 作 L 的垂線：以 O 為圓心畫弧交 L 於 A、B，再以 A、B 為圓心、大於 ½AB 的相同半徑畫弧，兩弧交於 C，連 OC。小妍說：「我是把平角∠AOB 平分。」下列說法何者正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "作完要用量角器量∠COB，量到 90° 才算作出垂線",
+     "mis": "RC08",
+     "feedback": "你想用量角器確認 90°。尺規作圖不使用量角器；OA＝OB、CA＝CB 這兩次畫弧就保證 OC⊥L，不必量。"
+    },
+    {
+     "key": "B",
+     "text": "OC⊥L；這個作圖看成作 AB 的中垂線、或看成平分平角∠AOB 都可以",
+     "mis": null,
+     "feedback": "正確！平角 180° 平分後每一半是 90°，所以 OC⊥L；又 OA＝OB、CA＝CB，OC 也是 AB 的中垂線。兩種看法畫出同一條線。"
+    },
+    {
+     "key": "C",
+     "text": "以 B 為圓心畫弧時，圓規張開得比以 A 為圓心時大一點也沒關係",
+     "mis": "RC10",
+     "feedback": "兩次的半徑不一樣，交點 C 就不在 AB 的中垂線上，OC 不會和 L 垂直。以 A、B 為圓心的兩次畫弧，圓規兩腳的距離不能改變。"
+    },
+    {
+     "key": "D",
+     "text": "OC 是平角∠AOB 的角平分線，不是 L 的垂線；要作垂線得改用中垂線的作法",
+     "mis": "RC14",
+     "feedback": "你以為平分平角和作垂線是兩回事。平角 180° 平分後每一半是 90°，OC 就是 L 的垂線；而且這個作法本身就是作 AB 的中垂線。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "平角平分後每一半是幾度？OA、OB 一樣長嗎？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P08B",
+   "set": "B",
+   "pair": "P08",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "小翊要過直線 M 上一點 P 作 M 的垂線：以 P 為圓心畫弧交 M 於 D、E，再以 D、E 為圓心、大於 ½DE 的相同半徑畫弧，兩弧交於 F，連 PF。小翊說：「我是作 DE 的中垂線。」下列說法何者正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "PF 是 DE 的中垂線；平分平角∠DPE 作不出這條垂線",
+     "mis": "RC14",
+     "feedback": "你以為過線上一點作垂線只有作中垂線一種看法。平角∠DPE 平分後每一半是 90°，平分平角作出的也是這條垂線，和 PF 是同一條線。"
+    },
+    {
+     "key": "B",
+     "text": "以 E 為圓心畫弧時，圓規不必和以 D 為圓心時張得一樣開",
+     "mis": "RC10",
+     "feedback": "兩次的半徑不一樣，交點 F 就不在 DE 的中垂線上，PF 不會和 M 垂直。以 D、E 為圓心的兩次畫弧，圓規兩腳的距離不能改變。"
+    },
+    {
+     "key": "C",
+     "text": "作完要用量角器量∠FPE，量到 90° 才算作出垂線",
+     "mis": "RC08",
+     "feedback": "你想用量角器確認 90°。尺規作圖不使用量角器；PD＝PE、FD＝FE 這兩次畫弧就保證 PF⊥M，不必量。"
+    },
+    {
+     "key": "D",
+     "text": "PF 也是平角∠DPE 的角平分線，兩種看法作出同一條垂線",
+     "mis": null,
+     "feedback": "正確！PD＝PE、FD＝FE，PF 是 DE 的中垂線；平角∠DPE 平分後每一半是 90°，所以平分平角作出的也是 PF。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "平角平分後每一半是幾度？PD、PE 一樣長嗎？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "已知∠1＝76°、∠2＝44°。先作∠AOB＝∠1，再以 OB 為一邊作∠BOC＝∠2，C 和 A 在 OB 的兩側。接著作∠AOC 的角平分線 OD，再作∠DOC 的角平分線 OE。∠AOE 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "24°",
+     "mis": "RC06",
+     "feedback": "你把 C 放到 A 那一側，算成∠AOC＝76°−44°＝32°，∠AOE＝16°＋8°＝24°。C 和 A 在 OB 兩側是兩角的和，∠AOC＝76°＋44°＝120°。"
+    },
+    {
+     "key": "B",
+     "text": "120°",
+     "mis": "RC13",
+     "feedback": "120° 是∠AOC，不是∠AOE。OD、OE 都在∠AOC 裡面，∠AOD＝60°，∠DOE＝30°，∠AOE＝90°。"
+    },
+    {
+     "key": "C",
+     "text": "80°",
+     "mis": "RC04",
+     "feedback": "你以為 OD、OE 把∠AOC 分成 3 等分，∠AOE＝120°÷3×2＝80°。OD 先平分成兩個 60°，OE 再把∠DOC 平分成兩個 30°，∠AOE＝60°＋30°＝90°。"
+    },
+    {
+     "key": "D",
+     "text": "90°",
+     "mis": null,
+     "feedback": "正確！C 和 A 在 OB 兩側，∠AOC＝76°＋44°＝120°；∠AOD＝60°，∠DOE＝30°，∠AOE＝60°＋30°＝90°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(76＋44)/2＋(76＋44)÷4"
+   },
+   "hint": "先判斷∠AOC 是兩角的和還是差，再把每次平分後的角度寫出來。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "已知∠1＝70°、∠2＝26°。先作∠AOB＝∠1，再以 OB 為一邊作∠BOC＝∠2，C 和 A 在 OB 的兩側。接著作∠AOC 的角平分線 OD，再作∠DOC 的角平分線 OE。∠AOE 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "64°",
+     "mis": "RC04",
+     "feedback": "你以為 OD、OE 把∠AOC 分成 3 等分，∠AOE＝96°÷3×2＝64°。OD 先平分成兩個 48°，OE 再把∠DOC 平分成兩個 24°，∠AOE＝48°＋24°＝72°。"
+    },
+    {
+     "key": "B",
+     "text": "72°",
+     "mis": null,
+     "feedback": "正確！C 和 A 在 OB 兩側，∠AOC＝70°＋26°＝96°；∠AOD＝48°，∠DOE＝24°，∠AOE＝48°＋24°＝72°。"
+    },
+    {
+     "key": "C",
+     "text": "33°",
+     "mis": "RC06",
+     "feedback": "你把 C 放到 A 那一側，算成∠AOC＝70°−26°＝44°，∠AOE＝22°＋11°＝33°。C 和 A 在 OB 兩側是兩角的和，∠AOC＝70°＋26°＝96°。"
+    },
+    {
+     "key": "D",
+     "text": "96°",
+     "mis": "RC13",
+     "feedback": "96° 是∠AOC，不是∠AOE。OD、OE 都在∠AOC 裡面，∠AOD＝48°，∠DOE＝24°，∠AOE＝72°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(70＋26)/2＋(70＋26)÷4"
+   },
+   "hint": "先判斷∠AOC 是兩角的和還是差，再把每次平分後的角度寫出來。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "已知線段 a＝11 公分、b＝5 公分。在射線上截取 AP＝a，再以 P 為圓心、b 為半徑畫弧，交射線於 Q，Q 和 A 在 P 的同側。接著作 AQ 的中垂線交 AQ 於 M，再作 AM 的中垂線交 AM 於 N。NP 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9.5 公分",
+     "mis": null,
+     "feedback": "正確！Q 和 A 在 P 的同側，AQ＝11−5＝6 公分，AM＝3 公分，AN＝1.5 公分，NP＝AP−AN＝11−1.5＝9.5 公分。"
+    },
+    {
+     "key": "B",
+     "text": "8 公分",
+     "mis": "RC17",
+     "feedback": "你把 AM 當成 AN，算成 NP＝11−3＝8 公分。AM＝6÷2＝3 公分只是第一次取中點，N 是 AM 的中點，AN＝1.5 公分，NP＝11−1.5＝9.5 公分。"
+    },
+    {
+     "key": "C",
+     "text": "9 公分",
+     "mis": "RC16",
+     "feedback": "你以為兩次中垂線把 AQ 分成 3 等分，AN＝6÷3＝2，NP＝11−2＝9 公分。第二次只把 AM 再分成一半，AN＝1.5 公分，NP＝9.5 公分。"
+    },
+    {
+     "key": "D",
+     "text": "7 公分",
+     "mis": "RC15",
+     "feedback": "你把 b 接在 a 的外面，算成 AQ＝11＋5＝16，AN＝16÷4＝4，NP＝11−4＝7 公分。Q 和 A 在 P 的同側是往回截，AQ＝11−5＝6 公分，NP＝9.5 公分。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "11−(11−5)÷2÷2"
+   },
+   "hint": "先判斷 AQ 是 a、b 的和還是差，再一步一步寫出 AM、AN 的長，最後 NP＝AP−AN。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "已知線段 a＝16 公分、b＝4 公分。在射線上截取 AP＝a，再以 P 為圓心、b 為半徑畫弧，交射線於 Q，Q 和 A 在 P 的同側。接著作 AQ 的中垂線交 AQ 於 M，再作 AM 的中垂線交 AM 於 N。NP 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 公分",
+     "mis": "RC17",
+     "feedback": "你把 AM 當成 AN，算成 NP＝16−6＝10 公分。AM＝12÷2＝6 公分只是第一次取中點，N 是 AM 的中點，AN＝3 公分，NP＝16−3＝13 公分。"
+    },
+    {
+     "key": "B",
+     "text": "11 公分",
+     "mis": "RC15",
+     "feedback": "你把 b 接在 a 的外面，算成 AQ＝16＋4＝20，AN＝20÷4＝5，NP＝16−5＝11 公分。Q 和 A 在 P 的同側是往回截，AQ＝16−4＝12 公分，NP＝13 公分。"
+    },
+    {
+     "key": "C",
+     "text": "12 公分",
+     "mis": "RC16",
+     "feedback": "你以為兩次中垂線把 AQ 分成 3 等分，AN＝12÷3＝4，NP＝16−4＝12 公分。第二次只把 AM 再分成一半，AN＝3 公分，NP＝13 公分。"
+    },
+    {
+     "key": "D",
+     "text": "13 公分",
+     "mis": null,
+     "feedback": "正確！Q 和 A 在 P 的同側，AQ＝16−4＝12 公分，AM＝6 公分，AN＝3 公分，NP＝AP−AN＝16−3＝13 公分。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "16−(16−4)÷2÷2"
+   },
+   "hint": "先判斷 AQ 是 a、b 的和還是差，再一步一步寫出 AM、AN 的長，最後 NP＝AP−AN。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "已知線段 a＝6.5 公分、b＝1 公分。在射線上連續截取 AP＝a、PR＝a，再以 R 為圓心、b 為半徑畫弧，往 A 的方向交 AR 於 Q。接著作 AQ 的中垂線交 AQ 於 M，再作 MQ 的中垂線交 MQ 於 N。AN 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "8 公分",
+     "mis": "RC16",
+     "feedback": "你以為兩次中垂線把 AQ 分成 3 等分，AN＝12÷3×2＝8 公分。第一次分成兩個 6，第二次只把 MQ 分成兩個 3，AN＝6＋3＝9 公分。"
+    },
+    {
+     "key": "B",
+     "text": "10.5 公分",
+     "mis": "RC15",
+     "feedback": "你把 Q 截到 R 的外面，算成 AQ＝6.5＋6.5＋1＝14，AM＝7、MN＝3.5，AN＝10.5 公分。Q 是從 R 往 A 的方向截，AQ＝6.5＋6.5−1＝12 公分。"
+    },
+    {
+     "key": "C",
+     "text": "9 公分",
+     "mis": null,
+     "feedback": "正確！AQ＝6.5＋6.5−1＝12 公分，AM＝12÷2＝6 公分，MN＝6÷2＝3 公分，AN＝6＋3＝9 公分。"
+    },
+    {
+     "key": "D",
+     "text": "6 公分",
+     "mis": "RC17",
+     "feedback": "6 公分是 AM＝12÷2，只算到第一次取中點。N 在 MQ 上，AN＝AM＋MN＝6＋3＝9 公分。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(2×6.5−1)÷2＋(2×6.5−1)÷4"
+   },
+   "hint": "先寫出 AR、AQ 各是 a、b 的什麼，再畫出 M、N 的位置，寫出 AM、MN 的長。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "已知線段 a＝8.5 公分、b＝2 公分。在射線上連續截取 AP＝a、PR＝a，再以 R 為圓心、b 為半徑畫弧，往 A 的方向交 AR 於 Q。接著作 AQ 的中垂線交 AQ 於 M，再作 MQ 的中垂線交 MQ 於 N。AN 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "11.25 公分",
+     "mis": null,
+     "feedback": "正確！AQ＝8.5＋8.5−2＝15 公分，AM＝15÷2＝7.5 公分，MN＝7.5÷2＝3.75 公分，AN＝7.5＋3.75＝11.25 公分。"
+    },
+    {
+     "key": "B",
+     "text": "14.25 公分",
+     "mis": "RC15",
+     "feedback": "你把 Q 截到 R 的外面，算成 AQ＝8.5＋8.5＋2＝19，AM＝9.5、MN＝4.75，AN＝14.25 公分。Q 是從 R 往 A 的方向截，AQ＝8.5＋8.5−2＝15 公分。"
+    },
+    {
+     "key": "C",
+     "text": "10 公分",
+     "mis": "RC16",
+     "feedback": "你以為兩次中垂線把 AQ 分成 3 等分，AN＝15÷3×2＝10 公分。第一次分成兩個 7.5，第二次只把 MQ 分成兩個 3.75，AN＝7.5＋3.75＝11.25 公分。"
+    },
+    {
+     "key": "D",
+     "text": "7.5 公分",
+     "mis": "RC17",
+     "feedback": "7.5 公分是 AM＝15÷2，只算到第一次取中點。N 在 MQ 上，AN＝AM＋MN＝7.5＋3.75＝11.25 公分。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(2×8.5−2)÷2＋(2×8.5−2)÷4"
+   },
+   "hint": "先寫出 AR、AQ 各是 a、b 的什麼，再畫出 M、N 的位置，寫出 AM、MN 的長。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "已知∠1＝100°、∠2＝28°。先作∠AOB＝∠1，再以 OB 為一邊作∠BOC＝∠2，C 和 A 在 OB 的同側。接著作∠AOC 的角平分線 OD，再作∠AOD 的角平分線 OE。∠AOE 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "18°",
+     "mis": null,
+     "feedback": "正確！C 和 A 在 OB 同側，∠AOC＝100°−28°＝72°；∠AOD＝36°，∠AOE＝36°÷2＝18°。"
+    },
+    {
+     "key": "B",
+     "text": "32°",
+     "mis": "RC06",
+     "feedback": "你把 C 放到 OB 的另一側，算成∠AOC＝100°＋28°＝128°，∠AOE＝128°÷4＝32°。C 和 A 在 OB 同側是兩角的差，∠AOC＝72°。"
+    },
+    {
+     "key": "C",
+     "text": "72°",
+     "mis": "RC13",
+     "feedback": "72° 是∠AOC，不是∠AOE。OE 平分的是∠AOD，∠AOD＝36°，∠AOE＝18°。"
+    },
+    {
+     "key": "D",
+     "text": "24°",
+     "mis": "RC04",
+     "feedback": "你以為 OD、OE 把∠AOC 分成 3 等分，∠AOE＝72°÷3＝24°。每作一次角平分線都是取一半，72°→36°→18°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(100−28)÷2÷2"
+   },
+   "hint": "先判斷∠AOC 是兩角的和還是差，再把每次平分後的角度寫出來。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "已知∠1＝110°、∠2＝50°。先作∠AOB＝∠1，再以 OB 為一邊作∠BOC＝∠2，C 和 A 在 OB 的同側。接著作∠AOC 的角平分線 OD，再作∠AOD 的角平分線 OE。∠AOE 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "40°",
+     "mis": "RC06",
+     "feedback": "你把 C 放到 OB 的另一側，算成∠AOC＝110°＋50°＝160°，∠AOE＝160°÷4＝40°。C 和 A 在 OB 同側是兩角的差，∠AOC＝60°。"
+    },
+    {
+     "key": "B",
+     "text": "20°",
+     "mis": "RC04",
+     "feedback": "你以為 OD、OE 把∠AOC 分成 3 等分，∠AOE＝60°÷3＝20°。每作一次角平分線都是取一半，60°→30°→15°。"
+    },
+    {
+     "key": "C",
+     "text": "15°",
+     "mis": null,
+     "feedback": "正確！C 和 A 在 OB 同側，∠AOC＝110°−50°＝60°；∠AOD＝30°，∠AOE＝30°÷2＝15°。"
+    },
+    {
+     "key": "D",
+     "text": "60°",
+     "mis": "RC13",
+     "feedback": "60° 是∠AOC，不是∠AOE。OE 平分的是∠AOD，∠AOD＝30°，∠AOE＝15°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(110−50)÷2÷2"
+   },
+   "hint": "先判斷∠AOC 是兩角的和還是差，再把每次平分後的角度寫出來。",
+   "seg": "八下3-2-S1"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "記憶",
+   "lc": "S-8-12",
+   "stem": "要用尺規找出線段 AB 的中點 M，下列哪一種做法符合尺規作圖的規定，而且一定找得到？",
+   "options": [
+    {
+     "key": "A",
+     "text": "以 A、B 為圓心、任意取一個相同的半徑畫弧，連接兩弧的交點交 AB 於 M，保留作圖痕跡",
+     "mis": "RC01",
+     "feedback": "你以為半徑取多少都可以。半徑不大於 ½AB 時，兩弧只碰在一點或碰不到，連不出直線；半徑要大於 ½AB。"
+    },
+    {
+     "key": "B",
+     "text": "用直尺量出 AB 長 7.4 公分，在 3.7 公分的地方點出 M",
+     "mis": "RC08",
+     "feedback": "你用直尺的刻度量長度再除以 2，這是國小的畫法。尺規作圖不使用刻度，要作 AB 的中垂線找中點。"
+    },
+    {
+     "key": "C",
+     "text": "作出 AB 的中垂線找到 M 後，把畫過的弧擦掉，只留下 M 點",
+     "mis": "RC09",
+     "feedback": "你沿用國小「擦掉多餘的線」的習慣。尺規作圖要保留作圖痕跡，弧是作法的證據，不能擦掉。"
+    },
+    {
+     "key": "D",
+     "text": "以 A、B 為圓心、大於 ½AB 的相同半徑畫弧，連接兩交點交 AB 於 M，保留弧",
+     "mis": null,
+     "feedback": "正確！半徑大於 ½AB，兩弧交於兩點，連線就是 AB 的中垂線，交 AB 於中點 M；作圖痕跡要保留。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "想一想，中垂線作圖的半徑有什麼限制？尺規作圖可以用刻度嗎？痕跡要不要留？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "記憶",
+   "lc": "S-8-12",
+   "stem": "要用尺規作出線段 CD 的中垂線，下列哪一種做法符合尺規作圖的規定，而且一定作得出來？",
+   "options": [
+    {
+     "key": "A",
+     "text": "作出兩弧的交點並連成直線後，把弧擦乾淨，只留下中垂線",
+     "mis": "RC09",
+     "feedback": "你沿用國小「擦掉多餘的線」的習慣。尺規作圖要保留作圖痕跡，弧是作法的證據，不能擦掉。"
+    },
+    {
+     "key": "B",
+     "text": "以 C、D 為圓心、½CD 為半徑畫弧，連接兩弧的交點，保留作圖痕跡",
+     "mis": "RC01",
+     "feedback": "你以為半徑取 ½CD 就可以。半徑剛好一半時，兩弧只碰在 CD 的中點一點，連不出直線；半徑要大於 ½CD。"
+    },
+    {
+     "key": "C",
+     "text": "以 C、D 為圓心、大於 ½CD 的相同半徑畫弧，連接兩交點，保留弧",
+     "mis": null,
+     "feedback": "正確！半徑大於 ½CD，兩弧交於兩點，兩點連線就是 CD 的中垂線；作圖痕跡要保留。"
+    },
+    {
+     "key": "D",
+     "text": "用直尺量出 CD 長 9.2 公分，在 4.6 公分處用三角板畫一條垂直線",
+     "mis": "RC08",
+     "feedback": "你用直尺的刻度量長度、再用三角板畫垂直線，這是國小的畫法。尺規作圖不使用刻度，要用圓規畫弧找兩個交點。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "想一想，中垂線作圖的半徑有什麼限制？尺規作圖可以用刻度嗎？痕跡要不要留？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "以 A 為圓心畫弧，交∠A 的兩邊於 B、C；再分別以 B、C 為圓心、相同半徑畫弧，兩弧交於 P（P 和 A 在 BC 的兩側），連接 PB、PC、AP。若∠BAC＝50°、∠BPC＝70°，∠ABP 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "130°",
+     "mis": "RC03",
+     "feedback": "你以為 AB、AC、PB、PC 四邊等長，ABPC 是菱形，∠ABP＝180°−50°＝130°。兩次畫弧的半徑不一定相同，ABPC 是箏形，∠ABP＝(360°−50°−70°)÷2＝120°。"
+    },
+    {
+     "key": "B",
+     "text": "120°",
+     "mis": null,
+     "feedback": "正確！AB＝AC、PB＝PC，ABPC 是箏形，∠ABP＝∠ACP；四個角和是 360°，∠ABP＝(360°−50°−70°)÷2＝120°。"
+    },
+    {
+     "key": "C",
+     "text": "25°",
+     "mis": "RC18",
+     "feedback": "你以為 AP＝BP，把△ABP 當成等腰，∠ABP＝∠BAP＝25°。P 是以 B、C 為圓心畫弧的交點，只保證 PB＝PC，AP 和 BP 不一定一樣長；∠ABP＝(360°−50°−70°)÷2＝120°。"
+    },
+    {
+     "key": "D",
+     "text": "10°",
+     "mis": "RC06",
+     "feedback": "你取了 BC 和 A 同一側的交點，算成∠ABP＝∠ABC−∠PBC＝65°−55°＝10°。題目的 P 和 A 在 BC 的兩側，∠ABP＝∠ABC＋∠CBP＝65°＋55°＝120°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(360−50−70)÷2"
+   },
+   "hint": "ABPC 是什麼四邊形？哪兩組邊一樣長？四個內角加起來是多少？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "以 A 為圓心畫弧，交∠A 的兩邊於 B、C；再分別以 B、C 為圓心、相同半徑畫弧，兩弧交於 P（P 和 A 在 BC 的兩側），連接 PB、PC、AP。若∠BAC＝40°、∠BPC＝100°，∠ABP 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "20°",
+     "mis": "RC18",
+     "feedback": "你以為 AP＝BP，把△ABP 當成等腰，∠ABP＝∠BAP＝20°。P 是以 B、C 為圓心畫弧的交點，只保證 PB＝PC，AP 和 BP 不一定一樣長；∠ABP＝(360°−40°−100°)÷2＝110°。"
+    },
+    {
+     "key": "B",
+     "text": "30°",
+     "mis": "RC06",
+     "feedback": "你取了 BC 和 A 同一側的交點，算成∠ABP＝∠ABC−∠PBC＝70°−40°＝30°。題目的 P 和 A 在 BC 的兩側，∠ABP＝∠ABC＋∠CBP＝70°＋40°＝110°。"
+    },
+    {
+     "key": "C",
+     "text": "110°",
+     "mis": null,
+     "feedback": "正確！AB＝AC、PB＝PC，ABPC 是箏形，∠ABP＝∠ACP；四個角和是 360°，∠ABP＝(360°−40°−100°)÷2＝110°。"
+    },
+    {
+     "key": "D",
+     "text": "140°",
+     "mis": "RC03",
+     "feedback": "你以為 AB、AC、PB、PC 四邊等長，ABPC 是菱形，∠ABP＝180°−40°＝140°。兩次畫弧的半徑不一定相同，ABPC 是箏形，∠ABP＝(360°−40°−100°)÷2＝110°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(360−40−100)÷2"
+   },
+   "hint": "ABPC 是什麼四邊形？哪兩組邊一樣長？四個內角加起來是多少？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "已知線段 a＝7 公分、b＝5 公分。在射線上截取 AP＝a，再以 P 為圓心、b 為半徑畫弧，交射線於 Q，Q 和 A 在 P 的兩側。接著作 AQ 的中垂線交 AQ 於 M，再作 MQ 的中垂線交 MQ 於 N。MN 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 公分",
+     "mis": "RC17",
+     "feedback": "6 公分是 MQ＝12÷2，是第一次取中點後的那一半。N 是 MQ 的中點，MN＝6÷2＝3 公分。"
+    },
+    {
+     "key": "B",
+     "text": "0.5 公分",
+     "mis": "RC15",
+     "feedback": "你把 Q 截在 A 那一側，算成 AQ＝7−5＝2，MQ＝1，MN＝0.5 公分。Q 和 A 在 P 的兩側，AQ＝7＋5＝12 公分。"
+    },
+    {
+     "key": "C",
+     "text": "3 公分",
+     "mis": null,
+     "feedback": "正確！AQ＝7＋5＝12 公分，MQ＝12÷2＝6 公分，MN＝6÷2＝3 公分。"
+    },
+    {
+     "key": "D",
+     "text": "4 公分",
+     "mis": "RC16",
+     "feedback": "你以為兩次中垂線把 AQ 分成 3 等分，MN＝12÷3＝4 公分。第一次分成兩個 6，第二次只把 MQ 分成兩半，MN＝3 公分。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(7＋5)÷2÷2"
+   },
+   "hint": "先算 AQ，再畫出 M、N 的位置，看 MN 是哪一段的一半。",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "已知線段 a＝13 公分、b＝8 公分。在射線上截取 AP＝a，再以 P 為圓心、b 為半徑畫弧，交射線於 Q，Q 和 A 在 P 的兩側。接著作 AQ 的中垂線交 AQ 於 M，再作 MQ 的中垂線交 MQ 於 N。MN 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "7 公分",
+     "mis": "RC16",
+     "feedback": "你以為兩次中垂線把 AQ 分成 3 等分，MN＝21÷3＝7 公分。第一次分成兩個 10.5，第二次只把 MQ 分成兩半，MN＝5.25 公分。"
+    },
+    {
+     "key": "B",
+     "text": "5.25 公分",
+     "mis": null,
+     "feedback": "正確！AQ＝13＋8＝21 公分，MQ＝21÷2＝10.5 公分，MN＝10.5÷2＝5.25 公分。"
+    },
+    {
+     "key": "C",
+     "text": "10.5 公分",
+     "mis": "RC17",
+     "feedback": "10.5 公分是 MQ＝21÷2，是第一次取中點後的那一半。N 是 MQ 的中點，MN＝10.5÷2＝5.25 公分。"
+    },
+    {
+     "key": "D",
+     "text": "1.25 公分",
+     "mis": "RC15",
+     "feedback": "你把 Q 截在 A 那一側，算成 AQ＝13−8＝5，MQ＝2.5，MN＝1.25 公分。Q 和 A 在 P 的兩側，AQ＝13＋8＝21 公分。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(13＋8)÷2÷2"
+   },
+   "hint": "先算 AQ，再畫出 M、N 的位置，看 MN 是哪一段的一半。",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠B＝28°、∠C＝80°。用尺規作∠A 的角平分線交 BC 於 D，再作∠DAC 的角平分線交 BC 於 E。∠EAC 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "18°",
+     "mis": null,
+     "feedback": "正確！∠BAC＝180°−28°−80°＝72°，∠DAC＝72°÷2＝36°，∠EAC＝36°÷2＝18°。"
+    },
+    {
+     "key": "B",
+     "text": "10°",
+     "mis": "RC11",
+     "feedback": "你把角平分線 AE 當成和 BC 垂直，在△AEC 中算∠EAC＝90°−80°＝10°。AE 平分的是∠DAC，不一定和 BC 垂直；∠BAC＝72°，平分兩次是 18°。"
+    },
+    {
+     "key": "C",
+     "text": "24°",
+     "mis": "RC04",
+     "feedback": "你以為 AD、AE 把∠A 分成 3 等分，∠EAC＝72°÷3＝24°。每作一次角平分線都是取一半，72°→36°→18°。"
+    },
+    {
+     "key": "D",
+     "text": "82°",
+     "mis": "RC19",
+     "feedback": "你算的是∠AEC＝180°−18°−80°＝82°（頂點在 E），不是∠EAC。∠EAC 的頂點在 A，∠BAC＝72°，平分兩次是 18°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(180−28−80)÷4"
+   },
+   "hint": "每作一次角平分線，角變成原來的幾分之幾？題目問的角，頂點在哪一個字母？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠B＝40°、∠C＝56°。用尺規作∠A 的角平分線交 BC 於 D，再作∠DAC 的角平分線交 BC 於 E。∠EAC 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "103°",
+     "mis": "RC19",
+     "feedback": "你算的是∠AEC＝180°−21°−56°＝103°（頂點在 E），不是∠EAC。∠EAC 的頂點在 A，∠BAC＝84°，平分兩次是 21°。"
+    },
+    {
+     "key": "B",
+     "text": "21°",
+     "mis": null,
+     "feedback": "正確！∠BAC＝180°−40°−56°＝84°，∠DAC＝84°÷2＝42°，∠EAC＝42°÷2＝21°。"
+    },
+    {
+     "key": "C",
+     "text": "34°",
+     "mis": "RC11",
+     "feedback": "你把角平分線 AE 當成和 BC 垂直，在△AEC 中算∠EAC＝90°−56°＝34°。AE 平分的是∠DAC，不一定和 BC 垂直；∠BAC＝84°，平分兩次是 21°。"
+    },
+    {
+     "key": "D",
+     "text": "28°",
+     "mis": "RC04",
+     "feedback": "你以為 AD、AE 把∠A 分成 3 等分，∠EAC＝84°÷3＝28°。每作一次角平分線都是取一半，84°→42°→21°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(180−40−56)÷4"
+   },
+   "hint": "每作一次角平分線，角變成原來的幾分之幾？題目問的角，頂點在哪一個字母？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠A＝50°、∠C＝46°。用尺規作∠B 的角平分線交 AC 於 D，再作∠ABD 的角平分線交 AC 於 E。∠EBC 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "44°",
+     "mis": "RC11",
+     "feedback": "你把角平分線 BE 當成和 AC 垂直，在△EBC 中算∠EBC＝90°−46°＝44°。BE 平分的是∠ABD，不一定和 AC 垂直；∠EBC＝∠EBD＋∠DBC＝21°＋42°＝63°。"
+    },
+    {
+     "key": "B",
+     "text": "56°",
+     "mis": "RC04",
+     "feedback": "你以為 BD、BE 把∠B 分成 3 等分，∠EBC 占兩份，算成 84°÷3×2＝56°。BD 先把 84° 平分成兩個 42°，BE 再把∠ABD 平分成兩個 21°，三份不一樣大，∠EBC＝21°＋42°＝63°。"
+    },
+    {
+     "key": "C",
+     "text": "63°",
+     "mis": null,
+     "feedback": "正確！∠ABC＝180°−50°−46°＝84°，∠DBC＝42°，∠EBD＝21°，∠EBC＝21°＋42°＝63°。"
+    },
+    {
+     "key": "D",
+     "text": "71°",
+     "mis": "RC19",
+     "feedback": "你算的是∠BEC＝180°−63°−46°＝71°（頂點在 E），不是∠EBC。∠EBC 的頂點在 B，是∠EBD＋∠DBC＝21°＋42°＝63°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(180−50−46)×3÷4"
+   },
+   "hint": "畫出 D、E 的位置，∠EBC 由哪兩個角合起來？題目問的角，頂點在哪一個字母？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠A＝36°、∠C＝48°。用尺規作∠B 的角平分線交 AC 於 D，再作∠ABD 的角平分線交 AC 於 E。∠EBC 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "60°",
+     "mis": "RC19",
+     "feedback": "你算的是∠BEC＝180°−72°−48°＝60°（頂點在 E），不是∠EBC。∠EBC 的頂點在 B，是∠EBD＋∠DBC＝24°＋48°＝72°。"
+    },
+    {
+     "key": "B",
+     "text": "42°",
+     "mis": "RC11",
+     "feedback": "你把角平分線 BE 當成和 AC 垂直，在△EBC 中算∠EBC＝90°−48°＝42°。BE 平分的是∠ABD，不一定和 AC 垂直；∠EBC＝∠EBD＋∠DBC＝24°＋48°＝72°。"
+    },
+    {
+     "key": "C",
+     "text": "64°",
+     "mis": "RC04",
+     "feedback": "你以為 BD、BE 把∠B 分成 3 等分，∠EBC 占兩份，算成 96°÷3×2＝64°。BD 先把 96° 平分成兩個 48°，BE 再把∠ABD 平分成兩個 24°，三份不一樣大，∠EBC＝24°＋48°＝72°。"
+    },
+    {
+     "key": "D",
+     "text": "72°",
+     "mis": null,
+     "feedback": "正確！∠ABC＝180°−36°−48°＝96°，∠DBC＝48°，∠EBD＝24°，∠EBC＝24°＋48°＝72°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(180−36−48)×3÷4"
+   },
+   "hint": "畫出 D、E 的位置，∠EBC 由哪兩個角合起來？題目問的角，頂點在哪一個字母？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "理解",
+   "lc": "S-8-12",
+   "stem": "如圖，以 A 為圓心、適當長為半徑畫弧，交∠A 的兩邊於 B、C；再分別以 B、C 為圓心、相同半徑畫弧，兩弧交於 P，連 AP。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若連接 PB，則 AP＝BP",
+     "mis": "RC18",
+     "feedback": "你以為 P 到 A、到 B 一樣遠。P 是以 B、C 為圓心畫弧的交點，只保證 PB＝PC；AP 不是哪一次畫弧的半徑，和 BP 不一定一樣長。"
+    },
+    {
+     "key": "B",
+     "text": "以 B、C 為圓心、½BC 為半徑畫弧，兩弧會交於兩點",
+     "mis": "RC01",
+     "feedback": "你以為第二次畫弧的半徑取 ½BC 就夠了。半徑剛好是 ½BC 時，兩弧只碰在 BC 的中點一點；半徑要大於 ½BC，兩弧才會交於兩點，找得到 P。"
+    },
+    {
+     "key": "C",
+     "text": "AB＝AC",
+     "mis": null,
+     "feedback": "正確！B、C 是以 A 為圓心同一次畫弧的交點，所以 AB＝AC；PB＝PC 是第二次畫弧，兩次的半徑可以不同。"
+    },
+    {
+     "key": "D",
+     "text": "若連接 PC，則 AC＝PC",
+     "mis": "RC03",
+     "feedback": "你以為兩次畫弧的半徑一樣，AC 和 PC 一樣長。AC 是以 A 為圓心那次的半徑，PC 是以 C 為圓心那次的半徑，兩次可以不一樣長。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "geoStmt",
+    "scene": "angBis"
+   },
+   "hint": "哪些線段是同一次畫弧的半徑？AP 是哪一次畫弧的半徑嗎？以 B、C 為圓心畫弧，半徑要比什麼大？",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"42.7\" y1=\"158.0\" x2=\"238.8\" y2=\"123.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"42.7\" y1=\"158.0\" x2=\"110.8\" y2=\"-29.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"42.7\" y1=\"158.0\" x2=\"174.1\" y2=\"47.8\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M121.6 158.0 A78.9 78.9 0 0 0 56.4 80.3\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M197.3 65.0 A110.4 110.4 0 0 0 147.3 37.2\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M179.9 76.0 A110.4 110.4 0 0 0 161.2 22.0\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><circle cx=\"42.7\" cy=\"158.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.4\" cy=\"144.3\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"69.7\" cy=\"83.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"174.1\" cy=\"47.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"30.2\" y=\"166.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"129.6\" y=\"158.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"63.2\" y=\"77.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"185.4\" y=\"46.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text></svg>",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "理解",
+   "lc": "S-8-12",
+   "stem": "如圖，以 A 為圓心、適當長為半徑畫弧，交∠A 的兩邊於 B、C；再分別以 B、C 為圓心、相同半徑畫弧，兩弧交於 P，連 AP。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若連接 PB、PC，則 PB＝PC",
+     "mis": null,
+     "feedback": "正確！B、C 是第二次畫弧的圓心，兩弧用相同半徑，交點 P 到 B、C 一樣遠，所以 PB＝PC；AB＝AC 是第一次畫弧，兩次的半徑可以不同。"
+    },
+    {
+     "key": "B",
+     "text": "若連接 PB、PC，則 AB＝AC＝PB＝PC",
+     "mis": "RC03",
+     "feedback": "你把作圖痕跡的四邊形 ABPC 當成四邊都相等。AB＝AC 是第一次畫弧的半徑，PB＝PC 是第二次畫弧的半徑，兩次的半徑不一定相同，ABPC 是箏形。"
+    },
+    {
+     "key": "C",
+     "text": "若連接 PC，則 AP＝CP",
+     "mis": "RC18",
+     "feedback": "你以為 P 到 A、到 C 一樣遠。P 是以 B、C 為圓心畫弧的交點，只保證 PB＝PC；AP 不是哪一次畫弧的半徑，和 CP 不一定一樣長。"
+    },
+    {
+     "key": "D",
+     "text": "若 BC＝8 公分，以 B、C 為圓心、3 公分為半徑畫弧，兩弧會交於兩點",
+     "mis": "RC01",
+     "feedback": "你以為半徑 3 公分也能畫出兩個交點。BC＝8 公分，半徑比 ½BC（4 公分）小，兩弧碰不到；半徑要大於 ½BC，兩弧才會交於兩點。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "geoStmt",
+    "scene": "angBis"
+   },
+   "hint": "哪些線段是同一次畫弧的半徑？AP 是哪一次畫弧的半徑嗎？以 B、C 為圓心畫弧，半徑要比什麼大？",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"178.9\" y1=\"158.0\" x2=\"-16.4\" y2=\"86.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"178.9\" y1=\"158.0\" x2=\"142.8\" y2=\"-46.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"178.9\" y1=\"158.0\" x2=\"81.6\" y2=\"42.0\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M71.2 139.0 A109.4 109.4 0 0 1 178.9 48.6\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M61.1 43.3 A78.8 78.8 0 0 1 101.7 46.1\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M82.1 62.6 A78.8 78.8 0 0 1 86.4 22.0\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><circle cx=\"178.9\" cy=\"158.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"76.1\" cy=\"120.6\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"159.9\" cy=\"50.3\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"81.6\" cy=\"42.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"182.3\" y=\"175.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"64.9\" y=\"132.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"169.1\" y=\"46.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"72.4\" y=\"37.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text></svg>",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "以 A 為圓心畫弧，交∠A 的兩邊於 B、C；再分別以 B、C 為圓心、相同半徑畫弧，兩弧交於 P（P 和 A 在 BC 的兩側），連接 AP、BC。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "每一條直線都恰有一條中垂線",
+     "mis": "RC02",
+     "feedback": "你以為直線也有中點和中垂線。直線向兩端無限延伸，找不到中點；只有線段才有中點和中垂線。"
+    },
+    {
+     "key": "B",
+     "text": "AP 垂直平分 BC",
+     "mis": null,
+     "feedback": "正確！AB＝AC、PB＝PC，A、P 都在 BC 的中垂線上，所以 AP 垂直平分 BC。"
+    },
+    {
+     "key": "C",
+     "text": "BC 垂直平分 AP",
+     "mis": "RC03",
+     "feedback": "你以為 ABPC 四邊等長，兩條對角線互相垂直平分。AB＝AC、PB＝PC 是兩次不同半徑畫的，ABPC 是箏形，AP 垂直平分 BC，但 BC 不一定平分 AP。"
+    },
+    {
+     "key": "D",
+     "text": "若連接 BP，則 BP＝AP",
+     "mis": "RC18",
+     "feedback": "你以為 P 到 B、到 A 一樣遠。P 是以 B、C 為圓心畫弧的交點，只保證 PB＝PC；AP 不是哪一次畫弧的半徑，和 BP 不一定一樣長。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "geoStmt",
+    "scene": "angBis"
+   },
+   "hint": "A 到 B、C 一樣遠嗎？P 呢？到線段兩端一樣遠的點在哪裡？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "以 A 為圓心畫弧，交∠A 的兩邊於 B、C；再分別以 B、C 為圓心、相同半徑畫弧，兩弧交於 P（P 和 A 在 BC 的兩側），連接 AP、BC。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若連接 CP，則 CP＝AP",
+     "mis": "RC18",
+     "feedback": "你以為 P 到 C、到 A 一樣遠。P 是以 B、C 為圓心畫弧的交點，只保證 PB＝PC；AP 不是哪一次畫弧的半徑，和 CP 不一定一樣長。"
+    },
+    {
+     "key": "B",
+     "text": "任何一條直線都恰有一條中垂線",
+     "mis": "RC02",
+     "feedback": "你以為直線也有中點和中垂線。直線向兩端無限延伸，找不到中點；只有線段才有中點和中垂線。"
+    },
+    {
+     "key": "C",
+     "text": "直線 PA 是 CB 的中垂線",
+     "mis": null,
+     "feedback": "正確！AB＝AC、PB＝PC，A、P 都在 BC 的中垂線上，所以直線 PA 是 CB 的中垂線。"
+    },
+    {
+     "key": "D",
+     "text": "直線 BC 是 AP 的中垂線",
+     "mis": "RC03",
+     "feedback": "你以為 ABPC 四邊等長，兩條對角線互相垂直平分。AB＝AC、PB＝PC 是兩次不同半徑畫的，ABPC 是箏形，直線 AP 是 BC 的中垂線，但 BC 不一定平分 AP。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "geoStmt",
+    "scene": "angBis"
+   },
+   "hint": "A 到 B、C 一樣遠嗎？P 呢？到線段兩端一樣遠的點在哪裡？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-8-12",
+   "stem": "如圖，△ABC 中，用尺規作∠A 的角平分線：以 A 為圓心畫弧，交 AB、AC 於 E、F，再分別以 E、F 為圓心、相同半徑畫弧交於一點，連接 A 和這一點並延長，交 BC 於 D。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠ADB＝∠ADC",
+     "mis": "RC11",
+     "feedback": "你把角平分線 AD 當成和 BC 垂直，以為 D 兩側的角一樣大（都是 90°）。AD 平分的是∠A；△ABC 不等腰時，∠ADB、∠ADC 一個大於 90°、一個小於 90°。"
+    },
+    {
+     "key": "B",
+     "text": "任何一條直線都恰好有一條中垂線",
+     "mis": "RC02",
+     "feedback": "你以為直線也有中點和中垂線。直線向兩端無限延伸，找不到中點；只有線段才有中點和中垂線。"
+    },
+    {
+     "key": "C",
+     "text": "D 是 BC 的中點",
+     "mis": "RC05",
+     "feedback": "你以為角平分線一定通過對邊的中點。角平分線平分的是∠A，不是 BC；除非 AB＝AC，否則 BD、CD 不一樣長。"
+    },
+    {
+     "key": "D",
+     "text": "∠BAD＝∠CAD",
+     "mis": null,
+     "feedback": "正確！AD 是∠A 的角平分線，把∠A 分成相等的兩半；它不一定通過 BC 的中點，也不一定和 BC 垂直。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "A",
+    "p": "D"
+   },
+   "hint": "角平分線平分的是角還是對邊？中垂線是線段的還是直線的？",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"195.7,26.9 22.0,153.1 218.0,153.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"195.7\" y1=\"26.9\" x2=\"144.7\" y2=\"153.1\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M149.1 53.8 A53.8 53.8 0 0 0 210.6 78.6\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M143.8 114.2 A56.3 56.3 0 0 0 176.4 109.4\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M152.4 99.7 A56.3 56.3 0 0 0 172.4 125.8\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><circle cx=\"195.7\" cy=\"26.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"153.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"153.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"144.7\" cy=\"153.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"152.2\" cy=\"58.5\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"205.1\" cy=\"79.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"199.1\" y=\"19.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"9.4\" y=\"161.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"161.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"141.4\" y=\"170.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"152.2\" y=\"50.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"214.3\" y=\"75.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-8-12",
+   "stem": "如圖，△ABC 中，用尺規作∠B 的角平分線：以 B 為圓心畫弧，交 BA、BC 於 E、F，再分別以 E、F 為圓心、相同半徑畫弧交於一點，連接 B 和這一點並延長，交 AC 於 D。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "AD＝CD",
+     "mis": "RC05",
+     "feedback": "你以為角平分線一定通過對邊的中點，所以 AD＝CD。角平分線平分的是∠B，不是 AC；除非 BA＝BC，否則 AD、CD 不一樣長。"
+    },
+    {
+     "key": "B",
+     "text": "∠ABD＝∠CBD",
+     "mis": null,
+     "feedback": "正確！BD 是∠B 的角平分線，把∠B 分成相等的兩半；它不一定通過 AC 的中點，也不一定和 AC 垂直。"
+    },
+    {
+     "key": "C",
+     "text": "每一條直線都恰好有一條中垂線",
+     "mis": "RC02",
+     "feedback": "你以為直線也有中點和中垂線。直線向兩端無限延伸，找不到中點；只有線段才有中點和中垂線。"
+    },
+    {
+     "key": "D",
+     "text": "∠ADB＝∠CDB",
+     "mis": "RC11",
+     "feedback": "你把角平分線 BD 當成和 AC 垂直，以為 D 兩側的角一樣大（都是 90°）。BD 平分的是∠B；△ABC 不等腰時，∠ADB、∠CDB 一個大於 90°、一個小於 90°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "B",
+    "p": "D"
+   },
+   "hint": "角平分線平分的是角還是對邊？中垂線是線段的還是直線的？",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"207.0,158.0 195.1,22.0 33.0,158.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"195.1\" y1=\"22.0\" x2=\"138.8\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M206.0 78.3 A57.3 57.3 0 0 1 147.6 54.1\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M169.0 125.8 A56.1 56.1 0 0 1 148.2 100.5\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M172.8 110.6 A56.1 56.1 0 0 1 140.1 113.9\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><circle cx=\"195.1\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"207.0\" cy=\"158.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"33.0\" cy=\"158.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"138.8\" cy=\"158.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"200.1\" cy=\"79.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"151.2\" cy=\"58.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"198.5\" y=\"14.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"219.5\" y=\"166.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"20.5\" y=\"166.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"135.4\" y=\"175.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"209.3\" y=\"75.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"138.6\" y=\"60.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠C＝84°。用尺規作∠C 的角平分線，交 AB 於 P。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠ACP＝∠BCP",
+     "mis": null,
+     "feedback": "正確！CP 是∠C 的角平分線，∠ACP＝∠BCP＝42°；它不一定通過 AB 的中點，也不一定和 AB 垂直。"
+    },
+    {
+     "key": "B",
+     "text": "∠APC＝∠BPC",
+     "mis": "RC11",
+     "feedback": "你把角平分線 CP 當成和 AB 垂直，以為 P 兩側的角一樣大（都是 90°）。CP 平分的是∠C；△ABC 不等腰時，∠APC、∠BPC 一個大於 90°、一個小於 90°。"
+    },
+    {
+     "key": "C",
+     "text": "AP＝BP",
+     "mis": "RC05",
+     "feedback": "你以為角平分線一定通過對邊的中點，所以 AP＝BP。角平分線平分的是∠C，不是 AB；除非 CA＝CB，否則 AP、BP 不一樣長。"
+    },
+    {
+     "key": "D",
+     "text": "∠C＝84°，連續作 2 次角平分線，可以作出 28° 的角",
+     "mis": "RC04",
+     "feedback": "你以為作 2 次角平分線就把 84° 分成 3 等分。每作一次都是取一半，84°→42°→21°，28° 是 84° 的 1/3，只用平分作不出來。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "C",
+    "p": "P"
+   },
+   "hint": "角平分線平分的是角還是對邊？每作一次角平分線，角變成原來的幾分之幾？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠A＝120°。用尺規作∠A 的角平分線，交 BC 於 E。下列敘述何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠A＝120°，連續作 2 次角平分線，可以作出 40° 的角",
+     "mis": "RC04",
+     "feedback": "你以為作 2 次角平分線就把 120° 分成 3 等分。每作一次都是取一半，120°→60°→30°，40° 是 120° 的 1/3，只用平分作不出來。"
+    },
+    {
+     "key": "B",
+     "text": "E 是 BC 的中點",
+     "mis": "RC05",
+     "feedback": "你以為角平分線一定通過對邊的中點。角平分線平分的是∠A，不是 BC；除非 AB＝AC，否則 BE、CE 不一樣長。"
+    },
+    {
+     "key": "C",
+     "text": "∠AEB＝∠AEC",
+     "mis": "RC11",
+     "feedback": "你把角平分線 AE 當成和 BC 垂直，以為 E 兩側的角一樣大（都是 90°）。AE 平分的是∠A；△ABC 不等腰時，∠AEB、∠AEC 一個大於 90°、一個小於 90°。"
+    },
+    {
+     "key": "D",
+     "text": "∠BAE＝∠CAE",
+     "mis": null,
+     "feedback": "正確！AE 是∠A 的角平分線，∠BAE＝∠CAE＝60°；它不一定通過 BC 的中點，也不一定和 BC 垂直。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "A",
+    "p": "E"
+   },
+   "hint": "角平分線平分的是角還是對邊？每作一次角平分線，角變成原來的幾分之幾？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠B＝64°、∠C＝46°。用尺規分別作∠B、∠C 的角平分線，兩線交於 I。∠BIC 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "110°",
+     "mis": "RC11",
+     "feedback": "你把 BI、CI 都當成和對邊垂直，算成∠IBC＝90°−46°、∠ICB＝90°−64°，∠BIC＝64°＋46°＝110°。BI、CI 是角平分線，∠IBC＝32°、∠ICB＝23°，∠BIC＝180°−32°−23°＝125°。"
+    },
+    {
+     "key": "B",
+     "text": "125°",
+     "mis": null,
+     "feedback": "正確！∠IBC＝64°÷2＝32°，∠ICB＝46°÷2＝23°，△IBC 中∠BIC＝180°−32°−23°＝125°。"
+    },
+    {
+     "key": "C",
+     "text": "70°",
+     "mis": "RC13",
+     "feedback": "70° 是原來的∠A＝180°−64°−46°，不是∠BIC。∠BIC 在△IBC 裡，180°−32°−23°＝125°。"
+    },
+    {
+     "key": "D",
+     "text": "32°",
+     "mis": "RC19",
+     "feedback": "32° 是∠IBC（頂點在 B），不是∠BIC。∠BIC 的頂點在 I，180°−32°−23°＝125°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180−64÷2−46÷2"
+   },
+   "hint": "∠IBC、∠ICB 各是多少？∠BIC 在哪一個三角形裡？頂點在哪一個字母？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠B＝44°、∠C＝80°。用尺規分別作∠B、∠C 的角平分線，兩線交於 I。∠BIC 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "118°",
+     "mis": null,
+     "feedback": "正確！∠IBC＝44°÷2＝22°，∠ICB＝80°÷2＝40°，△IBC 中∠BIC＝180°−22°−40°＝118°。"
+    },
+    {
+     "key": "B",
+     "text": "22°",
+     "mis": "RC19",
+     "feedback": "22° 是∠IBC（頂點在 B），不是∠BIC。∠BIC 的頂點在 I，180°−22°−40°＝118°。"
+    },
+    {
+     "key": "C",
+     "text": "124°",
+     "mis": "RC11",
+     "feedback": "你把 BI、CI 都當成和對邊垂直，算成∠IBC＝90°−80°、∠ICB＝90°−44°，∠BIC＝44°＋80°＝124°。BI、CI 是角平分線，∠IBC＝22°、∠ICB＝40°，∠BIC＝180°−22°−40°＝118°。"
+    },
+    {
+     "key": "D",
+     "text": "56°",
+     "mis": "RC13",
+     "feedback": "56° 是原來的∠A＝180°−44°−80°，不是∠BIC。∠BIC 在△IBC 裡，180°−22°−40°＝118°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180−44÷2−80÷2"
+   },
+   "hint": "∠IBC、∠ICB 各是多少？∠BIC 在哪一個三角形裡？頂點在哪一個字母？",
+   "seg": "八下3-2-S2"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "要過直線 L 上一點 P 作 L 的垂線。阿哲：以 P 為圓心畫弧交 L 於 A、B，再作 AB 的中垂線。阿妮：以 P 為圓心畫弧交 L 於 A、B，把∠APB 看成平角，作它的角平分線。下列說法何者正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "只有阿哲的作法對，平分平角作出的不是垂線",
+     "mis": "RC14",
+     "feedback": "你以為過線上一點作垂線只有作中垂線一種作法。平角 180° 平分後每一半是 90°，阿妮作出的也是垂線；而且 PA＝PB，兩人畫出的是同一條線。"
+    },
+    {
+     "key": "B",
+     "text": "兩人的作法都對，作出的是同一條垂線",
+     "mis": null,
+     "feedback": "正確！PA＝PB，P 是 AB 的中點，AB 的中垂線通過 P；平角平分後每一半是 90°。兩種看法作出同一條垂線。"
+    },
+    {
+     "key": "C",
+     "text": "作出垂線後，要把畫過的弧都擦掉，作圖才算完成",
+     "mis": "RC09",
+     "feedback": "你沿用國小「擦掉多餘的線」的習慣。尺規作圖要保留作圖痕跡，弧不能擦掉。"
+    },
+    {
+     "key": "D",
+     "text": "阿哲以 A 為圓心畫完弧後圓規鬆了，憑眼睛張開差不多的寬度，再以 B 為圓心畫弧也可以",
+     "mis": "RC10",
+     "feedback": "圓規鬆掉後兩次的半徑不一樣，兩弧的交點不在 AB 的中垂線上，作出的線不會和 L 垂直。同一步驟的兩次畫弧，圓規兩腳的距離不能改變。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "想一想，平角平分後每一半是幾度？PA、PB 一樣長嗎？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "要過直線 L 上一點 O 作 L 的垂線。小翊：以 O 為圓心畫弧交 L 於 C、D，再作 CD 的中垂線。小妍：以 O 為圓心畫弧交 L 於 C、D，作平角∠COD 的角平分線。下列說法何者正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "作圖痕跡可以全部擦掉，只要留下垂線就好",
+     "mis": "RC09",
+     "feedback": "你沿用國小「擦掉多餘的線」的習慣。尺規作圖要保留作圖痕跡，弧不能擦掉。"
+    },
+    {
+     "key": "B",
+     "text": "小翊以 C、D 為圓心畫弧時，兩次的圓規不必張得一樣開，差不多就好",
+     "mis": "RC10",
+     "feedback": "兩次張開的寬度不一樣，半徑就不同，兩弧的交點不在 CD 的中垂線上，作出的線不會和 L 垂直。同一步驟的兩次畫弧，圓規兩腳的距離不能改變。"
+    },
+    {
+     "key": "C",
+     "text": "小翊、小妍作出的是同一條直線，都和 L 垂直",
+     "mis": null,
+     "feedback": "正確！OC＝OD，O 是 CD 的中點，CD 的中垂線通過 O；平角∠COD 平分後每一半是 90°。兩種看法作出同一條垂線。"
+    },
+    {
+     "key": "D",
+     "text": "只有小翊的作法對，作平角的角平分線不能作垂線",
+     "mis": "RC14",
+     "feedback": "你以為過線上一點作垂線只有作中垂線一種作法。平角 180° 平分後每一半是 90°，小妍作出的也是垂線；而且 OC＝OD，兩人畫出的是同一條線。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "想一想，平角平分後每一半是幾度？OC、OD 一樣長嗎？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠ABC＝118°、∠C＝26°。用尺規過 A 作直線 BC 的垂線，垂足 H 落在 CB 的延長線上。∠BAH 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "62°",
+     "mis": "RC19",
+     "feedback": "62° 是∠ABH（頂點在 B），不是∠BAH。∠ABH＝180°−118°＝62°，∠BAH 的頂點在 A，∠BAH＝90°−62°＝28°。"
+    },
+    {
+     "key": "B",
+     "text": "18°",
+     "mis": "RC20",
+     "feedback": "你把高 AH 當成∠BAC 的角平分線，算成 36°÷2＝18°。AH 是垂線，不是角平分線；直角△ABH 中，∠ABH＝180°−118°＝62°，∠BAH＝90°−62°＝28°。"
+    },
+    {
+     "key": "C",
+     "text": "28°",
+     "mis": null,
+     "feedback": "正確！H 在 CB 的延長線上，∠ABH＝180°−118°＝62°；直角△ABH 中，∠BAH＝90°−62°＝28°。"
+    },
+    {
+     "key": "D",
+     "text": "36°",
+     "mis": "RC13",
+     "feedback": "36° 是原來的∠BAC＝180°−118°−26°，不是∠BAH。H 在△ABC 外面，∠BAH 在直角△ABH 裡，∠ABH＝62°，∠BAH＝28°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "118−90"
+   },
+   "hint": "鈍角三角形的高，垂足落在哪裡？∠BAH 在哪一個直角三角形裡？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠ABC＝132°、∠C＝18°。用尺規過 A 作直線 BC 的垂線，垂足 H 落在 CB 的延長線上。∠BAH 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "42°",
+     "mis": null,
+     "feedback": "正確！H 在 CB 的延長線上，∠ABH＝180°−132°＝48°；直角△ABH 中，∠BAH＝90°−48°＝42°。"
+    },
+    {
+     "key": "B",
+     "text": "48°",
+     "mis": "RC19",
+     "feedback": "48° 是∠ABH（頂點在 B），不是∠BAH。∠ABH＝180°−132°＝48°，∠BAH 的頂點在 A，∠BAH＝90°−48°＝42°。"
+    },
+    {
+     "key": "C",
+     "text": "30°",
+     "mis": "RC13",
+     "feedback": "30° 是原來的∠BAC＝180°−132°−18°，不是∠BAH。H 在△ABC 外面，∠BAH 在直角△ABH 裡，∠ABH＝48°，∠BAH＝42°。"
+    },
+    {
+     "key": "D",
+     "text": "15°",
+     "mis": "RC20",
+     "feedback": "你把高 AH 當成∠BAC 的角平分線，算成 30°÷2＝15°。AH 是垂線，不是角平分線；直角△ABH 中，∠ABH＝180°−132°＝48°，∠BAH＝90°−48°＝42°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "132−90"
+   },
+   "hint": "鈍角三角形的高，垂足落在哪裡？∠BAH 在哪一個直角三角形裡？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，BC＝10 公分。要作 BC 邊上的高：以 A 為圓心、AB 為半徑畫弧，交 BC 於另一點 E，已知 EC＝4 公分；再作 BE 的中垂線交 BC 於 H，AH 就是 BC 邊上的高。BH 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "7 公分",
+     "mis": "RC15",
+     "feedback": "你把 EC 接到 BC 外面，算成 BE＝10＋4＝14，BH＝7 公分。E 在 B、C 之間，BE＝BC−EC＝10−4＝6 公分，BH＝3 公分。"
+    },
+    {
+     "key": "B",
+     "text": "5 公分",
+     "mis": "RC12",
+     "feedback": "你以為 BC 邊上的高通過 BC 的中點，BH＝10÷2＝5 公分。高 AH 通過的是 BE 的中點，不一定是 BC 的中點；BE＝6 公分，BH＝3 公分。"
+    },
+    {
+     "key": "C",
+     "text": "6 公分",
+     "mis": "RC17",
+     "feedback": "6 公分是 BE，是畫弧得到的那一段。H 是 BE 的中垂線和 BC 的交點，BH＝6÷2＝3 公分。"
+    },
+    {
+     "key": "D",
+     "text": "3 公分",
+     "mis": null,
+     "feedback": "正確！AB＝AE，A 在 BE 的中垂線上，這條中垂線就是過 A 的垂線。BE＝10−4＝6 公分，H 是 BE 的中點，BH＝3 公分。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(10−4)÷2"
+   },
+   "hint": "AB、AE 一樣長嗎？H 是哪一條線段的中點？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，BC＝13 公分。要作 BC 邊上的高：以 A 為圓心、AB 為半徑畫弧，交 BC 於另一點 E，已知 EC＝5 公分；再作 BE 的中垂線交 BC 於 H，AH 就是 BC 邊上的高。BH 長幾公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "4 公分",
+     "mis": null,
+     "feedback": "正確！AB＝AE，A 在 BE 的中垂線上，這條中垂線就是過 A 的垂線。BE＝13−5＝8 公分，H 是 BE 的中點，BH＝4 公分。"
+    },
+    {
+     "key": "B",
+     "text": "6.5 公分",
+     "mis": "RC12",
+     "feedback": "你以為 BC 邊上的高通過 BC 的中點，BH＝13÷2＝6.5 公分。高 AH 通過的是 BE 的中點，不一定是 BC 的中點；BE＝8 公分，BH＝4 公分。"
+    },
+    {
+     "key": "C",
+     "text": "9 公分",
+     "mis": "RC15",
+     "feedback": "你把 EC 接到 BC 外面，算成 BE＝13＋5＝18，BH＝9 公分。E 在 B、C 之間，BE＝BC−EC＝13−5＝8 公分，BH＝4 公分。"
+    },
+    {
+     "key": "D",
+     "text": "8 公分",
+     "mis": "RC17",
+     "feedback": "8 公分是 BE，是畫弧得到的那一段。H 是 BE 的中垂線和 BC 的交點，BH＝8÷2＝4 公分。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(13−5)÷2"
+   },
+   "hint": "AB、AE 一樣長嗎？H 是哪一條線段的中點？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "小芸過直線 L 外一點 P 作垂線：①以 P 為圓心畫弧交 L 於 A、B；②以 A、B 為圓心、相同半徑畫弧，兩弧交於 Q（Q 和 P 在 L 的兩側）；③連 PQ 交 L 於 O。關於這個作圖，下列哪一句話一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "O 是 AB 的中點",
+     "mis": null,
+     "feedback": "正確！PA＝PB、QA＝QB，P、Q 都在 AB 的中垂線上，PQ 垂直平分 AB，所以 O 是 AB 的中點。"
+    },
+    {
+     "key": "B",
+     "text": "若 AB＝8 公分，以 A、B 為圓心、4 公分為半徑畫弧，兩弧會交於兩點",
+     "mis": "RC01",
+     "feedback": "你以為半徑 4 公分也能畫出兩個交點。AB＝8 公分，半徑剛好是 ½AB，兩弧只碰在一點；半徑要大於 ½AB，兩弧才會交於兩點。"
+    },
+    {
+     "key": "C",
+     "text": "O 是 PQ 的中點",
+     "mis": "RC03",
+     "feedback": "你以為 L 也平分 PQ。PQ 垂直平分 AB，O 是 AB 的中點；PO、QO 由兩次畫弧的半徑決定，不一定相等。"
+    },
+    {
+     "key": "D",
+     "text": "若 E、F 是 L 上的另外兩點，則 O 是 EF 的中點",
+     "mis": "RC12",
+     "feedback": "你以為 PO 和 L 垂直，就一定通過 L 上任兩點的中點。O 是 AB 的中點，是因為 PA＝PB；E、F 是 L 上另外任取的兩點，PE、PF 不一定一樣長，O 不一定是 EF 的中點。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "geoStmt",
+    "scene": "perpOut"
+   },
+   "hint": "想一想，PQ 平分的是哪一條線段？以 A、B 為圓心畫弧，半徑要比什麼大？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "小芸過直線 L 外一點 P 作垂線：①以 P 為圓心畫弧交 L 於 A、B；②以 A、B 為圓心、相同半徑畫弧，兩弧交於 Q（Q 和 P 在 L 的兩側）；③連 PQ 交 L 於 O。關於這個作圖，下列哪一句話一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若 E、F 是 L 上的另外兩點，則 PE＝PF",
+     "mis": "RC12",
+     "feedback": "你以為 O 也是 EF 的中點，所以 PE＝PF。O 是 AB 的中點，是因為 PA＝PB；E、F 是 L 上另外任取的兩點，O 不一定是 EF 的中點，PE、PF 也就不一定一樣長。"
+    },
+    {
+     "key": "B",
+     "text": "AO＝BO",
+     "mis": null,
+     "feedback": "正確！PA＝PB、QA＝QB，P、Q 都在 AB 的中垂線上，PQ 垂直平分 AB，所以 AO＝BO。"
+    },
+    {
+     "key": "C",
+     "text": "若 AB＝10 公分，以 A、B 為圓心、4 公分為半徑畫弧，兩弧會交於兩點",
+     "mis": "RC01",
+     "feedback": "你以為半徑 4 公分也能畫出兩個交點。AB＝10 公分，半徑比 ½AB（5 公分）小，兩弧碰不到；半徑要大於 ½AB，兩弧才會交於兩點。"
+    },
+    {
+     "key": "D",
+     "text": "PO＝QO",
+     "mis": "RC03",
+     "feedback": "你以為兩次畫弧的半徑一樣，P、Q 到 L 一樣遠。P、Q 到 L 的距離由兩次的半徑決定，不一定相等；PQ 平分的是 AB。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "geoStmt",
+    "scene": "perpOut"
+   },
+   "hint": "想一想，PQ 平分的是哪一條線段？以 A、B 為圓心畫弧，半徑要比什麼大？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠B＝74°、∠C＝34°。用尺規作∠A 的角平分線交 BC 於 D，再過 A 作 BC 的垂線交 BC 於 H。∠DAH 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "52°",
+     "mis": "RC06",
+     "feedback": "你把 H 放到 AD 的另一側，算成∠BAD＋∠BAH＝36°＋16°＝52°。∠B＞∠C，H 在 B 和 D 之間，∠DAH＝∠BAD−∠BAH＝36°−16°＝20°。"
+    },
+    {
+     "key": "B",
+     "text": "70°",
+     "mis": "RC19",
+     "feedback": "你算的是∠ADH＝90°−20°＝70°（頂點在 D），不是∠DAH。∠DAH 的頂點在 A，等於∠BAD−∠BAH＝36°−16°＝20°。"
+    },
+    {
+     "key": "C",
+     "text": "16°",
+     "mis": "RC13",
+     "feedback": "16° 是∠BAH＝90°−74°，只是其中一塊。∠DAH＝∠BAD−∠BAH＝36°−16°＝20°。"
+    },
+    {
+     "key": "D",
+     "text": "20°",
+     "mis": null,
+     "feedback": "正確！∠BAC＝180°−74°−34°＝72°，∠BAD＝36°；直角△ABH 中∠BAH＝90°−74°＝16°；∠DAH＝36°−16°＝20°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(180−74−34)÷2−(90−74)"
+   },
+   "hint": "先算∠BAD 和∠BAH，H 在 D 的哪一側？題目問的角，頂點在哪一個字母？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "△ABC 中，∠B＝68°、∠C＝40°。用尺規作∠A 的角平分線交 BC 於 D，再過 A 作 BC 的垂線交 BC 於 H。∠DAH 是幾度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "58°",
+     "mis": "RC06",
+     "feedback": "你把 H 放到 AD 的另一側，算成∠BAD＋∠BAH＝36°＋22°＝58°。∠B＞∠C，H 在 B 和 D 之間，∠DAH＝∠BAD−∠BAH＝36°−22°＝14°。"
+    },
+    {
+     "key": "B",
+     "text": "22°",
+     "mis": "RC13",
+     "feedback": "22° 是∠BAH＝90°−68°，只是其中一塊。∠DAH＝∠BAD−∠BAH＝36°−22°＝14°。"
+    },
+    {
+     "key": "C",
+     "text": "14°",
+     "mis": null,
+     "feedback": "正確！∠BAC＝180°−68°−40°＝72°，∠BAD＝36°；直角△ABH 中∠BAH＝90°−68°＝22°；∠DAH＝36°−22°＝14°。"
+    },
+    {
+     "key": "D",
+     "text": "76°",
+     "mis": "RC19",
+     "feedback": "你算的是∠ADH＝90°−14°＝76°（頂點在 D），不是∠DAH。∠DAH 的頂點在 A，等於∠BAD−∠BAH＝36°−22°＝14°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(180−68−40)÷2−(90−68)"
+   },
+   "hint": "先算∠BAD 和∠BAH，H 在 D 的哪一側？題目問的角，頂點在哪一個字母？",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "如圖是過直線 L 外一點 P 作 L 的垂線的作圖痕跡。A、B 是以 P 為圓心的弧和 L 的交點，Q 是以 A、B 為圓心、相同半徑所畫兩弧的交點，PQ 交 L 於 O。連接 PA、PB、QA、QB 得四邊形 PAQB，下列何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠PAO＝∠QAO",
+     "mis": "RC03",
+     "feedback": "你以為 PA＝QA，L 也平分∠PAQ。PA、QA 是兩次畫弧的半徑，不一定一樣長；PQ 平分的是∠APB，L 不一定平分∠PAQ。"
+    },
+    {
+     "key": "B",
+     "text": "若 P 到 L 的距離是 5 公分，以 P 為圓心、4 公分為半徑畫弧，弧會和 L 交於兩點",
+     "mis": "RC07",
+     "feedback": "你以為半徑 4 公分就夠了，弧一定碰得到 L 兩次。半徑要比 P 到 L 的距離 5 公分大，弧才會和 L 交於兩點；半徑 4 公分碰不到 L。"
+    },
+    {
+     "key": "C",
+     "text": "PA＝PB",
+     "mis": null,
+     "feedback": "正確！A、B 是以 P 為圓心同一次畫弧和 L 的交點，所以 PA＝PB；QA＝QB 是第二次畫弧，兩次的半徑可以不同。"
+    },
+    {
+     "key": "D",
+     "text": "直線也可以用尺規作出它的中點和中垂線",
+     "mis": "RC02",
+     "feedback": "你以為直線也有中點和中垂線。直線向兩端無限延伸，找不到中點；只有線段才有中點和中垂線。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "geoStmt",
+    "scene": "perpOut"
+   },
+   "hint": "想一想，PAQB 的四個邊各是哪一次畫弧的半徑？以 P 為圓心畫弧，半徑要比什麼大？",
+   "fig": "<svg viewBox=\"0 0 240 175\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"1.0\" y1=\"70.2\" x2=\"239.0\" y2=\"70.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"120.0\" y2=\"142.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"66.1\" y2=\"70.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"173.9\" y2=\"70.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"142.7\" x2=\"66.1\" y2=\"70.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"142.7\" x2=\"173.9\" y2=\"70.2\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M59.9 62.2 A72.3 72.3 0 0 0 180.1 62.2\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M102.3 153.0 A90.4 90.4 0 0 0 134.9 128.8\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M105.1 128.8 A90.4 90.4 0 0 0 137.7 153.0\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><circle cx=\"120.0\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"66.1\" cy=\"70.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"173.9\" cy=\"70.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"142.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"229.0\" y=\"87.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"120.0\" y=\"14.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"59.6\" y=\"86.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"180.4\" y=\"86.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"120.0\" y=\"160.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"129.2\" y=\"66.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>",
+   "seg": "八下3-2-S3"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-8-12",
+   "stem": "如圖是過直線 L 外一點 P 作 L 的垂線的作圖痕跡。A、B 是以 P 為圓心的弧和 L 的交點，Q 是以 A、B 為圓心、相同半徑所畫兩弧的交點，PQ 交 L 於 O。連接 PA、PB、QA、QB 得四邊形 PAQB，下列何者一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若 P 到 L 的距離是 6 公分，以 P 為圓心、6 公分為半徑畫弧，弧會和 L 交於兩點",
+     "mis": "RC07",
+     "feedback": "你以為半徑 6 公分就夠了，弧一定碰得到 L 兩次。半徑要比 P 到 L 的距離 6 公分大，弧才會和 L 交於兩點；半徑剛好 6 公分只碰到 L 一點。"
+    },
+    {
+     "key": "B",
+     "text": "P 到 A、B 兩點的距離相等",
+     "mis": null,
+     "feedback": "正確！A、B 是以 P 為圓心同一次畫弧和 L 的交點，所以 PA＝PB；QA＝QB 是第二次畫弧，兩次的半徑可以不同。"
+    },
+    {
+     "key": "C",
+     "text": "∠PBO＝∠QBO",
+     "mis": "RC03",
+     "feedback": "你以為 PB＝QB，L 也平分∠PBQ。PB、QB 是兩次畫弧的半徑，不一定一樣長；PQ 平分的是∠APB，L 不一定平分∠PBQ。"
+    },
+    {
+     "key": "D",
+     "text": "任一直線都恰有一條中垂線",
+     "mis": "RC02",
+     "feedback": "你以為直線也有中點和中垂線。直線向兩端無限延伸，找不到中點；只有線段才有中點和中垂線。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "geoStmt",
+    "scene": "perpOut"
+   },
+   "hint": "想一想，PAQB 的四個邊各是哪一次畫弧的半徑？以 P 為圓心畫弧，半徑要比什麼大？",
+   "fig": "<svg viewBox=\"0 0 240 175\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"1.0\" y1=\"82.0\" x2=\"239.0\" y2=\"48.5\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"114.7\" y1=\"22.0\" x2=\"131.9\" y2=\"144.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"114.7\" y1=\"22.0\" x2=\"84.9\" y2=\"70.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"114.7\" y1=\"22.0\" x2=\"156.6\" y2=\"60.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"131.9\" y1=\"144.3\" x2=\"84.9\" y2=\"70.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"131.9\" y1=\"144.3\" x2=\"156.6\" y2=\"60.1\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M78.5 65.6 A56.6 56.6 0 0 0 161.5 53.9\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M114.0 153.0 A87.8 87.8 0 0 0 147.4 131.9\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><path d=\"M113.6 136.6 A87.8 87.8 0 0 0 151.5 147.7\" fill=\"none\" stroke=\"#555\" stroke-width=\"1.2\"/><circle cx=\"114.7\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"84.9\" cy=\"70.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"156.6\" cy=\"60.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"131.9\" cy=\"144.3\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"230.9\" y=\"67.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"111.3\" y=\"14.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"78.4\" y=\"86.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"165.8\" y=\"74.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"135.3\" y=\"161.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"108.7\" y=\"58.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>",
+   "seg": "八下3-2-S3"
   }
  ],
- "note": "每組平行題（P01～P07）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境",
- "updated": "2026-11-05T01:42"
+ "note": "P01～P07 原題；之後為 2026-12-09 擴充（P08～P28）。每組平行題：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境",
+ "updated": "2026-12-09T11:04"
 }

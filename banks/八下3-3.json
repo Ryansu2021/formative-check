@@ -133,6 +133,33 @@
    "example": "兩個三角形共用 AC，只標了一組邊相等，就說「只有一組邊相等，無法判斷」",
    "remedy": "請學生在圖上把兩個三角形分別描色，找出兩個三角形「共有」的邊或對頂角，也寫進條件。",
    "source": "依教學經驗（知識卡會考觀察：115-12、111-23 都要找隱藏的全等條件）"
+  },
+  {
+   "code": "CG12",
+   "name": "以為不是夾邊就不能判定",
+   "desc": "兩角一邊時，以為相等的邊一定要是兩個已知角的夾邊（ASA）才能判定全等；邊是其中一角的對邊時就說無法判定，忘了 AAS 也是全等性質",
+   "example": "∠A＝∠E、∠B＝∠F、BC＝FD，說「BC 不是 ∠A、∠B 的夾邊，所以無法判斷兩個三角形是否全等」",
+   "remedy": "把兩組相等的角用同色標出：相等的邊夾在兩角中間是 ASA，是對應角的對邊是 AAS，兩種都能判定全等。兩組角相等時第三組角也相等，同一條邊常常同時是某兩角的夾邊、也是某一角的對邊，寫 ASA 或 AAS 都可以，只要和列出的條件相符。",
+   "source": "依教學經驗（參考手冊 S-8-5 錯誤類型 2；康軒 p.141 自評 2 解答 AAS、ASA 兩者皆可，兩種名稱都給分）",
+   "tiers": [
+    "八下3-3-S3T2"
+   ]
+  },
+  {
+   "code": "CG13",
+   "name": "用沒給的條件判全等",
+   "desc": "把圖上看起來相等、或要說明的結論（例如 ∠BAC＝∠DAC、AB＝AC）當成已知條件，拿來判定全等",
+   "example": "只知道 AB＝AD、CB＝CD，就寫「AB＝AD、∠BAC＝∠DAC、AC＝AC，依據 SAS」",
+   "remedy": "請學生在每一個條件後面寫出理由（已知、共用邊、對頂角、垂直），寫不出理由的條件不能用。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "CG14",
+   "name": "沒看出共用角",
+   "desc": "兩個三角形共用同一個角（同一個頂點、兩邊在同樣的射線上），沒有把它算成一組相等的角，以為條件不夠、無法判斷",
+   "example": "D 在 AB 上、E 在 AC 上，AB＝AC、AD＝AE，說「只知道兩組邊相等，無法判斷 △ABE 與 △ACD 是否全等」",
+   "remedy": "請學生把兩個三角形分別描色，找出兩個三角形都用到的角（∠A），也寫進條件，再看它是不是兩組邊的夾角。",
+   "source": "依教學經驗（知識卡會考觀察：115-12、111-23 都要找隱藏的全等條件；康軒 p.137 例題寫 ∠C＝∠C（共用角））"
   }
  ],
  "items": [
@@ -629,8 +656,1871 @@
    "hint": "兩條線交叉時，找找看有沒有對頂角。",
    "seg": "八下3-3-S3",
    "fig": "<svg viewBox=\"0 0 240 176\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"49.5\" y1=\"62.3\" x2=\"190.5\" y2=\"113.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"111.2\" y1=\"124.4\" x2=\"128.8\" y2=\"51.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"49.5\" y1=\"62.3\" x2=\"111.2\" y2=\"124.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"190.5\" y1=\"113.7\" x2=\"128.8\" y2=\"51.6\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"37.3\" y=\"62.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"202.7\" y=\"123.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"108.1\" y=\"142.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"131.9\" y=\"43.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"135.9\" y=\"84.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><line x1=\"86.8\" y1=\"69.5\" x2=\"82.7\" y2=\"80.8\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"153.2\" y1=\"106.5\" x2=\"157.3\" y2=\"95.2\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M64.6,67.8 A16,16 0 0 1 60.8,73.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M175.4,108.2 A16,16 0 0 1 179.2,102.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"79.1\" y=\"68.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"125.6\" y=\"116.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">3</text><text x=\"68.5\" y=\"99\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">7</text></svg>"
+  },
+  {
+   "id": "P07A",
+   "set": "A",
+   "pair": "P07",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "四邊形 ABCD 中，AB＝CD，AD＝CB，連接對角線 BD，得到 △ABD 與 △CBD。∠A＝100°，∠ABD＝32°。∠CBD 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "48°",
+     "mis": null,
+     "feedback": "正確！AB＝CD、AD＝CB，BD 是共用邊，依據 SSS，△ABD≅△CDB（A 對 C、B 對 D、D 對 B）；∠CBD 對應 ∠ADB＝180°−100°−32°＝48°。"
+    },
+    {
+     "key": "B",
+     "text": "32°",
+     "mis": "CG06",
+     "feedback": "你照兩個三角形名稱的字母順序對應（A 對 C、B 對 B、D 對 D），把 ∠CBD 對到 ∠ABD，算成 32°。名稱的順序不一定是對應順序，要看相等的邊：AB＝CD、AD＝CB，所以 B 對 D、D 對 B，∠CBD 對應的是 ∠ADB。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：只知道兩組邊相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 BD 是兩個三角形共用的邊，BD＝DB 也是一組條件。三組邊相等，依據 SSS 全等，就能求出 ∠CBD。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：AB＝CD、AD＝CB 的字母沒有照 △ABD、△CBD 的順序對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照同樣順序排，三組邊還是對應相等，依據 SSS 全等。由相等的邊找出 A 對 C、B 對 D、D 對 B，就能求出 ∠CBD。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180-100-32"
+   },
+   "hint": "BD 是兩個三角形共用的邊。由相等的邊找對應：B 對誰？D 對誰？",
+   "seg": "八下3-3-S1"
+  },
+  {
+   "id": "P07B",
+   "set": "B",
+   "pair": "P07",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "四邊形 ABCD 中，AB＝CD，BC＝DA，連接對角線 AC，得到 △ABC 與 △ADC。∠B＝110°，∠BAC＝25°。∠DAC 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出：只知道兩組邊相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 AC 是兩個三角形共用的邊，AC＝CA 也是一組條件。三組邊相等，依據 SSS 全等，就能求出 ∠DAC。"
+    },
+    {
+     "key": "B",
+     "text": "25°",
+     "mis": "CG06",
+     "feedback": "你照兩個三角形名稱的字母順序對應（A 對 A、B 對 D、C 對 C），把 ∠DAC 對到 ∠BAC，算成 25°。名稱的順序不一定是對應順序，要看相等的邊：AB＝CD、BC＝DA，所以 A 對 C、C 對 A，∠DAC 對應的是 ∠BCA。"
+    },
+    {
+     "key": "C",
+     "text": "45°",
+     "mis": null,
+     "feedback": "正確！AB＝CD、BC＝DA，AC 是共用邊，依據 SSS，△ABC≅△CDA（A 對 C、B 對 D、C 對 A）；∠DAC 對應 ∠BCA＝180°−110°−25°＝45°。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：AB＝CD、BC＝DA 的字母沒有照 △ABC、△ADC 的順序對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照同樣順序排，三組邊還是對應相等，依據 SSS 全等。由相等的邊找出 A 對 C、B 對 D、C 對 A，就能求出 ∠DAC。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "180-110-25"
+   },
+   "hint": "AC 是兩個三角形共用的邊。由相等的邊找對應：A 對誰？C 對誰？",
+   "seg": "八下3-3-S1"
+  },
+  {
+   "id": "P08A",
+   "set": "A",
+   "pair": "P08",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 與 △DEF 中，AB＝DE，AC＝DF，∠B＝∠E。△ABC 與 △DEF 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：AB＝DE、AC＝DF、BC＝EF，依據 SSS",
+     "mis": "CG13",
+     "feedback": "BC＝EF 題目沒有給，不能當條件用；圖上 BC、EF 其實不一樣長。"
+    },
+    {
+     "key": "B",
+     "text": "不一定全等：要三組角都相等才會全等",
+     "mis": "CG02",
+     "feedback": "「不一定全等」對，理由不對：三組角都相等也只表示形狀一樣，大小可以不同，不能判定全等。這題不一定全等，是因為 ∠B 不是 AB、AC 的夾角（SSA），如圖畫得出兩種三角形。"
+    },
+    {
+     "key": "C",
+     "text": "全等：AB＝DE、∠B＝∠E、AC＝DF，依據 SAS",
+     "mis": "CG01",
+     "feedback": "∠B 夾在 AB 和 BC 中間，不是 AB、AC 的夾角，這是 SSA，不是 SAS。圖上兩個三角形都符合條件，卻不一樣大。"
+    },
+    {
+     "key": "D",
+     "text": "不一定全等：AB、AC 和 ∠B 是 SSA",
+     "mis": null,
+     "feedback": "正確！∠B 不是 AB、AC 的夾角，是兩邊和其中一邊的對角（SSA）。如圖，同樣的條件畫得出兩種不一樣大的三角形，所以不一定全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "∠B 是不是 AB、AC 這兩邊的夾角？看看圖上兩個三角形，條件都符合嗎？一樣大嗎？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,122.5 109.1,49.5 140.6,122.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><polygon points=\"170.9,122.5 258.0,49.5 226.5,122.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"62.3\" y1=\"82.2\" x2=\"68.8\" y2=\"89.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"211.2\" y1=\"82.2\" x2=\"217.7\" y2=\"89.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"128.6\" y1=\"82.2\" x2=\"119.5\" y2=\"86.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"130.2\" y1=\"85.9\" x2=\"121.0\" y2=\"89.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"247.6\" y1=\"86.1\" x2=\"238.4\" y2=\"82.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"246.0\" y1=\"89.8\" x2=\"236.9\" y2=\"85.9\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M36.0 122.5 A14.0 14.0 0 0 0 32.7 113.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M184.9 122.5 A14.0 14.0 0 0 0 181.6 113.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"12.3\" y=\"130.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"99.9\" y=\"45.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"140.6\" y=\"137.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"177.4\" y=\"138.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"267.7\" y=\"51.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"239.0\" y=\"130.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P08B",
+   "set": "B",
+   "pair": "P08",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 與 △DEF 中，BC＝EF，AC＝DF，∠A＝∠D。△ABC 與 △DEF 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：BC＝EF、AC＝DF、AB＝DE，依據 SSS",
+     "mis": "CG13",
+     "feedback": "AB＝DE 題目沒有給，不能當條件用；圖上 AB、DE 其實不一樣長。"
+    },
+    {
+     "key": "B",
+     "text": "不一定全等：BC、AC 和 ∠A 是 SSA",
+     "mis": null,
+     "feedback": "正確！∠A 不是 BC、AC 的夾角，是兩邊和其中一邊的對角（SSA）。如圖，同樣的條件畫得出兩種不一樣大的三角形，所以不一定全等。"
+    },
+    {
+     "key": "C",
+     "text": "不一定全等：要三組角都相等才會全等，這裡只有 ∠A＝∠D",
+     "mis": "CG02",
+     "feedback": "「不一定全等」對，理由不對：三組角都相等也只表示形狀一樣，大小可以不同，不能判定全等。這題不一定全等，是因為 ∠A 不是 BC、AC 的夾角（SSA），如圖畫得出兩種三角形。"
+    },
+    {
+     "key": "D",
+     "text": "全等：BC＝EF、∠A＝∠D、AC＝DF，依據 SAS",
+     "mis": "CG01",
+     "feedback": "∠A 夾在 AC 和 AB 中間，不是 BC、AC 的夾角，這是 SSA，不是 SAS。圖上兩個三角形都符合條件，卻不一樣大。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "∠A 是不是 BC、AC 這兩邊的夾角？看看圖上兩個三角形，條件都符合嗎？一樣大嗎？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,113.6 107.0,58.4 146.0,113.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><polygon points=\"173.0,113.6 258.0,58.4 219.0,113.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"61.8\" y1=\"81.8\" x2=\"67.2\" y2=\"90.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"212.8\" y1=\"81.8\" x2=\"218.2\" y2=\"90.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"129.4\" y1=\"81.5\" x2=\"121.2\" y2=\"87.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"131.7\" y1=\"84.8\" x2=\"123.6\" y2=\"90.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"243.8\" y1=\"87.2\" x2=\"235.6\" y2=\"81.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"241.4\" y1=\"90.5\" x2=\"233.3\" y2=\"84.8\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M36.0 113.6 A14.0 14.0 0 0 0 33.7 106.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M187.0 113.6 A14.0 14.0 0 0 0 184.7 106.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"12.3\" y=\"121.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"97.8\" y=\"54.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"146.0\" y=\"128.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"179.5\" y=\"129.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"267.7\" y=\"60.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"231.6\" y=\"122.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "已知 △ABC 與 △DEF 的下列條件，哪一組一定能判定兩個三角形全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠A＝∠E、∠B＝∠F、∠C＝∠D",
+     "mis": "CG02",
+     "feedback": "三組角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    },
+    {
+     "key": "B",
+     "text": "AB＝EF、BC＝FD、CA＝DE",
+     "mis": null,
+     "feedback": "正確！AB 和 EF、BC 和 FD、CA 和 DE 三組邊對應相等（A 對 E、B 對 F、C 對 D），依據 SSS 一定全等；字母不必照 DEF 的順序排。"
+    },
+    {
+     "key": "C",
+     "text": "AB＝EF、BC＝FD",
+     "mis": "CG03",
+     "feedback": "只有兩組邊相等，夾角可以開大開小，畫得出很多種三角形，不一定全等。判別性質都要三組條件。"
+    },
+    {
+     "key": "D",
+     "text": "AB＝EF、BC＝FD、∠A＝∠E",
+     "mis": "CG01",
+     "feedback": "AB、BC 夾的是 ∠B，∠A 不是這兩邊的夾角，這是兩邊和一個非夾角（SSA），不一定全等。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": ""
+   },
+   "hint": "把相等的邊、角配成對，看三組條件是哪一種：三邊？兩邊夾一角？還是只有角？",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "已知 △ABC 與 △DEF 的下列條件，哪一組一定能判定兩個三角形全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "BC＝DE、CA＝EF",
+     "mis": "CG03",
+     "feedback": "只有兩組邊相等，夾角可以開大開小，畫得出很多種三角形，不一定全等。判別性質都要三組條件。"
+    },
+    {
+     "key": "B",
+     "text": "BC＝DE、CA＝EF、∠B＝∠D",
+     "mis": "CG01",
+     "feedback": "BC、CA 夾的是 ∠C，∠B 不是這兩邊的夾角，這是兩邊和一個非夾角（SSA），不一定全等。"
+    },
+    {
+     "key": "C",
+     "text": "AB＝FD、BC＝DE、CA＝EF",
+     "mis": null,
+     "feedback": "正確！AB 和 FD、BC 和 DE、CA 和 EF 三組邊對應相等（A 對 F、B 對 D、C 對 E），依據 SSS 一定全等；字母不必照 DEF 的順序排。"
+    },
+    {
+     "key": "D",
+     "text": "∠A＝∠F、∠B＝∠D、∠C＝∠E",
+     "mis": "CG02",
+     "feedback": "三組角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": ""
+   },
+   "hint": "把相等的邊、角配成對，看三組條件是哪一種：三邊？兩邊夾一角？還是只有角？",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "如圖，四邊形 ABCD 中，記號相同的邊一樣長，連接對角線 AC。△ABC 與 △CDA 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：AB＝CD、BC＝DA、AC＝CA，依據 SSS",
+     "mis": null,
+     "feedback": "正確！一個記號的 AB 對 CD、兩個記號的 BC 對 DA，AC 是兩個三角形共用的邊，三組邊對應相等，依據 SSS 全等。"
+    },
+    {
+     "key": "B",
+     "text": "無法判斷：只知道兩組邊相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 AC 是兩個三角形共用的邊，AC＝CA 也是一組相等的邊。三組邊都相等，依據 SSS 全等。"
+    },
+    {
+     "key": "C",
+     "text": "全等：AB＝CD、∠B＝∠D、BC＝DA，依據 SAS",
+     "mis": "CG13",
+     "feedback": "∠B＝∠D 題目沒有給、圖上也沒有記號（要先證出全等才知道），不能當條件用。三組邊都相等（AC 是共用邊），依據 SSS。"
+    },
+    {
+     "key": "D",
+     "text": "全等：AB＝CD、BC＝DA，依據 SSS",
+     "mis": "CG03",
+     "feedback": "只寫了兩組邊，兩組條件不夠：只有兩組邊相等的三角形可以畫出很多種。判別性質都要三組條件，這裡第三組是共用邊 AC＝CA。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABC",
+    "t2": "CDA",
+    "given": "AB＝CD；BC＝DA"
+   },
+   "hint": "共用邊 AC 也是一組相等的邊；判別性質要幾組條件？",
+   "seg": "八下3-3-S1",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,145.0 84.9,27.0 258.0,27.0 195.1,145.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"22.0\" y1=\"145.0\" x2=\"258.0\" y2=\"27.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"49.1\" y1=\"83.6\" x2=\"57.9\" y2=\"88.4\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"230.9\" y1=\"88.4\" x2=\"222.1\" y2=\"83.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"169.5\" y1=\"22.0\" x2=\"169.5\" y2=\"32.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"173.5\" y1=\"22.0\" x2=\"173.5\" y2=\"32.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"110.5\" y1=\"150.0\" x2=\"110.5\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"106.5\" y1=\"150.0\" x2=\"106.5\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"12.3\" y=\"152.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"75.7\" y=\"22.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"267.7\" y=\"29.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"204.3\" y=\"159.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "如圖，四邊形 ABCD 中，記號相同的邊一樣長，連接對角線 BD。△ABD 與 △CDB 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：AB＝CD、∠A＝∠C、AD＝CB，依據 SAS",
+     "mis": "CG13",
+     "feedback": "∠A＝∠C 題目沒有給、圖上也沒有記號（要先證出全等才知道），不能當條件用。三組邊都相等（BD 是共用邊），依據 SSS。"
+    },
+    {
+     "key": "B",
+     "text": "全等：AB＝CD、AD＝CB，依據 SSS",
+     "mis": "CG03",
+     "feedback": "只寫了兩組邊，兩組條件不夠：只有兩組邊相等的三角形可以畫出很多種。判別性質都要三組條件，這裡第三組是共用邊 BD＝DB。"
+    },
+    {
+     "key": "C",
+     "text": "無法判斷：只知道兩組邊相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 BD 是兩個三角形共用的邊，BD＝DB 也是一組相等的邊。三組邊都相等，依據 SSS 全等。"
+    },
+    {
+     "key": "D",
+     "text": "全等：AB＝CD、AD＝CB、BD＝DB，依據 SSS",
+     "mis": null,
+     "feedback": "正確！一個記號的 AB 對 CD、兩個記號的 AD 對 CB，BD 是兩個三角形共用的邊，三組邊對應相等，依據 SSS 全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABD",
+    "t2": "CDB",
+    "given": "AB＝CD；AD＝CB"
+   },
+   "hint": "共用邊 BD 也是一組相等的邊；判別性質要幾組條件？",
+   "seg": "八下3-3-S1",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,133.2 197.3,133.2 258.0,38.8 82.7,38.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"197.3\" y1=\"133.2\" x2=\"82.7\" y2=\"38.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"109.7\" y1=\"128.2\" x2=\"109.7\" y2=\"138.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"170.3\" y1=\"43.8\" x2=\"170.3\" y2=\"33.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"47.1\" y1=\"85.0\" x2=\"55.5\" y2=\"90.4\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"49.2\" y1=\"81.6\" x2=\"57.6\" y2=\"87.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"232.9\" y1=\"87.0\" x2=\"224.5\" y2=\"81.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"230.8\" y1=\"90.4\" x2=\"222.4\" y2=\"85.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"12.3\" y=\"140.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"206.5\" y=\"147.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"267.7\" y=\"41.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"73.5\" y=\"34.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，已知 AB＝DF。再加上下列哪一組條件，就一定能判定兩個三角形全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "AC＝DE、∠B＝∠F",
+     "mis": "CG01",
+     "feedback": "AB、AC 夾的是 ∠A，∠B 不是這兩邊的夾角，這是兩邊和一個非夾角（SSA），不一定全等。"
+    },
+    {
+     "key": "B",
+     "text": "∠A＝∠D、AC＝DE",
+     "mis": null,
+     "feedback": "正確！∠A 夾在 AB、AC 中間，∠D 夾在 DF、DE 中間，兩邊及其夾角對應相等，依據 SAS 全等。"
+    },
+    {
+     "key": "C",
+     "text": "∠B＝∠E、∠C＝∠F",
+     "mis": "CG05",
+     "feedback": "∠B＝∠E、∠C＝∠F 表示 A 對 D、B 對 E、C 對 F，AB 要對 DE；已知的 DF 不是 AB 的對應邊，所以不是 AAS，不一定全等。"
+    },
+    {
+     "key": "D",
+     "text": "∠A＝∠D",
+     "mis": "CG03",
+     "feedback": "加上 AB＝DF 也只有一組邊和一組角，兩組條件不夠，畫得出很多種三角形，不一定全等。判別性質都要三組條件。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": "AB＝DF"
+   },
+   "hint": "先由相等的角決定誰對誰，再看已知的邊是不是對應邊、角是不是兩邊的夾角；條件要有三組。",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，已知 BC＝EF。再加上下列哪一組條件，就一定能判定兩個三角形全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠C＝∠E、CA＝ED",
+     "mis": null,
+     "feedback": "正確！∠C 夾在 BC、CA 中間，∠E 夾在 EF、ED 中間，兩邊及其夾角對應相等，依據 SAS 全等。"
+    },
+    {
+     "key": "B",
+     "text": "∠C＝∠E",
+     "mis": "CG03",
+     "feedback": "加上 BC＝EF 也只有一組邊和一組角，兩組條件不夠，畫得出很多種三角形，不一定全等。判別性質都要三組條件。"
+    },
+    {
+     "key": "C",
+     "text": "∠A＝∠F、∠B＝∠D",
+     "mis": "CG05",
+     "feedback": "∠A＝∠F、∠B＝∠D 表示 A 對 F、B 對 D、C 對 E，BC 要對 DE；已知的 EF 不是 BC 的對應邊，所以不是 AAS，不一定全等。"
+    },
+    {
+     "key": "D",
+     "text": "CA＝ED、∠A＝∠D",
+     "mis": "CG01",
+     "feedback": "BC、CA 夾的是 ∠C，∠A 不是這兩邊的夾角，這是兩邊和一個非夾角（SSA），不一定全等。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": "BC＝EF"
+   },
+   "hint": "先由相等的角決定誰對誰，再看已知的邊是不是對應邊、角是不是兩邊的夾角；條件要有三組。",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "兩個直角三角形 △ABC、△DEF 中，∠A＝∠D＝90°。再加上下列哪一組條件，一定能判定它們全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "△ABC 與 △DEF 的面積相等",
+     "mis": "CG07",
+     "feedback": "面積相等不代表能疊合，例如兩股 4、6 和兩股 3、8 的直角三角形面積都是 12，卻不全等。"
+    },
+    {
+     "key": "B",
+     "text": "AB＝DE、AC＝EF",
+     "mis": "CG04",
+     "feedback": "AC 是 △ABC 的股，EF 卻是 △DEF 的斜邊（直角 ∠D 的對邊）。有直角、兩組邊相等，但不是斜邊對斜邊，不能用 RHS。"
+    },
+    {
+     "key": "C",
+     "text": "BC＝EF、AB＝DE",
+     "mis": null,
+     "feedback": "正確！BC、EF 是直角對面的斜邊，AB、DE 是一股，斜邊和一股對應相等，依據 RHS 全等。"
+    },
+    {
+     "key": "D",
+     "text": "∠B＝∠E、∠C＝∠F",
+     "mis": "CG02",
+     "feedback": "加上直角，三組角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": "∠A＝∠D＝90°"
+   },
+   "hint": "先找直角對面的斜邊；RHS 要斜邊對斜邊；只有角相等夠不夠？",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "兩個直角三角形 △ABC、△DEF 中，∠C＝∠D＝90°。再加上下列哪一組條件，一定能判定它們全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "△ABC 與 △DEF 的周長相等",
+     "mis": "CG07",
+     "feedback": "周長相等不代表能疊合，例如三邊 3、4、5 和 2、4.8、5.2 的直角三角形周長都是 12，卻不全等。"
+    },
+    {
+     "key": "B",
+     "text": "∠A＝∠F、∠B＝∠E",
+     "mis": "CG02",
+     "feedback": "加上直角，三組角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    },
+    {
+     "key": "C",
+     "text": "AC＝DF、BC＝EF",
+     "mis": "CG04",
+     "feedback": "BC 是 △ABC 的股，EF 卻是 △DEF 的斜邊（直角 ∠D 的對邊）。有直角、兩組邊相等，但不是斜邊對斜邊，不能用 RHS。"
+    },
+    {
+     "key": "D",
+     "text": "AB＝EF、BC＝DE",
+     "mis": null,
+     "feedback": "正確！AB、EF 是直角對面的斜邊，BC、DE 是一股，斜邊和一股對應相等，依據 RHS 全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": "∠C＝∠D＝90°"
+   },
+   "hint": "先找直角對面的斜邊；RHS 要斜邊對斜邊；只有角相等夠不夠？",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "D 在 AB 上，E 在 AC 上，連接 BE、CD，得到 △ABE 與 △DCA。已知 AD＝AE，∠ABE＝∠ACD，AB＝11、AE＝5、BE＝9（單位：公分）。CD 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出：只知道一組邊、一組角相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠A 是 △ABE 和 △ACD 共用的角，∠A＝∠A 也是一組條件。兩組角加上 AE＝AD，就能判定全等。"
+    },
+    {
+     "key": "B",
+     "text": "9 公分",
+     "mis": null,
+     "feedback": "正確！題幹的 △DCA 就是 △ACD。∠A 是兩個三角形共用的角，∠ABE＝∠ACD，AE 是 ∠ABE 的對邊、AD 是 ∠ACD 的對邊，依據 AAS，照對應順序寫成 △ABE≅△ACD；CD 對應 BE，CD＝9 公分。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：AE 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "AE 不是 ∠A、∠ABE 的夾邊沒關係：它是 ∠ABE 的對邊，AD 是 ∠ACD 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    },
+    {
+     "key": "D",
+     "text": "11 公分",
+     "mis": "CG06",
+     "feedback": "你照兩個三角形名稱的字母順序對應（A 對 D、B 對 C、E 對 A），把 CD 對到 AB，算成 11。名稱的順序不一定是對應順序，要看相等的角：∠A 共用、∠ABE＝∠ACD，所以 A 對 A、B 對 C、E 對 D，CD 對應 BE。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "9"
+   },
+   "hint": "△ABE 和 △DCA 有沒有共用的角？相等的邊是哪個角的對邊？名稱的字母順序不一定是對應順序。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "P 在 OR 上，Q 在 OS 上，連接 RQ、SP，得到 △ORQ 與 △PSO。已知 OP＝OQ，∠ORQ＝∠OSP，OR＝13、OQ＝6、RQ＝10（單位：公分）。SP 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出：OQ 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "OQ 不是 ∠O、∠ORQ 的夾邊沒關係：它是 ∠ORQ 的對邊，OP 是 ∠OSP 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：只知道一組邊、一組角相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠O 是 △ORQ 和 △OSP 共用的角，∠O＝∠O 也是一組條件。兩組角加上 OQ＝OP，就能判定全等。"
+    },
+    {
+     "key": "C",
+     "text": "10 公分",
+     "mis": null,
+     "feedback": "正確！題幹的 △PSO 就是 △OSP。∠O 是兩個三角形共用的角，∠ORQ＝∠OSP，OQ 是 ∠ORQ 的對邊、OP 是 ∠OSP 的對邊，依據 AAS，照對應順序寫成 △ORQ≅△OSP；SP 對應 RQ，SP＝10 公分。"
+    },
+    {
+     "key": "D",
+     "text": "13 公分",
+     "mis": "CG06",
+     "feedback": "你照兩個三角形名稱的字母順序對應（O 對 P、R 對 S、Q 對 O），把 SP 對到 OR，算成 13。名稱的順序不一定是對應順序，要看相等的角：∠O 共用、∠ORQ＝∠OSP，所以 O 對 O、R 對 S、Q 對 P，SP 對應 RQ。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "10"
+   },
+   "hint": "△ORQ 和 △PSO 有沒有共用的角？相等的邊是哪個角的對邊？名稱的字母順序不一定是對應順序。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，AD⊥BC 於 D，BD＝CD。△ABD 與 △ACD 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：BD＝CD、AD＝AD、AB＝AC，依據 SSS",
+     "mis": "CG13",
+     "feedback": "AB＝AC 題目沒有給，是看圖覺得一樣長（其實要先證出全等才知道），不能當條件用。改用垂直得到的直角，依據 SAS。"
+    },
+    {
+     "key": "B",
+     "text": "全等：∠ADB＝∠ADC＝90°、BD＝CD、AD＝AD，依據 RHS",
+     "mis": "CG04",
+     "feedback": "BD、AD 都是股，相等的邊裡沒有斜邊（直角對面的 AB、AC）。有直角不一定是 RHS；直角夾在兩股中間，是 SAS。"
+    },
+    {
+     "key": "C",
+     "text": "全等：BD＝CD、∠ADB＝∠ADC、AD＝AD，依據 SAS",
+     "mis": null,
+     "feedback": "正確！AD⊥BC 得 ∠ADB＝∠ADC＝90°，直角夾在 BD、AD 和 CD、AD 中間；BD＝CD、AD 是共用邊，依據 SAS 全等。"
+    },
+    {
+     "key": "D",
+     "text": "無法判斷：只知道一組邊和一組角相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 AD 是兩個三角形共用的邊，AD＝AD 也是一組條件。加上直角和 BD＝CD，就能判斷。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABD",
+    "t2": "ACD",
+    "given": "AD⊥BC 於 D；BD＝CD",
+    "lines": "BDC"
+   },
+   "hint": "垂直告訴你哪兩個角相等？兩個三角形有沒有共用的邊？直角夾在哪兩條邊中間？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 240 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"120.0,22.0 41.8,150.0 198.2,150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"120.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"80.9\" y1=\"145.0\" x2=\"80.9\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"159.1\" y1=\"145.0\" x2=\"159.1\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M120.0 142.0 L128.0 142.0 L128.0 150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"120.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"32.1\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"207.9\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"120.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，四邊形 ABCD 的對角線 AC、BD 交於 O，AC⊥BD，BO＝DO。△AOB 與 △AOD 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：∠AOB＝∠AOD＝90°、BO＝DO、AO＝AO，依據 RHS",
+     "mis": "CG04",
+     "feedback": "BO、AO 都是股，相等的邊裡沒有斜邊（直角對面的 AB、AD）。有直角不一定是 RHS；直角夾在兩股中間，是 SAS。"
+    },
+    {
+     "key": "B",
+     "text": "無法判斷：只知道一組邊和一組角相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 AO 是兩個三角形共用的邊，AO＝AO 也是一組條件。加上直角和 BO＝DO，就能判斷。"
+    },
+    {
+     "key": "C",
+     "text": "全等：BO＝DO、AO＝AO、AB＝AD，依據 SSS",
+     "mis": "CG13",
+     "feedback": "AB＝AD 題目沒有給，是看圖覺得一樣長（其實要先證出全等才知道），不能當條件用。改用垂直得到的直角，依據 SAS。"
+    },
+    {
+     "key": "D",
+     "text": "全等：BO＝DO、∠AOB＝∠AOD、AO＝AO，依據 SAS",
+     "mis": null,
+     "feedback": "正確！AC⊥BD 得 ∠AOB＝∠AOD＝90°，直角夾在 BO、AO 和 DO、AO 中間；BO＝DO、AO 是共用邊，依據 SAS 全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "congWhy",
+    "t1": "AOB",
+    "t2": "AOD",
+    "given": "AC⊥BD 於 O；BO＝DO",
+    "lines": "AOC,BOD"
+   },
+   "hint": "垂直告訴你哪兩個角相等？兩個三角形有沒有共用的邊？直角夾在哪兩條邊中間？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 240 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"120.0,22.0 71.4,75.0 120.0,150.0 168.6,75.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"120.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"71.4\" y1=\"75.0\" x2=\"168.6\" y2=\"75.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"95.7\" y1=\"70.0\" x2=\"95.7\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"144.3\" y1=\"70.0\" x2=\"144.3\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M120.0 67.0 L112.0 67.0 L112.0 75.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"120.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"61.4\" y=\"80.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"120.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"178.6\" y=\"80.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"129.2\" y=\"89.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，BE⊥AC 於 E，CF⊥AB 於 F，BE＝CF。△BEC 與 △CFB 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：∠BEC＝∠CFB＝90°、BE＝CF，依據 RHS",
+     "mis": "CG03",
+     "feedback": "只寫了直角和一組邊，兩組條件不夠，判別性質都要三組條件。RHS 要斜邊和一股：再加上共用的斜邊 BC＝CB，才能判定全等。"
+    },
+    {
+     "key": "B",
+     "text": "全等：BE＝CF、∠BEC＝∠CFB、BC＝CB，依據 SAS",
+     "mis": "CG01",
+     "feedback": "∠BEC 夾在 BE 和 EC 中間，不是 BE、BC 的夾角，所以不是 SAS。直角對面的 BC 是斜邊，要用 RHS。"
+    },
+    {
+     "key": "C",
+     "text": "不一定全等：這是 SSA",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 BC 共用、一股 BE＝CF，就是 RHS，一定全等。"
+    },
+    {
+     "key": "D",
+     "text": "全等：∠BEC＝∠CFB＝90°、斜邊 BC＝CB、BE＝CF，依據 RHS",
+     "mis": null,
+     "feedback": "正確！∠BEC、∠CFB 是直角，BC 是兩個直角三角形共用的斜邊，再加上一股 BE＝CF，依據 RHS 全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "congWhy",
+    "t1": "BEC",
+    "t2": "CFB",
+    "given": "BE⊥AC 於 E；CF⊥AB 於 F；BE＝CF",
+    "lines": "AEC,AFB"
+   },
+   "hint": "先找直角對面的斜邊；兩個三角形共用哪一條邊？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 240 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"120.0,22.0 66.7,150.0 173.3,150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"66.7\" y1=\"150.0\" x2=\"157.6\" y2=\"112.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"110.2\" y1=\"126.4\" x2=\"114.0\" y2=\"135.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"173.3\" y1=\"150.0\" x2=\"82.4\" y2=\"112.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"126.0\" y1=\"135.7\" x2=\"129.8\" y2=\"126.4\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M150.2 115.2 L153.2 122.6 L160.6 119.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M89.8 115.2 L86.8 122.6 L79.4 119.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"120.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"57.0\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"183.0\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"170.6\" y=\"117.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"69.4\" y=\"117.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，∠ABC＝∠DCB＝90°，AC＝DB。△ABC 與 △DCB 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：∠ABC＝∠DCB＝90°、斜邊 AC＝DB、BC＝CB，依據 RHS",
+     "mis": null,
+     "feedback": "正確！∠ABC、∠DCB 是直角，斜邊 AC＝DB，BC 是兩個三角形共用的一股，依據 RHS 全等。"
+    },
+    {
+     "key": "B",
+     "text": "不一定全等：這是 SSA",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 AC＝DB、共用的一股 BC，就是 RHS，一定全等。"
+    },
+    {
+     "key": "C",
+     "text": "全等：AC＝DB、∠ABC＝∠DCB、BC＝CB，依據 SAS",
+     "mis": "CG01",
+     "feedback": "∠ABC 夾在 AB 和 BC 中間，不是 AC、BC 的夾角，所以不是 SAS。直角對面的 AC、DB 是斜邊，要用 RHS。"
+    },
+    {
+     "key": "D",
+     "text": "全等：∠ABC＝∠DCB＝90°、AC＝DB，依據 RHS",
+     "mis": "CG03",
+     "feedback": "只寫了直角和一組邊，兩組條件不夠，判別性質都要三組條件。RHS 要斜邊和一股：再加上共用的一股 BC＝CB，才能判定全等。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABC",
+    "t2": "DCB",
+    "given": "∠ABC＝∠DCB＝90°；AC＝DB"
+   },
+   "hint": "先找直角對面的斜邊；兩個三角形共用哪一條邊？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 240 172\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"32.0\" y1=\"22.0\" x2=\"32.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"32.0\" y1=\"150.0\" x2=\"208.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"208.0\" y1=\"150.0\" x2=\"208.0\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"32.0\" y1=\"22.0\" x2=\"208.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"208.0\" y1=\"22.0\" x2=\"32.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"78.9\" y1=\"50.0\" x2=\"73.1\" y2=\"58.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"166.9\" y1=\"58.0\" x2=\"161.1\" y2=\"50.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M32.0 142.0 L40.0 142.0 L40.0 150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M208.0 142.0 L200.0 142.0 L200.0 150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"22.3\" y=\"24.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"22.3\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"217.7\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"217.7\" y=\"24.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，∠BAC＝90°，D 在 AB 上，E 在 AC 上，AB＝AC，AD＝AE。△ABE 與 △ACD 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：AB＝AC、∠BAE＝∠CAD、AE＝AD，依據 SAS",
+     "mis": null,
+     "feedback": "正確！∠BAE 和 ∠CAD 都是 ∠BAC，是兩個三角形共用的角，夾在 AB、AE 和 AC、AD 中間；AB＝AC、AE＝AD，依據 SAS 全等。"
+    },
+    {
+     "key": "B",
+     "text": "全等：∠BAE＝∠CAD＝90°、AB＝AC、AE＝AD，依據 RHS",
+     "mis": "CG04",
+     "feedback": "AB、AE 都是夾直角的股，相等的邊裡沒有斜邊（直角對面的 BE、CD）。有直角不一定是 RHS；直角夾在兩股中間，是 SAS。"
+    },
+    {
+     "key": "C",
+     "text": "無法判斷：只知道兩組邊相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠A 是 △ABE 和 △ACD 共用的角，∠BAE＝∠CAD 也是一組條件，而且夾在兩組相等的邊中間。"
+    },
+    {
+     "key": "D",
+     "text": "全等：AB＝AC、AE＝AD、BE＝CD，依據 SSS",
+     "mis": "CG13",
+     "feedback": "BE＝CD 題目沒有給，是看圖覺得一樣長（其實要先證出全等才知道），不能當條件用。改用共用角 ∠A，依據 SAS。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABE",
+    "t2": "ACD",
+    "given": "∠BAC＝90°；AB＝AC；AD＝AE",
+    "lines": "ADB,AEC"
+   },
+   "hint": "兩個三角形有沒有共用的角？它夾在哪兩條邊中間？相等的邊是斜邊嗎？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 240 172\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"56.0\" y1=\"150.0\" x2=\"184.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"56.0\" y1=\"150.0\" x2=\"56.0\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"184.0\" y1=\"150.0\" x2=\"56.0\" y2=\"105.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"56.0\" y1=\"22.0\" x2=\"100.3\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"78.2\" y1=\"145.0\" x2=\"78.2\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"51.0\" y1=\"127.8\" x2=\"61.0\" y2=\"127.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"118.0\" y1=\"145.0\" x2=\"118.0\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"122.0\" y1=\"145.0\" x2=\"122.0\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"51.0\" y1=\"88.0\" x2=\"61.0\" y2=\"88.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"51.0\" y1=\"84.0\" x2=\"61.0\" y2=\"84.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M64.0 150.0 L64.0 142.0 L56.0 142.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"46.3\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"193.7\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"56.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"100.3\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"46.3\" y=\"108.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，∠ROS＝90°，P 在 OR 上，Q 在 OS 上，OR＝OS，OP＝OQ。△ORQ 與 △OSP 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：∠ROQ＝∠SOP＝90°、OR＝OS、OQ＝OP，依據 RHS",
+     "mis": "CG04",
+     "feedback": "OR、OQ 都是夾直角的股，相等的邊裡沒有斜邊（直角對面的 RQ、SP）。有直角不一定是 RHS；直角夾在兩股中間，是 SAS。"
+    },
+    {
+     "key": "B",
+     "text": "全等：OR＝OS、OQ＝OP、RQ＝SP，依據 SSS",
+     "mis": "CG13",
+     "feedback": "RQ＝SP 題目沒有給，是看圖覺得一樣長（其實要先證出全等才知道），不能當條件用。改用共用角 ∠O，依據 SAS。"
+    },
+    {
+     "key": "C",
+     "text": "無法判斷：只知道兩組邊相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠O 是 △ORQ 和 △OSP 共用的角，∠ROQ＝∠SOP 也是一組條件，而且夾在兩組相等的邊中間。"
+    },
+    {
+     "key": "D",
+     "text": "全等：OR＝OS、∠ROQ＝∠SOP、OQ＝OP，依據 SAS",
+     "mis": null,
+     "feedback": "正確！∠ROQ 和 ∠SOP 都是 ∠ROS，是兩個三角形共用的角，夾在 OR、OQ 和 OS、OP 中間；OR＝OS、OQ＝OP，依據 SAS 全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "congWhy",
+    "t1": "ORQ",
+    "t2": "OSP",
+    "given": "∠ROS＝90°；OR＝OS；OP＝OQ",
+    "lines": "OPR,OQS"
+   },
+   "hint": "兩個三角形有沒有共用的角？它夾在哪兩條邊中間？相等的邊是斜邊嗎？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 240 172\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"79.3\" y1=\"150.0\" x2=\"207.3\" y2=\"103.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"79.3\" y1=\"150.0\" x2=\"32.7\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"207.3\" y1=\"103.4\" x2=\"61.1\" y2=\"99.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"32.7\" y1=\"22.0\" x2=\"129.4\" y2=\"131.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"102.6\" y1=\"136.2\" x2=\"106.0\" y2=\"145.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"65.5\" y1=\"126.7\" x2=\"74.9\" y2=\"123.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"139.7\" y1=\"122.7\" x2=\"143.1\" y2=\"132.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"143.5\" y1=\"121.3\" x2=\"146.9\" y2=\"130.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"52.0\" y1=\"89.6\" x2=\"61.4\" y2=\"86.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"50.6\" y1=\"85.8\" x2=\"60.0\" y2=\"82.4\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M86.8 147.3 L84.1 139.7 L76.6 142.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"79.3\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"217.3\" y=\"108.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"23.5\" y=\"17.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"138.6\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"48.1\" y=\"105.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text></svg>"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，∠C＝∠D＝90°，AB＝EF，AC＝ED，∠A＝56°。∠F 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出：兩個三角形的字母沒有對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照 AB 對 DE 排，兩個三角形還是 RHS 全等。由 AB＝EF、AC＝ED 的共同端點找出 A 對 E，就知道 F 對 B。"
+    },
+    {
+     "key": "B",
+     "text": "56°",
+     "mis": "CG09",
+     "feedback": "你看 F 和 A 都在最上面，就把它們對在一起，∠F＝∠A＝56°。對應要看相等的邊：AB＝EF、AC＝ED 的共同端點 A 對 E，所以 F 對 B，∠F＝∠B。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 AB＝EF、一股 AC＝ED，就是 RHS，一定全等，可以求出 ∠F。"
+    },
+    {
+     "key": "D",
+     "text": "34°",
+     "mis": null,
+     "feedback": "正確！∠C、∠D 是直角，斜邊 AB＝EF、一股 AC＝ED，依據 RHS，△ABC≅△EFD（A 對 E、B 對 F、C 對 D）；∠F＝∠B＝90°−56°＝34°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "90-56"
+   },
+   "hint": "先找出兩個三角形的斜邊；兩組相等邊的共同端點互相對應。",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,49.8 129.2,122.2 22.0,122.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><polygon points=\"169.0,122.2 258.0,122.2 169.0,93.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"78.4\" y1=\"81.9\" x2=\"72.8\" y2=\"90.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"211.9\" y1=\"112.4\" x2=\"215.0\" y2=\"102.9\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"17.0\" y1=\"101.7\" x2=\"27.0\" y2=\"101.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"17.0\" y1=\"97.7\" x2=\"27.0\" y2=\"97.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"215.5\" y1=\"127.2\" x2=\"215.5\" y2=\"117.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"211.5\" y1=\"127.2\" x2=\"211.5\" y2=\"117.2\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M22.0 63.8 A14.0 14.0 0 0 0 33.6 57.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M169.0 107.2 A14.0 14.0 0 0 0 182.3 97.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M22.0 114.2 L30.0 114.2 L30.0 122.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M169.0 114.2 L177.0 114.2 L177.0 122.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"37.5\" y=\"83.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">56°</text><text x=\"187.5\" y=\"117.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"12.3\" y=\"129.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"129.2\" y=\"137.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"12.3\" y=\"52.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"175.5\" y=\"138.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"268.0\" y=\"127.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"178.2\" y=\"89.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，∠A＝∠F＝90°，BC＝DE，AB＝FE，∠B＝38°。∠D 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 BC＝DE、一股 AB＝FE，就是 RHS，一定全等，可以求出 ∠D。"
+    },
+    {
+     "key": "B",
+     "text": "52°",
+     "mis": null,
+     "feedback": "正確！∠A、∠F 是直角，斜邊 BC＝DE、一股 AB＝FE，依據 RHS，△ABC≅△FED（A 對 F、B 對 E、C 對 D）；∠D＝∠C＝90°−38°＝52°。"
+    },
+    {
+     "key": "C",
+     "text": "38°",
+     "mis": "CG09",
+     "feedback": "你看 D 和 B 都在右下角，就把它們對在一起，∠D＝∠B＝38°。對應要看相等的邊：BC＝DE、AB＝FE 的共同端點 B 對 E，所以 D 對 C，∠D＝∠C。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：兩個三角形的字母沒有對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照 AB 對 DE 排，兩個三角形還是 RHS 全等。由 BC＝DE、AB＝FE 的共同端點找出 B 對 E，就知道 D 對 C。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "90-38"
+   },
+   "hint": "先找出兩個三角形的斜邊；兩組相等邊的共同端點互相對應。",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"23.5,150.0 152.9,150.0 23.5,48.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><polygon points=\"256.5,150.0 209.9,22.0 209.9,150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"85.2\" y1=\"103.4\" x2=\"91.3\" y2=\"95.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"228.5\" y1=\"87.7\" x2=\"237.9\" y2=\"84.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"86.2\" y1=\"145.0\" x2=\"86.2\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"90.2\" y1=\"145.0\" x2=\"90.2\" y2=\"155.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"204.9\" y1=\"88.0\" x2=\"214.9\" y2=\"88.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"204.9\" y1=\"84.0\" x2=\"214.9\" y2=\"84.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M141.9 141.4 A14.0 14.0 0 0 0 138.9 150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M251.7 136.8 A14.0 14.0 0 0 0 242.5 150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M31.5 150.0 L31.5 142.0 L23.5 142.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M209.9 142.0 L217.9 142.0 L217.9 150.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"119.2\" y=\"145.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">38°</text><text x=\"231.3\" y=\"145.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"13.9\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"152.9\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"13.9\" y=\"51.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"216.4\" y=\"166.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"266.1\" y=\"157.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"216.4\" y=\"15.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，∠C＝∠F＝90°，AB＝DE，∠A＝∠D。△ABC 與 △DEF 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：∠C＝∠F＝90°、斜邊 AB＝DE、∠A＝∠D，依據 RHS",
+     "mis": "CG04",
+     "feedback": "RHS 要斜邊和一股兩組邊相等，這裡只有斜邊一組邊，另一組是角。有直角不一定是 RHS；兩組角加上斜邊（直角的對邊），是 AAS。"
+    },
+    {
+     "key": "B",
+     "text": "全等：∠A＝∠D、∠C＝∠F、斜邊 AB＝DE，依據 AAS",
+     "mis": null,
+     "feedback": "正確！∠A＝∠D、∠C＝∠F 兩組角，AB、DE 是直角 ∠C、∠F 的對邊（斜邊），兩角及其中一角的對邊對應相等，依據 AAS 全等。"
+    },
+    {
+     "key": "C",
+     "text": "全等：∠A＝∠D、∠B＝∠E、∠C＝∠F，依據 AAA",
+     "mis": "CG02",
+     "feedback": "∠B＝∠E 可以由內角和推得，但三組角都相等只表示形狀一樣，大小可以不同，AAA 不是全等性質。要用斜邊 AB＝DE 這組邊，依據 AAS。"
+    },
+    {
+     "key": "D",
+     "text": "全等：∠C＝∠F＝90°、斜邊 AB＝DE，依據 RHS",
+     "mis": "CG03",
+     "feedback": "只寫了直角和斜邊，兩組條件不夠：斜邊一樣長的直角三角形可以畫出很多種。要再加上 ∠A＝∠D，依據 AAS。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABC",
+    "t2": "DEF",
+    "given": "∠C＝∠F＝90°；AB＝DE；∠A＝∠D"
+   },
+   "hint": "直角三角形不是只能用 RHS：數一數相等的是幾組角、幾組邊，那組邊是哪個角的對邊？",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，∠A＝∠E＝90°，BC＝DF，∠B＝∠D。△ABC 與 △DEF 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：∠A＝∠E＝90°、斜邊 BC＝DF，依據 RHS",
+     "mis": "CG03",
+     "feedback": "只寫了直角和斜邊，兩組條件不夠：斜邊一樣長的直角三角形可以畫出很多種。要再加上 ∠B＝∠D，依據 AAS。"
+    },
+    {
+     "key": "B",
+     "text": "全等：∠A＝∠E＝90°、斜邊 BC＝DF、∠B＝∠D，依據 RHS",
+     "mis": "CG04",
+     "feedback": "RHS 要斜邊和一股兩組邊相等，這裡只有斜邊一組邊，另一組是角。有直角不一定是 RHS；兩組角加上斜邊（直角的對邊），是 AAS。"
+    },
+    {
+     "key": "C",
+     "text": "全等：∠B＝∠D、∠C＝∠F、∠A＝∠E，依據 AAA",
+     "mis": "CG02",
+     "feedback": "∠C＝∠F 可以由內角和推得，但三組角都相等只表示形狀一樣，大小可以不同，AAA 不是全等性質。要用斜邊 BC＝DF 這組邊，依據 AAS。"
+    },
+    {
+     "key": "D",
+     "text": "全等：∠B＝∠D、∠A＝∠E、斜邊 BC＝DF，依據 AAS",
+     "mis": null,
+     "feedback": "正確！∠B＝∠D、∠A＝∠E 兩組角，BC、DF 是直角 ∠A、∠E 的對邊（斜邊），兩角及其中一角的對邊對應相等，依據 AAS 全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABC",
+    "t2": "EDF",
+    "given": "∠A＝∠E＝90°；BC＝DF；∠B＝∠D"
+   },
+   "hint": "直角三角形不是只能用 RHS：數一數相等的是幾組角、幾組邊，那組邊是哪個角的對邊？",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，D 在 AB 上，E 在 AC 上，AB＝AC，AD＝AE，∠A＝40°，∠ABE＝20°。∠ADC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "120°",
+     "mis": null,
+     "feedback": "正確！∠A 是共用角，AB＝AC、AE＝AD，依據 SAS，△ABE≅△ACD（A 對 A、B 對 C、E 對 D）；∠ACD＝∠ABE＝20°，∠ADC＝180°−40°−20°＝120°。"
+    },
+    {
+     "key": "B",
+     "text": "105°",
+     "mis": "CG13",
+     "feedback": "你把 CD 當成 ∠ACB 的角平分線：∠ACB＝(180°−40°)÷2＝70°，∠ACD＝35°，算成 ∠ADC＝180°−40°−35°＝105°。題目沒有說 CD 平分 ∠ACB，不能當條件用；由全等得 ∠ACD＝∠ABE＝20°。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：只知道兩組邊相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠A 是 △ABE 和 △ACD 共用的角，∠A＝∠A 也是一組條件，而且夾在兩組相等的邊中間，依據 SAS 全等。"
+    },
+    {
+     "key": "D",
+     "text": "20°",
+     "mis": "CG09",
+     "feedback": "你看 D 和 B 都在 AB 這條邊上，就把 ∠ADC 對到 ∠ABE。對應要看相等的邊：AE 對 AD，所以 E 對 D，∠ADC 對應的是 ∠AEB。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180-40-20"
+   },
+   "hint": "△ABE 和 △ACD 共用哪一個角？由相等的邊找出 D 對到 △ABE 的哪一點。",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"163.3\" x2=\"358.0\" y2=\"163.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"163.3\" x2=\"329.0\" y2=\"26.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"358.0\" y1=\"163.3\" x2=\"175.5\" y2=\"95.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"329.0\" y1=\"26.7\" x2=\"190.0\" y2=\"163.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"114.4\" y1=\"158.3\" x2=\"114.4\" y2=\"168.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"104.4\" y1=\"121.2\" x2=\"108.4\" y2=\"130.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"208.2\" y1=\"158.3\" x2=\"208.2\" y2=\"168.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"212.2\" y1=\"158.3\" x2=\"212.2\" y2=\"168.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"217.7\" y1=\"70.7\" x2=\"221.7\" y2=\"79.9\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"221.3\" y1=\"69.1\" x2=\"225.4\" y2=\"78.3\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M72.0 163.3 A50.0 50.0 0 0 0 67.7 143.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M303.0 163.3 A55.0 55.0 0 0 1 306.5 144.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M176.0 163.3 A14.0 14.0 0 0 1 200.0 153.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"87.5\" y=\"154.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">40°</text><text x=\"285.2\" y=\"154.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">20°</text><text x=\"179.8\" y=\"143.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"12.3\" y=\"171.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"367.7\" y=\"171.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"338.6\" y=\"29.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"190.0\" y=\"178.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"166.3\" y=\"90.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，P 在 OR 上，Q 在 OS 上，OR＝OS，OP＝OQ，∠O＝36°，∠ORQ＝28°。∠OPS 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "28°",
+     "mis": "CG09",
+     "feedback": "你看 P 和 R 都在 OR 這條邊上，就把 ∠OPS 對到 ∠ORQ。對應要看相等的邊：OQ 對 OP，所以 Q 對 P，∠OPS 對應的是 ∠OQR。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：只知道兩組邊相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠O 是 △ORQ 和 △OSP 共用的角，∠O＝∠O 也是一組條件，而且夾在兩組相等的邊中間，依據 SAS 全等。"
+    },
+    {
+     "key": "C",
+     "text": "108°",
+     "mis": "CG13",
+     "feedback": "你把 SP 當成 ∠OSR 的角平分線：∠OSR＝(180°−36°)÷2＝72°，∠OSP＝36°，算成 ∠OPS＝180°−36°−36°＝108°。題目沒有說 SP 平分 ∠OSR，不能當條件用；由全等得 ∠OSP＝∠ORQ＝28°。"
+    },
+    {
+     "key": "D",
+     "text": "116°",
+     "mis": null,
+     "feedback": "正確！∠O 是共用角，OR＝OS、OQ＝OP，依據 SAS，△ORQ≅△OSP（O 對 O、R 對 S、Q 對 P）；∠OSP＝∠ORQ＝28°，∠OPS＝180°−36°−28°＝116°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "180-36-28"
+   },
+   "hint": "△ORQ 和 △OSP 共用哪一個角？由相等的邊找出 P 對到 △ORQ 的哪一點。",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 380 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"37.5\" x2=\"337.7\" y2=\"152.5\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"37.5\" x2=\"358.0\" y2=\"37.5\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"337.7\" y1=\"152.5\" x2=\"206.8\" y2=\"37.5\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"358.0\" y1=\"37.5\" x2=\"195.7\" y2=\"100.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"119.2\" y1=\"67.6\" x2=\"115.8\" y2=\"77.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"123.6\" y1=\"32.5\" x2=\"123.6\" y2=\"42.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"214.4\" y1=\"102.3\" x2=\"211.0\" y2=\"111.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"218.2\" y1=\"103.6\" x2=\"214.8\" y2=\"113.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"255.2\" y1=\"32.5\" x2=\"255.2\" y2=\"42.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"259.2\" y1=\"32.5\" x2=\"259.2\" y2=\"42.5\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M69.0 54.6 A50.0 50.0 0 0 0 72.0 37.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M286.1 133.6 A55.0 55.0 0 0 1 296.4 116.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M182.5 96.0 A14.0 14.0 0 0 1 208.7 95.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"90.3\" y=\"51.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">36°</text><text x=\"272.3\" y=\"118.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">28°</text><text x=\"195.4\" y=\"80.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"12.3\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"347.4\" y=\"160.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"367.7\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"186.5\" y=\"115.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"206.8\" y=\"32.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text></svg>"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，已知 ∠A＝∠E。再加上下列哪一組條件，就一定能判定兩個三角形全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠B＝∠F、BC＝DE",
+     "mis": "CG05",
+     "feedback": "BC 是 ∠A 的對邊，DE 卻是 ∠F 的對邊（∠E 的對邊是 DF），不是對應角的對邊，所以不是 AAS，不一定全等。"
+    },
+    {
+     "key": "B",
+     "text": "AB＝EF",
+     "mis": "CG03",
+     "feedback": "加上 ∠A＝∠E 也只有一組邊和一組角，兩組條件不夠，畫得出很多種三角形，不一定全等。判別性質都要三組條件。"
+    },
+    {
+     "key": "C",
+     "text": "∠B＝∠F、∠C＝∠D",
+     "mis": "CG02",
+     "feedback": "三組角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    },
+    {
+     "key": "D",
+     "text": "AB＝EF、∠B＝∠F",
+     "mis": null,
+     "feedback": "正確！AB 夾在 ∠A、∠B 中間，EF 夾在 ∠E、∠F 中間，兩角及其夾邊對應相等，依據 ASA 全等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": "∠A＝∠E"
+   },
+   "hint": "兩角一邊：相等的邊要是兩角的夾邊（ASA），或是對應角的對邊（AAS）；條件要有三組。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，已知 ∠B＝∠D。再加上下列哪一組條件，就一定能判定兩個三角形全等？",
+   "options": [
+    {
+     "key": "A",
+     "text": "BC＝DF",
+     "mis": "CG03",
+     "feedback": "加上 ∠B＝∠D 也只有一組邊和一組角，兩組條件不夠，畫得出很多種三角形，不一定全等。判別性質都要三組條件。"
+    },
+    {
+     "key": "B",
+     "text": "BC＝DF、∠C＝∠F",
+     "mis": null,
+     "feedback": "正確！BC 夾在 ∠B、∠C 中間，DF 夾在 ∠D、∠F 中間，兩角及其夾邊對應相等，依據 ASA 全等。"
+    },
+    {
+     "key": "C",
+     "text": "∠A＝∠E、∠C＝∠F",
+     "mis": "CG02",
+     "feedback": "三組角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    },
+    {
+     "key": "D",
+     "text": "∠C＝∠F、AB＝EF",
+     "mis": "CG05",
+     "feedback": "AB 是 ∠C 的對邊，EF 卻是 ∠D 的對邊（∠F 的對邊是 DE），不是對應角的對邊，所以不是 AAS，不一定全等。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "congCrit",
+    "t1": "ABC",
+    "t2": "DEF",
+    "pre": "∠B＝∠D"
+   },
+   "hint": "兩角一邊：相等的邊要是兩角的夾邊（ASA），或是對應角的對邊（AAS）；條件要有三組。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △ABD 中，C、D 在 AB 的同一側，∠ACB＝∠BDA，∠CAB＝∠DBA，AC＝8、BC＝6（單位：公分）。BD 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "8 公分",
+     "mis": null,
+     "feedback": "正確！∠ACB＝∠BDA、∠CAB＝∠DBA，共用邊 AB 是 ∠ACB、∠BDA 的對邊，依據 AAS，△ABC≅△BAD（A 對 B、B 對 A、C 對 D）；BD 對應 AC，BD＝8 公分。"
+    },
+    {
+     "key": "B",
+     "text": "6 公分",
+     "mis": "CG06",
+     "feedback": "你照兩個三角形名稱的字母順序對應（A 對 A、B 對 B、C 對 D），算成 BD＝BC＝6。名稱的順序不一定是對應順序，要看相等的角：∠CAB＝∠DBA，所以 A 對 B、B 對 A，BD 對應 AC。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：AB 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "AB 不是 ∠ACB、∠CAB 的夾邊沒關係：它是 ∠ACB 的對邊，也是 ∠BDA 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：只知道兩組角相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 AB 是兩個三角形共用的邊，AB＝BA 也是一組條件，而且它是 ∠ACB、∠BDA 的對邊，依據 AAS 全等，就能求出 BD。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "8"
+   },
+   "hint": "AB 是兩個三角形共用的邊，它是哪兩個相等的角的對邊？再由相等的角找對應。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "四邊形 ABCD 中，連接對角線 AC，得到 △ABC 與 △ADC。∠ABC＝∠CDA，∠BAC＝∠DCA，AB＝7、BC＝10（單位：公分）。AD 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "7 公分",
+     "mis": "CG06",
+     "feedback": "你照兩個三角形名稱的字母順序對應（A 對 A、B 對 D、C 對 C），算成 AD＝AB＝7。名稱的順序不一定是對應順序，要看相等的角：∠BAC＝∠DCA，所以 A 對 C、C 對 A，AD 對應 CB。"
+    },
+    {
+     "key": "B",
+     "text": "10 公分",
+     "mis": null,
+     "feedback": "正確！∠ABC＝∠CDA、∠BAC＝∠DCA，共用邊 AC 是 ∠ABC、∠CDA 的對邊，依據 AAS，△ABC≅△CDA（A 對 C、B 對 D、C 對 A）；AD 對應 CB，AD＝10 公分。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：只知道兩組角相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 AC 是兩個三角形共用的邊，AC＝CA 也是一組條件，而且它是 ∠ABC、∠CDA 的對邊，依據 AAS 全等，就能求出 AD。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：AC 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "AC 不是 ∠ABC、∠BAC 的夾邊沒關係：它是 ∠ABC 的對邊，也是 ∠CDA 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "10"
+   },
+   "hint": "AC 是兩個三角形共用的邊，它是哪兩個相等的角的對邊？再由相等的角找對應。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "D 在 AB 上，E 在 AC 上，BE⊥AC 於 E，CD⊥AB 於 D，AB＝AC＝10、AE＝6（單位：公分）。BD 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5 公分",
+     "mis": "CG13",
+     "feedback": "你把 D 當成 AB 的中點，算成 BD＝10÷2＝5；題目沒有給中點，不能當條件用。要先由全等得到 AD＝AE＝6。"
+    },
+    {
+     "key": "B",
+     "text": "4 公分",
+     "mis": null,
+     "feedback": "正確！∠AEB＝∠ADC＝90°，∠A 是共用角，斜邊 AB＝AC 是直角的對邊，依據 AAS，△ABE≅△ACD；AD＝AE＝6，BD＝10−6＝4 公分。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：AB 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "AB 不是 ∠A、∠AEB 的夾邊沒關係：它是直角 ∠AEB 的對邊，AC 是直角 ∠ADC 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：只知道一組邊、一組角相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠A 是 △ABE 和 △ACD 共用的角，∠A＝∠A 也是一組條件。兩組角（直角、共用角）再加上 AB＝AC，就能判定全等。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "10-6"
+   },
+   "hint": "△ABE 和 △ACD 有沒有共用的角？找出兩組角和一組對應邊，先求 AD。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "P 在 OR 上，Q 在 OS 上，RQ⊥OS 於 Q，SP⊥OR 於 P，OR＝OS＝13、OQ＝5（單位：公分）。PR 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "8 公分",
+     "mis": null,
+     "feedback": "正確！∠OQR＝∠OPS＝90°，∠O 是共用角，斜邊 OR＝OS 是直角的對邊，依據 AAS，△ORQ≅△OSP；OP＝OQ＝5，PR＝13−5＝8 公分。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：只知道一組邊、一組角相等",
+     "mis": "CG14",
+     "feedback": "你漏看了 ∠O 是 △ORQ 和 △OSP 共用的角，∠O＝∠O 也是一組條件。兩組角（直角、共用角）再加上 OR＝OS，就能判定全等。"
+    },
+    {
+     "key": "C",
+     "text": "6.5 公分",
+     "mis": "CG13",
+     "feedback": "你把 P 當成 OR 的中點，算成 PR＝13÷2＝6.5；題目沒有給中點，不能當條件用。要先由全等得到 OP＝OQ＝5。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：OR 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "OR 不是 ∠O、∠OQR 的夾邊沒關係：它是直角 ∠OQR 的對邊，OS 是直角 ∠OPS 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "13-5"
+   },
+   "hint": "△ORQ 和 △OSP 有沒有共用的角？找出兩組角和一組對應邊，先求 OP。",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，C、D 在 AB 的同一側，∠ACB＝∠BDA＝90°，AC＝BD。△ABC 與 △BAD 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：AC＝BD、∠ACB＝∠BDA、AB＝BA，依據 SAS",
+     "mis": "CG01",
+     "feedback": "∠ACB 夾在 AC 和 CB 中間，不是 AC、AB 的夾角，所以不是 SAS。直角對面的 AB 是斜邊，要用 RHS。"
+    },
+    {
+     "key": "B",
+     "text": "全等：∠ACB＝∠BDA、AC＝BD、BC＝AD，依據 SAS",
+     "mis": "CG13",
+     "feedback": "BC＝AD 題目沒有給，是看圖覺得一樣長（其實要先證出全等才知道），不能當條件用。改用共用的斜邊 AB，依據 RHS。"
+    },
+    {
+     "key": "C",
+     "text": "全等：∠ACB＝∠BDA＝90°、斜邊 AB＝BA、AC＝BD，依據 RHS",
+     "mis": null,
+     "feedback": "正確！∠ACB、∠BDA 是直角，AB 是兩個直角三角形共用的斜邊，再加上一股 AC＝BD，依據 RHS 全等。"
+    },
+    {
+     "key": "D",
+     "text": "不一定全等：這是 SSA",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 AB 共用、一股 AC＝BD，就是 RHS，一定全等。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "congWhy",
+    "t1": "ABC",
+    "t2": "BAD",
+    "given": "∠ACB＝∠BDA＝90°；AC＝BD"
+   },
+   "hint": "先找直角對面的斜邊；兩個三角形共用哪一條邊？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 250 172\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"126.6\" x2=\"228.0\" y2=\"126.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"126.6\" x2=\"188.4\" y2=\"45.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"103.0\" y1=\"81.5\" x2=\"107.4\" y2=\"90.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"228.0\" y1=\"126.6\" x2=\"61.6\" y2=\"45.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"142.6\" y1=\"90.5\" x2=\"147.0\" y2=\"81.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"228.0\" y1=\"126.6\" x2=\"188.4\" y2=\"45.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"126.6\" x2=\"61.6\" y2=\"45.4\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M181.2 48.9 L184.7 56.1 L191.9 52.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M68.8 48.9 L65.3 56.1 L58.1 52.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"12.3\" y=\"134.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"237.7\" y=\"134.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"199.7\" y=\"44.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"50.3\" y=\"44.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，R、S 在 PQ 的同一側，∠PRQ＝∠QSP＝90°，QR＝PS。△PQR 與 △QPS 是否全等？依據是什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "全等：∠PRQ＝∠QSP＝90°、斜邊 PQ＝QP、QR＝PS，依據 RHS",
+     "mis": null,
+     "feedback": "正確！∠PRQ、∠QSP 是直角，PQ 是兩個直角三角形共用的斜邊，再加上一股 QR＝PS，依據 RHS 全等。"
+    },
+    {
+     "key": "B",
+     "text": "全等：∠PRQ＝∠QSP、QR＝PS、PR＝QS，依據 SAS",
+     "mis": "CG13",
+     "feedback": "PR＝QS 題目沒有給，是看圖覺得一樣長（其實要先證出全等才知道），不能當條件用。改用共用的斜邊 PQ，依據 RHS。"
+    },
+    {
+     "key": "C",
+     "text": "全等：QR＝PS、∠PRQ＝∠QSP、PQ＝QP，依據 SAS",
+     "mis": "CG01",
+     "feedback": "∠PRQ 夾在 QR 和 RP 中間，不是 QR、PQ 的夾角，所以不是 SAS。直角對面的 PQ 是斜邊，要用 RHS。"
+    },
+    {
+     "key": "D",
+     "text": "不一定全等：這是 SSA",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 PQ 共用、一股 QR＝PS，就是 RHS，一定全等。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "congWhy",
+    "t1": "PQR",
+    "t2": "QPS",
+    "given": "∠PRQ＝∠QSP＝90°；QR＝PS"
+   },
+   "hint": "先找直角對面的斜邊；兩個三角形共用哪一條邊？",
+   "seg": "八下3-3-S2",
+   "fig": "<svg viewBox=\"0 0 250 172\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"113.3\" x2=\"228.0\" y2=\"113.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"228.0\" y1=\"113.3\" x2=\"212.3\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"215.4\" y1=\"87.4\" x2=\"225.0\" y2=\"84.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"22.0\" y1=\"113.3\" x2=\"37.7\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"25.0\" y1=\"84.6\" x2=\"34.6\" y2=\"87.4\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"22.0\" y1=\"113.3\" x2=\"212.3\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"228.0\" y1=\"113.3\" x2=\"37.7\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M204.7 60.9 L206.9 68.6 L214.6 66.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M45.3 60.9 L43.1 68.6 L35.4 66.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"12.3\" y=\"120.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"237.7\" y=\"120.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"224.9\" y=\"60.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"25.1\" y=\"60.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text></svg>"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "B、C、D 依序在同一直線上，A、E 在直線的同一側，∠B＝∠D＝90°，AC＝CE，BC＝DE，AB＝8、BC＝6、AC＝10（單位：公分）。CD 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 公分",
+     "mis": "CG09",
+     "feedback": "你看 CD 和 BC 都在那條直線上，就把它們對在一起，算成 CD＝BC＝6。對應不看擺放位置：由 AC＝CE、BC＝DE 找出 B 對 D、A 對 C，CD 對應 AB。"
+    },
+    {
+     "key": "B",
+     "text": "8 公分",
+     "mis": null,
+     "feedback": "正確！∠B、∠D 是直角，斜邊 AC＝CE、一股 BC＝DE，依據 RHS，△ABC≅△CDE（A 對 C、B 對 D、C 對 E）；CD 對應 AB，CD＝8 公分。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 AC＝CE、一股 BC＝DE，就是 RHS，一定全等，可以求出 CD。"
+    },
+    {
+     "key": "D",
+     "text": "10 公分",
+     "mis": "CG04",
+     "feedback": "你把股 CD 對到斜邊 AC，沒分清斜邊和股。斜邊是直角對面的邊，只會對斜邊（AC 對 CE）；CD 是直角 ∠D 旁邊的股，對應 △ABC 的另一股 AB。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "8"
+   },
+   "hint": "先找直角對面的斜邊；由相等的邊找對應頂點：A 對誰？B 對誰？",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "Q、R、S 依序在同一直線上，P、T 在直線的同一側，∠Q＝∠S＝90°，PR＝RT，QR＝ST，PQ＝12、QR＝5、PR＝13（單位：公分）。RS 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5 公分",
+     "mis": "CG09",
+     "feedback": "你看 RS 和 QR 都在那條直線上，就把它們對在一起，算成 RS＝QR＝5。對應不看擺放位置：由 PR＝RT、QR＝ST 找出 Q 對 S、P 對 R，RS 對應 PQ。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 PR＝RT、一股 QR＝ST，就是 RHS，一定全等，可以求出 RS。"
+    },
+    {
+     "key": "C",
+     "text": "12 公分",
+     "mis": null,
+     "feedback": "正確！∠Q、∠S 是直角，斜邊 PR＝RT、一股 QR＝ST，依據 RHS，△PQR≅△RST（P 對 R、Q 對 S、R 對 T）；RS 對應 PQ，RS＝12 公分。"
+    },
+    {
+     "key": "D",
+     "text": "13 公分",
+     "mis": "CG04",
+     "feedback": "你把股 RS 對到斜邊 PR，沒分清斜邊和股。斜邊是直角對面的邊，只會對斜邊（PR 對 RT）；RS 是直角 ∠S 旁邊的股，對應 △PQR 的另一股 PQ。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "12"
+   },
+   "hint": "先找直角對面的斜邊；由相等的邊找對應頂點：P 對誰？Q 對誰？",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 與 △DEF 中，∠A＝∠E，∠B＝∠F，BC＝FD＝8，AB＝10，CA＝7（單位：公分）。DE 是多少公分？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出：兩個三角形的字母沒有對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照 AB 對 DE 排，兩個三角形還是 AAS 全等。由相等的角找出 A 對 E、B 對 F，剩下 C 對 D，DE 對應 CA，可以求出。"
+    },
+    {
+     "key": "B",
+     "text": "10 公分",
+     "mis": "CG06",
+     "feedback": "你照字母順序把 D 對到 A、E 對到 B，算成 DE＝AB＝10。要由相等的角找對應：A 對 E、B 對 F，所以 C 對 D，DE 對應 CA。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出：BC 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "BC 不是 ∠A、∠B 的夾邊沒關係：它是 ∠A 的對邊，FD 是 ∠E 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    },
+    {
+     "key": "D",
+     "text": "7 公分",
+     "mis": null,
+     "feedback": "正確！∠A＝∠E、∠B＝∠F，BC 是 ∠A 的對邊、FD 是 ∠E 的對邊，依據 AAS，△ABC≅△EFD（A 對 E、B 對 F、C 對 D）；DE 對應 CA，DE＝7 公分。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "7"
+   },
+   "hint": "先由相等的角找對應頂點：A 對誰？B 對誰？剩下的 C 對誰？",
+   "seg": "八下3-3-S3",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"93.5,52.6 22.0,121.8 101.6,121.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><polygon points=\"131.5,121.8 258.0,121.8 166.4,50.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"41.1\" y1=\"116.8\" x2=\"41.1\" y2=\"126.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"153.4\" y1=\"88.2\" x2=\"144.4\" y2=\"83.8\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M84.2 61.6 A13.0 13.0 0 0 0 95.0 65.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M245.0 121.8 A13.0 13.0 0 0 1 247.8 113.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M35.0 121.8 A13.0 13.0 0 0 0 31.3 112.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M38.5 121.8 A16.5 16.5 0 0 0 33.9 110.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M160.7 61.9 A13.0 13.0 0 0 0 176.6 58.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M159.2 65.0 A16.5 16.5 0 0 0 179.4 60.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"66.1\" y=\"100.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">10</text><text x=\"61.8\" y=\"138.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">8</text><text x=\"194.7\" y=\"138.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"12.3\" y=\"129.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"95.1\" y=\"138.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"84.3\" y=\"48.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"131.5\" y=\"136.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"267.7\" y=\"129.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"175.6\" y=\"46.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 與 △DEF 中，∠B＝∠D，∠C＝∠E，AB＝DF＝9，BC＝11，CA＝6（單位：公分）。DE 是多少公分？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "9 公分",
+     "mis": "CG06",
+     "feedback": "你照字母順序把 D 對到 A、E 對到 B，算成 DE＝AB＝9。要由相等的角找對應：B 對 D、C 對 E，DE 對應 BC。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：AB 不是兩個角的夾邊",
+     "mis": "CG12",
+     "feedback": "AB 不是 ∠B、∠C 的夾邊沒關係：它是 ∠C 的對邊，DF 是 ∠E 的對邊，兩角及其中一角的對邊相等，依據 AAS 一樣能判定全等。"
+    },
+    {
+     "key": "C",
+     "text": "11 公分",
+     "mis": null,
+     "feedback": "正確！∠B＝∠D、∠C＝∠E，AB 是 ∠C 的對邊、DF 是 ∠E 的對邊，依據 AAS，△ABC≅△FDE（A 對 F、B 對 D、C 對 E）；DE 對應 BC，DE＝11 公分。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：兩個三角形的字母沒有對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照 AB 對 DE 排，兩個三角形還是 AAS 全等。由相等的角找出 B 對 D、C 對 E，剩下 A 對 F，DE 對應 BC，可以求出。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "11"
+   },
+   "hint": "先由相等的角找對應頂點：B 對誰？C 對誰？剩下的 A 對誰？",
+   "seg": "八下3-3-S3",
+   "fig": "<svg viewBox=\"0 0 280 172\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"83.6,70.5 22.0,110.6 111.8,110.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><polygon points=\"140.4,110.6 258.0,110.6 195.0,61.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"34.1\" y1=\"96.8\" x2=\"39.5\" y2=\"105.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"164.4\" y1=\"82.3\" x2=\"171.1\" y2=\"89.7\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M35.0 110.6 A13.0 13.0 0 0 0 32.9 103.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M150.1 101.9 A13.0 13.0 0 0 1 153.4 110.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M104.4 100.0 A13.0 13.0 0 0 0 98.8 110.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M102.3 97.1 A16.5 16.5 0 0 0 95.3 110.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M245.0 110.6 A13.0 13.0 0 0 1 247.8 102.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M241.5 110.6 A16.5 16.5 0 0 1 245.0 100.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"46.3\" y=\"85.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"107.5\" y=\"88.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"199.2\" y=\"127.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"12.0\" y=\"115.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"105.3\" y=\"126.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"74.4\" y=\"66.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"140.4\" y=\"125.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"268.0\" y=\"115.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"204.2\" y=\"57.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "記憶",
+   "lc": "S-8-5",
+   "stem": "下列哪一個敘述正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若 ∠A＝∠D、∠B＝∠E、BC＝DF，則 △ABC≅△DEF",
+     "mis": "CG05",
+     "feedback": "BC 是 ∠A 的對邊，DF 卻是 ∠E 的對邊，不是對應角的對邊，所以不是 AAS，不一定全等。"
+    },
+    {
+     "key": "B",
+     "text": "若 ∠A＝∠D、∠B＝∠E、∠C＝∠F，則 △ABC≅△DEF",
+     "mis": "CG02",
+     "feedback": "三組角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    },
+    {
+     "key": "C",
+     "text": "若 △ABC≅△DEF，則兩個三角形的周長相等",
+     "mis": null,
+     "feedback": "正確！全等的兩個三角形可以完全疊合，對應邊都相等，所以周長一定相等。"
+    },
+    {
+     "key": "D",
+     "text": "若 △ABC 與 △DEF 的面積相等，則 △ABC≅△DEF",
+     "mis": "CG07",
+     "feedback": "面積相等不一定能疊合，例如底 4、高 3 的直角三角形和等腰三角形面積都是 6，形狀卻不同。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "全等的兩個三角形能完全疊合，什麼一定相等？反過來，哪些量相等卻不一定能疊合？",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "記憶",
+   "lc": "S-8-5",
+   "stem": "下列哪一個敘述正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若 ∠B＝∠E、∠C＝∠F、AB＝DF，則 △ABC≅△DEF",
+     "mis": "CG05",
+     "feedback": "AB 是 ∠C 的對邊，DF 卻是 ∠E 的對邊，不是對應角的對邊，所以不是 AAS，不一定全等。"
+    },
+    {
+     "key": "B",
+     "text": "若 △ABC≅△DEF，則兩個三角形的面積相等",
+     "mis": null,
+     "feedback": "正確！全等的兩個三角形可以完全疊合，所以面積一定相等。"
+    },
+    {
+     "key": "C",
+     "text": "若 △ABC 與 △DEF 的周長相等，則 △ABC≅△DEF",
+     "mis": "CG07",
+     "feedback": "周長相等不一定能疊合，例如三邊 3、4、5 和三邊 4、4、4 的三角形周長都是 12，形狀卻不同。"
+    },
+    {
+     "key": "D",
+     "text": "若 △ABC 與 △DEF 的三個內角對應相等，則 △ABC≅△DEF",
+     "mis": "CG02",
+     "feedback": "三個內角都相等，形狀一樣，但大小可以不同（例如大小不同的同款三角板），不一定全等。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "全等的兩個三角形能完全疊合，什麼一定相等？反過來，哪些量相等卻不一定能疊合？",
+   "seg": "八下3-3-S3"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，∠B＝∠F＝90°，AC＝ED，AB＝EF，∠A＝40°。∠D 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "50°",
+     "mis": null,
+     "feedback": "正確！∠B、∠F 是直角，斜邊 AC＝ED、一股 AB＝EF，依據 RHS，△ABC≅△EFD（A 對 E、B 對 F、C 對 D）；∠D＝∠C＝90°−40°＝50°。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 AC＝ED、一股 AB＝EF，就是 RHS，一定全等，可以求出 ∠D。"
+    },
+    {
+     "key": "C",
+     "text": "40°",
+     "mis": "CG06",
+     "feedback": "你照字母順序把 D 對到 A，算成 ∠D＝∠A＝40°。要由相等的邊找對應：AC＝ED、AB＝EF 的共同端點 A 對 E，B 對 F，所以 D 對 C，∠D＝∠C。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：兩個三角形的字母沒有對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照 AB 對 DE 排，兩個三角形還是 RHS 全等。由 AC＝ED、AB＝EF 的共同端點找出 A 對 E，就知道 D 對 C。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "90-40"
+   },
+   "hint": "直角對面的邊是斜邊；兩組相等邊的共同端點互相對應。",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 與 △DEF 中，∠C＝∠F＝90°，AB＝DE，BC＝DF，∠B＝35°。∠E 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "35°",
+     "mis": "CG06",
+     "feedback": "你照字母順序把 E 對到 B，算成 ∠E＝∠B＝35°。要由相等的邊找對應：AB＝DE、BC＝DF 的共同端點 B 對 D，所以 E 對 A，∠E＝∠A。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：兩個三角形的字母沒有對齊",
+     "mis": "CG10",
+     "feedback": "字母沒有照 BC 對 EF 排，兩個三角形還是 RHS 全等。由 AB＝DE、BC＝DF 的共同端點找出 B 對 D，就知道 E 對 A。"
+    },
+    {
+     "key": "C",
+     "text": "55°",
+     "mis": null,
+     "feedback": "正確！∠C、∠F 是直角，斜邊 AB＝DE、一股 BC＝DF，依據 RHS，△ABC≅△EDF（A 對 E、B 對 D、C 對 F）；∠E＝∠A＝90°−35°＝55°。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 AB＝DE、一股 BC＝DF，就是 RHS，一定全等，可以求出 ∠E。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "90-35"
+   },
+   "hint": "直角對面的邊是斜邊；兩組相等邊的共同端點互相對應。",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "四邊形 ABCD 中，連接對角線 BD，∠A＝∠C＝90°，AB＝CD，AD＝6、BD＝10（單位：公分）。BC 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 公分",
+     "mis": "CG04",
+     "feedback": "你把股 BC 對到斜邊 BD，沒分清斜邊和股。BD 是直角對面的斜邊，只會對斜邊（兩個三角形共用 BD）；BC 是直角 ∠C 旁邊的股，對應 △ABD 的股 DA。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：只知道一組邊、一組角相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 BD 是兩個三角形共用的邊，BD＝DB 也是一組條件，而且它是直角對面的斜邊。加上 AB＝CD，依據 RHS 全等，就能求出 BC。"
+    },
+    {
+     "key": "C",
+     "text": "6 公分",
+     "mis": null,
+     "feedback": "正確！∠A、∠C 是直角，BD 是兩個直角三角形共用的斜邊，再加上一股 AB＝CD，依據 RHS，△ABD≅△CDB（A 對 C、B 對 D、D 對 B）；BC 對應 DA，BC＝6 公分。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 BD 共用、一股 AB＝CD，就是 RHS，一定全等，可以求出 BC。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "6"
+   },
+   "hint": "BD 是兩個三角形共用的邊，也是直角對面的斜邊。由 AB＝CD 找對應：BC 對應 △ABD 的哪一邊？",
+   "seg": "八下3-3-S2"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "四邊形 PQRS 中，連接對角線 QS，∠P＝∠R＝90°，PQ＝RS，PS＝5、QS＝13（單位：公分）。QR 是多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5 公分",
+     "mis": null,
+     "feedback": "正確！∠P、∠R 是直角，QS 是兩個直角三角形共用的斜邊，再加上一股 PQ＝RS，依據 RHS，△PQS≅△RSQ（P 對 R、Q 對 S、S 對 Q）；QR 對應 SP，QR＝5 公分。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出：只知道一組邊、一組角相等",
+     "mis": "CG11",
+     "feedback": "你漏看了 QS 是兩個三角形共用的邊，QS＝SQ 也是一組條件，而且它是直角對面的斜邊。加上 PQ＝RS，依據 RHS 全等，就能求出 QR。"
+    },
+    {
+     "key": "C",
+     "text": "13 公分",
+     "mis": "CG04",
+     "feedback": "你把股 QR 對到斜邊 QS，沒分清斜邊和股。QS 是直角對面的斜邊，只會對斜邊（兩個三角形共用 QS）；QR 是直角 ∠R 旁邊的股，對應 △PQS 的股 SP。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出：這是 SSA，不一定全等",
+     "mis": "CG08",
+     "feedback": "兩邊和非夾角一般不一定全等，但這個角是直角：斜邊 QS 共用、一股 PQ＝RS，就是 RHS，一定全等，可以求出 QR。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "5"
+   },
+   "hint": "QS 是兩個三角形共用的邊，也是直角對面的斜邊。由 PQ＝RS 找對應：QR 對應 △PQS 的哪一邊？",
+   "seg": "八下3-3-S2"
   }
  ],
- "note": "每組平行題（P01～P06）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字、字母或圖形",
- "updated": "2026-11-05T01:42"
+ "note": "P01～P06 原題；P07～P28 為 2026-12-09 擴充。每組平行題：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字、字母或圖形",
+ "updated": "2026-12-09T22:30"
 }
