@@ -87,7 +87,7 @@
   {
    "code": "PB07",
    "name": "沒用性質轉換線段",
-   "desc": "沒有想到用中垂線、角平分線或等腰三角形的性質找出等長的線段或相等的角，以為條件不夠",
+   "desc": "沒有想到用中垂線、角平分線或等腰三角形的性質找出等長的線段或相等的角，以為條件不夠，或漏掉要用性質換出的那一塊",
    "example": "△ADC 的 DC 沒有給，就說周長求不出來",
    "remedy": "請學生先在圖上用同樣的記號標出「一樣長」「一樣大」的地方，再看要求的量能不能換成已知的量。",
    "source": "依教學經驗"
@@ -102,7 +102,7 @@
   },
   {
    "code": "PB09",
-   "name": "把頂角當底角",
+   "name": "頂角、底角弄反",
    "desc": "等腰三角形中，以為頂角也和底角相等，或把相等的角找錯",
    "example": "DB＝DC、∠B＝35°，就說 ∠BDC＝35°",
    "remedy": "先標出相等的兩邊，再指出它們「對面」的兩個角才是相等的底角，夾在兩等邊中間的是頂角。",
@@ -111,7 +111,7 @@
   {
    "code": "PB10",
    "name": "只算到一半",
-   "desc": "中垂線或頂角平分線把角分成兩半後，把其中一半當成整個角來用或當成答案",
+   "desc": "中垂線或頂角平分線把角分成兩半後，把其中一半當成整個角來用或當成答案，或把整個角當成其中一半來用",
    "example": "中垂線 DE 分出的 ∠BDE＝55°，就當成 ∠BDC＝55°",
    "remedy": "請學生在圖上把要求的角整個塗色，檢查它是不是被分成兩塊。",
    "source": "依教學經驗"
@@ -122,6 +122,66 @@
    "desc": "D 在 BC 的中垂線上，卻把 D 到 A、C（或其他兩點）當成等距，套錯是哪一條線段的中垂線",
    "example": "D 在 BC 的中垂線上，就寫 DC＝DA",
    "remedy": "先把「BC 的中垂線」的 B、C 兩點圈起來，再說 D 到「哪兩點」等距。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PB12",
+   "name": "角平分線判別忽略角內部",
+   "desc": "以為到角的兩邊所在直線等距的點，一定在這個角的角平分線上，忽略「點在角的內部」這個條件",
+   "example": "延長 BA 到 D，Q 在 ∠CAD 內，且 Q 到直線 AB、AC 等距，就說 AQ 平分 ∠BAC",
+   "remedy": "在角的外部（延長一邊形成的鄰角內）找一點到兩直線等距，請學生畫出來看它落在哪一條角平分線上，再補上「點在角的內部」。",
+   "source": "知識卡迷思：康軒 p.147 例2 題幹寫「∠EAF 內的一點」但判別性質框與 p.152 都沒寫角內部、南一 p.131 判別性質框未寫角內部、翰林 p.154 例4 與 p.159 寫「內部一點」（–／–／✓）",
+   "card": "角平分線的判別忽略「點在角的內部」（同一平面上、角外部的情形）"
+  },
+  {
+   "code": "PB13",
+   "name": "等角對邊找錯",
+   "desc": "用等腰三角形的判別性質時，沒有找兩個等角的「對邊」，把兩等角中間的夾邊當成相等的邊",
+   "example": "△ABC 中 ∠A＝∠C，就寫 AC＝BC",
+   "remedy": "先寫已知（哪兩個角相等）和要說明的；圈出每個等角，指出它對面的邊，那兩條邊才相等。",
+   "source": "依教學經驗",
+   "tiers": [
+    "八下3-4-S3T2"
+   ]
+  },
+  {
+   "code": "PB14",
+   "name": "沒有根據就當成等腰",
+   "desc": "題目沒有給、也推不出相等的邊，只因為看起來差不多，就把三角形當成等腰，讓兩個角（或兩條邊）相等（不是由中垂線、角平分線的性質套錯推來的；套錯中垂線端點是 PB11）",
+   "example": "直角 △APD 中 ∠APD＝55°，就說 ∠PAD 也是 55°",
+   "remedy": "先問：題目哪一句說這兩邊相等？說不出來就不能用等腰；直角三角形的兩個銳角要用「和是 90°」來求。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PB15",
+   "name": "互餘互補用錯",
+   "desc": "該用 90°（直角三角形兩銳角互餘）時用了 180°，該用 180° 時用了 90°，或算四邊形內角和時漏減直角",
+   "example": "△DBE 中 ∠E＝90°，卻列 ∠BDE＋∠B＝180°",
+   "remedy": "先圈出圖中的直角和平角，寫下「哪幾個角加起來是多少度」再列式。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PB16",
+   "name": "沒有根據就當成垂直",
+   "desc": "題目沒有給垂直、也推不出來，卻把角平分線或連線當成和對邊垂直，或把兩條線當成互相垂直",
+   "example": "△ABC 中 CP 平分 ∠ACB，就說 CP⊥AB",
+   "remedy": "畫一個兩邊差很多的三角形，量量看角平分線和對邊的夾角；只有兩邊相等時才會垂直。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PB17",
+   "name": "沒有根據就當成中點",
+   "desc": "以為垂直於線段的直線一定通過線段的中點（垂足就是中點），或兩條線段垂直相交就互相平分",
+   "example": "直線 L⊥BC 於 E，就說 EB＝EC、L 是 BC 的中垂線",
+   "remedy": "中垂線要「垂直」又「平分」兩個條件；畫一條垂直但不平分的線，比較線上一點到兩端點的距離。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PB18",
+   "name": "頂角底角互求少算一個角",
+   "desc": "等腰三角形由頂角求底角時，用 180° 減頂角後忘了除以 2；由底角求頂角時，只減掉一個底角",
+   "example": "AB＝AC、∠B＝65°，算 ∠A＝180°−65°＝115°",
+   "remedy": "把三個角都標在圖上（兩個底角一樣大），寫成「頂角＋底角＋底角＝180°」再算。",
    "source": "依教學經驗"
   }
  ],
@@ -707,8 +767,1764 @@
    "hint": "AD 把 ∠BAC 分成哪兩個角？它們相等嗎？",
    "seg": "八下3-4-S3",
    "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"120.0,20.0 74.5,145.0 165.5,145.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"120.0\" y1=\"20.0\" x2=\"120.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"95.3\" y1=\"150.0\" x2=\"95.3\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"99.3\" y1=\"150.0\" x2=\"99.3\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"140.7\" y1=\"150.0\" x2=\"140.7\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"144.7\" y1=\"150.0\" x2=\"144.7\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"92.6\" y1=\"80.8\" x2=\"102.0\" y2=\"84.2\" stroke=\"#333\" stroke-width=\"1.2\"/><line x1=\"138.0\" y1=\"84.2\" x2=\"147.4\" y2=\"80.8\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"120.0\" cy=\"145.0\" r=\"2.4\" fill=\"#333\"/><text x=\"120.0\" y=\"15.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"65.5\" y=\"153.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"174.5\" y=\"153.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"120.0\" y=\"161.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"131.0\" y=\"72.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">20°</text></svg>"
+  },
+  {
+   "id": "P08A",
+   "set": "A",
+   "pair": "P08",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，直線 L 是 BC 的中垂線，L 交 BC 於 E、交 AB 於 D，連接 DC。若 DB＝3x＋1、DC＝x＋9、DA＝4x＋3、EC＝12，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "2",
+     "mis": "PB11",
+     "feedback": "你列成 DC＝DA，也就是 x＋9＝4x＋3，得 x＝2。D 在 BC 的中垂線上，等距的是 B、C 兩點，要列 DB＝DC。"
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "mis": "PB08",
+     "feedback": "你列成 DC＝EC，也就是 x＋9＝12，得 x＝3。EC 是垂足到端點的半段；D 到端點的距離是 DC，要和 DB 相等。"
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "mis": null,
+     "feedback": "正確！D 在 BC 的中垂線上，DB＝DC，列出 3x＋1＝x＋9，2x＝8，x＝4。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出",
+     "mis": "PB07",
+     "feedback": "DB、DC 都有式子，D 在 BC 的中垂線上，DB＝DC，就能列方程式求出 x。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "solve",
+    "eq": "3x＋1＝x＋9"
+   },
+   "hint": "D 在 BC 的中垂線上，D 到哪兩個點一樣遠？要列等式的是哪兩條線段？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"189.0\" x2=\"120.0\" y2=\"1.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"193.5,23.0 22.0,167.0 218.0,167.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"84.7\" x2=\"218.0\" y2=\"167.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"71.0\" y1=\"162.0\" x2=\"71.0\" y2=\"172.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"169.0\" y1=\"162.0\" x2=\"169.0\" y2=\"172.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M128.0 167.0 L128.0 159.0 L120.0 159.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"22.0\" cy=\"167.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"167.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"167.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"84.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"193.5\" cy=\"23.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"133.0\" y=\"15.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"9.4\" y=\"175.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"175.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"110.8\" y=\"181.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"108.7\" y=\"83.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"196.9\" y=\"15.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text></svg>"
+  },
+  {
+   "id": "P08B",
+   "set": "B",
+   "pair": "P08",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，直線 L 是 BC 的中垂線，L 交 BC 於 E、交 AB 於 D，連接 DC。若 DB＝4x−7、DC＝2x＋5、DA＝3x＋2、EC＝3x−8，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！D 在 BC 的中垂線上，DB＝DC，列出 4x−7＝2x＋5，2x＝12，x＝6。"
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "mis": "PB11",
+     "feedback": "你列成 DC＝DA，也就是 2x＋5＝3x＋2，得 x＝3。D 在 BC 的中垂線上，等距的是 B、C 兩點，要列 DB＝DC。"
+    },
+    {
+     "key": "C",
+     "text": "13",
+     "mis": "PB08",
+     "feedback": "你列成 DC＝EC，也就是 2x＋5＝3x−8，得 x＝13。EC 是垂足到端點的半段；D 到端點的距離是 DC，要和 DB 相等。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出",
+     "mis": "PB07",
+     "feedback": "DB、DC 都有式子，D 在 BC 的中垂線上，DB＝DC，就能列方程式求出 x。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "4x−7＝2x＋5"
+   },
+   "hint": "D 在 BC 的中垂線上，D 到哪兩個點一樣遠？要列等式的是哪兩條線段？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"189.0\" x2=\"120.0\" y2=\"1.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"146.5,22.0 44.3,168.0 195.7,168.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"59.9\" x2=\"195.7\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"82.1\" y1=\"163.0\" x2=\"82.1\" y2=\"173.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"157.9\" y1=\"163.0\" x2=\"157.9\" y2=\"173.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M128.0 168.0 L128.0 160.0 L120.0 160.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"44.3\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"195.7\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"59.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"146.5\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"133.0\" y=\"15.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"31.7\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"208.3\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"110.8\" y=\"182.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"107.4\" y=\"61.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"149.9\" y=\"14.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text></svg>"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，直線 L 是 AC 的中垂線，L 交 AC 於 E、交 BC 於 D，連接 AD。若 ∠B＝55°、∠C＝30°，則 ∠BAD 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "65°",
+     "mis": null,
+     "feedback": "正確！D 在 AC 的中垂線上，DA＝DC，∠DAC＝∠C＝30°；∠BAC＝180°−55°−30°＝95°，∠BAD＝95°−30°＝65°。"
+    },
+    {
+     "key": "B",
+     "text": "55°",
+     "mis": "PB11",
+     "feedback": "你以為 DA＝DB，所以 ∠BAD＝∠B＝55°。D 在 AC 的中垂線上，等距的是 A、C 兩點，所以 DA＝DC。"
+    },
+    {
+     "key": "C",
+     "text": "20°",
+     "mis": "PB09",
+     "feedback": "你把 ∠C＝30° 當成 △DAC 的頂角，算 ∠DAC＝(180°−30°)÷2＝75°，∠BAD＝95°−75°＝20°。DA＝DC，30° 是底角，∠DAC 也是 30°。"
+    },
+    {
+     "key": "D",
+     "text": "35°",
+     "mis": "PB16",
+     "feedback": "你以為 AD⊥BC，算 90°−55°＝35°。題目沒有說 AD 垂直 BC；要用 DA＝DC 得 ∠DAC＝30°，再從 ∠BAC 減掉。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180−55−30−30"
+   },
+   "hint": "D 在 AC 的中垂線上，△DAC 是什麼三角形？哪兩個角相等？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"106.9\" y1=\"189.0\" x2=\"239.0\" y2=\"19.9\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"142.7,65.6 22.0,124.4 218.0,124.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"142.7\" y1=\"65.6\" x2=\"157.3\" y2=\"124.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"164.6\" y1=\"76.3\" x2=\"158.4\" y2=\"84.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"202.2\" y1=\"105.8\" x2=\"196.1\" y2=\"113.7\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M186.6 99.9 L181.7 106.2 L175.4 101.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"142.7\" cy=\"65.6\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"124.4\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"124.4\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"157.3\" cy=\"124.4\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"180.3\" cy=\"95.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"222.6\" y=\"24.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"142.7\" y=\"57.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"9.4\" y=\"132.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"132.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"163.8\" y=\"140.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"200.6\" y=\"94.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，直線 L 是 AC 的中垂線，L 交 AC 於 E、交 BC 於 D，連接 AD。若 ∠B＝70°、∠C＝25°，則 ∠BAD 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "70°",
+     "mis": "PB11",
+     "feedback": "你以為 DA＝DB，所以 ∠BAD＝∠B＝70°。D 在 AC 的中垂線上，等距的是 A、C 兩點，所以 DA＝DC。"
+    },
+    {
+     "key": "B",
+     "text": "60°",
+     "mis": null,
+     "feedback": "正確！D 在 AC 的中垂線上，DA＝DC，∠DAC＝∠C＝25°；∠BAC＝180°−70°−25°＝85°，∠BAD＝85°−25°＝60°。"
+    },
+    {
+     "key": "C",
+     "text": "7.5°",
+     "mis": "PB09",
+     "feedback": "你把 ∠C＝25° 當成 △DAC 的頂角，算 ∠DAC＝(180°−25°)÷2＝77.5°，∠BAD＝85°−77.5°＝7.5°。DA＝DC，25° 是底角，∠DAC 也是 25°。"
+    },
+    {
+     "key": "D",
+     "text": "20°",
+     "mis": "PB16",
+     "feedback": "你以為 AD⊥BC，算 90°−70°＝20°。題目沒有說 AD 垂直 BC；要用 DA＝DC 得 ∠DAC＝25°，再從 ∠BAC 減掉。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180−70−25−25"
+   },
+   "hint": "D 在 AC 的中垂線上，△DAC 是什麼三角形？哪兩個角相等？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"75.5\" y1=\"189.0\" x2=\"188.4\" y2=\"1.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"45.9,43.3 22.0,146.7 218.0,146.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"45.9\" y1=\"43.3\" x2=\"100.9\" y2=\"146.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"91.5\" y1=\"64.9\" x2=\"86.3\" y2=\"73.4\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"177.5\" y1=\"116.6\" x2=\"172.4\" y2=\"125.1\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M138.8 99.1 L134.7 106.0 L127.8 101.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"45.9\" cy=\"43.3\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"146.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"146.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"100.9\" cy=\"146.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"131.9\" cy=\"95.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"194.4\" y=\"20.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"42.5\" y=\"35.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"9.4\" y=\"155.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"155.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"107.4\" y=\"163.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"148.4\" y=\"95.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，直線 L 是 BC 的中垂線，L 交 BC 於 E、交 AB 於 D，連接 DC。若 ∠BDE＝(x＋35)°、∠B＝(2x−5)°，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "31",
+     "mis": "PB10",
+     "feedback": "你把 ∠BDE 當成整個 ∠BDC，列 (x＋35)＋2(2x−5)＝180，得 x＝31。中垂線 DE 把 ∠BDC 分成兩半，∠BDE 只是一半；△DBE 中 ∠BDE＋∠B＝90°。"
+    },
+    {
+     "key": "B",
+     "text": "40",
+     "mis": "PB14",
+     "feedback": "你以為 ∠BDE＝∠B，列 x＋35＝2x−5，得 x＝40。題目沒有說 △DBE 是等腰，這兩個角不一定相等；它們在直角三角形 DBE 裡，和是 90°。"
+    },
+    {
+     "key": "C",
+     "text": "50",
+     "mis": "PB15",
+     "feedback": "你列 (x＋35)＋(2x−5)＝180，把兩角的和當成 180°，得 x＝50。△DBE 有一個直角，另外兩個角的和是 90°。"
+    },
+    {
+     "key": "D",
+     "text": "20",
+     "mis": null,
+     "feedback": "正確！L⊥BC，直角三角形 DBE 中 ∠BDE＋∠B＝90°，列出 (x＋35)＋(2x−5)＝90，x＝20。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "x＋35＋2x−5＝90"
+   },
+   "hint": "L 和 BC 夾幾度？△DBE 的三個角有什麼關係？∠BDE 是整個 ∠BDC 嗎？",
+   "seg": "八下3-4-S1"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，直線 L 是 BC 的中垂線，L 交 BC 於 E、交 AB 於 D，連接 DC。若 ∠BDE＝(2x＋20)°、∠B＝(3x−10)°，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "22.5",
+     "mis": "PB10",
+     "feedback": "你把 ∠BDE 當成整個 ∠BDC，列 (2x＋20)＋2(3x−10)＝180，得 x＝22.5。中垂線 DE 把 ∠BDC 分成兩半，∠BDE 只是一半；△DBE 中 ∠BDE＋∠B＝90°。"
+    },
+    {
+     "key": "B",
+     "text": "30",
+     "mis": "PB14",
+     "feedback": "你以為 ∠BDE＝∠B，列 2x＋20＝3x−10，得 x＝30。題目沒有說 △DBE 是等腰，這兩個角不一定相等；它們在直角三角形 DBE 裡，和是 90°。"
+    },
+    {
+     "key": "C",
+     "text": "16",
+     "mis": null,
+     "feedback": "正確！L⊥BC，直角三角形 DBE 中 ∠BDE＋∠B＝90°，列出 (2x＋20)＋(3x−10)＝90，x＝16。"
+    },
+    {
+     "key": "D",
+     "text": "34",
+     "mis": "PB15",
+     "feedback": "你列 (2x＋20)＋(3x−10)＝180，把兩角的和當成 180°，得 x＝34。△DBE 有一個直角，另外兩個角的和是 90°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "solve",
+    "eq": "2x＋20＋3x−10＝90"
+   },
+   "hint": "L 和 BC 夾幾度？△DBE 的三個角有什麼關係？∠BDE 是整個 ∠BDC 嗎？",
+   "seg": "八下3-4-S1"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，直線 L 是 BC 的中垂線，L 交 BC 於 E、交 AB 於 D，連接 DC。若 ∠B＝30°、∠ACD＝15°，則 ∠A 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "60°",
+     "mis": "PB09",
+     "feedback": "你把 ∠B＝30° 當成 △DBC 的頂角，算 ∠DCB＝(180°−30°)÷2＝75°，∠ACB＝90°，∠A＝60°。DB＝DC，30° 是底角，∠DCB 也是 30°。"
+    },
+    {
+     "key": "B",
+     "text": "135°",
+     "mis": "PB07",
+     "feedback": "你把 ∠ACD＝15° 當成整個 ∠ACB，算 ∠A＝180°−30°−15°＝135°。D 在 BC 的中垂線上，DB＝DC，∠DCB＝∠B＝30°，∠ACB 還要加上這一塊。"
+    },
+    {
+     "key": "C",
+     "text": "75°",
+     "mis": "PB16",
+     "feedback": "你以為 CD⊥AB，算 ∠A＝90°−15°＝75°。題目沒有說 CD 垂直 AB；要用 DB＝DC 得 ∠DCB＝30°。"
+    },
+    {
+     "key": "D",
+     "text": "105°",
+     "mis": null,
+     "feedback": "正確！DB＝DC（中垂線性質），∠DCB＝∠B＝30°，∠ACB＝15°＋30°＝45°，∠A＝180°−30°−45°＝105°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "180−30−(15＋30)"
+   },
+   "hint": "D 在 BC 的中垂線上，哪兩個角相等？∠ACB 被分成哪兩塊？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"189.0\" x2=\"120.0\" y2=\"1.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"147.0,67.2 22.0,122.8 218.0,122.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"79.2\" x2=\"218.0\" y2=\"122.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"71.0\" y1=\"117.8\" x2=\"71.0\" y2=\"127.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"169.0\" y1=\"117.8\" x2=\"169.0\" y2=\"127.8\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M128.0 122.8 L128.0 114.8 L120.0 114.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"22.0\" cy=\"122.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"122.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"122.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"79.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"147.0\" cy=\"67.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"133.0\" y=\"15.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"9.4\" y=\"131.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"131.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"110.8\" y=\"137.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"108.7\" y=\"77.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"150.3\" y=\"59.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text></svg>"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，直線 L 是 BC 的中垂線，L 交 BC 於 E、交 AB 於 D，連接 DC。若 ∠B＝20°、∠ACD＝30°，則 ∠A 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "50°",
+     "mis": "PB09",
+     "feedback": "你把 ∠B＝20° 當成 △DBC 的頂角，算 ∠DCB＝(180°−20°)÷2＝80°，∠ACB＝110°，∠A＝50°。DB＝DC，20° 是底角，∠DCB 也是 20°。"
+    },
+    {
+     "key": "B",
+     "text": "130°",
+     "mis": "PB07",
+     "feedback": "你把 ∠ACD＝30° 當成整個 ∠ACB，算 ∠A＝180°−20°−30°＝130°。D 在 BC 的中垂線上，DB＝DC，∠DCB＝∠B＝20°，∠ACB 還要加上這一塊。"
+    },
+    {
+     "key": "C",
+     "text": "110°",
+     "mis": null,
+     "feedback": "正確！DB＝DC（中垂線性質），∠DCB＝∠B＝20°，∠ACB＝30°＋20°＝50°，∠A＝180°−20°−50°＝110°。"
+    },
+    {
+     "key": "D",
+     "text": "60°",
+     "mis": "PB16",
+     "feedback": "你以為 CD⊥AB，算 ∠A＝90°−30°＝60°。題目沒有說 CD 垂直 AB；要用 DB＝DC 得 ∠DCB＝20°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "180−20−(30＋20)"
+   },
+   "hint": "D 在 BC 的中垂線上，哪兩個角相等？∠ACB 被分成哪兩塊？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"189.0\" x2=\"120.0\" y2=\"1.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polygon points=\"141.1,77.9 22.0,112.1 218.0,112.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"84.0\" x2=\"218.0\" y2=\"112.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"71.0\" y1=\"107.1\" x2=\"71.0\" y2=\"117.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"169.0\" y1=\"107.1\" x2=\"169.0\" y2=\"117.1\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M128.0 112.1 L128.0 104.1 L120.0 104.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"22.0\" cy=\"112.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"112.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"112.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"84.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"141.1\" cy=\"77.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"133.0\" y=\"15.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"9.0\" y=\"117.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"120.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"110.8\" y=\"126.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"110.8\" y=\"79.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"144.4\" y=\"70.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text></svg>"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，直線 L 是 AC 的中垂線，L 交 AC 於 E、交 BC 於 D，連接 AD。若 △ABD 的周長是 25，AB＝11、DC＝8、AC＝10，則 BD 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "mis": "PB08",
+     "feedback": "你把 DA 當成 EA＝10÷2＝5，算 25−11−5＝9。EA 是垂足到端點的半段；D 在 AC 的中垂線上，DA＝DC＝8。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！D 在 AC 的中垂線上，DA＝DC＝8，BD＝25−11−8＝6。"
+    },
+    {
+     "key": "C",
+     "text": "7",
+     "mis": "PB11",
+     "feedback": "你以為 DA＝DB，算 (25−11)÷2＝7。D 在 AC 的中垂線上，等距的是 A、C 兩點，所以 DA＝DC＝8。"
+    },
+    {
+     "key": "D",
+     "text": "3",
+     "mis": "PB14",
+     "feedback": "你以為 △ABD 是等腰，DA＝AB＝11，算 25−11−11＝3。題目沒有說 AD＝AB；D 在 AC 的中垂線上，DA＝DC＝8。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "25−11−8"
+   },
+   "hint": "D 在 AC 的中垂線上，DA 和哪一條線段一樣長？△ABD 的周長是哪三條線段的和？",
+   "seg": "八下3-4-S1"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，直線 L 是 AC 的中垂線，L 交 AC 於 E、交 BC 於 D，連接 AD。若 △ABD 的周長是 49，AB＝22、DC＝12、AC＝14，則 BD 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "20",
+     "mis": "PB08",
+     "feedback": "你把 DA 當成 EA＝14÷2＝7，算 49−22−7＝20。EA 是垂足到端點的半段；D 在 AC 的中垂線上，DA＝DC＝12。"
+    },
+    {
+     "key": "B",
+     "text": "13.5",
+     "mis": "PB11",
+     "feedback": "你以為 DA＝DB，算 (49−22)÷2＝13.5。D 在 AC 的中垂線上，等距的是 A、C 兩點，所以 DA＝DC＝12。"
+    },
+    {
+     "key": "C",
+     "text": "15",
+     "mis": null,
+     "feedback": "正確！D 在 AC 的中垂線上，DA＝DC＝12，BD＝49−22−12＝15。"
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "mis": "PB14",
+     "feedback": "你以為 △ABD 是等腰，DA＝AB＝22，算 49−22−22＝5。題目沒有說 AD＝AB；D 在 AC 的中垂線上，DA＝DC＝12。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "49−22−12"
+   },
+   "hint": "D 在 AC 的中垂線上，DA 和哪一條線段一樣長？△ABD 的周長是哪三條線段的和？",
+   "seg": "八下3-4-S1"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，∠C＝90°，AB 的中垂線交 AB 於 M、交 AC 於 D，連接 BD。若 ∠A＝28°，則 ∠DBC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "45°",
+     "mis": "PB11",
+     "feedback": "你以為 DB＝DC，把 △DBC 當成等腰直角三角形，得 45°。D 在 AB 的中垂線上，等距的是 A、B 兩點，所以 DA＝DB，∠ABD＝∠A＝28°。"
+    },
+    {
+     "key": "B",
+     "text": "無法求出",
+     "mis": "PB07",
+     "feedback": "D 在 AB 的中垂線上，DA＝DB，∠ABD＝∠A＝28°；∠ABC＝90°−28°，相減就是 ∠DBC。"
+    },
+    {
+     "key": "C",
+     "text": "124°",
+     "mis": "PB15",
+     "feedback": "你算 ∠BDC＝28°＋28°＝56° 是對的，但 ∠DBC＝180°−56°＝124° 漏掉了直角 ∠C；△DBC 中 ∠DBC＝90°−56°＝34°。"
+    },
+    {
+     "key": "D",
+     "text": "34°",
+     "mis": null,
+     "feedback": "正確！D 在 AB 的中垂線上，DA＝DB，∠ABD＝∠A＝28°；∠ABC＝90°−28°＝62°，∠DBC＝62°−28°＝34°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "90−2×28"
+   },
+   "hint": "D 在 AB 的中垂線上，△DAB 是什麼三角形？∠ABC 被 BD 分成哪兩塊？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"67.0,22.0 173.0,168.0 67.0,168.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"95.0\" x2=\"67.0\" y2=\"133.5\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"173.0\" y1=\"168.0\" x2=\"67.0\" y2=\"133.5\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"97.5\" y1=\"55.6\" x2=\"89.4\" y2=\"61.4\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"150.6\" y1=\"128.6\" x2=\"142.5\" y2=\"134.4\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M67.0 160.0 L75.0 160.0 L75.0 168.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M124.7 101.5 L118.2 106.2 L113.5 99.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"67.0\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"173.0\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"67.0\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"95.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"67.0\" cy=\"133.5\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"63.6\" y=\"14.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"185.6\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"63.6\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"132.6\" y=\"96.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">M</text><text x=\"54.4\" y=\"141.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，∠C＝90°，AB 的中垂線交 AB 於 M、交 AC 於 D，連接 BD。若 ∠A＝32°，則 ∠DBC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "45°",
+     "mis": "PB11",
+     "feedback": "你以為 DB＝DC，把 △DBC 當成等腰直角三角形，得 45°。D 在 AB 的中垂線上，等距的是 A、B 兩點，所以 DA＝DB，∠ABD＝∠A＝32°。"
+    },
+    {
+     "key": "B",
+     "text": "26°",
+     "mis": null,
+     "feedback": "正確！D 在 AB 的中垂線上，DA＝DB，∠ABD＝∠A＝32°；∠ABC＝90°−32°＝58°，∠DBC＝58°−32°＝26°。"
+    },
+    {
+     "key": "C",
+     "text": "無法求出",
+     "mis": "PB07",
+     "feedback": "D 在 AB 的中垂線上，DA＝DB，∠ABD＝∠A＝32°；∠ABC＝90°−32°，相減就是 ∠DBC。"
+    },
+    {
+     "key": "D",
+     "text": "116°",
+     "mis": "PB15",
+     "feedback": "你算 ∠BDC＝32°＋32°＝64° 是對的，但 ∠DBC＝180°−64°＝116° 漏掉了直角 ∠C；△DBC 中 ∠DBC＝90°−64°＝26°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "90−2×32"
+   },
+   "hint": "D 在 AB 的中垂線上，△DAB 是什麼三角形？∠ABC 被 BD 分成哪兩塊？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"99.1,22.0 140.9,168.0 99.1,168.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"95.0\" x2=\"99.1\" y2=\"101.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"140.9\" y1=\"168.0\" x2=\"99.1\" y2=\"101.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"114.3\" y1=\"57.1\" x2=\"104.7\" y2=\"59.9\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"135.3\" y1=\"130.1\" x2=\"125.7\" y2=\"132.9\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M99.1 160.0 L107.1 160.0 L107.1 168.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M122.2 102.7 L114.5 104.9 L112.3 97.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"99.1\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"140.9\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"99.1\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"95.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"99.1\" cy=\"101.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"95.7\" y=\"14.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"144.3\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"95.7\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"132.6\" y=\"96.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">M</text><text x=\"86.5\" y=\"102.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，直線 L 垂直 BC 於 E，L 交 AB 於 D，連接 DC。若 DB＝6、DA＝5、EC＝4，則 DC 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出",
+     "mis": null,
+     "feedback": "正確！題目只說 L⊥BC，沒有說 E 是 BC 的中點，L 不一定是 BC 的中垂線，DC 不一定等於 DB；BE 不知道，DC 求不出來。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": "PB17",
+     "feedback": "你以為 E 是 BC 的中點、L 是 BC 的中垂線，所以 DC＝DB＝6。L 只垂直 BC，沒有說平分 BC，垂足不一定是中點。"
+    },
+    {
+     "key": "C",
+     "text": "5",
+     "mis": "PB11",
+     "feedback": "你以為 DC＝DA。就算 L 是中垂線，也是 BC 的中垂線，等距的是 B、C 兩點，不是 A、C。"
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "mis": "PB08",
+     "feedback": "你把 DC 當成 EC＝4。EC 是垂足到端點的一段，DC 是直角三角形 DEC 的斜邊，比 EC 長。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "L 只說垂直，有說平分嗎？要怎樣才能說 D 到兩個端點一樣遠？",
+   "seg": "八下3-4-S1"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，直線 L 垂直 AC 於 E，L 交 BC 於 D，連接 AD。若 DC＝9、DB＝7、AE＝5，則 AD 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "mis": "PB17",
+     "feedback": "你以為 E 是 AC 的中點、L 是 AC 的中垂線，所以 AD＝DC＝9。L 只垂直 AC，沒有說平分 AC，垂足不一定是中點。"
+    },
+    {
+     "key": "B",
+     "text": "7",
+     "mis": "PB11",
+     "feedback": "你以為 AD＝DB。就算 L 是中垂線，也是 AC 的中垂線，等距的是 A、C 兩點，不是 A、B。"
+    },
+    {
+     "key": "C",
+     "text": "求不出來",
+     "mis": null,
+     "feedback": "正確！題目只說 L⊥AC，沒有說 E 是 AC 的中點，L 不一定是 AC 的中垂線，AD 不一定等於 DC；EC 不知道，AD 求不出來。"
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "mis": "PB08",
+     "feedback": "你把 AD 當成 AE＝5。AE 是垂足到端點的一段，AD 是直角三角形 DEA 的斜邊，比 AE 長。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "L 只說垂直，有說平分嗎？要怎樣才能說 D 到兩個端點一樣遠？",
+   "seg": "八下3-4-S1"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，∠C 的角平分線交 AB 於 P。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "P 到 CA 的距離就是 PA 的長",
+     "mis": "PB04",
+     "feedback": "PA 在 AB 上，和 CA 不垂直。P 到 CA 的距離要從 P 作 CA 的垂直線段。"
+    },
+    {
+     "key": "B",
+     "text": "CP⊥AB",
+     "mis": "PB16",
+     "feedback": "題目沒有說 CP 垂直 AB；角平分線只有在 CA＝CB 時才會垂直對邊。"
+    },
+    {
+     "key": "C",
+     "text": "P 到 CA 的距離等於 P 到 CB 的距離",
+     "mis": null,
+     "feedback": "正確！P 在 ∠ACB 的角平分線上，到角的兩邊 CA、CB 等距。"
+    },
+    {
+     "key": "D",
+     "text": "P 在 ∠C 的中垂線上",
+     "mis": "PB02",
+     "feedback": "角沒有兩個端點，不能說「角的中垂線」。P 在 ∠C 的角平分線上，到角的兩邊等距。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "C",
+    "p": "P"
+   },
+   "hint": "角平分線上的點，到角的哪兩條邊等距？「距離」要取哪一種線段？角平分線一定垂直對邊嗎？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,155.8 218.0,155.8 69.0,34.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"69.0\" y1=\"34.2\" x2=\"101.2\" y2=\"155.8\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M62.5 51.0 A18.0 18.0 0 0 0 73.6 51.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M74.7 55.5 A22.0 22.0 0 0 0 86.1 48.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"22.0\" cy=\"155.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"155.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"69.0\" cy=\"34.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"101.2\" cy=\"155.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"9.4\" y=\"164.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"230.6\" y=\"164.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"65.7\" y=\"26.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"101.2\" y=\"173.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text></svg>"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，∠A 的角平分線交 BC 於 D。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "AD⊥BC",
+     "mis": "PB16",
+     "feedback": "題目沒有說 AD 垂直 BC；角平分線只有在 AB＝AC 時才會垂直對邊。"
+    },
+    {
+     "key": "B",
+     "text": "D 到 AB、AC 兩邊的距離相等",
+     "mis": null,
+     "feedback": "正確！D 在 ∠BAC 的角平分線上，到角的兩邊 AB、AC 等距。"
+    },
+    {
+     "key": "C",
+     "text": "D 在 ∠A 的中垂線上",
+     "mis": "PB02",
+     "feedback": "角沒有兩個端點，不能說「角的中垂線」。D 在 ∠A 的角平分線上，到角的兩邊等距。"
+    },
+    {
+     "key": "D",
+     "text": "D 到 AC 的距離就是 DC 的長",
+     "mis": "PB04",
+     "feedback": "DC 在 BC 上，和 AC 不垂直。D 到 AC 的距離要從 D 作 AC 的垂直線段。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "A",
+    "p": "D"
+   },
+   "hint": "角平分線上的點，到角的哪兩條邊等距？「距離」要取哪一種線段？角平分線一定垂直對邊嗎？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"178.8,40.1 22.0,149.9 218.0,149.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"178.8\" y1=\"40.1\" x2=\"143.8\" y2=\"149.9\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M164.1 50.4 A18.0 18.0 0 0 0 173.3 57.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M172.1 61.1 A22.0 22.0 0 0 0 186.2 60.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"178.8\" cy=\"40.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"149.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"149.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"143.8\" cy=\"149.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"182.2\" y=\"32.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"9.4\" y=\"158.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"158.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"143.8\" y=\"167.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，四邊形 ABCD 中，∠C、∠D 的角平分線交於四邊形內部的 P 點。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "P 到 AB 的距離等於 P 到 BC 的距離",
+     "mis": "PB05",
+     "feedback": "P 只在 ∠C、∠D 的角平分線上，AB 沒有被用到，P 到 AB 的距離不一定和到 BC 相等。"
+    },
+    {
+     "key": "B",
+     "text": "CP⊥DP",
+     "mis": "PB16",
+     "feedback": "題目沒有說兩條角平分線垂直。△PCD 中 ∠CPD＝180°−(∠C＋∠D)÷2，只有 ∠C＋∠D＝180° 時才是 90°，這裡沒有這個條件。"
+    },
+    {
+     "key": "C",
+     "text": "P 在 ∠C 的中垂線上",
+     "mis": "PB02",
+     "feedback": "角沒有兩個端點，不能說「角的中垂線」。P 在 ∠C 的角平分線上，到角的兩邊等距。"
+    },
+    {
+     "key": "D",
+     "text": "P 到 BC 的距離等於 P 到 DA 的距離",
+     "mis": null,
+     "feedback": "正確！P 在 ∠C 的角平分線上，到 CB、CD 等距；在 ∠D 的角平分線上，到 DC、DA 等距，所以 P 到 BC、DA 的距離相等。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "geoStmt",
+    "scene": "quadBis",
+    "v": "ABCD",
+    "at": "CD",
+    "p": "P"
+   },
+   "hint": "P 在哪兩條角平分線上？每一條各管哪兩條邊？哪一條邊沒有用到？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"58.5,40.9 151.4,37.4 218.0,152.6 22.0,152.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"218.0\" y1=\"152.6\" x2=\"108.8\" y2=\"89.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"152.6\" x2=\"108.8\" y2=\"89.6\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M210.5 139.6 A15.0 15.0 0 0 0 205.0 145.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M201.5 143.1 A19.0 19.0 0 0 0 199.0 152.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M37.0 152.6 A15.0 15.0 0 0 0 34.1 143.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M40.5 152.6 A18.5 18.5 0 0 0 37.0 141.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M37.4 141.5 A19.0 19.0 0 0 0 27.9 134.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M40.2 139.4 A22.5 22.5 0 0 0 29.0 131.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"58.5\" cy=\"40.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"151.4\" cy=\"37.4\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"152.6\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"152.6\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"108.8\" cy=\"89.6\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"55.1\" y=\"33.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"154.7\" y=\"29.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"161.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"9.4\" y=\"161.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"105.4\" y=\"82.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text></svg>"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，四邊形 ABCD 中，∠D、∠A 的角平分線交於四邊形內部的 P 點。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "P 到 AB 的距離等於 P 到 CD 的距離",
+     "mis": null,
+     "feedback": "正確！P 在 ∠A 的角平分線上，到 AB、AD 等距；在 ∠D 的角平分線上，到 DA、DC 等距，所以 P 到 AB、CD 的距離相等。"
+    },
+    {
+     "key": "B",
+     "text": "AP⊥DP",
+     "mis": "PB16",
+     "feedback": "題目沒有說兩條角平分線垂直。△PAD 中 ∠APD＝180°−(∠A＋∠D)÷2，只有 ∠A＋∠D＝180° 時才是 90°，這裡沒有這個條件。"
+    },
+    {
+     "key": "C",
+     "text": "P 在 ∠D 的中垂線上",
+     "mis": "PB02",
+     "feedback": "角沒有兩個端點，不能說「角的中垂線」。P 在 ∠D 的角平分線上，到角的兩邊等距。"
+    },
+    {
+     "key": "D",
+     "text": "P 到 BC 的距離等於 P 到 CD 的距離",
+     "mis": "PB05",
+     "feedback": "P 只在 ∠A、∠D 的角平分線上，BC 沒有被用到，P 到 BC 的距離不一定和到 CD 相等。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "geoStmt",
+    "scene": "quadBis",
+    "v": "ABCD",
+    "at": "DA",
+    "p": "P"
+   },
+   "hint": "P 在哪兩條角平分線上？每一條各管哪兩條邊？哪一條邊沒有用到？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,147.0 109.1,43.0 192.7,52.4 218.0,147.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"218.0\" y1=\"147.0\" x2=\"143.9\" y2=\"90.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"147.0\" x2=\"143.9\" y2=\"90.1\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M214.1 132.5 A15.0 15.0 0 0 0 206.1 137.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M202.9 135.4 A19.0 19.0 0 0 0 199.0 147.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M37.0 147.0 A15.0 15.0 0 0 0 35.6 140.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M40.5 147.0 A18.5 18.5 0 0 0 38.8 139.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M39.2 139.0 A19.0 19.0 0 0 0 34.2 132.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M42.4 137.5 A22.5 22.5 0 0 0 36.4 129.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"22.0\" cy=\"147.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"109.1\" cy=\"43.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"192.7\" cy=\"52.4\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"147.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"143.9\" cy=\"90.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"9.4\" y=\"155.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"105.7\" y=\"35.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"205.3\" y=\"54.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"230.6\" y=\"155.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"147.2\" y=\"82.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text></svg>"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，AD 平分 ∠BAC，交 BC 於 D，DE⊥AB 於 E，F 在 AC 上，連接 DF。若 AB＝7、AC＝14、DF＝5，且 △ABC 的面積是 42，則 DE 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "mis": null,
+     "feedback": "正確！D 在 ∠BAC 的角平分線上，D 到 AC 的距離也是 DE；7×DE÷2＋14×DE÷2＝42，DE＝4。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": "PB03",
+     "feedback": "你以為 BD＝CD，兩塊面積各 21，算 7×DE÷2＝21，DE＝6。角平分線不一定平分對邊；要用 D 到兩邊等距，列出 7×DE÷2＋14×DE÷2＝42。"
+    },
+    {
+     "key": "C",
+     "text": "2",
+     "mis": "PB04",
+     "feedback": "你把斜的 DF＝5 當成 △ADC 的高，算 7×DE÷2＋14×5÷2＝42，DE＝2。題目沒有說 DF⊥AC；D 到 AC 的距離也是 DE。"
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "mis": "PB07",
+     "feedback": "你只用 △ABD，算 7×DE÷2＝42，DE＝12。△ABC 還包含 △ADC；D 在角平分線上，△ADC 的高也是 DE。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "2×42÷(7＋14)"
+   },
+   "hint": "△ABC 可以分成哪兩個三角形？它們的高各是哪一條線段？",
+   "seg": "八下3-4-S2"
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "△ABC 中，AD 平分 ∠BAC，交 BC 於 D，DE⊥AB 於 E，F 在 AC 上，連接 DF。若 AB＝10、AC＝12、DF＝7，且 △ABC 的面積是 55，則 DE 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5.5",
+     "mis": "PB03",
+     "feedback": "你以為 BD＝CD，兩塊面積各 27.5，算 10×DE÷2＝27.5，DE＝5.5。角平分線不一定平分對邊；要用 D 到兩邊等距，列出 10×DE÷2＋12×DE÷2＝55。"
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "mis": null,
+     "feedback": "正確！D 在 ∠BAC 的角平分線上，D 到 AC 的距離也是 DE；10×DE÷2＋12×DE÷2＝55，DE＝5。"
+    },
+    {
+     "key": "C",
+     "text": "2.6",
+     "mis": "PB04",
+     "feedback": "你把斜的 DF＝7 當成 △ADC 的高，算 10×DE÷2＋12×7÷2＝55，DE＝2.6。題目沒有說 DF⊥AC；D 到 AC 的距離也是 DE。"
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "mis": "PB07",
+     "feedback": "你只用 △ABD，算 10×DE÷2＝55，DE＝11。△ABC 還包含 △ADC；D 在角平分線上，△ADC 的高也是 DE。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "2×55÷(10＋12)"
+   },
+   "hint": "△ABC 可以分成哪兩個三角形？它們的高各是哪一條線段？",
+   "seg": "八下3-4-S2"
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，P 在 ∠BAC 的角平分線上，PD⊥AB 於 D，PE⊥AC 於 E。若 ∠APD＝55°，則 ∠BAC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "35°",
+     "mis": "PB10",
+     "feedback": "35° 只是 ∠PAD，是 ∠BAC 的一半。AP 把 ∠BAC 分成兩塊，∠BAC＝2×35°＝70°。"
+    },
+    {
+     "key": "B",
+     "text": "110°",
+     "mis": "PB14",
+     "feedback": "你以為 ∠PAD＝∠APD＝55°，算 ∠BAC＝2×55°＝110°。題目沒有說 △APD 是等腰；它是直角三角形，∠PAD＝90°−55°＝35°。"
+    },
+    {
+     "key": "C",
+     "text": "70°",
+     "mis": null,
+     "feedback": "正確！直角三角形 APD 中 ∠PAD＝90°−55°＝35°，AP 平分 ∠BAC，∠BAC＝2×35°＝70°。"
+    },
+    {
+     "key": "D",
+     "text": "160°",
+     "mis": "PB15",
+     "feedback": "你用四邊形 ADPE 的內角和，∠DPE＝2×55°＝110° 是對的，但只減了一個直角，算成 360°−90°−110°＝160°。∠ADP、∠AEP 都是 90°，要減兩次。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "2×(90−55)"
+   },
+   "hint": "從 P 作的垂線形成直角三角形，已知哪些角？AP 把 ∠BAC 分成怎樣的兩塊？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"24.7\" y1=\"168.0\" x2=\"215.3\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"24.7\" y1=\"168.0\" x2=\"147.2\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"24.7\" y1=\"168.0\" x2=\"137.0\" y2=\"115.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"137.0\" y1=\"115.6\" x2=\"137.0\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"137.0\" y1=\"115.6\" x2=\"96.9\" y2=\"82.0\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M44.7 168.0 A20.0 20.0 0 0 0 42.8 159.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M46.5 157.9 A24.0 24.0 0 0 0 40.1 149.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M129.0 168.0 L129.0 160.0 L137.0 160.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M91.7 88.1 L97.9 93.3 L103.0 87.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"24.7\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"215.3\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"147.2\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"137.0\" cy=\"115.6\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"137.0\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"96.9\" cy=\"82.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"12.1\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"227.9\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"150.6\" y=\"14.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"149.5\" y=\"117.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"140.3\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"84.3\" y=\"83.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，P 在 ∠BAC 的角平分線上，PD⊥AB 於 D，PE⊥AC 於 E。若 ∠APE＝62°，則 ∠BAC 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "56°",
+     "mis": null,
+     "feedback": "正確！直角三角形 APE 中 ∠PAE＝90°−62°＝28°，AP 平分 ∠BAC，∠BAC＝2×28°＝56°。"
+    },
+    {
+     "key": "B",
+     "text": "28°",
+     "mis": "PB10",
+     "feedback": "28° 只是 ∠PAE，是 ∠BAC 的一半。AP 把 ∠BAC 分成兩塊，∠BAC＝2×28°＝56°。"
+    },
+    {
+     "key": "C",
+     "text": "124°",
+     "mis": "PB14",
+     "feedback": "你以為 ∠PAE＝∠APE＝62°，算 ∠BAC＝2×62°＝124°。題目沒有說 △APE 是等腰；它是直角三角形，∠PAE＝90°−62°＝28°。"
+    },
+    {
+     "key": "D",
+     "text": "146°",
+     "mis": "PB15",
+     "feedback": "你用四邊形 ADPE 的內角和，∠DPE＝2×62°＝124° 是對的，但只減了一個直角，算成 360°−90°−124°＝146°。∠ADP、∠AEP 都是 90°，要減兩次。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "2×(90−62)"
+   },
+   "hint": "從 P 作的垂線形成直角三角形，已知哪些角？AP 把 ∠BAC 分成怎樣的兩塊？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"45.4\" y1=\"168.0\" x2=\"194.6\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"45.4\" y1=\"168.0\" x2=\"76.4\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"45.4\" y1=\"168.0\" x2=\"120.8\" y2=\"106.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.8\" y1=\"106.9\" x2=\"120.8\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.8\" y1=\"106.9\" x2=\"61.0\" y2=\"94.2\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M65.4 168.0 A20.0 20.0 0 0 0 60.9 155.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M64.0 152.9 A24.0 24.0 0 0 0 50.4 144.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M112.8 168.0 L112.8 160.0 L120.8 160.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M59.4 102.1 L67.2 103.7 L68.9 95.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"45.4\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"194.6\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"76.4\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.8\" cy=\"106.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.8\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"61.0\" cy=\"94.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"32.8\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"207.2\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"73.0\" y=\"14.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"133.3\" y=\"108.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"124.1\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"48.5\" y=\"95.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，AD 平分 ∠BAC，交 BC 於 D，DE⊥AB 於 E，DF⊥AC 於 F，G 在 AC 上。若 DE＝3x−2、DF＝x＋10、DG＝5x−12、BD＝3x＋1、CD＝x＋9，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5",
+     "mis": "PB04",
+     "feedback": "你列成 DE＝DG，也就是 3x−2＝5x−12，得 x＝5。DG 是斜的，不是 D 到 AC 的距離；距離是垂直線段 DF。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！D 在 ∠BAC 的角平分線上，到兩邊等距，DE＝DF，列出 3x−2＝x＋10，x＝6。"
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "mis": "PB03",
+     "feedback": "你以為角平分線平分對邊，列 BD＝CD，也就是 3x＋1＝x＋9，得 x＝4。角平分線不一定平分對邊，要用 DE＝DF。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出",
+     "mis": "PB07",
+     "feedback": "DE、DF 都有式子；D 在角平分線上，DE＝DF，就能列方程式求 x。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "3x−2＝x＋10"
+   },
+   "hint": "D 在 ∠BAC 的角平分線上，哪兩條線段一定相等？哪一條才是 D 到 AC 的距離？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"51.6,168.0 188.4,168.0 122.8,22.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"51.6\" y1=\"168.0\" x2=\"158.4\" y2=\"101.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"158.4\" y1=\"101.3\" x2=\"158.4\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"158.4\" y1=\"101.3\" x2=\"98.4\" y2=\"72.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"158.4\" y1=\"101.3\" x2=\"112.1\" y2=\"43.9\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M69.6 168.0 A18.0 18.0 0 0 0 66.9 158.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M70.3 156.3 A22.0 22.0 0 0 0 61.2 148.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M166.4 168.0 L166.4 160.0 L158.4 160.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M101.9 64.8 L109.1 68.3 L105.6 75.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"51.6\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"188.4\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"122.8\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"158.4\" cy=\"101.3\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"158.4\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"98.4\" cy=\"72.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"112.1\" cy=\"43.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"39.0\" y=\"176.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"191.8\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"122.8\" y=\"14.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"171.0\" y=\"102.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"161.8\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"85.9\" y=\"73.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"99.6\" y=\"45.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text></svg>"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，AD 平分 ∠BAC，交 BC 於 D，DE⊥AB 於 E，DF⊥AC 於 F，G 在 AC 上。若 DE＝2x＋1、DF＝x＋8、DG＝3x−3、BD＝4x−6、CD＝2x＋4，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "7",
+     "mis": null,
+     "feedback": "正確！D 在 ∠BAC 的角平分線上，到兩邊等距，DE＝DF，列出 2x＋1＝x＋8，x＝7。"
+    },
+    {
+     "key": "B",
+     "text": "4",
+     "mis": "PB04",
+     "feedback": "你列成 DE＝DG，也就是 2x＋1＝3x−3，得 x＝4。DG 是斜的，不是 D 到 AC 的距離；距離是垂直線段 DF。"
+    },
+    {
+     "key": "C",
+     "text": "5",
+     "mis": "PB03",
+     "feedback": "你以為角平分線平分對邊，列 BD＝CD，也就是 4x−6＝2x＋4，得 x＝5。角平分線不一定平分對邊，要用 DE＝DF。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出",
+     "mis": "PB07",
+     "feedback": "DE、DF 都有式子；D 在角平分線上，DE＝DF，就能列方程式求 x。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "2x＋1＝x＋8"
+   },
+   "hint": "D 在 ∠BAC 的角平分線上，哪兩條線段一定相等？哪一條才是 D 到 AC 的距離？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"22.0,162.2 218.0,162.2 40.9,27.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"22.0\" y1=\"162.2\" x2=\"113.3\" y2=\"82.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.3\" y1=\"82.8\" x2=\"113.3\" y2=\"162.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.3\" y1=\"82.8\" x2=\"34.7\" y2=\"71.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.3\" y1=\"82.8\" x2=\"30.5\" y2=\"101.7\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M40.0 162.2 A18.0 18.0 0 0 0 35.6 150.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M38.6 147.8 A22.0 22.0 0 0 0 25.1 140.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M121.3 162.2 L121.3 154.2 L113.3 154.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M35.8 63.8 L43.7 64.9 L42.6 72.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"22.0\" cy=\"162.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"162.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"40.9\" cy=\"27.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"113.3\" cy=\"82.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"113.3\" cy=\"162.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"34.7\" cy=\"71.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"30.5\" cy=\"101.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"9.4\" y=\"170.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"230.6\" y=\"170.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"37.5\" y=\"20.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"116.7\" y=\"75.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"116.7\" y=\"179.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"22.2\" y=\"73.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"17.9\" y=\"103.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text></svg>"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "下列關於角平分線的敘述或說明，哪一個正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若 P 在 ∠BAC 的內部，且 P 到 AB、AC 的距離相等，則 P 在 ∠BAC 的角平分線上",
+     "mis": null,
+     "feedback": "正確！這是角平分線的判別性質，P 要在角的內部。"
+    },
+    {
+     "key": "B",
+     "text": "若 P 到直線 AB、AC 的距離相等，則 P 一定在 ∠BAC 的角平分線上",
+     "mis": "PB12",
+     "feedback": "少了「P 在 ∠BAC 的內部」。延長 BA，在 ∠BAC 外面也找得到到兩直線等距的點，它在另一個角的角平分線上。"
+    },
+    {
+     "key": "C",
+     "text": "要說明「P 在 ∠BAC 的內部，P 到 AB、AC 的距離相等，則 AP 平分 ∠BAC」：作 PD⊥AB 於 D、PE⊥AC 於 E，由 ∠PAD＝∠PAE、∠PDA＝∠PEA＝90°、AP＝AP，以 AAS 得 △APD≅△APE",
+     "mis": "PB06",
+     "feedback": "∠PAD＝∠PAE 正是要證的（AP 平分 ∠BAC），不能拿來當條件。改用已知的 PD＝PE、共用邊 AP 和直角，以 RHS 說明。"
+    },
+    {
+     "key": "D",
+     "text": "因為「若 P 在 ∠BAC 的角平分線上，PD⊥AB 於 D、PE⊥AC 於 E，則 PD＝PE」成立，所以「若 P 在 ∠BAC 的角平分線上，D、E 分別在 AB、AC 上，PD＝PE，則 PD⊥AB、PE⊥AC」也成立",
+     "mis": "PB01",
+     "feedback": "你把句子兩半對調就當成也對。從 P 往 AB、AC 各畫一條一樣長的斜線段，PD＝PE 卻不垂直；對調後的句子要另外判斷。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "到角兩邊等距的點，要加上什麼條件，才一定在這個角的角平分線上？說明時哪些是已知、哪些是要證的？",
+   "seg": "八下3-4-S2",
+   "optional": true
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "下列關於角平分線的敘述或說明，哪一個正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "延長 AB 到 D，若 Q 在 ∠CBD 的內部，且 Q 到直線 AB、BC 的距離相等，則 BQ 平分 ∠ABC",
+     "mis": "PB12",
+     "feedback": "Q 不在 ∠ABC 的內部，它在 ∠CBD 裡；到兩直線等距的 Q 在 ∠CBD 的角平分線上。判別性質要加上「點在角的內部」。"
+    },
+    {
+     "key": "B",
+     "text": "因為「若 Q 在 ∠ABC 的角平分線上，QM⊥BA 於 M、QN⊥BC 於 N，則 QM＝QN」成立，所以「若 Q 在 ∠ABC 的角平分線上，M、N 分別在 BA、BC 上，QM＝QN，則 QM⊥BA、QN⊥BC」也成立",
+     "mis": "PB01",
+     "feedback": "你把句子兩半對調就當成也對。從 Q 往 BA、BC 各畫一條一樣長的斜線段，QM＝QN 卻不垂直；對調後的句子要另外判斷。"
+    },
+    {
+     "key": "C",
+     "text": "要說明「Q 在 ∠ABC 的內部，Q 到 BA、BC 的距離相等，則 BQ 平分 ∠ABC」：作 QM⊥BA 於 M、QN⊥BC 於 N，由 ∠QBM＝∠QBN、∠QMB＝∠QNB＝90°、BQ＝BQ，以 AAS 得 △QBM≅△QBN",
+     "mis": "PB06",
+     "feedback": "∠QBM＝∠QBN 正是要證的（BQ 平分 ∠ABC），不能拿來當條件。改用已知的 QM＝QN、共用邊 BQ 和直角，以 RHS 說明。"
+    },
+    {
+     "key": "D",
+     "text": "若 Q 在 ∠ABC 的內部，且 Q 到 BA、BC 的距離相等，則 BQ 平分 ∠ABC",
+     "mis": null,
+     "feedback": "正確！這是角平分線的判別性質，Q 要在角的內部。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "到角兩邊等距的點，要加上什麼條件，才一定在這個角的角平分線上？說明時哪些是已知、哪些是要證的？",
+   "seg": "八下3-4-S2",
+   "optional": true
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，∠BAC＝70°，延長 BA 到 D。Q 在 ∠CAD 的內部，QM⊥直線 AB 於 M、QN⊥AC 於 N，QM＝QN，連接 AQ。∠QAD 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "145°",
+     "mis": "PB12",
+     "feedback": "你以為 AQ 平分 ∠BAC，∠QAB＝70°÷2＝35°，算 ∠QAD＝180°−35°＝145°。Q 不在 ∠BAC 的內部，它在 ∠CAD 裡，AQ 平分的是 ∠CAD。"
+    },
+    {
+     "key": "B",
+     "text": "110°",
+     "mis": "PB10",
+     "feedback": "110° 是整個 ∠CAD。AQ 把 ∠CAD 分成兩半，∠QAD 只有一半，110°÷2＝55°。"
+    },
+    {
+     "key": "C",
+     "text": "10°",
+     "mis": "PB15",
+     "feedback": "你把 ∠CAD 當成 90°−70°＝20°（用了互餘），算 ∠QAD＝10°。∠BAD 是平角，∠CAD＝180°−70°＝110°。"
+    },
+    {
+     "key": "D",
+     "text": "55°",
+     "mis": null,
+     "feedback": "正確！Q 在 ∠CAD 的內部，到兩邊等距，AQ 平分 ∠CAD。∠CAD＝180°−70°＝110°，∠QAD＝110°÷2＝55°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(180−70)÷2"
+   },
+   "hint": "Q 在哪一個角的內部？到兩邊等距，Q 在哪一條角平分線上？∠BAD 是幾度？",
+   "seg": "八下3-4-S2",
+   "optional": true,
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"131.2\" x2=\"218.0\" y2=\"131.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.0\" y1=\"131.2\" x2=\"193.4\" y2=\"63.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.0\" y1=\"131.2\" x2=\"86.7\" y2=\"58.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"86.7\" y1=\"58.8\" x2=\"86.7\" y2=\"131.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"91.7\" y1=\"95.0\" x2=\"81.7\" y2=\"95.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"86.7\" y1=\"58.8\" x2=\"133.2\" y2=\"114.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.8\" y1=\"83.3\" x2=\"106.1\" y2=\"89.7\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M94.7 131.2 L94.7 123.2 L86.7 123.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M127.0 119.4 L121.9 113.3 L128.0 108.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"113.0\" cy=\"131.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"131.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"193.4\" cy=\"63.7\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"131.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"86.7\" cy=\"58.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"86.7\" cy=\"131.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"133.2\" cy=\"114.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"109.6\" y=\"148.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"230.6\" y=\"139.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"206.0\" y=\"65.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"9.4\" y=\"139.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"83.3\" y=\"51.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"83.3\" y=\"148.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">M</text><text x=\"144.4\" y=\"125.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">N</text></svg>"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，∠BAC＝80°，延長 BA 到 D。Q 在 ∠CAD 的內部，QM⊥直線 AB 於 M、QN⊥AC 於 N，QM＝QN，連接 AQ。∠QAD 是多少度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "140°",
+     "mis": "PB12",
+     "feedback": "你以為 AQ 平分 ∠BAC，∠QAB＝80°÷2＝40°，算 ∠QAD＝180°−40°＝140°。Q 不在 ∠BAC 的內部，它在 ∠CAD 裡，AQ 平分的是 ∠CAD。"
+    },
+    {
+     "key": "B",
+     "text": "50°",
+     "mis": null,
+     "feedback": "正確！Q 在 ∠CAD 的內部，到兩邊等距，AQ 平分 ∠CAD。∠CAD＝180°−80°＝100°，∠QAD＝100°÷2＝50°。"
+    },
+    {
+     "key": "C",
+     "text": "100°",
+     "mis": "PB10",
+     "feedback": "100° 是整個 ∠CAD。AQ 把 ∠CAD 分成兩半，∠QAD 只有一半，100°÷2＝50°。"
+    },
+    {
+     "key": "D",
+     "text": "5°",
+     "mis": "PB15",
+     "feedback": "你把 ∠CAD 當成 90°−80°＝10°（用了互餘），算 ∠QAD＝5°。∠BAD 是平角，∠CAD＝180°−80°＝100°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(180−80)÷2"
+   },
+   "hint": "Q 在哪一個角的內部？到兩邊等距，Q 在哪一條角平分線上？∠BAD 是幾度？",
+   "seg": "八下3-4-S2",
+   "optional": true,
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"135.2\" x2=\"218.0\" y2=\"135.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.0\" y1=\"135.2\" x2=\"180.5\" y2=\"54.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.0\" y1=\"135.2\" x2=\"80.5\" y2=\"65.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"80.5\" y1=\"65.4\" x2=\"80.5\" y2=\"135.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"85.5\" y1=\"100.3\" x2=\"75.5\" y2=\"100.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"80.5\" y1=\"65.4\" x2=\"133.9\" y2=\"110.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"110.4\" y1=\"84.0\" x2=\"104.0\" y2=\"91.7\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M88.5 135.2 L88.5 127.2 L80.5 127.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M128.8 116.4 L122.6 111.3 L127.8 105.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><circle cx=\"113.0\" cy=\"135.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"135.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"180.5\" cy=\"54.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"135.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"80.5\" cy=\"65.4\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"80.5\" cy=\"135.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"133.9\" cy=\"110.3\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"109.6\" y=\"152.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"230.6\" y=\"143.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"193.1\" y=\"56.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"9.4\" y=\"143.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"77.1\" y=\"57.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"77.1\" y=\"152.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">M</text><text x=\"146.5\" y=\"118.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">N</text></svg>"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，∠B 的角平分線交 AC 於 E。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "E 在 ∠B 的中垂線上",
+     "mis": "PB02",
+     "feedback": "角沒有兩個端點，不能說「角的中垂線」。E 在 ∠B 的角平分線上，到角的兩邊等距。"
+    },
+    {
+     "key": "B",
+     "text": "AE＝EC",
+     "mis": "PB03",
+     "feedback": "角平分線不一定平分對邊；BA、BC 不一樣長時，AE、EC 不相等。"
+    },
+    {
+     "key": "C",
+     "text": "E 到 BA、BC 兩邊的距離相等",
+     "mis": null,
+     "feedback": "正確！E 在 ∠ABC 的角平分線上，到角的兩邊 BA、BC 等距。"
+    },
+    {
+     "key": "D",
+     "text": "E 到 BA 的距離就是 EA 的長",
+     "mis": "PB04",
+     "feedback": "EA 在 AC 上，和 BA 不垂直。E 到 BA 的距離要從 E 作 BA 的垂直線段。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "B",
+    "p": "E"
+   },
+   "hint": "這個點在哪一個角的角平分線上？它到哪兩條邊等距？「距離」要取哪一種線段？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"43.8,47.8 22.0,142.2 218.0,142.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"22.0\" y1=\"142.2\" x2=\"101.4\" y2=\"79.0\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M26.0 124.6 A18.0 18.0 0 0 1 36.1 131.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M39.2 128.5 A22.0 22.0 0 0 1 44.0 142.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"43.8\" cy=\"47.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"142.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"142.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"101.4\" cy=\"79.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"40.4\" y=\"40.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"9.4\" y=\"150.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"150.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"104.8\" y=\"71.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "理解",
+   "lc": "S-8-5",
+   "stem": "如圖，△ABC 中，∠B 的角平分線交 AC 於 F。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "F 到 BC 的距離就是 FC 的長",
+     "mis": "PB04",
+     "feedback": "FC 在 AC 上，和 BC 不垂直。F 到 BC 的距離要從 F 作 BC 的垂直線段。"
+    },
+    {
+     "key": "B",
+     "text": "F 是 AC 的中點",
+     "mis": "PB03",
+     "feedback": "角平分線不一定平分對邊；BA、BC 不一樣長時，F 不是 AC 的中點。"
+    },
+    {
+     "key": "C",
+     "text": "F 在 ∠B 的中垂線上",
+     "mis": "PB02",
+     "feedback": "角沒有兩個端點，不能說「角的中垂線」。F 在 ∠B 的角平分線上，到角的兩邊等距。"
+    },
+    {
+     "key": "D",
+     "text": "F 到 BA 的距離等於 F 到 BC 的距離",
+     "mis": null,
+     "feedback": "正確！F 在 ∠ABC 的角平分線上，到角的兩邊 BA、BC 等距。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "geoStmt",
+    "scene": "triBis",
+    "at": "B",
+    "p": "F"
+   },
+   "hint": "這個點在哪一個角的角平分線上？它到哪兩條邊等距？「距離」要取哪一種線段？",
+   "seg": "八下3-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"104.9,38.5 22.0,151.5 218.0,151.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"22.0\" y1=\"151.5\" x2=\"152.1\" y2=\"85.6\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M32.6 137.0 A18.0 18.0 0 0 1 38.1 143.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M41.6 141.6 A22.0 22.0 0 0 1 44.0 151.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"104.9\" cy=\"38.5\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"22.0\" cy=\"151.5\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"218.0\" cy=\"151.5\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"152.1\" cy=\"85.6\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"101.6\" y=\"30.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"9.4\" y=\"159.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.6\" y=\"159.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"163.3\" y=\"84.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，AB＝AC，AD⊥BC 於 D。若 ∠B＝40°，則 ∠BAC 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "140°",
+     "mis": "PB18",
+     "feedback": "你只減了一個底角，算成 180°−40°＝140°。AB＝AC，∠B、∠C 都是 40°，要減兩次，∠BAC＝180°−40°−40°＝100°。"
+    },
+    {
+     "key": "B",
+     "text": "100°",
+     "mis": null,
+     "feedback": "正確！AB＝AC，∠C＝∠B＝40°，∠BAC＝180°−40°−40°＝100°。（AD 也平分 ∠BAC，∠BAD＝50°。）"
+    },
+    {
+     "key": "C",
+     "text": "80°",
+     "mis": "PB14",
+     "feedback": "你以為 △ABD 是等腰，∠BAD＝∠B＝40°，算 ∠BAC＝80°。△ABD 是直角三角形，∠BAD＝90°−40°＝50°，不是 40°。"
+    },
+    {
+     "key": "D",
+     "text": "50°",
+     "mis": "PB10",
+     "feedback": "50° 是 ∠BAD。等腰三角形底邊上的高 AD 也平分頂角，∠BAC＝2×50°＝100°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180−2×40"
+   },
+   "hint": "AB＝AC，哪兩個角相等？AD 把 ∠BAC 分成怎樣的兩塊？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，AB＝AC，AD⊥BC 於 D。若 ∠B＝35°，則 ∠BAC 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "145°",
+     "mis": "PB18",
+     "feedback": "你只減了一個底角，算成 180°−35°＝145°。AB＝AC，∠B、∠C 都是 35°，要減兩次，∠BAC＝180°−35°−35°＝110°。"
+    },
+    {
+     "key": "B",
+     "text": "70°",
+     "mis": "PB14",
+     "feedback": "你以為 △ABD 是等腰，∠BAD＝∠B＝35°，算 ∠BAC＝70°。△ABD 是直角三角形，∠BAD＝90°−35°＝55°，不是 35°。"
+    },
+    {
+     "key": "C",
+     "text": "55°",
+     "mis": "PB10",
+     "feedback": "55° 是 ∠BAD。等腰三角形底邊上的高 AD 也平分頂角，∠BAC＝2×55°＝110°。"
+    },
+    {
+     "key": "D",
+     "text": "110°",
+     "mis": null,
+     "feedback": "正確！AB＝AC，∠C＝∠B＝35°，∠BAC＝180°−35°−35°＝110°。（AD 也平分 ∠BAC，∠BAD＝55°。）"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "180−2×35"
+   },
+   "hint": "AB＝AC，哪兩個角相等？AD 把 ∠BAC 分成怎樣的兩塊？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，AB＝AC，E 是 △ABC 內部一點，連接 EB、EC。若 ∠BAC＝72°、∠EBC＝40°，則 ∠ABE 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "68°",
+     "mis": "PB18",
+     "feedback": "你算 ∠ABC＝180°−72°＝108°，忘了兩個底角要平分，∠ABC 應該是 (180°−72°)÷2＝54°。"
+    },
+    {
+     "key": "B",
+     "text": "18°",
+     "mis": "PB16",
+     "feedback": "你以為 BE⊥AC，算 90°−72°＝18°。題目沒有說 BE 垂直 AC；要先求底角 ∠ABC＝54°，再減 ∠EBC。"
+    },
+    {
+     "key": "C",
+     "text": "32°",
+     "mis": "PB09",
+     "feedback": "你以為 ∠ABC＝∠BAC＝72°，算 72°−40°＝32°。AB＝AC，相等的是底角 ∠B、∠C；頂角 ∠A 不一樣大。"
+    },
+    {
+     "key": "D",
+     "text": "14°",
+     "mis": null,
+     "feedback": "正確！AB＝AC，∠ABC＝(180°−72°)÷2＝54°，∠ABE＝54°−40°＝14°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(180−72)÷2−40"
+   },
+   "hint": "AB＝AC，底角是哪兩個？先求底角，再減。",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，AB＝AC，E 是 △ABC 內部一點，連接 EB、EC。若 ∠BAC＝66°、∠ECB＝36°，則 ∠ACE 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "78°",
+     "mis": "PB18",
+     "feedback": "你算 ∠ACB＝180°−66°＝114°，忘了兩個底角要平分，∠ACB 應該是 (180°−66°)÷2＝57°。"
+    },
+    {
+     "key": "B",
+     "text": "24°",
+     "mis": "PB16",
+     "feedback": "你以為 CE⊥AB，算 90°−66°＝24°。題目沒有說 CE 垂直 AB；要先求底角 ∠ACB＝57°，再減 ∠ECB。"
+    },
+    {
+     "key": "C",
+     "text": "21°",
+     "mis": null,
+     "feedback": "正確！AB＝AC，∠ACB＝(180°−66°)÷2＝57°，∠ACE＝57°−36°＝21°。"
+    },
+    {
+     "key": "D",
+     "text": "30°",
+     "mis": "PB09",
+     "feedback": "你以為 ∠ACB＝∠BAC＝66°，算 66°−36°＝30°。AB＝AC，相等的是底角 ∠B、∠C；頂角 ∠A 不一樣大。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(180−66)÷2−36"
+   },
+   "hint": "AB＝AC，底角是哪兩個？先求底角，再減。",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，AB＝BC，∠B＝70°，則 ∠A 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "55°",
+     "mis": null,
+     "feedback": "正確！AB＝BC，這兩邊的對角 ∠C、∠A 相等，∠A＝(180°−70°)÷2＝55°。"
+    },
+    {
+     "key": "B",
+     "text": "40°",
+     "mis": "PB09",
+     "feedback": "你以為 ∠C＝∠B＝70°，算 ∠A＝180°−140°＝40°。AB＝BC，∠B 是兩等邊的夾角（頂角）；相等的是這兩邊的對角 ∠C、∠A。"
+    },
+    {
+     "key": "C",
+     "text": "110°",
+     "mis": "PB18",
+     "feedback": "你算 180°−70°＝110°，忘了要分給 ∠A、∠C 兩個底角，∠A＝(180°−70°)÷2＝55°。"
+    },
+    {
+     "key": "D",
+     "text": "20°",
+     "mis": "PB15",
+     "feedback": "你算 90°−70°＝20°，好像以為 ∠A 和 ∠B 互餘。題目沒有直角，∠A、∠B 不一定互餘；三角形內角和是 180°，∠A＝(180°−70°)÷2＝55°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(180−70)÷2"
+   },
+   "hint": "哪兩邊相等？相等的兩個角各對著哪一條邊？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，CA＝CB，∠C＝64°，則 ∠A 是多少度？",
+   "options": [
+    {
+     "key": "A",
+     "text": "52°",
+     "mis": "PB09",
+     "feedback": "你以為 ∠B＝∠C＝64°，算 ∠A＝180°−128°＝52°。CA＝CB，∠C 是兩等邊的夾角（頂角）；相等的是這兩邊的對角 ∠B、∠A。"
+    },
+    {
+     "key": "B",
+     "text": "58°",
+     "mis": null,
+     "feedback": "正確！CA＝CB，這兩邊的對角 ∠B、∠A 相等，∠A＝(180°−64°)÷2＝58°。"
+    },
+    {
+     "key": "C",
+     "text": "116°",
+     "mis": "PB18",
+     "feedback": "你算 180°−64°＝116°，忘了要分給 ∠A、∠B 兩個底角，∠A＝(180°−64°)÷2＝58°。"
+    },
+    {
+     "key": "D",
+     "text": "26°",
+     "mis": "PB15",
+     "feedback": "你算 90°−64°＝26°，好像以為 ∠A 和 ∠C 互餘。題目沒有直角，∠A、∠C 不一定互餘；三角形內角和是 180°，∠A＝(180°−64°)÷2＝58°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(180−64)÷2"
+   },
+   "hint": "哪兩邊相等？相等的兩個角各對著哪一條邊？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "理解",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，下列哪一個敘述正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若 ∠A＝∠C，則 AC＝BC",
+     "mis": "PB13",
+     "feedback": "∠A、∠C 的對邊是 BC、AB，相等的是 AB＝BC。AC 是兩個等角中間的夾邊。"
+    },
+    {
+     "key": "B",
+     "text": "若 ∠B＝∠C，則 AB＝AC",
+     "mis": null,
+     "feedback": "正確！這是等腰三角形的判別性質，兩個角相等，它們的對邊相等；∠B 對 AC、∠C 對 AB。"
+    },
+    {
+     "key": "C",
+     "text": "因為「若 △ABC 是正三角形，則 AB＝AC」成立，所以「若 AB＝AC，則 △ABC 是正三角形」也成立",
+     "mis": "PB01",
+     "feedback": "你把句子兩半對調就當成也對。AB＝AC 的三角形是等腰三角形，BC 不一定也一樣長；對調後的句子要另外判斷。"
+    },
+    {
+     "key": "D",
+     "text": "若 AD 平分 ∠BAC，交 BC 於 D，則 BD＝CD",
+     "mis": "PB03",
+     "feedback": "AB、AC 不相等時，角平分線不會平分對邊；只有 AB＝AC 時才會。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "相等的兩個角，各自對著哪一條邊？句子兩半對調後一定還對嗎？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "理解",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，下列哪一個敘述正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "若 BE 平分 ∠ABC，交 AC 於 E，則 AE＝CE",
+     "mis": "PB03",
+     "feedback": "BA、BC 不相等時，角平分線不會平分對邊；只有 BA＝BC 時才會。"
+    },
+    {
+     "key": "B",
+     "text": "若 ∠A＝∠B，則 AB＝AC",
+     "mis": "PB13",
+     "feedback": "∠A、∠B 的對邊是 BC、AC，相等的是 CA＝CB。AB 是兩個等角中間的夾邊。"
+    },
+    {
+     "key": "C",
+     "text": "若 ∠A＝∠C，則 BA＝BC",
+     "mis": null,
+     "feedback": "正確！這是等腰三角形的判別性質，∠A 對 BC、∠C 對 BA，兩個角相等，它們的對邊相等。"
+    },
+    {
+     "key": "D",
+     "text": "因為「若 △ABC 是正三角形，則 ∠B＝∠C」成立，所以「若 ∠B＝∠C，則 △ABC 是正三角形」也成立",
+     "mis": "PB01",
+     "feedback": "你把句子兩半對調就當成也對。∠B＝∠C 的三角形是等腰三角形，∠A 不一定也一樣大；對調後的句子要另外判斷。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "相等的兩個角，各自對著哪一條邊？句子兩半對調後一定還對嗎？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，AB＝AC，AD 平分 ∠BAC，交 BC 於 D。若 ∠BAC＝(3x)°、∠B＝(x＋20)°，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "40",
+     "mis": "PB18",
+     "feedback": "你列 3x＋(x＋20)＝180，只算了一個底角。∠B、∠C 都是 (x＋20)°，要列 3x＋2(x＋20)＝180。"
+    },
+    {
+     "key": "B",
+     "text": "17.5",
+     "mis": "PB10",
+     "feedback": "你列 3x＋(x＋20)＝90，把整個 ∠BAC 當成 ∠BAD。AD⊥BC，直角三角形 ABD 中 ∠BAD＋∠B＝90°，而 ∠BAD 只是 ∠BAC 的一半。"
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "mis": "PB09",
+     "feedback": "你列 3x＝x＋20，以為頂角 ∠BAC 也和底角 ∠B 相等。AB＝AC，相等的是 ∠B、∠C。"
+    },
+    {
+     "key": "D",
+     "text": "28",
+     "mis": null,
+     "feedback": "正確！AB＝AC，∠C＝∠B＝(x＋20)°，列出 3x＋2(x＋20)＝180，5x＝140，x＝28。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "3x＋2(x＋20)＝180"
+   },
+   "hint": "AB＝AC，哪兩個角相等？三角形三個角加起來是多少？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-8-8",
+   "stem": "△ABC 中，AB＝AC，AD 平分 ∠BAC，交 BC 於 D。若 ∠BAC＝(3x)°、∠B＝(x＋10)°，則 x 是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "42.5",
+     "mis": "PB18",
+     "feedback": "你列 3x＋(x＋10)＝180，只算了一個底角。∠B、∠C 都是 (x＋10)°，要列 3x＋2(x＋10)＝180。"
+    },
+    {
+     "key": "B",
+     "text": "20",
+     "mis": "PB10",
+     "feedback": "你列 3x＋(x＋10)＝90，把整個 ∠BAC 當成 ∠BAD。AD⊥BC，直角三角形 ABD 中 ∠BAD＋∠B＝90°，而 ∠BAD 只是 ∠BAC 的一半。"
+    },
+    {
+     "key": "C",
+     "text": "32",
+     "mis": null,
+     "feedback": "正確！AB＝AC，∠C＝∠B＝(x＋10)°，列出 3x＋2(x＋10)＝180，5x＝160，x＝32。"
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "mis": "PB09",
+     "feedback": "你列 3x＝x＋10，以為頂角 ∠BAC 也和底角 ∠B 相等。AB＝AC，相等的是 ∠B、∠C。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "solve",
+    "eq": "3x＋2(x＋10)＝180"
+   },
+   "hint": "AB＝AC，哪兩個角相等？三角形三個角加起來是多少？",
+   "seg": "八下3-4-S3"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，A、B 在直線 L 上，P、Q 在 L 的兩側，PA＝PB、QA＝QB，PQ 交 L 於 O。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "O 是 AB 的中點",
+     "mis": null,
+     "feedback": "正確！P、Q 都到 A、B 等距，都在 AB 的中垂線上；兩點決定一直線，PQ 就是 AB 的中垂線，所以 O 是 AB 的中點。"
+    },
+    {
+     "key": "B",
+     "text": "O 是 PQ 的中點",
+     "mis": "PB17",
+     "feedback": "你以為兩條線段垂直相交就互相平分。PQ 平分 AB，但 P、Q 到 L 的距離不一定一樣，O 不一定是 PQ 的中點。"
+    },
+    {
+     "key": "C",
+     "text": "P 到 AB 的距離就是 PA 的長",
+     "mis": "PB04",
+     "feedback": "PA 是斜的，和 AB 不垂直。P 到 AB 的距離要取垂直線段 PO。"
+    },
+    {
+     "key": "D",
+     "text": "O 在 ∠P 的中垂線上",
+     "mis": "PB02",
+     "feedback": "「中垂線」是線段才有的，角要說「角平分線」。PQ 是 AB 的中垂線，也平分 ∠APB。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "geoStmt",
+    "scene": "perpOut"
+   },
+   "hint": "P 到 A、B 等距，P 在哪一條直線上？Q 呢？兩點決定幾條直線？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"1.0\" y1=\"107.9\" x2=\"239.0\" y2=\"107.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"44.9\" x2=\"120.0\" y2=\"145.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"44.9\" x2=\"68.4\" y2=\"107.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"98.1\" y1=\"79.5\" x2=\"90.3\" y2=\"73.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"44.9\" x2=\"171.6\" y2=\"107.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"149.7\" y1=\"73.2\" x2=\"141.9\" y2=\"79.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"145.1\" x2=\"68.4\" y2=\"107.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"92.9\" y1=\"131.7\" x2=\"98.8\" y2=\"123.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"89.7\" y1=\"129.4\" x2=\"95.5\" y2=\"121.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"145.1\" x2=\"171.6\" y2=\"107.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"141.2\" y1=\"123.6\" x2=\"147.1\" y2=\"131.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"144.5\" y1=\"121.3\" x2=\"150.3\" y2=\"129.4\" stroke=\"#333\" stroke-width=\"1.3\"/><circle cx=\"68.4\" cy=\"107.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"171.6\" cy=\"107.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"44.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"145.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"107.9\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"229.0\" y=\"125.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"65.1\" y=\"125.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"174.9\" y=\"125.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"120.0\" y=\"36.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"120.0\" y=\"163.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"110.8\" y=\"122.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-8-5",
+   "stem": "如圖，A、B 在直線 L 上，P、Q 在 L 的兩側，PA＝PB、QA＝QB，PQ 交 L 於 O。下列哪一個敘述一定正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "PO＝QO",
+     "mis": "PB17",
+     "feedback": "你以為兩條線段垂直相交就互相平分。PQ 平分 AB，但 P、Q 到 L 的距離不一定一樣，PO、QO 不一定相等。"
+    },
+    {
+     "key": "B",
+     "text": "Q 到 AB 的距離就是 QA 的長",
+     "mis": "PB04",
+     "feedback": "QA 是斜的，和 AB 不垂直。Q 到 AB 的距離要取垂直線段 QO。"
+    },
+    {
+     "key": "C",
+     "text": "OA＝OB",
+     "mis": null,
+     "feedback": "正確！P、Q 都到 A、B 等距，都在 AB 的中垂線上；兩點決定一直線，PQ 就是 AB 的中垂線，O 是 AB 的中點，所以 OA＝OB。"
+    },
+    {
+     "key": "D",
+     "text": "O 在 ∠Q 的中垂線上",
+     "mis": "PB02",
+     "feedback": "「中垂線」是線段才有的，角要說「角平分線」。PQ 是 AB 的中垂線，也平分 ∠AQB。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "geoStmt",
+    "scene": "perpOut"
+   },
+   "hint": "P 到 A、B 等距，P 在哪一條直線上？Q 呢？兩點決定幾條直線？",
+   "seg": "八下3-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"1.0\" y1=\"74.1\" x2=\"239.0\" y2=\"74.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"120.0\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"80.0\" y2=\"74.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"104.0\" y1=\"51.1\" x2=\"96.0\" y2=\"45.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"160.0\" y2=\"74.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"144.0\" y1=\"45.0\" x2=\"136.0\" y2=\"51.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"168.0\" x2=\"80.0\" y2=\"74.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"96.2\" y1=\"124.9\" x2=\"105.4\" y2=\"121.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"94.6\" y1=\"121.2\" x2=\"103.8\" y2=\"117.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"168.0\" x2=\"160.0\" y2=\"74.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"134.6\" y1=\"121.0\" x2=\"143.8\" y2=\"124.9\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"136.2\" y1=\"117.3\" x2=\"145.4\" y2=\"121.2\" stroke=\"#333\" stroke-width=\"1.3\"/><circle cx=\"80.0\" cy=\"74.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"160.0\" cy=\"74.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"22.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"168.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><circle cx=\"120.0\" cy=\"74.1\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"229.0\" y=\"91.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">L</text><text x=\"73.5\" y=\"67.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"166.5\" y=\"67.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"120.0\" y=\"14.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"120.0\" y=\"186.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"129.2\" y=\"70.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
   }
  ],
- "note": "每組平行題（P01～P07）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或圖形",
- "updated": "2026-11-05T01:42"
+ "note": "P01～P07 原題；之後為 2026-12-09 擴充（P08～P28）；每組平行題 A 卷第一場、B 卷第二場，同一組的誘答對應相同迷思，只換數字或圖形",
+ "updated": "2026-12-11T12:49"
 }
