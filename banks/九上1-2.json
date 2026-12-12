@@ -118,7 +118,7 @@
   {
    "code": "PS10",
    "name": "部分與全長混用",
-   "desc": "同一個比例式裡，一邊用部分比部分、另一邊用部分比全長",
+   "desc": "同一個比例式裡，一邊用部分比部分、另一邊用部分比全長，或把全長當成部分來用",
    "example": "AD：AB＝AE：EC",
    "remedy": "列式前先決定「兩邊都用上段：下段」或「兩邊都用上段：全長」，寫完逐項對照。",
    "source": "依教學經驗"
@@ -129,6 +129,38 @@
    "desc": "沒有確認（或沒有作出）平行線，就直接套用平行線截比例線段",
    "example": "分割線段時過等分點作 AB 的垂線，以為也能截出相同的比",
    "remedy": "問學生「這個比例式是靠哪兩條線平行才成立的？」找不到平行線就不能用。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PS12",
+   "name": "中點連線配錯第三邊",
+   "desc": "三邊中點連成的線段，配到錯的那一邊：D 在 AB 上就用 AB 的一半，或把兩條中點連線當成一樣長",
+   "example": "D、E 是 AB、BC 的中點，就說 DE 是 AB 的一半（應為 CA 的一半）",
+   "remedy": "先問「DE 的兩端都沒碰到哪一邊？」那一邊才和 DE 平行，DE 是它的一半。",
+   "source": "依教學經驗；相近錯例見知識卡迷思表「中點連線」列翰林欄：備課拉頁 p.317 的 1-2 格錯例是 DE＝EF（兩條中點連線混用）"
+  },
+  {
+   "code": "PS13",
+   "name": "兩步比例只做一步",
+   "desc": "要連續用兩次比例（兩組等高三角形、兩層中點連線）時，只用了一次就當成答案",
+   "example": "△ABC 面積 70，BD：DC＝2：5、AE：EC＝1：4，就說 △ADE＝70×1/5＝14（應為 10）",
+   "remedy": "請學生把已知面積的三角形和所求三角形中間「夾」的三角形描出來，每一步只比較共用一條高的兩個三角形。",
+   "source": "依教學經驗；翰林 p.24 例1 要連用兩組同高三角形（知識卡迷思表「等高三角形面積比」列翰林欄）"
+  },
+  {
+   "code": "PS14",
+   "name": "梯形拆三角形只算一段",
+   "desc": "梯形中 EF 用對角線拆成 EG、GF 兩段，只算了其中一段就當成 EF",
+   "example": "AE：EB＝2：1、AD＝6、BC＝15，只算 EG＝10 就說 EF＝10（應為 12）",
+   "remedy": "在圖上把 EG、GF 用兩種顏色描出來，寫下 EF＝EG＋GF，兩段各在一個三角形裡算。",
+   "source": "依教學經驗；康軒 p.32 例5 以對角線分兩段求 EF（知識卡迷思表「梯形中平行線段」列康軒欄）"
+  },
+  {
+   "code": "PS15",
+   "name": "平行就當成中點連線",
+   "desc": "看到 DE//BC（或三條平行線）就以為分點是中點，DE 直接取 BC 的一半、CF 取 BE 的 2 倍",
+   "example": "AD：AB＝2：5、BC＝15，就說 DE＝7.5（應為 6）",
+   "remedy": "先問「題目哪裡說它是中點？」只有比是 1：1 才是中點連線，其他比要用含全長的比去算。",
    "source": "依教學經驗"
   }
  ],
@@ -802,8 +834,1670 @@
    "hint": "先算全長是幾份，就截幾等分；再過「上段份數」那一點作連線的平行線。",
    "seg": "九上1-2-S3",
    "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20.0\" y1=\"140.0\" x2=\"220.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"200.0\" y2=\"20.0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"16.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"222.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"205.0\" y=\"18.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#333\">P</text><circle cx=\"47.3\" cy=\"121.8\" r=\"2.5\" fill=\"#333\"/><text x=\"41.3\" y=\"116.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P1</text><circle cx=\"74.5\" cy=\"103.6\" r=\"2.5\" fill=\"#333\"/><text x=\"68.5\" y=\"98.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P2</text><circle cx=\"101.8\" cy=\"85.5\" r=\"2.5\" fill=\"#333\"/><text x=\"95.8\" y=\"80.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P3</text><circle cx=\"129.1\" cy=\"67.3\" r=\"2.5\" fill=\"#333\"/><text x=\"123.1\" y=\"62.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P4</text><circle cx=\"156.4\" cy=\"49.1\" r=\"2.5\" fill=\"#333\"/><text x=\"150.4\" y=\"44.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P5</text><circle cx=\"183.6\" cy=\"30.9\" r=\"2.5\" fill=\"#333\"/><text x=\"177.6\" y=\"25.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P6</text></svg>"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "△ABC 的面積是 84 平方公分，D 在 BC 上、E 在 AC 上，BD：DC＝3：4，AE：EC＝1：3。△ADE 的面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "21",
+     "mis": "PS13",
+     "feedback": "你直接算 84×1/4＝21，只用了 AE：AC 一次。△ADE 和 △ABC 不等高，要先用 BD：DC 求 △ADC，再用 AE：AC 求 △ADE。"
+    },
+    {
+     "key": "B",
+     "text": "16",
+     "mis": "PS10",
+     "feedback": "你第二步用 △ADE：△ADC＝AE：EC，算 48×1/3＝16，部分和全長混用了。△ADE 是 △ADC 的一部分，要用 AE：AC＝1：4。"
+    },
+    {
+     "key": "C",
+     "text": "12",
+     "mis": null,
+     "feedback": "正確！△ADC 和 △ABC 等高，△ADC＝84×4/7＝48；△ADE 和 △ADC 等高，△ADE＝48×1/4＝12。"
+    },
+    {
+     "key": "D",
+     "text": "36",
+     "mis": "PS04",
+     "feedback": "你第二步用 EC 對 △ADE，算 48×3/4＝36，那是 △DEC 的面積。△ADE 的底是 AE，要乘 1/4。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "84×4/7×1/4"
+   },
+   "hint": "先找和 △ADE 共用一條高、而且面積算得出來的三角形（△ADC），一次只比較兩個等高三角形。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"79.5\" y1=\"18.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"79.5\" y1=\"18.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"79.5\" y1=\"18.0\" x2=\"105.7\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"105.7\" y1=\"145.0\" x2=\"114.6\" y2=\"49.8\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"105.7\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"114.6\" cy=\"49.8\" r=\"2.5\" fill=\"#333\"/><text x=\"74.6\" y=\"13.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"10.0\" y=\"154.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.0\" y=\"154.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"114.5\" y=\"39.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"105.7\" y=\"161.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "△ABC 的面積是 90 平方公分，D 在 BC 上、E 在 AC 上，BD：DC＝4：5，AE：EC＝3：2。△ADE 的面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "30",
+     "mis": null,
+     "feedback": "正確！△ADC 和 △ABC 等高，△ADC＝90×5/9＝50；△ADE 和 △ADC 等高，△ADE＝50×3/5＝30。"
+    },
+    {
+     "key": "B",
+     "text": "54",
+     "mis": "PS13",
+     "feedback": "你直接算 90×3/5＝54，只用了 AE：AC 一次。△ADE 和 △ABC 不等高，要先用 BD：DC 求 △ADC，再用 AE：AC 求 △ADE。"
+    },
+    {
+     "key": "C",
+     "text": "20",
+     "mis": "PS04",
+     "feedback": "你第二步用 EC 對 △ADE，算 50×2/5＝20，那是 △DEC 的面積。△ADE 的底是 AE，要乘 3/5。"
+    },
+    {
+     "key": "D",
+     "text": "75",
+     "mis": "PS10",
+     "feedback": "你第二步用 △ADE：△ADC＝AE：EC，算 50×3/2＝75，部分和全長混用了。△ADE 是 △ADC 的一部分，要用 AE：AC＝3：5。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "90×5/9×3/5"
+   },
+   "hint": "先找和 △ADE 共用一條高、而且面積算得出來的三角形（△ADC），一次只比較兩個等高三角形。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"94.9\" y1=\"18.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"94.9\" y1=\"18.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"94.9\" y1=\"18.0\" x2=\"108.9\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"108.9\" y1=\"145.0\" x2=\"170.0\" y2=\"94.2\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"108.9\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"170.0\" cy=\"94.2\" r=\"2.5\" fill=\"#333\"/><text x=\"91.7\" y=\"12.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"10.0\" y=\"154.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"230.0\" y=\"154.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"181.4\" y=\"96.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"108.9\" y=\"161.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D 在 BC 上，BC＝30。若 △ABD 的面積是 4 平方公分，△ADC 的面積是 6 平方公分，則 BD＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "14",
+     "mis": "PS09",
+     "feedback": "你看 △ADC 比 △ABD 多 2，就讓 DC 也比 BD 多 2，BD＋DC＝30，算出 BD＝14。等高時面積和底成倍數關係，不是相差一樣。"
+    },
+    {
+     "key": "B",
+     "text": "18",
+     "mis": "PS04",
+     "feedback": "你把比放反，算 30×6/10＝18，那是 DC 的長。△ABD 的面積 4 要配它自己的底 BD。"
+    },
+    {
+     "key": "C",
+     "text": "12",
+     "mis": null,
+     "feedback": "正確！△ABD 和 △ADC 等高，BD：DC＝4：6，BD＝30×4/10＝12。"
+    },
+    {
+     "key": "D",
+     "text": "20",
+     "mis": "PS10",
+     "feedback": "你列成 BD：BC＝4：6，算 30×4/6＝20。左邊是部分比全長，右邊卻是部分比部分；要用 BD：BC＝4：10。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "30×4/(4＋6)"
+   },
+   "hint": "△ABD 和 △ADC 共用 A 到 BC 的高，面積比就是底的比。",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D 在 BC 上，BC＝18。若 △ABD 的面積是 5 平方公分，△ADC 的面積是 4 平方公分，則 BD＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9.5",
+     "mis": "PS09",
+     "feedback": "你看 △ADC 比 △ABD 少 1，就讓 DC 也比 BD 少 1，BD＋DC＝18，算出 BD＝9.5。等高時面積和底成倍數關係，不是相差一樣。"
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "mis": null,
+     "feedback": "正確！△ABD 和 △ADC 等高，BD：DC＝5：4，BD＝18×5/9＝10。"
+    },
+    {
+     "key": "C",
+     "text": "22.5",
+     "mis": "PS10",
+     "feedback": "你列成 BD：BC＝5：4，算 18×5/4＝22.5。左邊是部分比全長，右邊卻是部分比部分；要用 BD：BC＝5：9。"
+    },
+    {
+     "key": "D",
+     "text": "8",
+     "mis": "PS04",
+     "feedback": "你把比放反，算 18×4/9＝8，那是 DC 的長。△ABD 的面積 5 要配它自己的底 BD。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "18×5/(5＋4)"
+   },
+   "hint": "△ABD 和 △ADC 共用 A 到 BC 的高，面積比就是底的比。",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "△ABC 的面積是 60 平方公分，D 在 BC 上、E 在 AD 上，BD：DC＝2：3，AE：ED＝1：2。△BDE 的面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "16",
+     "mis": null,
+     "feedback": "正確！△ABD＝60×2/5＝24；△BDE 和 △ABD 共用 B 到 AD 的高，△BDE＝24×2/3＝16。"
+    },
+    {
+     "key": "B",
+     "text": "9.6",
+     "mis": "PS05",
+     "feedback": "你第二步又用 BD：BC，算 24×2/5＝9.6。△BDE 和 △ABD 的共同高是 B 到 AD 的距離，底要看 AD 上的 ED：AD。"
+    },
+    {
+     "key": "C",
+     "text": "48",
+     "mis": "PS10",
+     "feedback": "你第二步用 △BDE：△ABD＝ED：AE，算 24×2/1＝48，部分和全長混用了。要用 ED：AD＝2：3。"
+    },
+    {
+     "key": "D",
+     "text": "40",
+     "mis": "PS13",
+     "feedback": "你直接算 60×2/3＝40，只用了 ED：AD 一次。△BDE 和 △ABC 不等高，要先求 △ABD。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "60×2/5×2/3"
+   },
+   "hint": "先求 △ABD，再看 △BDE 和 △ABD 共用哪一條高、底在哪一條線上。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"106.2\" y1=\"18.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"106.2\" y1=\"18.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"106.2\" y1=\"18.0\" x2=\"100.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"104.1\" y2=\"60.3\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"100.0\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"104.1\" cy=\"60.3\" r=\"2.5\" fill=\"#333\"/><text x=\"106.2\" y=\"13.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"11.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"229.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"100.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"115.1\" y=\"64.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "△ABC 的面積是 72 平方公分，D 在 BC 上、E 在 AD 上，BD：DC＝3：1，AE：ED＝2：1。△BDE 的面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "40.5",
+     "mis": "PS05",
+     "feedback": "你第二步又用 BD：BC，算 54×3/4＝40.5。△BDE 和 △ABD 的共同高是 B 到 AD 的距離，底要看 AD 上的 ED：AD。"
+    },
+    {
+     "key": "B",
+     "text": "24",
+     "mis": "PS13",
+     "feedback": "你直接算 72×1/3＝24，只用了 ED：AD 一次。△BDE 和 △ABC 不等高，要先求 △ABD。"
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "mis": null,
+     "feedback": "正確！△ABD＝72×3/4＝54；△BDE 和 △ABD 共用 B 到 AD 的高，△BDE＝54×1/3＝18。"
+    },
+    {
+     "key": "D",
+     "text": "27",
+     "mis": "PS10",
+     "feedback": "你第二步用 △BDE：△ABD＝ED：AE，算 54×1/2＝27，部分和全長混用了。要用 ED：AD＝1：3。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "72×3/4×1/3"
+   },
+   "hint": "先求 △ABD，再看 △BDE 和 △ABD 共用哪一條高、底在哪一條線上。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"101.3\" y1=\"18.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"101.3\" y1=\"18.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"220.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"101.3\" y1=\"18.0\" x2=\"170.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"147.1\" y2=\"102.7\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"170.0\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"147.1\" cy=\"102.7\" r=\"2.5\" fill=\"#333\"/><text x=\"101.3\" y=\"13.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"11.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"229.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"170.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"158.1\" y=\"106.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "記憶",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D 在 AB 上、E 在 AC 上，DE//BC。下列哪一個比例式一定成立？",
+   "options": [
+    {
+     "key": "A",
+     "text": "DE：BC＝AD：DB",
+     "mis": "PS01",
+     "feedback": "你把平行線段的比寫成部分比部分（AD：DB）。DE 配小三角形的邊 AD，BC 配大三角形的邊 AB，要寫 AD：AB。"
+    },
+    {
+     "key": "B",
+     "text": "AD：DB＝EC：AE",
+     "mis": "PS04",
+     "feedback": "右邊上下段放反了（EC：AE）。AD、AE 都是靠近 A 的上段，要放在同一位置，寫成 AD：DB＝AE：EC。"
+    },
+    {
+     "key": "C",
+     "text": "AD：AB＝AE：AC",
+     "mis": null,
+     "feedback": "正確！由平行線截比例線段，AD：AB＝AE：AC，兩邊都是上段比全長。"
+    },
+    {
+     "key": "D",
+     "text": "AD：AB＝AE：EC",
+     "mis": "PS10",
+     "feedback": "左邊 AD：AB 是部分比全長，右邊 AE：EC 卻是部分比部分。兩邊要用同一種比，寫成 AD：AB＝AE：AC。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "把靠近頂點的線段叫「上段」，另一段叫「下段」；比例式兩邊要用同一種比。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"111.0\" y1=\"47.1\" x2=\"43.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"111.0\" y1=\"47.1\" x2=\"207.6\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"43.0\" y1=\"145.0\" x2=\"207.6\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"82.4\" y1=\"88.2\" x2=\"151.5\" y2=\"88.2\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"82.4\" cy=\"88.2\" r=\"2.5\" fill=\"#333\"/><circle cx=\"151.5\" cy=\"88.2\" r=\"2.5\" fill=\"#333\"/><polyline points=\"113.0,91.7 117.0,88.2 113.0,84.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"121.3,148.5 125.3,145.0 121.3,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"109.4\" y=\"41.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"32.8\" y=\"154.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"217.9\" y=\"153.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"73.1\" y=\"87.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"160.2\" y=\"86.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "記憶",
+   "lc": "S-9-3",
+   "stem": "△PQR 中，S 在 PQ 上、T 在 PR 上，ST//QR。下列哪一個比例式一定成立？",
+   "options": [
+    {
+     "key": "A",
+     "text": "ST：QR＝PS：SQ",
+     "mis": "PS01",
+     "feedback": "你把平行線段的比寫成部分比部分（PS：SQ）。ST 配小三角形的邊 PS，QR 配大三角形的邊 PQ，要寫 PS：PQ。"
+    },
+    {
+     "key": "B",
+     "text": "PS：PQ＝PT：PR",
+     "mis": null,
+     "feedback": "正確！由平行線截比例線段，PS：PQ＝PT：PR，兩邊都是上段比全長。"
+    },
+    {
+     "key": "C",
+     "text": "PS：PQ＝PT：TR",
+     "mis": "PS10",
+     "feedback": "左邊 PS：PQ 是部分比全長，右邊 PT：TR 卻是部分比部分。兩邊要用同一種比，寫成 PS：PQ＝PT：PR。"
+    },
+    {
+     "key": "D",
+     "text": "PS：SQ＝TR：PT",
+     "mis": "PS04",
+     "feedback": "右邊上下段放反了（TR：PT）。PS、PT 都是靠近 P 的上段，要放在同一位置，寫成 PS：SQ＝PT：TR。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "把靠近頂點的線段叫「上段」，另一段叫「下段」；比例式兩邊要用同一種比。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"115.2\" y1=\"52.2\" x2=\"36.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"115.2\" y1=\"52.2\" x2=\"198.9\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"36.0\" y1=\"145.0\" x2=\"198.9\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"81.9\" y1=\"91.2\" x2=\"150.3\" y2=\"91.2\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"81.9\" cy=\"91.2\" r=\"2.5\" fill=\"#333\"/><circle cx=\"150.3\" cy=\"91.2\" r=\"2.5\" fill=\"#333\"/><polyline points=\"112.1,94.7 116.1,91.2 112.1,87.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"113.4,148.5 117.4,145.0 113.4,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"114.9\" y=\"46.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"25.7\" y=\"153.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"209.1\" y=\"153.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"72.7\" y=\"90.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"159.4\" y=\"90.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "梯形 ABCD 中，AD//BC，AD＝6、BC＝10。若 △ABD 的面積是 15 平方公分，則 △ABC 的面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "25",
+     "mis": null,
+     "feedback": "正確！△ABD 的底 AD、△ABC 的底 BC 夾在兩平行線間，高都是梯形的高，面積比＝AD：BC＝6：10，△ABC＝15×10/6＝25。"
+    },
+    {
+     "key": "B",
+     "text": "19",
+     "mis": "PS09",
+     "feedback": "你以為 BC 比 AD 多 4，面積也多 4，算 15＋4＝19。等高時面積和底成倍數關係，BC 是 AD 的 5/3 倍。"
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "mis": "PS04",
+     "feedback": "你把比放反，算 15×6/10＝9。AD 對 △ABD、BC 對 △ABC，要放同一位置。"
+    },
+    {
+     "key": "D",
+     "text": "15",
+     "mis": "PS05",
+     "feedback": "你以為兩個三角形共用 AB 當底，就說面積一樣是 15。AB 上的高不一樣；要用 AD、BC 當底，它們的高才相同。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "15×10/6"
+   },
+   "hint": "AD//BC，以 AD、BC 當底時，兩個三角形的高都是兩平行線間的距離。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"67.1\" y1=\"30.0\" x2=\"187.1\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"187.1\" y1=\"30.0\" x2=\"220.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"220.0\" y1=\"140.0\" x2=\"20.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"67.1\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"187.1\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"67.1\" y1=\"30.0\" x2=\"220.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><polyline points=\"123.1,33.5 127.1,30.0 123.1,26.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"116.0,143.5 120.0,140.0 116.0,136.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"61.1\" y=\"24.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"193.1\" y=\"24.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"11.0\" y=\"145.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"229.0\" y=\"145.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "梯形 ABCD 中，AD//BC，AD＝5、BC＝8。若 △ABD 的面積是 10 平方公分，則 △ABC 的面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "13",
+     "mis": "PS09",
+     "feedback": "你以為 BC 比 AD 多 3，面積也多 3，算 10＋3＝13。等高時面積和底成倍數關係，BC 是 AD 的 1.6 倍。"
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "mis": "PS05",
+     "feedback": "你以為兩個三角形共用 AB 當底，就說面積一樣是 10。AB 上的高不一樣；要用 AD、BC 當底，它們的高才相同。"
+    },
+    {
+     "key": "C",
+     "text": "16",
+     "mis": null,
+     "feedback": "正確！△ABD 的底 AD、△ABC 的底 BC 夾在兩平行線間，高都是梯形的高，面積比＝AD：BC＝5：8，△ABC＝10×8/5＝16。"
+    },
+    {
+     "key": "D",
+     "text": "6.25",
+     "mis": "PS04",
+     "feedback": "你把比放反，算 10×5/8＝6.25。AD 對 △ABD、BC 對 △ABC，要放同一位置。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "10×8/5"
+   },
+   "hint": "AD//BC，以 AD、BC 當底時，兩個三角形的高都是兩平行線間的距離。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"67.1\" y1=\"30.0\" x2=\"192.1\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"192.1\" y1=\"30.0\" x2=\"220.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"220.0\" y1=\"140.0\" x2=\"20.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"67.1\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"192.1\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"67.1\" y1=\"30.0\" x2=\"220.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><polyline points=\"125.6,33.5 129.6,30.0 125.6,26.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"116.0,143.5 120.0,140.0 116.0,136.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"61.1\" y=\"24.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"198.1\" y=\"24.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"11.0\" y=\"145.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"229.0\" y=\"145.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text></svg>",
+   "seg": "九上1-2-S1"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D 在 AB 上、E 在 AC 上。小明量得 AD＝3、AB＝9、DE＝4、BC＝12，就說 DE//BC。小明的說法對嗎？",
+   "options": [
+    {
+     "key": "A",
+     "text": "不對，因為平行時 DE：BC 要等於 AD：DB＝1：2",
+     "mis": "PS01",
+     "feedback": "你以為平行時 DE：BC 要等於 AD：DB＝1：2（部分比部分）。平行時 DE：BC 等於 AD：AB＝1：3，不是 1：2；而且比相等也還不能斷定平行。"
+    },
+    {
+     "key": "B",
+     "text": "不對，因為 AD：AB＝DE：BC＝1：3 成立時，DE 不一定平行 BC",
+     "mis": null,
+     "feedback": "正確！AD：AB＝DE：BC 是 DE//BC 之後才有的結果，反過來不成立。以 D 為圓心、DE 為半徑畫弧，可能交 AC 於兩點，只有一點使 DE//BC。要判別平行，要比 AD：DB 和 AE：EC。"
+    },
+    {
+     "key": "C",
+     "text": "對，因為 AD：AB＝DE：BC＝1：3",
+     "mis": "PS02",
+     "feedback": "你用 AD：AB＝DE：BC＝1：3 判斷平行。這個比例式是 DE//BC 之後才有的結果，反過來不成立；畫弧可以找到另一點 E'，DE'：BC 也等於 1：3，但 DE' 不平行 BC。"
+    },
+    {
+     "key": "D",
+     "text": "不對，因為 AD：AB＝1：3，BC：DE＝3：1，兩個比不相等",
+     "mis": "PS04",
+     "feedback": "你把 BC：DE 前後放反了才說不相等。DE 對 AD、BC 對 AB，DE：BC＝1：3 和 AD：AB 對得上；只是比相等時也還不能斷定平行。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "AD：AB＝DE：BC 成立時，不能斷定平行；要比 AD：DB 和 AE：EC。",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D 在 AB 上、E 在 AC 上。小明量得 AD＝6、AB＝15、DE＝8、BC＝20，就說 DE//BC。小明的說法對嗎？",
+   "options": [
+    {
+     "key": "A",
+     "text": "不對，因為平行時 DE：BC 要等於 AD：DB＝2：3",
+     "mis": "PS01",
+     "feedback": "你以為平行時 DE：BC 要等於 AD：DB＝2：3（部分比部分）。平行時 DE：BC 等於 AD：AB＝2：5，不是 2：3；而且比相等也還不能斷定平行。"
+    },
+    {
+     "key": "B",
+     "text": "不對，因為 AD：AB＝2：5，BC：DE＝5：2，兩個比不相等",
+     "mis": "PS04",
+     "feedback": "你把 BC：DE 前後放反了才說不相等。DE 對 AD、BC 對 AB，DE：BC＝2：5 和 AD：AB 對得上；只是比相等時也還不能斷定平行。"
+    },
+    {
+     "key": "C",
+     "text": "對，因為 AD：AB＝DE：BC＝2：5",
+     "mis": "PS02",
+     "feedback": "你用 AD：AB＝DE：BC＝2：5 判斷平行。這個比例式是 DE//BC 之後才有的結果，反過來不成立；畫弧可以找到另一點 E'，DE'：BC 也等於 2：5，但 DE' 不平行 BC。"
+    },
+    {
+     "key": "D",
+     "text": "不對，因為 AD：AB＝DE：BC＝2：5 成立時，DE 不一定平行 BC",
+     "mis": null,
+     "feedback": "正確！AD：AB＝DE：BC 是 DE//BC 之後才有的結果，反過來不成立。以 D 為圓心、DE 為半徑畫弧，可能交 AC 於兩點，只有一點使 DE//BC。要判別平行，要比 AD：DB 和 AE：EC。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "AD：AB＝DE：BC 成立時，不能斷定平行；要比 AD：DB 和 AE：EC。",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D 在 AB 上、F 在 BC 上，DF//AC。若 AB＝15、DF＝8、AC＝12，則 BD＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "mis": "PS01",
+     "feedback": "你列成 BD：DA＝DF：AC，BD：(15−BD)＝8：12，算出 BD＝6。DF、AC 要配含全長的 BD：BA。"
+    },
+    {
+     "key": "B",
+     "text": "7.5",
+     "mis": "PS15",
+     "feedback": "你以為 DF//AC 就是中點連線，D 是中點，BD＝15÷2＝7.5。但 DF 不是 AC 的一半，D 不是中點，要用 BD：BA＝DF：AC。"
+    },
+    {
+     "key": "C",
+     "text": "11",
+     "mis": "PS09",
+     "feedback": "你看 AC 比 DF 長 4，就讓 BA 比 BD 也長 4，BD＝15−4＝11。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "mis": null,
+     "feedback": "正確！BD：BA＝DF：AC，BD：15＝8：12，BD＝15×8/12＝10。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "x：15＝8：12"
+   },
+   "hint": "DF 在小三角形 △DBF，AC 在大三角形 △ABC；和它們同位置的是 BD、BA。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"89.2\" y1=\"64.8\" x2=\"44.6\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"89.2\" y1=\"64.8\" x2=\"215.1\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"44.6\" y1=\"145.0\" x2=\"215.1\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"76.4\" y1=\"87.9\" x2=\"125.5\" y2=\"87.9\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"76.4\" cy=\"87.9\" r=\"2.5\" fill=\"#333\"/><circle cx=\"125.5\" cy=\"87.9\" r=\"2.5\" fill=\"#333\"/><polyline points=\"96.9,91.4 100.9,87.9 96.9,84.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"125.8,148.5 129.8,145.0 125.8,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"84.3\" y=\"59.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"34.2\" y=\"153.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"225.8\" y=\"152.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"67.6\" y=\"86.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"128.7\" y=\"82.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D 在 AB 上、F 在 BC 上，DF//AC。若 AB＝21、DF＝10、AC＝15，則 BD＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "8.4",
+     "mis": "PS01",
+     "feedback": "你列成 BD：DA＝DF：AC，BD：(21−BD)＝10：15，算出 BD＝8.4。DF、AC 要配含全長的 BD：BA。"
+    },
+    {
+     "key": "B",
+     "text": "16",
+     "mis": "PS09",
+     "feedback": "你看 AC 比 DF 長 5，就讓 BA 比 BD 也長 5，BD＝21−5＝16。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "C",
+     "text": "14",
+     "mis": null,
+     "feedback": "正確！BD：BA＝DF：AC，BD：21＝10：15，BD＝21×10/15＝14。"
+    },
+    {
+     "key": "D",
+     "text": "10.5",
+     "mis": "PS15",
+     "feedback": "你以為 DF//AC 就是中點連線，D 是中點，BD＝21÷2＝10.5。但 DF 不是 AC 的一半，D 不是中點，要用 BD：BA＝DF：AC。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "solve",
+    "eq": "x：21＝10：15"
+   },
+   "hint": "DF 在小三角形 △DBF，AC 在大三角形 △ABC；和它們同位置的是 BD、BA。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"96.8\" y1=\"62.1\" x2=\"18.9\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"96.8\" y1=\"62.1\" x2=\"200.5\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"18.9\" y1=\"145.0\" x2=\"200.5\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"75.7\" y1=\"84.6\" x2=\"124.9\" y2=\"84.6\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"75.7\" cy=\"84.6\" r=\"2.5\" fill=\"#333\"/><circle cx=\"124.9\" cy=\"84.6\" r=\"2.5\" fill=\"#333\"/><polyline points=\"96.3,88.1 100.3,84.6 96.3,81.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"105.7,148.5 109.7,145.0 105.7,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"95.1\" y=\"56.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"8.4\" y=\"153.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"211.1\" y=\"153.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"68.3\" y=\"81.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"130.5\" y=\"80.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△PQR 中，S 在 QP 上、T 在 QR 上，ST//PR。若 QS＝3、SP＝5、QT＝6、TR＝10、PR＝16，則 △QST 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "30",
+     "mis": "PS10",
+     "feedback": "你 ST 算對了（6），QS、QT 卻用了全長 QP＝8、QR＝16，算成 8＋16＋6＝30。△QST 的邊是 QS、QT。"
+    },
+    {
+     "key": "B",
+     "text": "17",
+     "mis": "PS15",
+     "feedback": "你以為 ST//PR 就是中點連線，ST＝16÷2＝8，周長算成 3＋6＋8＝17。QS：QP＝3：8 不是 1：2，S 不是中點。"
+    },
+    {
+     "key": "C",
+     "text": "15",
+     "mis": null,
+     "feedback": "正確！ST：PR＝QS：QP＝3：8，ST＝16×3/8＝6，周長＝3＋6＋6＝15。"
+    },
+    {
+     "key": "D",
+     "text": "20",
+     "mis": "PS09",
+     "feedback": "你以為 ST 比 PR 短的量就是 SP＝5，ST＝16−5＝11，周長算成 3＋6＋11＝20。比例線段要用倍數，ST 是 PR 的 3/8。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "3＋6＋16×3/8"
+   },
+   "hint": "先求 ST，ST：PR 要配 QS：QP，再把 △QST 三邊加起來。",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△PQR 中，S 在 QP 上、T 在 QR 上，ST//PR。若 QS＝6、SP＝2、QT＝9、TR＝3、PR＝16，則 △QST 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "32",
+     "mis": "PS10",
+     "feedback": "你 ST 算對了（12），QS、QT 卻用了全長 QP＝8、QR＝12，算成 8＋12＋12＝32。△QST 的邊是 QS、QT。"
+    },
+    {
+     "key": "B",
+     "text": "29",
+     "mis": "PS09",
+     "feedback": "你以為 ST 比 PR 短的量就是 SP＝2，ST＝16−2＝14，周長算成 6＋9＋14＝29。比例線段要用倍數，ST 是 PR 的 6/8。"
+    },
+    {
+     "key": "C",
+     "text": "23",
+     "mis": "PS15",
+     "feedback": "你以為 ST//PR 就是中點連線，ST＝16÷2＝8，周長算成 6＋9＋8＝23。QS：QP＝6：8 不是 1：2，S 不是中點。"
+    },
+    {
+     "key": "D",
+     "text": "27",
+     "mis": null,
+     "feedback": "正確！ST：PR＝QS：QP＝6：8，ST＝16×6/8＝12，周長＝6＋9＋12＝27。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "6＋9＋16×6/8"
+   },
+   "hint": "先求 ST，ST：PR 要配 QS：QP，再把 △QST 三邊加起來。",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "梯形 ABCD 的兩底是 AD、BC，E、F 分別在兩腰 AB、CD 上，EF//BC。若 AE：EB＝1：2，EF＝9、BC＝15，則 AD＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "13.5",
+     "mis": "PS14",
+     "feedback": "你把整段 EF 都當成 △ACD 裡的 GF，算 AD＝9×3/2＝13.5。EF＝EG＋GF，要先扣掉 △ABC 裡的 EG。"
+    },
+    {
+     "key": "B",
+     "text": "4.5",
+     "mis": "PS03",
+     "feedback": "你把截線上的 AE：EB＝1：2 直接當成 AD：EF，算出 AD＝4.5。1：2 是截線上的比，不是平行線段之間的比；要連 AC 拆成兩個三角形。"
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "mis": "PS07",
+     "feedback": "你以為 EF 是上下底的平均，9＝(AD＋15)÷2，算出 AD＝3。只有 1：1 才能取平均，這裡是 1：2。"
+    },
+    {
+     "key": "D",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！連 AC 交 EF 於 G，EG＝15×1/3＝5，GF＝9−5＝4；GF：AD＝CF：CD＝2：3，AD＝6。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "15×1/3＋x×2/3＝9"
+   },
+   "hint": "連 AC 交 EF 於 G，先在 △ABC 求 EG，EF 扣掉 EG 才是 GF。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"56.7\" y1=\"25.0\" x2=\"158.7\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"158.7\" y1=\"25.0\" x2=\"168.3\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"168.3\" y1=\"145.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"56.7\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"39.0\" y1=\"82.8\" x2=\"163.3\" y2=\"82.8\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"39.0\" cy=\"82.8\" r=\"2.5\" fill=\"#333\"/><circle cx=\"163.3\" cy=\"82.8\" r=\"2.5\" fill=\"#333\"/><polyline points=\"103.7,28.5 107.7,25.0 103.7,21.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"97.2,86.3 101.2,82.8 97.2,79.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"90.1,148.5 94.1,145.0 90.1,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"50.7\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"164.7\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"11.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"177.3\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"28.0\" y=\"86.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"174.3\" y=\"86.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3",
+   "optional": true
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "梯形 ABCD 的兩底是 AD、BC，E、F 分別在兩腰 AB、CD 上，EF//BC。若 AE：EB＝2：1，EF＝11、BC＝12，則 AD＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "33",
+     "mis": "PS14",
+     "feedback": "你把整段 EF 都當成 △ACD 裡的 GF，算 AD＝11×3/1＝33。EF＝EG＋GF，要先扣掉 △ABC 裡的 EG。"
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "mis": null,
+     "feedback": "正確！連 AC 交 EF 於 G，EG＝12×2/3＝8，GF＝11−8＝3；GF：AD＝CF：CD＝1：3，AD＝9。"
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "mis": "PS07",
+     "feedback": "你以為 EF 是上下底的平均，11＝(AD＋12)÷2，算出 AD＝10。只有 1：1 才能取平均，這裡是 2：1。"
+    },
+    {
+     "key": "D",
+     "text": "22",
+     "mis": "PS03",
+     "feedback": "你把截線上的 AE：EB＝2：1 直接當成 AD：EF，算出 AD＝22。2：1 是截線上的比，不是平行線段之間的比；要連 AC 拆成兩個三角形。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "12×2/3＋x×1/3＝11"
+   },
+   "hint": "連 AC 交 EF 於 G，先在 △ABC 求 EG，EF 扣掉 EG 才是 GF。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"99.6\" y1=\"25.0\" x2=\"158.8\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"158.8\" y1=\"25.0\" x2=\"209.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"209.0\" y1=\"145.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"99.6\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"57.4\" y1=\"88.7\" x2=\"185.4\" y2=\"88.7\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"57.4\" cy=\"88.7\" r=\"2.5\" fill=\"#333\"/><circle cx=\"185.4\" cy=\"88.7\" r=\"2.5\" fill=\"#333\"/><polyline points=\"125.2,28.5 129.2,25.0 125.2,21.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"117.4,92.2 121.4,88.7 117.4,85.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"110.5,148.5 114.5,145.0 110.5,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"93.6\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"164.8\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"11.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"218.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"45.5\" y=\"93.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"196.4\" y=\"92.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3",
+   "optional": true
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，E 在 AC 上、F 在 BC 上，EF//AB。若 AE＝1、EC＝2、AB＝27，則 EF＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "54",
+     "mis": "PS01",
+     "feedback": "你列成 EF：AB＝CE：EA＝2：1，算 EF＝27×2/1＝54，部分比部分。EF、AB 要配含全長的 CE：CA＝2：3。"
+    },
+    {
+     "key": "B",
+     "text": "18",
+     "mis": null,
+     "feedback": "正確！EF//AB，小三角形是 △CEF，所以 EF：AB＝CE：CA＝2：3，EF＝27×2/3＝18。"
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "mis": "PS04",
+     "feedback": "你用 AE：AC＝1：3 去配 EF，算 27×1/3＝9。這次小三角形的頂點是 C，EF 要配 CE：CA。"
+    },
+    {
+     "key": "D",
+     "text": "26",
+     "mis": "PS09",
+     "feedback": "你以為 EF 比 AB 短的量就是 AE＝1，算 27−1＝26。比例線段要用倍數，不是相差一樣。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "x：27＝2：3"
+   },
+   "hint": "先找小三角形。EF//AB，小三角形是 △CEF，頂點是 C。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"38.6\" y1=\"65.7\" x2=\"33.5\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"38.6\" y1=\"65.7\" x2=\"197.1\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"33.5\" y1=\"145.0\" x2=\"197.1\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"116.9\" y1=\"104.9\" x2=\"114.3\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"116.9\" cy=\"104.9\" r=\"2.5\" fill=\"#333\"/><circle cx=\"114.3\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"118.8,129.2 115.6,124.9 111.8,128.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"39.2,109.6 36.0,105.4 32.3,109.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"30.9\" y=\"62.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"23.5\" y=\"154.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"207.8\" y=\"152.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"126.7\" y=\"102.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"114.3\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，E 在 AC 上、F 在 BC 上，EF//AB。若 AE＝2、EC＝5、AB＝21，則 EF＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "52.5",
+     "mis": "PS01",
+     "feedback": "你列成 EF：AB＝CE：EA＝5：2，算 EF＝21×5/2＝52.5，部分比部分。EF、AB 要配含全長的 CE：CA＝5：7。"
+    },
+    {
+     "key": "B",
+     "text": "19",
+     "mis": "PS09",
+     "feedback": "你以為 EF 比 AB 短的量就是 AE＝2，算 21−2＝19。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "mis": "PS04",
+     "feedback": "你用 AE：AC＝2：7 去配 EF，算 21×2/7＝6。這次小三角形的頂點是 C，EF 要配 CE：CA。"
+    },
+    {
+     "key": "D",
+     "text": "15",
+     "mis": null,
+     "feedback": "正確！EF//AB，小三角形是 △CEF，所以 EF：AB＝CE：CA＝5：7，EF＝21×5/7＝15。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "x：21＝5：7"
+   },
+   "hint": "先找小三角形。EF//AB，小三角形是 △CEF，頂點是 C。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"104.3\" y1=\"29.1\" x2=\"28.6\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"104.3\" y1=\"29.1\" x2=\"217.7\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"28.6\" y1=\"145.0\" x2=\"217.7\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"158.2\" y1=\"84.1\" x2=\"118.4\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"158.2\" cy=\"84.1\" r=\"2.5\" fill=\"#333\"/><circle cx=\"118.4\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"139.0,119.8 138.3,114.6 133.2,116.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"67.2,92.3 66.5,87.0 61.3,88.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"102.6\" y=\"23.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"18.5\" y=\"154.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"228.0\" y=\"153.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"167.9\" y=\"83.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"118.4\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、E 分別是 AB、AC 的中點，F、G 分別是 AD、AE 的中點。若 FG＝3，則 BC＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.75",
+     "mis": "PS06",
+     "feedback": "你把一半的關係弄反，算 DE＝3÷2、BC＝DE÷2＝0.75，越算越短。中點連線比第三邊短，BC 要比 FG 長。"
+    },
+    {
+     "key": "B",
+     "text": "12",
+     "mis": null,
+     "feedback": "正確！△ADE 中 FG＝DE 的一半，DE＝6；△ABC 中 DE＝BC 的一半，BC＝12。"
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "mis": "PS01",
+     "feedback": "你用 FG：BC＝AF：FB＝1：3，算 3×3＝9，部分比部分。FG、BC 要配含全長的 AF：AB＝1：4。"
+    },
+    {
+     "key": "D",
+     "text": "6",
+     "mis": "PS13",
+     "feedback": "你只用了一次中點連線，算 3×2＝6，那是 DE。FG 是 DE 的一半、DE 又是 BC 的一半，要乘兩次 2。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "3×2×2"
+   },
+   "hint": "FG 在 △ADE 裡，DE 在 △ABC 裡，中點連線各用一次。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、E 分別是 AB、AC 的中點，F、G 分別是 AD、AE 的中點。若 FG＝5，則 BC＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "20",
+     "mis": null,
+     "feedback": "正確！△ADE 中 FG＝DE 的一半，DE＝10；△ABC 中 DE＝BC 的一半，BC＝20。"
+    },
+    {
+     "key": "B",
+     "text": "1.25",
+     "mis": "PS06",
+     "feedback": "你把一半的關係弄反，算 DE＝5÷2、BC＝DE÷2＝1.25，越算越短。中點連線比第三邊短，BC 要比 FG 長。"
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "mis": "PS13",
+     "feedback": "你只用了一次中點連線，算 5×2＝10，那是 DE。FG 是 DE 的一半、DE 又是 BC 的一半，要乘兩次 2。"
+    },
+    {
+     "key": "D",
+     "text": "15",
+     "mis": "PS01",
+     "feedback": "你用 FG：BC＝AF：FB＝1：3，算 5×3＝15，部分比部分。FG、BC 要配含全長的 AF：AB＝1：4。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "5×2×2"
+   },
+   "hint": "FG 在 △ADE 裡，DE 在 △ABC 裡，中點連線各用一次。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、E、F 分別是 AB、BC、CA 的中點。若 DE＝5、EF＝6、FD＝7，則 AB＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "3",
+     "mis": "PS06",
+     "feedback": "你把一半的關係弄反，算 AB＝6÷2＝3。中點連線是第三邊的一半，第三邊 AB 要比 EF 長。"
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "mis": "PS12",
+     "feedback": "你看 D 在 AB 上，就用 DE 配 AB，算 5×2＝10。DE 連的是 AB、BC 的中點，它平行的是 CA；和 AB 平行的是沒有碰到 AB 的 EF。"
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "mis": "PS01",
+     "feedback": "你用 EF：AB＝CE：EB＝1：1，說 AB＝EF＝6，部分比部分。要用 CE：CB＝1：2，AB＝12。"
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "mis": null,
+     "feedback": "正確！E、F 是 BC、CA 的中點，EF//AB 且 EF＝AB 的一半，AB＝6×2＝12。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "2×6"
+   },
+   "hint": "先找和 AB 平行的中點連線，它的兩端都不在 AB 上。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、E、F 分別是 AB、BC、CA 的中點。若 DE＝9、EF＝7、FD＝8，則 AB＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.5",
+     "mis": "PS06",
+     "feedback": "你把一半的關係弄反，算 AB＝7÷2＝3.5。中點連線是第三邊的一半，第三邊 AB 要比 EF 長。"
+    },
+    {
+     "key": "B",
+     "text": "7",
+     "mis": "PS01",
+     "feedback": "你用 EF：AB＝CE：EB＝1：1，說 AB＝EF＝7，部分比部分。要用 CE：CB＝1：2，AB＝14。"
+    },
+    {
+     "key": "C",
+     "text": "14",
+     "mis": null,
+     "feedback": "正確！E、F 是 BC、CA 的中點，EF//AB 且 EF＝AB 的一半，AB＝7×2＝14。"
+    },
+    {
+     "key": "D",
+     "text": "18",
+     "mis": "PS12",
+     "feedback": "你看 D 在 AB 上，就用 DE 配 AB，算 9×2＝18。DE 連的是 AB、BC 的中點，它平行的是 CA；和 AB 平行的是沒有碰到 AB 的 EF。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "2×7"
+   },
+   "hint": "先找和 AB 平行的中點連線，它的兩端都不在 AB 上。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "L₁//L₂//L₃，兩條直線交 L₁ 於同一點 A，一條交 L₂、L₃ 於 B、C，另一條交 L₂、L₃ 於 E、F。若 AB＝2、BC＝3、BE＝4，則 CF＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "10",
+     "mis": null,
+     "feedback": "正確！△ACF 中 BE//CF，BE：CF＝AB：AC＝2：5，CF＝4×5/2＝10。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": "PS01",
+     "feedback": "你列成 BE：CF＝AB：BC＝2：3，部分比部分，算出 CF＝6。BE、CF 是平行線段，要配含全長的 AB：AC。"
+    },
+    {
+     "key": "C",
+     "text": "1.6",
+     "mis": "PS04",
+     "feedback": "你把比放反成 BE：CF＝AC：AB，算 4×2/5＝1.6，CF 比 BE 還短。CF 在外面的大三角形，要比 BE 長。"
+    },
+    {
+     "key": "D",
+     "text": "8",
+     "mis": "PS15",
+     "feedback": "你以為 B 是 AC 的中點，CF＝4×2＝8。AB：AC＝2：5 不是 1：2。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "4：x＝2：5"
+   },
+   "hint": "把圖看成 △ACF，BE//CF，平行線段的比要配含全長的比。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"5.0\" y1=\"18.0\" x2=\"218.0\" y2=\"18.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"23.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₁</text><line x1=\"5.0\" y1=\"44.3\" x2=\"218.0\" y2=\"44.3\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"49.3\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₂</text><line x1=\"5.0\" y1=\"145.0\" x2=\"218.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"150.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₃</text><line x1=\"56.7\" y1=\"18.0\" x2=\"39.9\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"56.7\" y1=\"18.0\" x2=\"200.2\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"56.7\" cy=\"18.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"53.2\" cy=\"44.3\" r=\"2.5\" fill=\"#333\"/><circle cx=\"39.9\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"86.5\" cy=\"44.3\" r=\"2.5\" fill=\"#333\"/><circle cx=\"200.2\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"152.0,21.5 156.0,18.0 152.0,14.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"164.0,47.8 168.0,44.3 164.0,40.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"116.0,148.5 120.0,145.0 116.0,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"56.7\" y=\"13.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"42.2\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"43.9\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"95.5\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"196.2\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "L₁//L₂//L₃，兩條直線交 L₁ 於同一點 A，一條交 L₂、L₃ 於 B、C，另一條交 L₂、L₃ 於 E、F。若 AB＝6、BC＝2、BE＝9，則 CF＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "3",
+     "mis": "PS01",
+     "feedback": "你列成 BE：CF＝AB：BC＝6：2，部分比部分，算出 CF＝3。BE、CF 是平行線段，要配含全長的 AB：AC。"
+    },
+    {
+     "key": "B",
+     "text": "12",
+     "mis": null,
+     "feedback": "正確！△ACF 中 BE//CF，BE：CF＝AB：AC＝6：8，CF＝9×8/6＝12。"
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "mis": "PS15",
+     "feedback": "你以為 B 是 AC 的中點，CF＝9×2＝18。AB：AC＝6：8 不是 1：2。"
+    },
+    {
+     "key": "D",
+     "text": "6.75",
+     "mis": "PS04",
+     "feedback": "你把比放反成 BE：CF＝AC：AB，算 9×6/8＝6.75，CF 比 BE 還短。CF 在外面的大三角形，要比 BE 長。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "9：x＝6：8"
+   },
+   "hint": "把圖看成 △ACF，BE//CF，平行線段的比要配含全長的比。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"5.0\" y1=\"18.0\" x2=\"218.0\" y2=\"18.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"23.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₁</text><line x1=\"5.0\" y1=\"49.8\" x2=\"218.0\" y2=\"49.8\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"54.8\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₂</text><line x1=\"5.0\" y1=\"145.0\" x2=\"218.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"150.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₃</text><line x1=\"50.7\" y1=\"18.0\" x2=\"25.2\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"50.7\" y1=\"18.0\" x2=\"209.5\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"50.7\" cy=\"18.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"44.3\" cy=\"49.8\" r=\"2.5\" fill=\"#333\"/><circle cx=\"25.2\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"90.4\" cy=\"49.8\" r=\"2.5\" fill=\"#333\"/><circle cx=\"209.5\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"146.0,21.5 150.0,18.0 146.0,14.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"164.0,53.3 168.0,49.8 164.0,46.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"113.0,148.5 117.0,145.0 113.0,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"50.7\" y=\"13.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"33.3\" y=\"45.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"29.2\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"99.4\" y=\"45.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"205.5\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、F 在 AB 上，E、G 在 AC 上，A、D、F、B 依序排列，DE//FG//BC。若 AD＝2、DF＝1、FB＝5、DE＝7，則 BC＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "13",
+     "mis": "PS09",
+     "feedback": "你以為 BC 比 DE 長的量就是 DB＝6，算 7＋6＝13。比例線段要用倍數，BC 是 DE 的 4 倍。"
+    },
+    {
+     "key": "B",
+     "text": "10.5",
+     "mis": "PS13",
+     "feedback": "你先算 FG＝7×3/2＝10.5 就停了。FG 只是中間那條，還要再用一次比例；直接用 DE：BC＝AD：AB＝2：8 算到 BC。"
+    },
+    {
+     "key": "C",
+     "text": "21",
+     "mis": "PS01",
+     "feedback": "你列成 DE：BC＝AD：DB＝2：6，算出 BC＝21，部分比部分。DE、BC 要配含全長的 AD：AB＝2：8。"
+    },
+    {
+     "key": "D",
+     "text": "28",
+     "mis": null,
+     "feedback": "正確！DE：BC＝AD：AB＝2：8，BC＝7×8/2＝28。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "7：x＝2：8"
+   },
+   "hint": "DE 在小三角形 △ADE，BC 在大三角形 △ABC；和它們同位置的是 AD、AB。",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、F 在 AB 上，E、G 在 AC 上，A、D、F、B 依序排列，DE//FG//BC。若 AD＝4、DF＝6、FB＝6、DE＝3，則 BC＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "12",
+     "mis": null,
+     "feedback": "正確！DE：BC＝AD：AB＝4：16，BC＝3×16/4＝12。"
+    },
+    {
+     "key": "B",
+     "text": "15",
+     "mis": "PS09",
+     "feedback": "你以為 BC 比 DE 長的量就是 DB＝12，算 3＋12＝15。比例線段要用倍數，BC 是 DE 的 4 倍。"
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "mis": "PS01",
+     "feedback": "你列成 DE：BC＝AD：DB＝4：12，算出 BC＝9，部分比部分。DE、BC 要配含全長的 AD：AB＝4：16。"
+    },
+    {
+     "key": "D",
+     "text": "7.5",
+     "mis": "PS13",
+     "feedback": "你先算 FG＝3×10/4＝7.5 就停了。FG 只是中間那條，還要再用一次比例；直接用 DE：BC＝AD：AB＝4：16 算到 BC。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "3：x＝4：16"
+   },
+   "hint": "DE 在小三角形 △ADE，BC 在大三角形 △ABC；和它們同位置的是 AD、AB。",
+   "seg": "九上1-2-S2"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "要用尺規在 AB 上作點 C，使 AC：AB＝3：5。從 A 畫射線，在射線上依序截取等長的點 P1、P2、P3、…。下列哪一種作法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "截到 P5，連 P5B，過 P2 作 P5B 的平行線交 AB 於 C",
+     "mis": "PS04",
+     "feedback": "這樣得到 AC：AB＝2：5，是 CB：AB 的比，上下段對調了。靠近 A 的 AC 是 3 份，要過 P3。"
+    },
+    {
+     "key": "B",
+     "text": "截到 P5，連 P5B，過 P2 作 AB 的垂線交 AB 於 C",
+     "mis": "PS11",
+     "feedback": "比例線段要靠平行線才成立，垂線截不出 3：5。要過 P3 作 P5B 的平行線。"
+    },
+    {
+     "key": "C",
+     "text": "截到 P5，連 P5B，過 P3 作 P5B 的平行線交 AB 於 C",
+     "mis": null,
+     "feedback": "正確！AC：AB＝3：5，全長分成 5 份，AP3：AP5＝3：5，平行線截比例線段得 AC：AB＝3：5。"
+    },
+    {
+     "key": "D",
+     "text": "截到 P8，連 P8B，過 P3 作 P8B 的平行線交 AB 於 C",
+     "mis": "PS08",
+     "feedback": "你把 3：5 當成 AC：CB，全長取 3＋5＝8 份，得到的是 AC：AB＝3：8。題目的 5 已經是全長的份數。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "先看題目給的是「部分比全長」還是「部分比部分」，全長是幾份就截幾等分。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20.0\" y1=\"140.0\" x2=\"220.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"205.0\" y2=\"18.0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"16.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"222.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><circle cx=\"40.6\" cy=\"126.4\" r=\"2.5\" fill=\"#333\"/><text x=\"35.6\" y=\"122.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P1</text><circle cx=\"61.1\" cy=\"112.9\" r=\"2.5\" fill=\"#333\"/><text x=\"56.1\" y=\"108.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P2</text><circle cx=\"81.7\" cy=\"99.3\" r=\"2.5\" fill=\"#333\"/><text x=\"76.7\" y=\"95.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P3</text><circle cx=\"102.2\" cy=\"85.8\" r=\"2.5\" fill=\"#333\"/><text x=\"97.2\" y=\"81.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P4</text><circle cx=\"122.8\" cy=\"72.2\" r=\"2.5\" fill=\"#333\"/><text x=\"117.8\" y=\"68.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P5</text><circle cx=\"143.3\" cy=\"58.7\" r=\"2.5\" fill=\"#333\"/><text x=\"138.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P6</text><circle cx=\"163.9\" cy=\"45.1\" r=\"2.5\" fill=\"#333\"/><text x=\"158.9\" y=\"41.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P7</text><circle cx=\"184.4\" cy=\"31.6\" r=\"2.5\" fill=\"#333\"/><text x=\"179.4\" y=\"27.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P8</text></svg>",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "要用尺規在 AB 上作點 C，使 AC：AB＝3：4。從 A 畫射線，在射線上依序截取等長的點 P1、P2、P3、…。下列哪一種作法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "截到 P4，連 P4B，過 P1 作 P4B 的平行線交 AB 於 C",
+     "mis": "PS04",
+     "feedback": "這樣得到 AC：AB＝1：4，是 CB：AB 的比，上下段對調了。靠近 A 的 AC 是 3 份，要過 P3。"
+    },
+    {
+     "key": "B",
+     "text": "截到 P7，連 P7B，過 P3 作 P7B 的平行線交 AB 於 C",
+     "mis": "PS08",
+     "feedback": "你把 3：4 當成 AC：CB，全長取 3＋4＝7 份，得到的是 AC：AB＝3：7。題目的 4 已經是全長的份數。"
+    },
+    {
+     "key": "C",
+     "text": "截到 P4，連 P4B，過 P1 作 AB 的垂線交 AB 於 C",
+     "mis": "PS11",
+     "feedback": "比例線段要靠平行線才成立，垂線截不出 3：4。要過 P3 作 P4B 的平行線。"
+    },
+    {
+     "key": "D",
+     "text": "截到 P4，連 P4B，過 P3 作 P4B 的平行線交 AB 於 C",
+     "mis": null,
+     "feedback": "正確！AC：AB＝3：4，全長分成 4 份，AP3：AP4＝3：4，平行線截比例線段得 AC：AB＝3：4。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "先看題目給的是「部分比全長」還是「部分比部分」，全長是幾份就截幾等分。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20.0\" y1=\"140.0\" x2=\"220.0\" y2=\"140.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"205.0\" y2=\"18.0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"16.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"222.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><circle cx=\"43.1\" cy=\"124.8\" r=\"2.5\" fill=\"#333\"/><text x=\"38.1\" y=\"120.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P1</text><circle cx=\"66.2\" cy=\"109.5\" r=\"2.5\" fill=\"#333\"/><text x=\"61.2\" y=\"105.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P2</text><circle cx=\"89.4\" cy=\"94.2\" r=\"2.5\" fill=\"#333\"/><text x=\"84.4\" y=\"90.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P3</text><circle cx=\"112.5\" cy=\"79.0\" r=\"2.5\" fill=\"#333\"/><text x=\"107.5\" y=\"75.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P4</text><circle cx=\"135.6\" cy=\"63.8\" r=\"2.5\" fill=\"#333\"/><text x=\"130.6\" y=\"59.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P5</text><circle cx=\"158.8\" cy=\"48.5\" r=\"2.5\" fill=\"#333\"/><text x=\"153.8\" y=\"44.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P6</text><circle cx=\"181.9\" cy=\"33.2\" r=\"2.5\" fill=\"#333\"/><text x=\"176.9\" y=\"29.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">P7</text></svg>",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、E 分別是 AB、BC 的中點。若 AB＝10、BC＝8、CA＝14，則 DE＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5",
+     "mis": "PS12",
+     "feedback": "你看 D 在 AB 上，就取 AB 的一半＝5。DE 連的是 AB、BC 的中點，它平行的是兩端都沒碰到的第三邊 CA。"
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "mis": "PS09",
+     "feedback": "你以為 DE 比 CA 短的量就是 BD＝5，算 14−5＝9。比例線段要用倍數，DE 是 CA 的一半。"
+    },
+    {
+     "key": "C",
+     "text": "28",
+     "mis": "PS06",
+     "feedback": "你把一半的關係弄反，算 DE＝14×2＝28。中點連線比第三邊短，DE＝CA 的一半。"
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "mis": null,
+     "feedback": "正確！D、E 是 AB、BC 的中點，DE//CA 且 DE＝CA 的一半＝14÷2＝7。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "14/2"
+   },
+   "hint": "中點連線平行的是「兩端都沒碰到的那一邊」，長度是它的一半。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "理解",
+   "lc": "S-9-3",
+   "stem": "△ABC 中，D、E 分別是 AB、BC 的中點。若 AB＝16、BC＝12、CA＝9，則 DE＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.5",
+     "mis": null,
+     "feedback": "正確！D、E 是 AB、BC 的中點，DE//CA 且 DE＝CA 的一半＝9÷2＝4.5。"
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "mis": "PS12",
+     "feedback": "你看 D 在 AB 上，就取 AB 的一半＝8。DE 連的是 AB、BC 的中點，它平行的是兩端都沒碰到的第三邊 CA。"
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "mis": "PS06",
+     "feedback": "你把一半的關係弄反，算 DE＝9×2＝18。中點連線比第三邊短，DE＝CA 的一半。"
+    },
+    {
+     "key": "D",
+     "text": "1",
+     "mis": "PS09",
+     "feedback": "你以為 DE 比 CA 短的量就是 BD＝8，算 9−8＝1。比例線段要用倍數，DE 是 CA 的一半。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "9/2"
+   },
+   "hint": "中點連線平行的是「兩端都沒碰到的那一邊」，長度是它的一半。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "L₁//L₂//L₃，兩條直線分別交 L₁、L₂、L₃ 於 A、B、C 與 D、E、F。若 AB＝3、BC＝5、DF＝16，則 DE＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！AB：AC＝DE：DF，3：8＝DE：16，DE＝16×3/8＝6。"
+    },
+    {
+     "key": "B",
+     "text": "7",
+     "mis": "PS09",
+     "feedback": "你讓 EF 比 DE 也多 2（和 BC、AB 相差一樣），DE＋EF＝16，算出 DE＝7。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "C",
+     "text": "8",
+     "mis": "PS15",
+     "feedback": "你以為 E 是 DF 的中點，DE＝16÷2＝8。AB：BC＝3：5 不是 1：1，E 不是中點。"
+    },
+    {
+     "key": "D",
+     "text": "9.6",
+     "mis": "PS10",
+     "feedback": "你列成 AB：BC＝DE：DF（3：5＝DE：16），一邊部分比部分、一邊部分比全長，算出 9.6。兩邊要用同一種比。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "3：8＝x：16"
+   },
+   "hint": "AB：BC＝DE：EF，也可以用含全長的 AB：AC＝DE：DF。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"10.0\" y1=\"25.0\" x2=\"215.0\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"219.0\" y=\"30.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₁</text><line x1=\"10.0\" y1=\"49.9\" x2=\"215.0\" y2=\"49.9\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"219.0\" y=\"54.9\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₂</text><line x1=\"10.0\" y1=\"135.0\" x2=\"215.0\" y2=\"135.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"219.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₃</text><line x1=\"48.3\" y1=\"14.0\" x2=\"88.3\" y2=\"146.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"113.1\" y1=\"14.0\" x2=\"204.6\" y2=\"146.0\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"51.7\" cy=\"25.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"59.2\" cy=\"49.9\" r=\"2.5\" fill=\"#333\"/><circle cx=\"85.0\" cy=\"135.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"120.8\" cy=\"25.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"138.0\" cy=\"49.9\" r=\"2.5\" fill=\"#333\"/><circle cx=\"197.0\" cy=\"135.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"164.0,28.5 168.0,25.0 164.0,21.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"95.0,53.4 99.0,49.9 95.0,46.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"137.0,138.5 141.0,135.0 137.0,131.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"39.7\" y=\"20.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"46.3\" y=\"45.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"72.1\" y=\"130.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"130.8\" y=\"20.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"148.0\" y=\"45.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"185.0\" y=\"151.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "L₁//L₂//L₃，兩條直線分別交 L₁、L₂、L₃ 於 A、B、C 與 D、E、F。若 AB＝5、BC＝3、DF＝24，則 DE＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "13",
+     "mis": "PS09",
+     "feedback": "你讓 EF 比 DE 也少 2（和 BC、AB 相差一樣），DE＋EF＝24，算出 DE＝13。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "B",
+     "text": "40",
+     "mis": "PS10",
+     "feedback": "你列成 AB：BC＝DE：DF（5：3＝DE：24），一邊部分比部分、一邊部分比全長，算出 40。兩邊要用同一種比。"
+    },
+    {
+     "key": "C",
+     "text": "12",
+     "mis": "PS15",
+     "feedback": "你以為 E 是 DF 的中點，DE＝24÷2＝12。AB：BC＝5：3 不是 1：1，E 不是中點。"
+    },
+    {
+     "key": "D",
+     "text": "15",
+     "mis": null,
+     "feedback": "正確！AB：AC＝DE：DF，5：8＝DE：24，DE＝24×5/8＝15。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "5：8＝x：24"
+   },
+   "hint": "AB：BC＝DE：EF，也可以用含全長的 AB：AC＝DE：DF。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"10.0\" y1=\"25.0\" x2=\"215.0\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"219.0\" y=\"30.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₁</text><line x1=\"10.0\" y1=\"109.7\" x2=\"215.0\" y2=\"109.7\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"219.0\" y=\"114.7\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₂</text><line x1=\"10.0\" y1=\"135.0\" x2=\"215.0\" y2=\"135.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"219.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₃</text><line x1=\"34.2\" y1=\"14.0\" x2=\"108.4\" y2=\"146.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"142.8\" y1=\"14.0\" x2=\"189.6\" y2=\"146.0\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"40.4\" cy=\"25.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"88.0\" cy=\"109.7\" r=\"2.5\" fill=\"#333\"/><circle cx=\"102.2\" cy=\"135.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"146.7\" cy=\"25.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"176.7\" cy=\"109.7\" r=\"2.5\" fill=\"#333\"/><circle cx=\"185.7\" cy=\"135.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"89.0,28.5 93.0,25.0 89.0,21.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"128.0,113.2 132.0,109.7 128.0,106.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"56.0,138.5 60.0,135.0 56.0,131.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"26.5\" y=\"20.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"69.5\" y=\"105.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"83.7\" y=\"130.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"156.7\" y=\"20.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"186.7\" y=\"105.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"195.7\" y=\"130.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "梯形 ABCD 中，AD//EF//BC，E 在 AB 上、F 在 CD 上。若 AE：EB＝1：2，AD＝3、EF＝7，則 BC＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "21",
+     "mis": "PS14",
+     "feedback": "你把整段 EF 都當成 △ABC 裡的 EG，算 BC＝7×3/1＝21。EF＝EG＋GF，要先扣掉 △ACD 裡的 GF。"
+    },
+    {
+     "key": "B",
+     "text": "15",
+     "mis": null,
+     "feedback": "正確！連 AC 交 EF 於 G，GF＝3×2/3＝2，EG＝7−2＝5；EG：BC＝AE：AB＝1：3，BC＝15。"
+    },
+    {
+     "key": "C",
+     "text": "11",
+     "mis": "PS07",
+     "feedback": "你以為 EF 是上下底的平均，7＝(3＋BC)÷2，算出 BC＝11。只有 1：1 才能取平均，這裡是 1：2。"
+    },
+    {
+     "key": "D",
+     "text": "14",
+     "mis": "PS03",
+     "feedback": "你把截線上的 AE：EB＝1：2 直接當成 EF：BC，算出 BC＝14。1：2 是截線上的比，不是平行線段之間的比；要連 AC 拆成兩個三角形。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "x×1/3＋3×2/3＝7"
+   },
+   "hint": "連 AC 交 EF 於 G，先在 △ACD 求 GF，EF 扣掉 GF 才是 EG。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"85.9\" y1=\"25.0\" x2=\"188.0\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"188.0\" y1=\"25.0\" x2=\"160.5\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"160.5\" y1=\"145.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"85.9\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"55.7\" y1=\"80.0\" x2=\"175.4\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"55.7\" cy=\"80.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"175.4\" cy=\"80.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"133.0,28.5 137.0,25.0 133.0,21.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"111.5,83.5 115.5,80.0 111.5,76.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"86.3,148.5 90.3,145.0 86.3,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"79.9\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"194.0\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"11.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"169.5\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"44.7\" y=\"84.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"186.4\" y=\"84.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3",
+   "optional": true
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "分析",
+   "lc": "S-9-3",
+   "stem": "梯形 ABCD 中，AD//EF//BC，E 在 AB 上、F 在 CD 上。若 AE：EB＝1：3，AD＝8、EF＝10，則 BC＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "16",
+     "mis": null,
+     "feedback": "正確！連 AC 交 EF 於 G，GF＝8×3/4＝6，EG＝10−6＝4；EG：BC＝AE：AB＝1：4，BC＝16。"
+    },
+    {
+     "key": "B",
+     "text": "40",
+     "mis": "PS14",
+     "feedback": "你把整段 EF 都當成 △ABC 裡的 EG，算 BC＝10×4/1＝40。EF＝EG＋GF，要先扣掉 △ACD 裡的 GF。"
+    },
+    {
+     "key": "C",
+     "text": "30",
+     "mis": "PS03",
+     "feedback": "你把截線上的 AE：EB＝1：3 直接當成 EF：BC，算出 BC＝30。1：3 是截線上的比，不是平行線段之間的比；要連 AC 拆成兩個三角形。"
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "mis": "PS07",
+     "feedback": "你以為 EF 是上下底的平均，10＝(8＋BC)÷2，算出 BC＝12。只有 1：1 才能取平均，這裡是 1：3。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "x×1/4＋8×3/4＝10"
+   },
+   "hint": "連 AC 交 EF 於 G，先在 △ACD 求 GF，EF 扣掉 GF 才是 EG。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"86.8\" y1=\"25.0\" x2=\"112.8\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"112.8\" y1=\"25.0\" x2=\"206.6\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"206.6\" y1=\"145.0\" x2=\"20.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"20.0\" y1=\"145.0\" x2=\"86.8\" y2=\"25.0\" stroke=\"#333\" stroke-width=\"1.8\"/><line x1=\"58.6\" y1=\"75.6\" x2=\"152.3\" y2=\"75.6\" stroke=\"#333\" stroke-width=\"1.8\"/><circle cx=\"58.6\" cy=\"75.6\" r=\"2.5\" fill=\"#333\"/><circle cx=\"152.3\" cy=\"75.6\" r=\"2.5\" fill=\"#333\"/><polyline points=\"95.8,28.5 99.8,25.0 95.8,21.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"101.5,79.1 105.5,75.6 101.5,72.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"109.3,148.5 113.3,145.0 109.3,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"80.8\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"118.8\" y=\"19.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"11.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"215.6\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"47.6\" y=\"79.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"164.0\" y=\"78.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3",
+   "optional": true
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "從 A 畫射線，依序截取等長的點 P1、P2、P3、P4，AP4＝20；連 P4B，過 P1 作 P4B 的平行線交 AB 於 C。若 AB＝24，則 AC＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "8",
+     "mis": "PS08",
+     "feedback": "你把 AP1：P1P4＝1：3 當成 AC：AB，算 24×1/3＝8。1：3 是 AC：CB（部分比部分），AC：AB 要用 AP1：AP4＝1：4。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！P1C//P4B，AC：AB＝AP1：AP4＝1：4，AC＝24×1/4＝6。"
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "mis": "PS04",
+     "feedback": "你用 P1P4：AP4＝3：4 去配 AC，算 24×3/4＝18，那是 CB 的長。靠近 A 的 AC 要配 AP1。"
+    },
+    {
+     "key": "D",
+     "text": "9",
+     "mis": "PS09",
+     "feedback": "你看 AB 比 AP4 長 4，就讓 AC 也比 AP1＝5 長 4，算 5＋4＝9。比例線段要用倍數，不是相差一樣。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "24×1/4"
+   },
+   "hint": "P1C//P4B，平行線截比例線段，AC：AB 要配 AP1：AP4。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "從 A 畫射線，依序截取等長的點 P1、P2、P3，AP3＝24；連 P3B，過 P1 作 P3B 的平行線交 AB 於 C。若 AB＝30，則 AC＝？",
+   "options": [
+    {
+     "key": "A",
+     "text": "15",
+     "mis": "PS08",
+     "feedback": "你把 AP1：P1P3＝1：2 當成 AC：AB，算 30×1/2＝15。1：2 是 AC：CB（部分比部分），AC：AB 要用 AP1：AP3＝1：3。"
+    },
+    {
+     "key": "B",
+     "text": "14",
+     "mis": "PS09",
+     "feedback": "你看 AB 比 AP3 長 6，就讓 AC 也比 AP1＝8 長 6，算 8＋6＝14。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "mis": null,
+     "feedback": "正確！P1C//P3B，AC：AB＝AP1：AP3＝1：3，AC＝30×1/3＝10。"
+    },
+    {
+     "key": "D",
+     "text": "20",
+     "mis": "PS04",
+     "feedback": "你用 P1P3：AP3＝2：3 去配 AC，算 30×2/3＝20，那是 CB 的長。靠近 A 的 AC 要配 AP1。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "30×1/3"
+   },
+   "hint": "P1C//P3B，平行線截比例線段，AC：AB 要配 AP1：AP3。",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "L₁//L₂//L₃，兩條直線交 L₁ 於同一點 A，一條交 L₂、L₃ 於 B、C，另一條交 L₂、L₃ 於 E、F。若 AB＝2、BC＝5、CF＝14，則 BE＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "mis": null,
+     "feedback": "正確！△ACF 中 BE//CF，BE：CF＝AB：AC＝2：7，BE＝14×2/7＝4。"
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "mis": "PS09",
+     "feedback": "你以為 BE 比 CF 短的量就是 BC＝5，算 14−5＝9。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "C",
+     "text": "5.6",
+     "mis": "PS01",
+     "feedback": "你列成 BE：CF＝AB：BC＝2：5，部分比部分，算 14×2/5＝5.6。BE、CF 是平行線段，要配含全長的 AB：AC。"
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "mis": "PS04",
+     "feedback": "你用 BC：AC＝5：7 去配 BE：CF，算 14×5/7＝10。BE 在小三角形 △ABE 裡，要配上段 AB。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "x：14＝2：7"
+   },
+   "hint": "把圖看成 △ACF，BE//CF，所以 BE：CF＝AB：AC。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"5.0\" y1=\"18.0\" x2=\"218.0\" y2=\"18.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"23.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₁</text><line x1=\"5.0\" y1=\"79.8\" x2=\"218.0\" y2=\"79.8\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"84.8\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₂</text><line x1=\"5.0\" y1=\"145.0\" x2=\"218.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"150.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₃</text><line x1=\"54.4\" y1=\"18.0\" x2=\"17.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"54.4\" y1=\"18.0\" x2=\"211.5\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"54.4\" cy=\"18.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"36.2\" cy=\"79.8\" r=\"2.5\" fill=\"#333\"/><circle cx=\"17.0\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"130.9\" cy=\"79.8\" r=\"2.5\" fill=\"#333\"/><circle cx=\"211.5\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"152.0,21.5 156.0,18.0 152.0,14.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"80.0,83.3 84.0,79.8 80.0,76.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"110.0,148.5 114.0,145.0 110.0,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"54.4\" y=\"13.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"25.2\" y=\"75.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"21.0\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"139.9\" y=\"75.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"207.5\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "應用",
+   "lc": "S-9-3",
+   "stem": "L₁//L₂//L₃，兩條直線交 L₁ 於同一點 A，一條交 L₂、L₃ 於 B、C，另一條交 L₂、L₃ 於 E、F。若 AB＝6、BC＝4、CF＝20，則 BE＝？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "16",
+     "mis": "PS09",
+     "feedback": "你以為 BE 比 CF 短的量就是 BC＝4，算 20−4＝16。比例線段要用倍數，不是相差一樣。"
+    },
+    {
+     "key": "B",
+     "text": "12",
+     "mis": null,
+     "feedback": "正確！△ACF 中 BE//CF，BE：CF＝AB：AC＝6：10，BE＝20×6/10＝12。"
+    },
+    {
+     "key": "C",
+     "text": "8",
+     "mis": "PS04",
+     "feedback": "你用 BC：AC＝4：10 去配 BE：CF，算 20×4/10＝8。BE 在小三角形 △ABE 裡，要配上段 AB。"
+    },
+    {
+     "key": "D",
+     "text": "30",
+     "mis": "PS01",
+     "feedback": "你列成 BE：CF＝AB：BC＝6：4，部分比部分，算 20×6/4＝30。BE、CF 是平行線段，要配含全長的 AB：AC。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "x：20＝6：10"
+   },
+   "hint": "把圖看成 △ACF，BE//CF，所以 BE：CF＝AB：AC。",
+   "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"5.0\" y1=\"18.0\" x2=\"218.0\" y2=\"18.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"23.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₁</text><line x1=\"5.0\" y1=\"54.0\" x2=\"218.0\" y2=\"54.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"59.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₂</text><line x1=\"5.0\" y1=\"145.0\" x2=\"218.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.8\"/><text x=\"221.0\" y=\"150.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#333\">L₃</text><line x1=\"57.4\" y1=\"18.0\" x2=\"54.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"57.4\" y1=\"18.0\" x2=\"184.2\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"57.4\" cy=\"18.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"56.4\" cy=\"54.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"54.0\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"93.4\" cy=\"54.0\" r=\"2.5\" fill=\"#333\"/><circle cx=\"184.2\" cy=\"145.0\" r=\"2.5\" fill=\"#333\"/><polyline points=\"155.0,21.5 159.0,18.0 155.0,14.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"164.0,57.5 168.0,54.0 164.0,50.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><polyline points=\"116.0,148.5 120.0,145.0 116.0,141.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><text x=\"57.4\" y=\"13.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"45.4\" y=\"49.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"58.0\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"102.4\" y=\"49.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"180.2\" y=\"160.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>",
+   "seg": "九上1-2-S3"
   }
  ],
- "note": "每組平行題（P01～P08）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或圖形；P07 為進階題組（optional）",
- "updated": "2026-11-05T01:42"
+ "note": "P01～P08 原題；之後為 2026-12-09 擴充（P09～P28）。每組平行題：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或圖形；P07、P17、P26 為進階題組（optional）",
+ "updated": "2026-12-12T12:00"
 }
