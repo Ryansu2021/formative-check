@@ -129,7 +129,7 @@
   {
    "code": "SU11",
    "name": "測量比例式對應錯",
-   "desc": "比例式的兩邊沒有對到同一個三角形的同一種量，例如高對影長的前後次序顛倒，或用了不對應的線段",
+   "desc": "測量題的比例式沒有把同一種量放在同一個位置：例如把影長或水平距離放到「高」的位置，或拿一段距離當成整段",
    "example": "1.6：0.8＝6：x（把樹影放到高的位置）",
    "remedy": "比例式寫成「小三角形的高：小三角形的底＝大三角形的高：大三角形的底」，逐項指出在圖上哪裡。",
    "source": "知識卡迷思：康軒 p.63 例1、南一 p.64 例4、翰林 p.68 例5（✓／✓／✓）",
@@ -152,6 +152,70 @@
    "desc": "以為相似圖形的長度是「多幾就多幾」，或以為大小改變比值也會跟著變",
    "example": "人高 1.6 公尺影長 0.8 公尺，樹影 6 公尺，以為樹高 1.6＋(6−0.8)＝6.8 公尺",
    "remedy": "請學生用「幾倍」說：樹影是人影的幾倍？樹高就是人高的幾倍。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SU15",
+   "name": "不相似也用平方比",
+   "desc": "等高三角形（不相似）的面積比只要看底邊比，卻也把底邊比平方",
+   "example": "BD：DC＝2：3，以為 △ABD 與 △ADC 的面積比是 4：9",
+   "remedy": "先問「這兩個三角形相似嗎？」不相似、只是等高，就只看底；相似才用邊長比平方。",
+   "source": "知識卡迷思（邊長比與面積比混淆）：翰林備課用書 p.122 列「與等高三角形面積比＝底邊長比混淆」；康軒、南一未見此錯法的診斷題（此列 ✓／✓／✓ 來自面積比推導）",
+   "card": "邊長比與面積比混淆：把面積比當成邊長比，或高的比與面積比不分",
+   "tiers": [
+    "九上1-4-S1T1"
+   ]
+  },
+  {
+   "code": "SU16",
+   "name": "沒確認角度就套特殊角比",
+   "desc": "看到直角三角形就套 1：√3：2（或 1：1：√2），沒有先確認三個角是 30°、60°、90° 或 45°、45°、90°",
+   "example": "等腰直角三角形斜邊 8，套 1：√3：2 得兩股 4 和 4√3",
+   "remedy": "用特殊角邊長比之前，先在圖上寫出三個角的度數，對到哪一組比再用。",
+   "source": "知識卡迷思：康軒、南一未見；翰林只在備課用書 p.317 迷思逃脫（–／–／備）",
+   "card": "未確認角度就套特殊角邊長比（如看到中點、看到直角就用 1：√3：2）",
+   "tiers": [
+    "九上1-4-S3T1"
+   ]
+  },
+  {
+   "code": "SU17",
+   "name": "乘除方向弄反",
+   "desc": "知道要用哪個比，卻把方向弄反：由小求大時乘上小÷大，由長邊求短邊時反而乘",
+   "example": "斜邊 10 求 30° 的對邊，算成 10×2＝20",
+   "remedy": "算完先比大小：所求比已知的大還是小？斜邊一定最長、放大後一定變大。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SU18",
+   "name": "比值分子分母顛倒",
+   "desc": "sin、cos、tan 或坡度的比值寫成倒數，例如 sin A 寫成斜邊÷對邊、坡度寫成水平距離÷高度差",
+   "example": "∠B＝90°，BC＝6、AC＝10，寫 sin A＝10/6",
+   "remedy": "唸出定義「sin A＝對邊÷斜邊」並圈出分子、分母各是哪一條；sin、cos 一定小於 1。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SU19",
+   "name": "只算出中間量就停",
+   "desc": "多步驟題算出中途的量（整段距離、某一股、一小塊面積）就當答案，沒有再做最後一步",
+   "example": "測河寬時算出 AD＝16，忘了扣掉 BD＝4",
+   "remedy": "動手前先在圖上把「所求」塗色，算完回頭對一次：我算的是不是塗色的那一段？",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SU20",
+   "name": "把比值當成邊長",
+   "desc": "以為 sin A＝3/5 或坡度 5% 就表示那條邊真的是 3、5 或高度差真的是 5",
+   "example": "sin A＝3/5、AB＝15，答 BC＝3",
+   "remedy": "比值只說「幾倍」：sin A＝3/5 表示 BC 是 AB 的 3/5，要再乘上 AB 才是長度。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SU21",
+   "name": "以為比值隨圖形大小改變",
+   "desc": "以為 sin、坡度、相似比這類比值，會跟著圖形放大或縮小而改變",
+   "example": "△ABC 三邊放大 2 倍得 △DEF，以為 sin D＝2×sin A",
+   "remedy": "讓學生把放大後的對邊、斜邊實際算出來再相除，看比值有沒有變。",
    "source": "依教學經驗"
   }
  ],
@@ -823,8 +887,1666 @@
    },
    "hint": "坡度用哪兩段長度相除？它是比值還是角度？",
    "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "△ABC～△DEF（A、B、C 依序對應 D、E、F），AB＝4、DE＝8、EF＝6。若 △ABC 的面積是 12，則 △DEF 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "24",
+     "mis": "SU01",
+     "feedback": "你把面積比當成邊長比 4：8，算成 12×8/4＝24。面積比要平方，是 16：64。"
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "mis": "SU17",
+     "feedback": "你把比的方向弄反，算成 12×16/64＝3。△DEF 比較大，面積要乘 64/16。"
+    },
+    {
+     "key": "C",
+     "text": "48",
+     "mis": null,
+     "feedback": "正確！AB 的對應邊是 DE，邊長比 4：8，面積比 16：64，△DEF＝12×64/16＝48。"
+    },
+    {
+     "key": "D",
+     "text": "27",
+     "mis": "SU03",
+     "feedback": "你拿 AB：EF＝4：6 當邊長比，算成 12×36/16＝27。A 對應 D、B 對應 E，AB 的對應邊是 DE。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "12×8^2÷4^2"
+   },
+   "hint": "先找 AB 的對應邊；面積比是邊長比的幾次方？",
+   "seg": "九上1-4-S1"
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "△ABC～△DEF（A、B、C 依序對應 D、E、F），AB＝5、DE＝10、EF＝7。若 △ABC 的面積是 25，則 △DEF 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6.25",
+     "mis": "SU17",
+     "feedback": "你把比的方向弄反，算成 25×25/100＝6.25。△DEF 比較大，面積要乘 100/25。"
+    },
+    {
+     "key": "B",
+     "text": "100",
+     "mis": null,
+     "feedback": "正確！AB 的對應邊是 DE，邊長比 5：10，面積比 25：100，△DEF＝25×100/25＝100。"
+    },
+    {
+     "key": "C",
+     "text": "49",
+     "mis": "SU03",
+     "feedback": "你拿 AB：EF＝5：7 當邊長比，算成 25×49/25＝49。A 對應 D、B 對應 E，AB 的對應邊是 DE。"
+    },
+    {
+     "key": "D",
+     "text": "50",
+     "mis": "SU01",
+     "feedback": "你把面積比當成邊長比 5：10，算成 25×10/5＝50。面積比要平方，是 25：100。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "25×10^2÷5^2"
+   },
+   "hint": "先找 AB 的對應邊；面積比是邊長比的幾次方？",
+   "seg": "九上1-4-S1"
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖，△ABC 中，D、E 分別在 AB、AC 上，DE∥BC，AD＝1、DB＝3。若 △ADE 的面積是 8，則 △DBC 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "96",
+     "mis": null,
+     "feedback": "正確！△ADE～△ABC，邊長比 AD：AB＝1：4，△ABC＝8×16＝128。△DBC 和 △ABC 等高（都是 C 到 AB 的距離），底 DB：AB＝3：4，△DBC＝128×3/4＝96。"
+    },
+    {
+     "key": "B",
+     "text": "54",
+     "mis": "SU03",
+     "feedback": "你拿 AD：DB＝1：3 當 △ADE 和 △ABC 的邊長比，算成 △ABC＝8×9＝72，△DBC＝72×3/4＝54。AD 的對應邊是 AB＝4，不是 DB，△ABC＝8×16＝128。"
+    },
+    {
+     "key": "C",
+     "text": "72",
+     "mis": "SU15",
+     "feedback": "你把底的比也平方，算成 △DBC＝128×9/16＝72。△DBC 和 △ABC 不相似，只是等高，面積比就是底的比 3：4。"
+    },
+    {
+     "key": "D",
+     "text": "128",
+     "mis": "SU13",
+     "feedback": "你算出的 128 是整個 △ABC。所求 △DBC 只是其中一塊，還要乘 DB：AB＝3：4，得 96。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "8×(1＋3)^2÷1^2×3÷(1＋3)"
+   },
+   "hint": "△ABC 是 △ADE 的幾倍？△DBC 和 △ABC 是相似還是等高？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"150.0,16.0 22.0,144.0 214.0,144.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"118.0\" y1=\"48.0\" x2=\"166.0\" y2=\"48.0\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"150.0\" y=\"12.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"13.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"223.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"108.8\" y=\"43.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"177.6\" y=\"46.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"118.0\" y1=\"48.0\" x2=\"214.0\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"139.5\" y1=\"51.0\" x2=\"144.5\" y2=\"48.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"139.5\" y1=\"45.0\" x2=\"144.5\" y2=\"48.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"115.5\" y1=\"147.0\" x2=\"120.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"115.5\" y1=\"141.0\" x2=\"120.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"126.2\" y=\"28.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">1</text><text x=\"62.2\" y=\"92.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">3</text></svg>"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖，△ABC 中，D、E 分別在 AB、AC 上，DE∥BC，AD＝1、DB＝4。若 △ADE 的面積是 5，則 △DBC 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "80",
+     "mis": "SU15",
+     "feedback": "你把底的比也平方，算成 △DBC＝125×16/25＝80。△DBC 和 △ABC 不相似，只是等高，面積比就是底的比 4：5。"
+    },
+    {
+     "key": "B",
+     "text": "125",
+     "mis": "SU13",
+     "feedback": "你算出的 125 是整個 △ABC。所求 △DBC 只是其中一塊，還要乘 DB：AB＝4：5，得 100。"
+    },
+    {
+     "key": "C",
+     "text": "64",
+     "mis": "SU03",
+     "feedback": "你拿 AD：DB＝1：4 當 △ADE 和 △ABC 的邊長比，算成 △ABC＝5×16＝80，△DBC＝80×4/5＝64。AD 的對應邊是 AB＝5，不是 DB，△ABC＝5×25＝125。"
+    },
+    {
+     "key": "D",
+     "text": "100",
+     "mis": null,
+     "feedback": "正確！△ADE～△ABC，邊長比 AD：AB＝1：5，△ABC＝5×25＝125。△DBC 和 △ABC 等高（都是 C 到 AB 的距離），底 DB：AB＝4：5，△DBC＝125×4/5＝100。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "5×(1＋4)^2÷1^2×4÷(1＋4)"
+   },
+   "hint": "△ABC 是 △ADE 的幾倍？△DBC 和 △ABC 是相似還是等高？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"96.0,14.0 30.0,146.0 226.0,120.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"82.8\" y1=\"40.4\" x2=\"122.0\" y2=\"35.2\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"96.0\" y=\"10.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"21.0\" y=\"152.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"235.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"71.2\" y=\"39.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"130.2\" y=\"29.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"82.8\" y1=\"40.4\" x2=\"226.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"100.3\" y1=\"41.1\" x2=\"104.9\" y2=\"37.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"99.5\" y1=\"35.2\" x2=\"104.9\" y2=\"37.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"125.9\" y1=\"136.3\" x2=\"130.5\" y2=\"132.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"125.1\" y1=\"130.4\" x2=\"130.5\" y2=\"132.7\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"79.6\" y=\"26.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">1</text><text x=\"46.6\" y=\"92.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">4</text></svg>"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖，△ABC 中，D、E 分別在 AB、AC 上，DE∥BC，AD＝3、DB＝2。若 △ABC 的周長是 30，則 △ADE 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.8",
+     "mis": "SU02",
+     "feedback": "你把周長比也平方，算成 30×9/25＝10.8。周長和邊長一樣是長度，周長比＝邊長比 3：5，只有面積才平方。"
+    },
+    {
+     "key": "B",
+     "text": "45",
+     "mis": "SU03",
+     "feedback": "你用 AD：DB＝3：2 當邊長比，算成 30×3/2＝45。AD 的對應邊是 AB＝5，不是 DB。"
+    },
+    {
+     "key": "C",
+     "text": "28",
+     "mis": "SU14",
+     "feedback": "你想成「AD 比 AB 少 2，周長就少 2」，算成 30−2＝28。相似要看幾倍，AD 是 AB 的 3/5，周長也是 3/5。"
+    },
+    {
+     "key": "D",
+     "text": "18",
+     "mis": null,
+     "feedback": "正確！△ADE～△ABC，邊長比 AD：AB＝3：5，周長比也是 3：5，30×3/5＝18。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "30×3÷(3＋2)"
+   },
+   "hint": "AD 的對應邊是哪一段？周長比和邊長比一樣嗎？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"118.0,16.0 24.0,144.0 216.0,144.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"61.6\" y1=\"92.8\" x2=\"176.8\" y2=\"92.8\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"118.0\" y=\"12.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"15.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"225.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"51.1\" y=\"89.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"187.1\" y=\"89.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"116.7\" y1=\"95.8\" x2=\"121.7\" y2=\"92.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"116.7\" y1=\"89.8\" x2=\"121.7\" y2=\"92.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"147.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"141.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"80.9\" y=\"51.9\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">3</text><text x=\"33.9\" y=\"115.9\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">2</text></svg>"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖，△ABC 中，D、E 分別在 AB、AC 上，DE∥BC，AD＝4、DB＝2。若 △ABC 的周長是 36，則 △ADE 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "72",
+     "mis": "SU03",
+     "feedback": "你用 AD：DB＝4：2 當邊長比，算成 36×4/2＝72。AD 的對應邊是 AB＝6，不是 DB。"
+    },
+    {
+     "key": "B",
+     "text": "34",
+     "mis": "SU14",
+     "feedback": "你想成「AD 比 AB 少 2，周長就少 2」，算成 36−2＝34。相似要看幾倍，AD 是 AB 的 4/6，周長也是 4/6。"
+    },
+    {
+     "key": "C",
+     "text": "24",
+     "mis": null,
+     "feedback": "正確！△ADE～△ABC，邊長比 AD：AB＝4：6，周長比也是 4：6，36×4/6＝24。"
+    },
+    {
+     "key": "D",
+     "text": "16",
+     "mis": "SU02",
+     "feedback": "你把周長比也平方，算成 36×16/36＝16。周長和邊長一樣是長度，周長比＝邊長比 4：6，只有面積才平方。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "36×4÷(4＋2)"
+   },
+   "hint": "AD 的對應邊是哪一段？周長比和邊長比一樣嗎？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"60.0,16.0 22.0,144.0 218.0,144.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"34.7\" y1=\"101.3\" x2=\"165.3\" y2=\"101.3\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"12.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"13.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"227.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"22.2\" y=\"102.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"173.5\" y=\"95.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"97.5\" y1=\"104.3\" x2=\"102.5\" y2=\"101.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"97.5\" y1=\"98.3\" x2=\"102.5\" y2=\"101.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"147.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"141.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"36.8\" y=\"59.5\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"17.8\" y=\"123.5\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">2</text></svg>"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "△ABC～△DEF（A、B、C 依序對應 D、E、F），BC＝4、EF＝6。若 △ABC 中 BC 邊上的高是 3，則 △DEF 中 EF 邊上的高是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6.75",
+     "mis": "SU02",
+     "feedback": "你把高的比也平方，算成 3×36/16＝6.75。高是長度，對應高的比就等於邊長比 4：6。"
+    },
+    {
+     "key": "B",
+     "text": "4.5",
+     "mis": null,
+     "feedback": "正確！對應高的比＝對應邊長的比 BC：EF＝4：6，3×6/4＝4.5。"
+    },
+    {
+     "key": "C",
+     "text": "8",
+     "mis": "SU03",
+     "feedback": "你列成 3：6＝4：x，把 △ABC 的高和 △DEF 的邊 EF 配成一組，得 x＝8。比例式兩邊要是同一種量，邊對邊、高對高，4：6＝3：x。"
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "mis": "SU14",
+     "feedback": "你想成「EF 比 BC 多 2，高也多 2」，算成 3＋2＝5。相似要看幾倍，EF 是 BC 的 6/4 倍，高也是 6/4 倍。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "3×6÷4"
+   },
+   "hint": "EF 的對應邊是哪一條？對應高的比和邊長比有什麼關係？",
+   "seg": "九上1-4-S1"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "△ABC～△DEF（A、B、C 依序對應 D、E、F），BC＝10、EF＝15。若 △ABC 中 BC 邊上的高是 6，則 △DEF 中 EF 邊上的高是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "mis": null,
+     "feedback": "正確！對應高的比＝對應邊長的比 BC：EF＝10：15，6×15/10＝9。"
+    },
+    {
+     "key": "B",
+     "text": "25",
+     "mis": "SU03",
+     "feedback": "你列成 6：15＝10：x，把 △ABC 的高和 △DEF 的邊 EF 配成一組，得 x＝25。比例式兩邊要是同一種量，邊對邊、高對高，10：15＝6：x。"
+    },
+    {
+     "key": "C",
+     "text": "11",
+     "mis": "SU14",
+     "feedback": "你想成「EF 比 BC 多 5，高也多 5」，算成 6＋5＝11。相似要看幾倍，EF 是 BC 的 15/10 倍，高也是 15/10 倍。"
+    },
+    {
+     "key": "D",
+     "text": "13.5",
+     "mis": "SU02",
+     "feedback": "你把高的比也平方，算成 6×225/100＝13.5。高是長度，對應高的比就等於邊長比 10：15。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "6×15÷10"
+   },
+   "hint": "EF 的對應邊是哪一條？對應高的比和邊長比有什麼關係？",
+   "seg": "九上1-4-S1"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖，DE∥BC，D、E 分別在 △ABC 的兩邊 AB、AC 上，AD＝2、DB＝4。若四邊形 DBCE 的面積是 24，則 △ABC 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "36",
+     "mis": "SU01",
+     "feedback": "你把面積比當成邊長比 1：3，以為 △ADE 佔 1 份、四邊形佔 2 份，算成 24÷2×3＝36。面積比要平方，是 1：9。"
+    },
+    {
+     "key": "B",
+     "text": "27",
+     "mis": null,
+     "feedback": "正確！△ADE～△ABC，邊長比 AD：AB＝2：6＝1：3，面積比 1：9，四邊形 DBCE 佔 8 份，一份是 24÷8＝3，△ABC＝9×3＝27。"
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "mis": "SU19",
+     "feedback": "你算出的 3 是 △ADE（一份）的面積，24÷8＝3。所求是整個 △ABC，要 9 份，9×3＝27。"
+    },
+    {
+     "key": "D",
+     "text": "32",
+     "mis": "SU03",
+     "feedback": "你拿 AD：DB＝2：4 當邊長比，面積比算成 1：4，得 24÷3×4＝32。AD 的對應邊是 AB＝6，不是 DB。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "24×6^2÷(6^2−2^2)"
+   },
+   "hint": "AD 的對應邊是哪一段？面積比是多少？四邊形 DBCE 佔幾份？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"118.0,16.0 24.0,144.0 216.0,144.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"86.7\" y1=\"58.7\" x2=\"150.7\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"118.0\" y=\"12.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"15.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"225.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"76.2\" y=\"55.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"161.0\" y=\"55.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"116.2\" y1=\"61.7\" x2=\"121.2\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"116.2\" y1=\"55.7\" x2=\"121.2\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"147.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"141.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"93.5\" y=\"34.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">2</text><text x=\"46.5\" y=\"98.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">4</text></svg>"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖，DE∥BC，D、E 分別在 △ABC 的兩邊 AB、AC 上，AD＝4、DB＝8。若四邊形 DBCE 的面積是 48，則 △ABC 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "54",
+     "mis": null,
+     "feedback": "正確！△ADE～△ABC，邊長比 AD：AB＝4：12＝1：3，面積比 1：9，四邊形 DBCE 佔 8 份，一份是 48÷8＝6，△ABC＝9×6＝54。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": "SU19",
+     "feedback": "你算出的 6 是 △ADE（一份）的面積，48÷8＝6。所求是整個 △ABC，要 9 份，9×6＝54。"
+    },
+    {
+     "key": "C",
+     "text": "64",
+     "mis": "SU03",
+     "feedback": "你拿 AD：DB＝4：8 當邊長比，面積比算成 1：4，得 48÷3×4＝64。AD 的對應邊是 AB＝12，不是 DB。"
+    },
+    {
+     "key": "D",
+     "text": "72",
+     "mis": "SU01",
+     "feedback": "你把面積比當成邊長比 1：3，以為 △ADE 佔 1 份、四邊形佔 2 份，算成 48÷2×3＝72。面積比要平方，是 1：9。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "48×12^2÷(12^2−4^2)"
+   },
+   "hint": "AD 的對應邊是哪一段？面積比是多少？四邊形 DBCE 佔幾份？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"72.0,14.0 18.0,146.0 224.0,146.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"54.0\" y1=\"58.0\" x2=\"122.7\" y2=\"58.0\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"72.0\" y=\"10.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"9.0\" y=\"152.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"233.0\" y=\"152.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"42.0\" y=\"57.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"131.2\" y=\"52.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"85.8\" y1=\"61.0\" x2=\"90.8\" y2=\"58.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"85.8\" y1=\"55.0\" x2=\"90.8\" y2=\"58.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"118.5\" y1=\"149.0\" x2=\"123.5\" y2=\"146.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"118.5\" y1=\"143.0\" x2=\"123.5\" y2=\"146.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"52.8\" y=\"35.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"25.8\" y=\"101.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">8</text></svg>"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "兩個相似三角形的周長分別是 15 和 10，周長 15 的三角形面積是 81。另一個三角形的面積比它少多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "36",
+     "mis": "SU19",
+     "feedback": "你算出的 36 是小三角形的面積。題目問「少多少」，還要用 81 減掉它，81−36＝45。"
+    },
+    {
+     "key": "B",
+     "text": "27",
+     "mis": "SU01",
+     "feedback": "你把面積比當成周長比 15：10，小的算成 81×10/15＝54，少 27。面積比要把邊長比平方，是 225：100。"
+    },
+    {
+     "key": "C",
+     "text": "5",
+     "mis": "SU14",
+     "feedback": "你想成「周長少 5，面積也少 5」。相似要看幾倍，邊長是 10/15 倍，面積是 (10/15)^2 倍。"
+    },
+    {
+     "key": "D",
+     "text": "45",
+     "mis": null,
+     "feedback": "正確！周長比＝邊長比＝15：10，面積比 225：100，小的面積 81×100/225＝36，少 81−36＝45。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "81−81×10^2÷15^2"
+   },
+   "hint": "周長比等於什麼比？題目要的是哪一個量？",
+   "seg": "九上1-4-S1"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "兩個相似三角形的周長分別是 18 和 12，周長 18 的三角形面積是 72。另一個三角形的面積比它少多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "24",
+     "mis": "SU01",
+     "feedback": "你把面積比當成周長比 18：12，小的算成 72×12/18＝48，少 24。面積比要把邊長比平方，是 324：144。"
+    },
+    {
+     "key": "B",
+     "text": "40",
+     "mis": null,
+     "feedback": "正確！周長比＝邊長比＝18：12，面積比 324：144，小的面積 72×144/324＝32，少 72−32＝40。"
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "mis": "SU14",
+     "feedback": "你想成「周長少 6，面積也少 6」。相似要看幾倍，邊長是 12/18 倍，面積是 (12/18)^2 倍。"
+    },
+    {
+     "key": "D",
+     "text": "32",
+     "mis": "SU19",
+     "feedback": "你算出的 32 是小三角形的面積。題目問「少多少」，還要用 72 減掉它，72−32＝40。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "72−72×12^2÷18^2"
+   },
+   "hint": "周長比等於什麼比？題目要的是哪一個量？",
+   "seg": "九上1-4-S1"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖，△ABC 中，D、E 分別在 AB、AC 上，DE∥BC，AD＝4、DB＝8。若 △ADE 的面積是 3，則 △DBE 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！△ADE 和 △DBE 的高都是 E 到 AB 的距離，面積比＝底的比 AD：DB＝4：8，△DBE＝3×8/4＝6。"
+    },
+    {
+     "key": "B",
+     "text": "12",
+     "mis": "SU15",
+     "feedback": "你把底的比平方，算成 3×64/16＝12。△ADE 和 △DBE 不相似，只是等高，面積比就是 4：8。"
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "mis": "SU13",
+     "feedback": "你算出的是 △ABE＝3×12/4＝9。△DBE 還要扣掉 △ADE，9−3＝6。"
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "mis": "SU14",
+     "feedback": "你想成「DB 比 AD 多 4，面積也多 4」，算成 3＋4＝7。等高三角形要看底是幾倍，DB 是 AD 的 8/4 倍，面積也是 8/4 倍。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "3×8÷4"
+   },
+   "hint": "△ADE 和 △DBE 相似嗎？它們哪一段高是一樣的？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"118.0,16.0 24.0,144.0 216.0,144.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"86.7\" y1=\"58.7\" x2=\"150.7\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"118.0\" y=\"12.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"15.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"225.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"76.2\" y=\"55.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"161.0\" y=\"55.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"24.0\" y1=\"144.0\" x2=\"150.7\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"116.2\" y1=\"61.7\" x2=\"121.2\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"116.2\" y1=\"55.7\" x2=\"121.2\" y2=\"58.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"147.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.5\" y1=\"141.0\" x2=\"122.5\" y2=\"144.0\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"93.5\" y=\"34.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"46.5\" y=\"98.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">8</text></svg>"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖，△ABC 中，D、E 分別在 AB、AC 上，DE∥BC，AD＝6、DB＝15。若 △ADE 的面積是 4，則 △DBE 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "14",
+     "mis": "SU13",
+     "feedback": "你算出的是 △ABE＝4×21/6＝14。△DBE 還要扣掉 △ADE，14−4＝10。"
+    },
+    {
+     "key": "B",
+     "text": "13",
+     "mis": "SU14",
+     "feedback": "你想成「DB 比 AD 多 9，面積也多 9」，算成 4＋9＝13。等高三角形要看底是幾倍，DB 是 AD 的 15/6 倍，面積也是 15/6 倍。"
+    },
+    {
+     "key": "C",
+     "text": "25",
+     "mis": "SU15",
+     "feedback": "你把底的比平方，算成 4×225/36＝25。△ADE 和 △DBE 不相似，只是等高，面積比就是 6：15。"
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "mis": null,
+     "feedback": "正確！△ADE 和 △DBE 的高都是 E 到 AB 的距離，面積比＝底的比 AD：DB＝6：15，△DBE＝4×15/6＝10。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "4×15÷6"
+   },
+   "hint": "△ADE 和 △DBE 相似嗎？它們哪一段高是一樣的？",
+   "seg": "九上1-4-S1",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"170.0,14.0 20.0,140.0 220.0,146.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"127.1\" y1=\"50.0\" x2=\"184.3\" y2=\"51.7\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"170.0\" y=\"10.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"11.0\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"229.0\" y=\"152.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"118.8\" y=\"44.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"196.4\" y=\"51.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><line x1=\"20.0\" y1=\"140.0\" x2=\"184.3\" y2=\"51.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"153.1\" y1=\"53.8\" x2=\"158.2\" y2=\"50.9\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"153.3\" y1=\"47.8\" x2=\"158.2\" y2=\"50.9\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.4\" y1=\"145.9\" x2=\"122.5\" y2=\"143.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"117.6\" y1=\"139.9\" x2=\"122.5\" y2=\"143.1\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"141.5\" y=\"27.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"66.5\" y=\"90.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">15</text></svg>"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），A、B 在河的兩岸，AB 垂直河岸。從 B 沿河岸走 20 公尺到 C，再走 500 公分到 D，從 D 垂直河岸走到 E，使 A、C、E 在同一直線上，量得 DE＝8 公尺。河寬 AB 是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 公尺",
+     "mis": "SU17",
+     "feedback": "你把比的方向弄反，列成 AB：8＝5：20，得 2。△ABC 比 △EDC 大，AB 要比 DE 長，比例式是 AB：ED＝BC：DC。"
+    },
+    {
+     "key": "B",
+     "text": "23 公尺",
+     "mis": "SU14",
+     "feedback": "你想成「BC 比 CD 多 15 公尺，AB 也比 DE 多 15 公尺」，算成 8＋15＝23。相似要看幾倍，BC 是 CD 的 4 倍，AB 也是 DE 的 4 倍。"
+    },
+    {
+     "key": "C",
+     "text": "32 公尺",
+     "mis": null,
+     "feedback": "正確！CD＝500 公分＝5 公尺。△ABC～△EDC（AA），AB：ED＝BC：DC，AB：8＝20：5，AB＝32。"
+    },
+    {
+     "key": "D",
+     "text": "0.32 公尺",
+     "mis": "SU10",
+     "feedback": "你把 500 公分直接放進比例式，AB：8＝20：500，得 0.32。先把 500 公分換成 5 公尺。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "solve",
+    "eq": "x：8＝20：5"
+   },
+   "hint": "哪兩個三角形相似？單位都一樣了嗎？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"5.0\" y1=\"80.0\" x2=\"235.0\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.4\"/><line x1=\"5.0\" y1=\"19.7\" x2=\"100.0\" y2=\"19.7\" stroke=\"#333\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"30.0\" y1=\"19.7\" x2=\"30.0\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"19.7\" x2=\"202.0\" y2=\"114.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"202.0\" y1=\"80.0\" x2=\"202.0\" y2=\"114.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polyline points=\"30.0,71.0 39.0,71.0 39.0,80.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><polyline points=\"202.0,89.0 193.0,89.0 193.0,80.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"20.0\" y=\"11.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"21.0\" y=\"94.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"134.0\" y=\"94.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"211.0\" y=\"76.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"211.0\" y=\"120.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"85.0\" y=\"94.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">20 m</text><text x=\"171.0\" y=\"74.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">500 cm</text><text x=\"208.0\" y=\"101.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">8 m</text><text x=\"44.0\" y=\"49.7\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">河</text></svg>"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），A、B 在河的兩岸，AB 垂直河岸。從 B 沿河岸走 30 公尺到 C，再走 600 公分到 D，從 D 垂直河岸走到 E，使 A、C、E 在同一直線上，量得 DE＝7 公尺。河寬 AB 是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "35 公尺",
+     "mis": null,
+     "feedback": "正確！CD＝600 公分＝6 公尺。△ABC～△EDC（AA），AB：ED＝BC：DC，AB：7＝30：6，AB＝35。"
+    },
+    {
+     "key": "B",
+     "text": "31 公尺",
+     "mis": "SU14",
+     "feedback": "你想成「BC 比 CD 多 24 公尺，AB 也比 DE 多 24 公尺」，算成 7＋24＝31。相似要看幾倍，BC 是 CD 的 5 倍，AB 也是 DE 的 5 倍。"
+    },
+    {
+     "key": "C",
+     "text": "0.35 公尺",
+     "mis": "SU10",
+     "feedback": "你把 600 公分直接放進比例式，AB：7＝30：600，得 0.35。先把 600 公分換成 6 公尺。"
+    },
+    {
+     "key": "D",
+     "text": "1.4 公尺",
+     "mis": "SU17",
+     "feedback": "你把比的方向弄反，列成 AB：7＝6：30，得 1.4。△ABC 比 △EDC 大，AB 要比 DE 長，比例式是 AB：ED＝BC：DC。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "x：7＝30：6"
+   },
+   "hint": "哪兩個三角形相似？單位都一樣了嗎？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"5.0\" y1=\"80.0\" x2=\"235.0\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.4\"/><line x1=\"5.0\" y1=\"20.5\" x2=\"100.0\" y2=\"20.5\" stroke=\"#333\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"30.0\" y1=\"20.5\" x2=\"30.0\" y2=\"80.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"20.5\" x2=\"206.0\" y2=\"114.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"206.0\" y1=\"80.0\" x2=\"206.0\" y2=\"114.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polyline points=\"30.0,71.0 39.0,71.0 39.0,80.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><polyline points=\"206.0,89.0 197.0,89.0 197.0,80.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"20.0\" y=\"12.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"21.0\" y=\"94.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"136.0\" y=\"94.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"215.0\" y=\"76.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"215.0\" y=\"120.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"86.0\" y=\"94.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">30 m</text><text x=\"174.0\" y=\"74.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">600 cm</text><text x=\"212.0\" y=\"101.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">7 m</text><text x=\"44.0\" y=\"50.5\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">河</text></svg>"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），A 在河的對岸，B 在這一岸，AB 垂直河岸。沿 AB 的延長線往後走 400 公分到 D；在 B、D 分別作 AD 的垂線，取 C、E 使 A、C、E 在同一直線上，量得 BC＝6 公尺、DE＝8 公尺。河寬 AB 是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "16 公尺",
+     "mis": "SU19",
+     "feedback": "你算出的 16 是 AD（從 A 到 D 整段）。河寬是 AB，要再扣掉 BD，16−4＝12。"
+    },
+    {
+     "key": "B",
+     "text": "3 公尺",
+     "mis": "SU11",
+     "feedback": "你列成 AB：4＝6：8，得 3。BD 不是 △ADE 的邊，和 AB 對應的是 AD＝AB＋BD。"
+    },
+    {
+     "key": "C",
+     "text": "1200 公尺",
+     "mis": "SU10",
+     "feedback": "你把 400 公分直接放進比例式，x：(x＋400)＝6：8，得 1200。先把 400 公分換成 4 公尺。"
+    },
+    {
+     "key": "D",
+     "text": "12 公尺",
+     "mis": null,
+     "feedback": "正確！BD＝4 公尺。△ABC～△ADE，AB：AD＝BC：DE，x：(x＋4)＝6：8，x＝12。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "x：(x＋4)＝6：8"
+   },
+   "hint": "和 AB 對應的是哪一段？單位都一樣了嗎？算出來的是哪一段？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"-10 0 250 157\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"10.0\" y1=\"95.3\" x2=\"230.0\" y2=\"95.3\" stroke=\"#333\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"40.0\" y1=\"12.0\" x2=\"40.0\" y2=\"135.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"95.3\" x2=\"140.0\" y2=\"95.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"135.3\" x2=\"188.0\" y2=\"135.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"12.0\" x2=\"188.0\" y2=\"135.3\" stroke=\"#333\" stroke-width=\"1.6\"/><polyline points=\"40.0,86.3 49.0,86.3 49.0,95.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><polyline points=\"40.0,126.3 49.0,126.3 49.0,135.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"30.0\" y=\"18.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"30.0\" y=\"92.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"30.0\" y=\"147.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"149.0\" y=\"89.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"197.0\" y=\"140.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"34.0\" y=\"120.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">400 cm</text><text x=\"90.0\" y=\"108.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">6 m</text><text x=\"114.0\" y=\"149.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">8 m</text><text x=\"206.0\" y=\"89.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">河岸</text><text x=\"52.0\" y=\"57.7\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">河</text></svg>"
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），A 在河的對岸，B 在這一岸，AB 垂直河岸。沿 AB 的延長線往後走 500 公分到 D；在 B、D 分別作 AD 的垂線，取 C、E 使 A、C、E 在同一直線上，量得 BC＝8 公尺、DE＝10 公尺。河寬 AB 是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "4 公尺",
+     "mis": "SU11",
+     "feedback": "你列成 AB：5＝8：10，得 4。BD 不是 △ADE 的邊，和 AB 對應的是 AD＝AB＋BD。"
+    },
+    {
+     "key": "B",
+     "text": "20 公尺",
+     "mis": null,
+     "feedback": "正確！BD＝5 公尺。△ABC～△ADE，AB：AD＝BC：DE，x：(x＋5)＝8：10，x＝20。"
+    },
+    {
+     "key": "C",
+     "text": "2000 公尺",
+     "mis": "SU10",
+     "feedback": "你把 500 公分直接放進比例式，x：(x＋500)＝8：10，得 2000。先把 500 公分換成 5 公尺。"
+    },
+    {
+     "key": "D",
+     "text": "25 公尺",
+     "mis": "SU19",
+     "feedback": "你算出的 25 是 AD（從 A 到 D 整段）。河寬是 AB，要再扣掉 BD，25−5＝20。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "x：(x＋5)＝8：10"
+   },
+   "hint": "和 AB 對應的是哪一段？單位都一樣了嗎？算出來的是哪一段？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"-10 0 250 174\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"10.0\" y1=\"112.0\" x2=\"230.0\" y2=\"112.0\" stroke=\"#333\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"40.0\" y1=\"12.0\" x2=\"40.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"112.0\" x2=\"140.0\" y2=\"112.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"152.0\" x2=\"180.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"12.0\" x2=\"180.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\"/><polyline points=\"40.0,103.0 49.0,103.0 49.0,112.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><polyline points=\"40.0,143.0 49.0,143.0 49.0,152.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"30.0\" y=\"18.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"30.0\" y=\"109.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"30.0\" y=\"164.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"149.0\" y=\"106.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"189.0\" y=\"157.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"34.0\" y=\"137.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">500 cm</text><text x=\"90.0\" y=\"125.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">8 m</text><text x=\"110.0\" y=\"166.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">10 m</text><text x=\"206.0\" y=\"106.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">河岸</text><text x=\"52.0\" y=\"66.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">河</text></svg>"
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），要量池塘兩端 A、B 的距離，在池塘外取一點 C，在 CA、CB 上分別取 D、E。量得 CA＝60、CD＝20、CB＝45、CE＝15、DE＝12（單位：公尺）。AB 是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "24 公尺",
+     "mis": "SU11",
+     "feedback": "你用 CD：DA＝20：40 當邊長比，得 12×40/20＝24。DA 不是 △CAB 的邊，CD 的對應邊是 CA。"
+    },
+    {
+     "key": "B",
+     "text": "36 公尺",
+     "mis": null,
+     "feedback": "正確！CD：CA＝CE：CB＝1：3，夾角 ∠C 共用，△CDE～△CAB（SAS），AB＝12×3＝36。"
+    },
+    {
+     "key": "C",
+     "text": "108 公尺",
+     "mis": "SU02",
+     "feedback": "你把長度的比也平方，算成 12×9＝108。AB 是長度，乘邊長比 3 就好，只有面積才平方。"
+    },
+    {
+     "key": "D",
+     "text": "4 公尺",
+     "mis": "SU17",
+     "feedback": "你把比的方向弄反，列成 AB：12＝20：60，得 4。△CAB 比 △CDE 大，AB 要比 DE 長，AB：DE＝CA：CD。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "solve",
+    "eq": "x：12＝60：20"
+   },
+   "hint": "哪兩個三角形相似？CD 的對應邊是哪一段？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"-20 0 280 196\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"116.8\" cy=\"36.0\" rx=\"81.8\" ry=\"19\" transform=\"rotate(9.8 116.8 36.0)\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><line x1=\"120.0\" y1=\"179.5\" x2=\"24.4\" y2=\"20.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"179.5\" x2=\"209.2\" y2=\"52.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"96.1\" y1=\"139.6\" x2=\"142.3\" y2=\"147.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"24.4\" y1=\"20.0\" x2=\"209.2\" y2=\"52.0\" stroke=\"#333\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"16.4\" y=\"18.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"217.2\" y=\"50.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"120.0\" y=\"193.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"83.1\" y=\"143.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"155.3\" y=\"151.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"96.9\" y=\"170.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">20</text><text x=\"141.8\" y=\"175.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">15</text><text x=\"121.1\" y=\"136.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">12</text><text x=\"37.9\" y=\"97.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">CA＝60</text><text x=\"197.1\" y=\"118.7\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">CB＝45</text><text x=\"116.8\" y=\"51.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">池塘</text></svg>"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），要量池塘兩端 A、B 的距離，在池塘外取一點 C，在 CA、CB 上分別取 D、E。量得 CA＝48、CD＝12、CB＝36、CE＝9、DE＝7（單位：公尺）。AB 是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "112 公尺",
+     "mis": "SU02",
+     "feedback": "你把長度的比也平方，算成 7×16＝112。AB 是長度，乘邊長比 4 就好，只有面積才平方。"
+    },
+    {
+     "key": "B",
+     "text": "1.75 公尺",
+     "mis": "SU17",
+     "feedback": "你把比的方向弄反，列成 AB：7＝12：48，得 1.75。△CAB 比 △CDE 大，AB 要比 DE 長，AB：DE＝CA：CD。"
+    },
+    {
+     "key": "C",
+     "text": "21 公尺",
+     "mis": "SU11",
+     "feedback": "你用 CD：DA＝12：36 當邊長比，得 7×36/12＝21。DA 不是 △CAB 的邊，CD 的對應邊是 CA。"
+    },
+    {
+     "key": "D",
+     "text": "28 公尺",
+     "mis": null,
+     "feedback": "正確！CD：CA＝CE：CB＝1：4，夾角 ∠C 共用，△CDE～△CAB（SAS），AB＝7×4＝28。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "solve",
+    "eq": "x：7＝48：12"
+   },
+   "hint": "哪兩個三角形相似？CD 的對應邊是哪一段？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"-20 0 280 196\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"95.6\" cy=\"35.0\" rx=\"55.5\" ry=\"19\" transform=\"rotate(7.7 95.6 35.0)\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.2\"/><line x1=\"120.0\" y1=\"179.5\" x2=\"28.6\" y2=\"26.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"179.5\" x2=\"162.5\" y2=\"44.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"68.8\" y1=\"93.5\" x2=\"143.8\" y2=\"103.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"28.6\" y1=\"26.0\" x2=\"162.5\" y2=\"44.0\" stroke=\"#333\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"20.6\" y=\"24.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"170.5\" y=\"42.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"120.0\" y=\"193.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"55.8\" y=\"97.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"156.8\" y=\"107.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"83.2\" y=\"147.2\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">12</text><text x=\"144.3\" y=\"149.5\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"107.8\" y=\"91.7\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">7</text><text x=\"26.4\" y=\"77.1\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">CA＝48</text><text x=\"178.0\" y=\"85.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">CB＝36</text><text x=\"95.6\" y=\"50.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">池塘</text></svg>"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），小明眼睛離地 1.5 公尺，站在離牆 200 公分處；牆高 2.5 公尺，牆後有一棟 13.5 公尺高的大樓。他的視線經過牆頂，剛好看到大樓頂。牆到大樓的距離是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "22 公尺",
+     "mis": null,
+     "feedback": "正確！從眼睛畫水平線，牆在線以上 1 公尺、大樓在線以上 12 公尺，1：2＝12：(x＋2)，x＋2＝24，牆到大樓 x＝22。"
+    },
+    {
+     "key": "B",
+     "text": "8.8 公尺",
+     "mis": "SU09",
+     "feedback": "你用 2.5：2＝13.5：(x＋2)，把眼睛當成貼在地上，得 x＝8.8。先畫眼睛高度的水平線，牆只算線以上的 1 公尺、大樓只算 12 公尺。"
+    },
+    {
+     "key": "C",
+     "text": "4 公尺",
+     "mis": "SU11",
+     "feedback": "你把水平距離放到「高度」的位置，列成 1：2＝(x＋2)：12，得 x＝4。兩邊都要寫成「高度：水平距離」，1：2＝12：(x＋2)。"
+    },
+    {
+     "key": "D",
+     "text": "2200 公尺",
+     "mis": "SU10",
+     "feedback": "你把 200 公分直接放進比例式，1：200＝12：(x＋200)，得 2200。先把 200 公分換成 2 公尺。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "solve",
+    "eq": "(2.5−1.5)：2＝(13.5−1.5)：(x＋2)"
+   },
+   "hint": "從眼睛畫一條水平線，相似的是哪兩個三角形？算出來的是哪一段？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"-22 0 290 162\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"148.0\" x2=\"236.0\" y2=\"148.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"26.0\" y1=\"148.0\" x2=\"26.0\" y2=\"129.0\" stroke=\"#333\" stroke-width=\"2.2\"/><circle cx=\"26\" cy=\"124\" r=\"4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><rect x=\"71\" y=\"78\" width=\"6\" height=\"70\" fill=\"#ccc\" stroke=\"#333\" stroke-width=\"1.2\"/><rect x=\"117.82608695652173\" y=\"36\" width=\"26\" height=\"112\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"26.0\" y1=\"124.0\" x2=\"117.8\" y2=\"36.0\" stroke=\"#333\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"20.0\" y=\"140.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">1.5 m</text><text x=\"80.0\" y=\"117.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">2.5 m</text><text x=\"147.8\" y=\"92.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">13.5 m</text><text x=\"50.0\" y=\"162.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">200 cm</text><text x=\"130.8\" y=\"31.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">大樓</text><text x=\"63.0\" y=\"73.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">牆</text></svg>"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-9-2",
+   "stem": "如圖（圖形未依比例），小明眼睛離地 1.2 公尺，站在離牆 400 公分處；牆高 4.2 公尺，牆後有一棟 25.2 公尺高的大樓。他的視線經過牆頂，剛好看到大樓頂。牆到大樓的距離是多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "14 公尺",
+     "mis": "SU11",
+     "feedback": "你把水平距離放到「高度」的位置，列成 3：4＝(x＋4)：24，得 x＝14。兩邊都要寫成「高度：水平距離」，3：4＝24：(x＋4)。"
+    },
+    {
+     "key": "B",
+     "text": "2800 公尺",
+     "mis": "SU10",
+     "feedback": "你把 400 公分直接放進比例式，3：400＝24：(x＋400)，得 2800。先把 400 公分換成 4 公尺。"
+    },
+    {
+     "key": "C",
+     "text": "28 公尺",
+     "mis": null,
+     "feedback": "正確！從眼睛畫水平線，牆在線以上 3 公尺、大樓在線以上 24 公尺，3：4＝24：(x＋4)，x＋4＝32，牆到大樓 x＝28。"
+    },
+    {
+     "key": "D",
+     "text": "20 公尺",
+     "mis": "SU09",
+     "feedback": "你用 4.2：4＝25.2：(x＋4)，把眼睛當成貼在地上，得 x＝20。先畫眼睛高度的水平線，牆只算線以上的 3 公尺、大樓只算 24 公尺。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "solve",
+    "eq": "(4.2−1.2)：4＝(25.2−1.2)：(x＋4)"
+   },
+   "hint": "從眼睛畫一條水平線，相似的是哪兩個三角形？算出來的是哪一段？",
+   "seg": "九上1-4-S2",
+   "fig": "<svg viewBox=\"-22 0 290 162\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"148.0\" x2=\"236.0\" y2=\"148.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"26.0\" y1=\"148.0\" x2=\"26.0\" y2=\"135.0\" stroke=\"#333\" stroke-width=\"2.2\"/><circle cx=\"26\" cy=\"130\" r=\"4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.4\"/><rect x=\"61\" y=\"76\" width=\"6\" height=\"72\" fill=\"#ccc\" stroke=\"#333\" stroke-width=\"1.2\"/><rect x=\"104.11111111111111\" y=\"19\" width=\"26\" height=\"129\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"26.0\" y1=\"130.0\" x2=\"104.1\" y2=\"19.0\" stroke=\"#333\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"20.0\" y=\"143.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#333\">1.2 m</text><text x=\"70.0\" y=\"116.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">4.2 m</text><text x=\"134.1\" y=\"83.5\" font-size=\"12\" text-anchor=\"start\" fill=\"#333\">25.2 m</text><text x=\"45.0\" y=\"162.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">400 cm</text><text x=\"117.1\" y=\"14.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">大樓</text><text x=\"53.0\" y=\"71.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">牆</text></svg>"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "△ABC 中，∠C＝90°，∠A＝30°，AB＝10。BC 的長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "10√3/3",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為斜邊是 √3，算成 10÷√3＝10√3/3。√3 約 1.73，比 2 小，正確是 1：√3：2，斜邊對到 2。"
+    },
+    {
+     "key": "B",
+     "text": "20",
+     "mis": "SU17",
+     "feedback": "你乘了 2，算成 10×2＝20。斜邊是最長的邊，BC 是短股，要由斜邊除以 2。"
+    },
+    {
+     "key": "C",
+     "text": "5",
+     "mis": null,
+     "feedback": "正確！BC 在 ∠A（30°）的對面，是短股；短股：長股：斜邊＝1：√3：2，BC＝10÷2＝5。"
+    },
+    {
+     "key": "D",
+     "text": "5√3",
+     "mis": "SU05",
+     "feedback": "你把 BC 當成長股，算成 10×√3/2＝5√3。BC 在 ∠A 的對面，∠A＝30°，所以 BC 是最短的一股。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "radValue",
+    "expr": "10÷2"
+   },
+   "hint": "先圈出 ∠A，BC 在哪一個角的對面？斜邊對到比的哪一個數？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "△ABC 中，∠C＝90°，∠A＝30°，AB＝14。BC 的長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "28",
+     "mis": "SU17",
+     "feedback": "你乘了 2，算成 14×2＝28。斜邊是最長的邊，BC 是短股，要由斜邊除以 2。"
+    },
+    {
+     "key": "B",
+     "text": "7√3",
+     "mis": "SU05",
+     "feedback": "你把 BC 當成長股，算成 14×√3/2＝7√3。BC 在 ∠A 的對面，∠A＝30°，所以 BC 是最短的一股。"
+    },
+    {
+     "key": "C",
+     "text": "14√3/3",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為斜邊是 √3，算成 14÷√3＝14√3/3。√3 約 1.73，比 2 小，正確是 1：√3：2，斜邊對到 2。"
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "mis": null,
+     "feedback": "正確！BC 在 ∠A（30°）的對面，是短股；短股：長股：斜邊＝1：√3：2，BC＝14÷2＝7。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "radValue",
+    "expr": "14÷2"
+   },
+   "hint": "先圈出 ∠A，BC 在哪一個角的對面？斜邊對到比的哪一個數？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "一個等腰直角三角形的斜邊長 8，它的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "16",
+     "mis": null,
+     "feedback": "正確！邊長比 1：1：√2，股長＝8÷√2＝4√2，面積＝4√2×4√2÷2＝16。"
+    },
+    {
+     "key": "B",
+     "text": "64",
+     "mis": "SU17",
+     "feedback": "你把股長算成 8×√2＝8√2，面積 8√2×8√2÷2＝64。股比斜邊短，要由斜邊除以 √2。"
+    },
+    {
+     "key": "C",
+     "text": "8√3",
+     "mis": "SU16",
+     "feedback": "你套了 1：√3：2，兩股算成 4 和 4√3，面積 8√3。等腰直角三角形的角是 45°、45°、90°，比是 1：1：√2。"
+    },
+    {
+     "key": "D",
+     "text": "32",
+     "mis": "SU05",
+     "feedback": "你把斜邊 8 當成股，算成 8×8÷2＝32。直角對面的邊才是斜邊，題目給的 8 是斜邊，股長是 8÷√2＝4√2。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "radValue",
+    "expr": "(8÷√2)×(8÷√2)÷2"
+   },
+   "hint": "等腰直角三角形的三個角是幾度？邊長比是多少？題目要的是什麼？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "一個等腰直角三角形的斜邊長 12，它的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "18√3",
+     "mis": "SU16",
+     "feedback": "你套了 1：√3：2，兩股算成 6 和 6√3，面積 18√3。等腰直角三角形的角是 45°、45°、90°，比是 1：1：√2。"
+    },
+    {
+     "key": "B",
+     "text": "36",
+     "mis": null,
+     "feedback": "正確！邊長比 1：1：√2，股長＝12÷√2＝6√2，面積＝6√2×6√2÷2＝36。"
+    },
+    {
+     "key": "C",
+     "text": "72",
+     "mis": "SU05",
+     "feedback": "你把斜邊 12 當成股，算成 12×12÷2＝72。直角對面的邊才是斜邊，題目給的 12 是斜邊，股長是 12÷√2＝6√2。"
+    },
+    {
+     "key": "D",
+     "text": "144",
+     "mis": "SU17",
+     "feedback": "你把股長算成 12×√2＝12√2，面積 12√2×12√2÷2＝144。股比斜邊短，要由斜邊除以 √2。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "radValue",
+    "expr": "(12÷√2)×(12÷√2)÷2"
+   },
+   "hint": "等腰直角三角形的三個角是幾度？邊長比是多少？題目要的是什麼？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "理解",
+   "lc": "S-9-4",
+   "stem": "如圖，△ABC 中，∠B＝90°，AB＝8、BC＝6、AC＝10。把 △ABC 的三邊都放大成 2 倍得到 △DEF（D、E、F 依序對應 A、B、C）。sin D 的值是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "3/4",
+     "mis": "SU05",
+     "feedback": "你把 AB 當成斜邊，算成 BC÷AB＝6/8＝3/4。直角在 B，斜邊是 B 對面的 AC。"
+    },
+    {
+     "key": "B",
+     "text": "5/3",
+     "mis": "SU18",
+     "feedback": "你把分子分母倒過來，算成 AC÷BC＝10/6＝5/3。sin＝對邊÷斜邊，斜邊在分母，sin 一定小於 1。"
+    },
+    {
+     "key": "C",
+     "text": "6/5",
+     "mis": "SU21",
+     "feedback": "你以為邊長放大 2 倍，sin 也放大 2 倍，算成 2×3/5＝6/5。對邊和斜邊都放大 2 倍，相除的比值不變。"
+    },
+    {
+     "key": "D",
+     "text": "3/5",
+     "mis": null,
+     "feedback": "正確！△DEF～△ABC，∠D＝∠A，比值不因放大而改變。sin A＝對邊÷斜邊＝BC÷AC＝6/10＝3/5。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "6÷10"
+   },
+   "hint": "∠D 和哪個角相等？直角在哪裡？斜邊是哪一條？",
+   "seg": "九上1-4-S3",
+   "fig": "<svg viewBox=\"0 12 240 150\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"186.7,140.0 40.0,140.0 40.0,30.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polyline points=\"49.0,140.0 49.0,131.0 40.0,131.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"195.7\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"31.0\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"31.0\" y=\"30.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"113.3\" y=\"156.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">8</text><text x=\"28.0\" y=\"89.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"106.1\" y=\"98.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">10</text></svg>"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "理解",
+   "lc": "S-9-4",
+   "stem": "如圖，△ABC 中，∠B＝90°，AB＝12、BC＝5、AC＝13。把 △ABC 的三邊都放大成 3 倍得到 △DEF（D、E、F 依序對應 A、B、C）。sin D 的值是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "13/5",
+     "mis": "SU18",
+     "feedback": "你把分子分母倒過來，算成 AC÷BC＝13/5。sin＝對邊÷斜邊，斜邊在分母，sin 一定小於 1。"
+    },
+    {
+     "key": "B",
+     "text": "15/13",
+     "mis": "SU21",
+     "feedback": "你以為邊長放大 3 倍，sin 也放大 3 倍，算成 3×5/13＝15/13。對邊和斜邊都放大 3 倍，相除的比值不變。"
+    },
+    {
+     "key": "C",
+     "text": "5/13",
+     "mis": null,
+     "feedback": "正確！△DEF～△ABC，∠D＝∠A，比值不因放大而改變。sin A＝對邊÷斜邊＝BC÷AC＝5/13。"
+    },
+    {
+     "key": "D",
+     "text": "5/12",
+     "mis": "SU05",
+     "feedback": "你把 AB 當成斜邊，算成 BC÷AB＝5/12。直角在 B，斜邊是 B 對面的 AC。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "5÷13"
+   },
+   "hint": "∠D 和哪個角相等？直角在哪裡？斜邊是哪一條？",
+   "seg": "九上1-4-S3",
+   "fig": "<svg viewBox=\"0 51 240 111\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"210.0,140.0 40.0,140.0 40.0,69.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polyline points=\"49.0,140.0 49.0,131.0 40.0,131.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"219.0\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"31.0\" y=\"146.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"31.0\" y=\"69.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"125.0\" y=\"156.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">12</text><text x=\"28.0\" y=\"108.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"120.4\" y=\"119.7\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\">13</text></svg>"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "分析",
+   "lc": "S-9-4",
+   "stem": "一條筆直的坡道，從坡底沿著坡道走 17 公尺，升高 8 公尺。這條坡道的坡度是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "8/17",
+     "mis": "SU07",
+     "feedback": "你用沿著坡道的 17 公尺去除，算成 8÷17＝8/17。坡度要除以水平距離 15 公尺，不是坡道長。"
+    },
+    {
+     "key": "B",
+     "text": "15/8",
+     "mis": "SU18",
+     "feedback": "你把分子分母倒過來，算成水平距離÷高度差＝15/8。坡度＝高度差÷水平距離，高度差在分子。"
+    },
+    {
+     "key": "C",
+     "text": "8/15",
+     "mis": null,
+     "feedback": "正確！水平距離＝√(17^2−8^2)＝15，坡度＝高度差÷水平距離＝8/15。"
+    },
+    {
+     "key": "D",
+     "text": "15",
+     "mis": "SU19",
+     "feedback": "你算出的 15 是水平距離，√(17^2−8^2)＝15。題目要坡度，還要算 8÷15＝8/15。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "radValue",
+    "expr": "8÷√(17^2−8^2)"
+   },
+   "hint": "坡度是哪兩段長度相除？哪一段還不知道？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "分析",
+   "lc": "S-9-4",
+   "stem": "一條筆直的坡道，從坡底沿著坡道走 25 公尺，升高 7 公尺。這條坡道的坡度是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "24/7",
+     "mis": "SU18",
+     "feedback": "你把分子分母倒過來，算成水平距離÷高度差＝24/7。坡度＝高度差÷水平距離，高度差在分子。"
+    },
+    {
+     "key": "B",
+     "text": "24",
+     "mis": "SU19",
+     "feedback": "你算出的 24 是水平距離，√(25^2−7^2)＝24。題目要坡度，還要算 7÷24＝7/24。"
+    },
+    {
+     "key": "C",
+     "text": "7/25",
+     "mis": "SU07",
+     "feedback": "你用沿著坡道的 25 公尺去除，算成 7÷25＝7/25。坡度要除以水平距離 24 公尺，不是坡道長。"
+    },
+    {
+     "key": "D",
+     "text": "7/24",
+     "mis": null,
+     "feedback": "正確！水平距離＝√(25^2−7^2)＝24，坡度＝高度差÷水平距離＝7/24。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "radValue",
+    "expr": "7÷√(25^2−7^2)"
+   },
+   "hint": "坡度是哪兩段長度相除？哪一段還不知道？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "一把梯子斜靠在牆上，梯子和地面的夾角是 60°，梯腳離牆 2 公尺。梯子長多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "2√3 公尺",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為斜邊是短股的 √3 倍，算成 2√3。正確是 1：√3：2，斜邊是短股的 2 倍。"
+    },
+    {
+     "key": "B",
+     "text": "4 公尺",
+     "mis": null,
+     "feedback": "正確！梯腳到牆的 2 公尺在 60° 旁邊，是 30° 的對邊（短股），梯子是斜邊，2×2＝4。"
+    },
+    {
+     "key": "C",
+     "text": "4√3/3 公尺",
+     "mis": "SU05",
+     "feedback": "你把 2 公尺當成 60° 的對邊（長股），算成 2×2/√3＝4√3/3。地面上的 2 公尺夾著 60°，是鄰邊，也就是 30° 的對邊。"
+    },
+    {
+     "key": "D",
+     "text": "2√2 公尺",
+     "mis": "SU16",
+     "feedback": "你套了 1：1：√2，算成 2×√2＝2√2。這個三角形的角是 30°、60°、90°，要用 1：√3：2。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "radValue",
+    "expr": "2×2"
+   },
+   "hint": "先寫出三個角的度數，梯腳到牆這段在哪一個角的對面？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "一把梯子斜靠在牆上，梯子和地面的夾角是 60°，梯腳離牆 1.5 公尺。梯子長多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "√3 公尺",
+     "mis": "SU05",
+     "feedback": "你把 1.5 公尺當成 60° 的對邊（長股），算成 1.5×2/√3＝√3。地面上的 1.5 公尺夾著 60°，是鄰邊，也就是 30° 的對邊。"
+    },
+    {
+     "key": "B",
+     "text": "3√2/2 公尺",
+     "mis": "SU16",
+     "feedback": "你套了 1：1：√2，算成 1.5×√2＝3√2/2。這個三角形的角是 30°、60°、90°，要用 1：√3：2。"
+    },
+    {
+     "key": "C",
+     "text": "3 公尺",
+     "mis": null,
+     "feedback": "正確！梯腳到牆的 1.5 公尺在 60° 旁邊，是 30° 的對邊（短股），梯子是斜邊，1.5×2＝3。"
+    },
+    {
+     "key": "D",
+     "text": "3√3/2 公尺",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為斜邊是短股的 √3 倍，算成 3√3/2。正確是 1：√3：2，斜邊是短股的 2 倍。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "radValue",
+    "expr": "2×1.5"
+   },
+   "hint": "先寫出三個角的度數，梯腳到牆這段在哪一個角的對面？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "小華眼睛離地 1.5 公尺，站在離旗桿 12 公尺處。他看旗桿頂的視線和水平線的夾角是 30°。旗桿高多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "4√3 公尺",
+     "mis": "SU09",
+     "feedback": "你算出的 4√3 是眼睛水平線以上那一段，還要加上眼睛離地 1.5 公尺。"
+    },
+    {
+     "key": "B",
+     "text": "7.5 公尺",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為長股是短股的 2 倍，算成 1.5＋12÷2＝7.5。正確是 1：√3：2，長股是短股的 √3 倍。"
+    },
+    {
+     "key": "C",
+     "text": "13.5 公尺",
+     "mis": "SU16",
+     "feedback": "你套了 1：1：√2，以為眼睛以上的高也是 12，算成 1.5＋12＝13.5。夾角是 30°，不是 45°，要用 1：√3：2。"
+    },
+    {
+     "key": "D",
+     "text": "(1.5＋4√3) 公尺",
+     "mis": null,
+     "feedback": "正確！眼睛以上的高是 30° 的對邊（短股），水平的 12 公尺是長股，短股＝12÷√3＝4√3，旗桿高 1.5＋4√3。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "radValue",
+    "expr": "1.5＋12÷√3"
+   },
+   "hint": "畫出眼睛高度的水平線，30° 的對邊是哪一段？最後要不要加什麼？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "小華眼睛離地 1.6 公尺，站在離旗桿 9 公尺處。他看旗桿頂的視線和水平線的夾角是 30°。旗桿高多少公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "(1.6＋3√3) 公尺",
+     "mis": null,
+     "feedback": "正確！眼睛以上的高是 30° 的對邊（短股），水平的 9 公尺是長股，短股＝9÷√3＝3√3，旗桿高 1.6＋3√3。"
+    },
+    {
+     "key": "B",
+     "text": "6.1 公尺",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為長股是短股的 2 倍，算成 1.6＋9÷2＝6.1。正確是 1：√3：2，長股是短股的 √3 倍。"
+    },
+    {
+     "key": "C",
+     "text": "10.6 公尺",
+     "mis": "SU16",
+     "feedback": "你套了 1：1：√2，以為眼睛以上的高也是 9，算成 1.6＋9＝10.6。夾角是 30°，不是 45°，要用 1：√3：2。"
+    },
+    {
+     "key": "D",
+     "text": "3√3 公尺",
+     "mis": "SU09",
+     "feedback": "你算出的 3√3 是眼睛水平線以上那一段，還要加上眼睛離地 1.6 公尺。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "radValue",
+    "expr": "1.6＋9÷√3"
+   },
+   "hint": "畫出眼睛高度的水平線，30° 的對邊是哪一段？最後要不要加什麼？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "△ABC 中，∠C＝90°，sin A＝3/5，AB＝15。△ABC 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "54",
+     "mis": null,
+     "feedback": "正確！sin A＝BC÷AB，BC＝15×3/5＝9，AC＝√(15^2−9^2)＝12，面積＝9×12÷2＝54。"
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "mis": "SU20",
+     "feedback": "你以為 sin A＝3/5 就表示 BC＝3、AB＝5，算出 AC＝4，面積 3×4÷2＝6。比值只說 BC 是 AB 的 3/5，AB 是 15，BC＝15×3/5＝9。"
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "mis": "SU01",
+     "feedback": "你看出邊長是 3、4、5 的 3 倍，面積卻也只乘 3，算成 6×3＝18。邊長 3 倍，面積是 3^2＝9 倍，6×9＝54。"
+    },
+    {
+     "key": "D",
+     "text": "9",
+     "mis": "SU19",
+     "feedback": "你算出的 9 是 BC，15×3/5＝9。題目要面積，還要算出 AC＝12，面積＝9×12÷2＝54。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "radValue",
+    "expr": "(15×3/5)×√(15^2−(15×3/5)^2)÷2"
+   },
+   "hint": "sin A 是哪兩條邊相除？BC、AC 各是多少？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "△ABC 中，∠C＝90°，sin A＝5/13，AB＝26。△ABC 的面積是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "60",
+     "mis": "SU01",
+     "feedback": "你看出邊長是 5、12、13 的 2 倍，面積卻也只乘 2，算成 30×2＝60。邊長 2 倍，面積是 2^2＝4 倍，30×4＝120。"
+    },
+    {
+     "key": "B",
+     "text": "120",
+     "mis": null,
+     "feedback": "正確！sin A＝BC÷AB，BC＝26×5/13＝10，AC＝√(26^2−10^2)＝24，面積＝10×24÷2＝120。"
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "mis": "SU19",
+     "feedback": "你算出的 10 是 BC，26×5/13＝10。題目要面積，還要算出 AC＝24，面積＝10×24÷2＝120。"
+    },
+    {
+     "key": "D",
+     "text": "30",
+     "mis": "SU20",
+     "feedback": "你以為 sin A＝5/13 就表示 BC＝5、AB＝13，算出 AC＝12，面積 5×12÷2＝30。比值只說 BC 是 AB 的 5/13，AB 是 26，BC＝26×5/13＝10。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "radValue",
+    "expr": "(26×5/13)×√(26^2−(26×5/13)^2)÷2"
+   },
+   "hint": "sin A 是哪兩條邊相除？BC、AC 各是多少？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "一條筆直坡道的坡度是 3/4。從坡底沿著坡道走 40 公尺，升高了幾公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "30 公尺",
+     "mis": "SU07",
+     "feedback": "你把沿著坡道的 40 公尺當成水平距離，算成 40×3/4＝30。40 公尺是坡道長，對到 5 份，不是水平的 4 份。"
+    },
+    {
+     "key": "B",
+     "text": "24 公尺",
+     "mis": null,
+     "feedback": "正確！高度差：水平距離＝3：4，坡道長是 √(3^2＋4^2)＝5 份，一份是 40÷5＝8，升高 3×8＝24。"
+    },
+    {
+     "key": "C",
+     "text": "3 公尺",
+     "mis": "SU20",
+     "feedback": "你以為坡度 3/4 就表示升高 3 公尺。坡度只說高度差是水平距離的 3/4，要用坡道長 40 公尺算出真正的長度。"
+    },
+    {
+     "key": "D",
+     "text": "20 公尺",
+     "mis": "SU16",
+     "feedback": "你把它當成 30°、60°、90° 的三角形，以為升高是坡道長的一半，40÷2＝20。題目沒說是 30°，要用坡度 3/4 和畢氏定理算。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "radValue",
+    "expr": "40×3÷√(3^2＋4^2)"
+   },
+   "hint": "坡道長、高度差、水平距離三段的比是多少？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "應用",
+   "lc": "S-9-4",
+   "stem": "一條筆直坡道的坡度是 5/12。從坡底沿著坡道走 39 公尺，升高了幾公尺？",
+   "options": [
+    {
+     "key": "A",
+     "text": "5 公尺",
+     "mis": "SU20",
+     "feedback": "你以為坡度 5/12 就表示升高 5 公尺。坡度只說高度差是水平距離的 5/12，要用坡道長 39 公尺算出真正的長度。"
+    },
+    {
+     "key": "B",
+     "text": "19.5 公尺",
+     "mis": "SU16",
+     "feedback": "你把它當成 30°、60°、90° 的三角形，以為升高是坡道長的一半，39÷2＝19.5。題目沒說是 30°，要用坡度 5/12 和畢氏定理算。"
+    },
+    {
+     "key": "C",
+     "text": "15 公尺",
+     "mis": null,
+     "feedback": "正確！高度差：水平距離＝5：12，坡道長是 √(5^2＋12^2)＝13 份，一份是 39÷13＝3，升高 5×3＝15。"
+    },
+    {
+     "key": "D",
+     "text": "16.25 公尺",
+     "mis": "SU07",
+     "feedback": "你把沿著坡道的 39 公尺當成水平距離，算成 39×5/12＝16.25。39 公尺是坡道長，對到 13 份，不是水平的 12 份。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "radValue",
+    "expr": "39×5÷√(5^2＋12^2)"
+   },
+   "hint": "坡道長、高度差、水平距離三段的比是多少？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-9-4",
+   "stem": "△ABC 中，∠C＝90°，∠B＝60°，AC＝6。△ABC 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9＋3√3",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為長股是短股的 2 倍、斜邊是 √3 倍，短股 3、斜邊 3√3，周長 9＋3√3。正確是 1：√3：2。"
+    },
+    {
+     "key": "B",
+     "text": "12＋6√2",
+     "mis": "SU16",
+     "feedback": "你套了 1：1：√2，兩股都當成 6、斜邊 6√2，周長 12＋6√2。∠B＝60°，要用 1：√3：2。"
+    },
+    {
+     "key": "C",
+     "text": "6＋6√3",
+     "mis": null,
+     "feedback": "正確！∠A＝30°，AC 是 60° 的對邊（長股），短股 BC＝6÷√3＝2√3，斜邊 AB＝2×2√3＝4√3，周長＝6＋2√3＋4√3＝6＋6√3。"
+    },
+    {
+     "key": "D",
+     "text": "18＋6√3",
+     "mis": "SU05",
+     "feedback": "你以為 AC 是 30° 的對邊（短股），算成 BC＝6√3、AB＝12，周長 18＋6√3。AC 在 ∠B（60°）的對面，是長股。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "radValue",
+    "expr": "6＋6÷√3＋2×6÷√3"
+   },
+   "hint": "∠A 是幾度？AC 在哪一個角的對面？周長要加哪三邊？",
+   "seg": "九上1-4-S3"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-9-4",
+   "stem": "△ABC 中，∠C＝90°，∠B＝60°，AC＝10。△ABC 的周長是多少？",
+   "options": [
+    {
+     "key": "A",
+     "text": "10＋10√3",
+     "mis": null,
+     "feedback": "正確！∠A＝30°，AC 是 60° 的對邊（長股），短股 BC＝10÷√3＝10√3/3，斜邊 AB＝2×10√3/3＝20√3/3，周長＝10＋10√3/3＋20√3/3＝10＋10√3。"
+    },
+    {
+     "key": "B",
+     "text": "20＋10√2",
+     "mis": "SU16",
+     "feedback": "你套了 1：1：√2，兩股都當成 10、斜邊 10√2，周長 20＋10√2。∠B＝60°，要用 1：√3：2。"
+    },
+    {
+     "key": "C",
+     "text": "30＋10√3",
+     "mis": "SU05",
+     "feedback": "你以為 AC 是 30° 的對邊（短股），算成 BC＝10√3、AB＝20，周長 30＋10√3。AC 在 ∠B（60°）的對面，是長股。"
+    },
+    {
+     "key": "D",
+     "text": "15＋5√3",
+     "mis": "SU06",
+     "feedback": "你把邊長比記成 1：2：√3，以為長股是短股的 2 倍、斜邊是 √3 倍，短股 5、斜邊 5√3，周長 15＋5√3。正確是 1：√3：2。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "radValue",
+    "expr": "10＋10÷√3＋2×10÷√3"
+   },
+   "hint": "∠A 是幾度？AC 在哪一個角的對面？周長要加哪三邊？",
+   "seg": "九上1-4-S3"
   }
  ],
- "note": "每組平行題（P01～P08）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境",
- "updated": "2026-11-05T01:42"
+ "note": "P01～P08 原題；P09～P28 為 2026-12-09 擴充。每組平行題：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境",
+ "updated": "2026-12-14T11:13"
 }
