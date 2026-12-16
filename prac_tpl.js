@@ -4416,7 +4416,7 @@ sup .mf{font-size:.9em}
 .mp>.mp-s:first-child{left:.03em}
 .mp>.mp-s:last-child{right:.03em}
 .ma .mf,.mp .mf{top:0}
-.mp+sup{vertical-align:.9em}
+.mp+sup.mps{vertical-align:.9em}
 .mb{margin:0 .15em}
 .mq{margin:0 .08em}
 .mt{margin:0 .12em}
@@ -4592,7 +4592,7 @@ sup .mf{font-size:.9em}
       else if (t.t === 'num' || t.t === 'let' || t.t === 'cjk' || t.t === 'you') h += MX_ESC(t.raw) + mxSup(t.sup, st);
       else if (t.t === 'grp') {
         const short = t.inner.length <= 24; if (short) MX_NOWRAP++; let g, tall = false;
-        try { const inner = mxMath(t.inner, st, inM); tall = t.o === '(' && /class="mf/.test(inner); g = tall ? `<span class="mp">${MX_PL}<span class="mx">(</span>${inner}<span class="mx">)</span>${MX_PR}</span>` : MX_ESC(t.o) + inner + MX_ESC(t.c); g += mxSup(t.sup, st); } finally { if (short) MX_NOWRAP--; }
+        try { const inner = mxMath(t.inner, st, inM); tall = t.o === '(' && /class="mf/.test(inner); g = tall ? `<span class="mp">${MX_PL}<span class="mx">(</span>${inner}<span class="mx">)</span>${MX_PR}</span>` : MX_ESC(t.o) + inner + MX_ESC(t.c); g += tall ? mxSup(t.sup, st).replace('<sup>', '<sup class="mps">') : mxSup(t.sup, st); /* v3.111 只有緊接長高括號的次方抬高；(1/3)x^2 的 2 是 x 的，CSS 的 + 會略過文字 x */ } finally { if (short) MX_NOWRAP--; }
         h += (short && !tall) || (tall && t.sup) ? `<span class="mg">${g}</span>` : g;   // 短括號式不在中間換行；長高的括號本身不換行，有次方才包
       }
       else if (t.t === 'abs') {   // v3.64 絕對值：左右直線是框線，跟著內容（上下式分數）長高；外側留 0.1em
