@@ -11,7 +11,7 @@
    "S-9-11 證明的意義：幾何推理（須說明所依據的幾何性質）；代數推理（須說明所依據的代數性質）。"
   ]
  },
- "source": "Claude 依 115-教科書/知識卡/九上3-1.md（三版教學順序、迷思清單、教學建議）與比較頁迷思表頁碼產題；課程手冊 S-9-11「先以填充式的格式練習表達」，幾何題以填理由、選已知求證為主，不要求完整自寫；輔助線（康軒 3-1 學生課本未教）本份不考；代數證明的式子與相似求長用驗算器重算，判斷題（manual）請老師審題後使用",
+ "source": "Claude 依 115-教科書/知識卡/九上3-1.md（三版教學順序、迷思清單、教學建議）與比較頁迷思表頁碼產題；課程手冊 S-9-11「先以填充式的格式練習表達」，幾何題以填理由、選已知求證為主，不要求完整自寫；輔助線（康軒 3-1 學生課本未教）P01～P07 不考，P20、P21 考；代數證明的式子與相似求長用驗算器重算，判斷題（manual）請老師審題後使用",
  "createdAt": "2026-11-05",
  "misconceptions": [
   {
@@ -174,6 +174,52 @@
    "example": "說明「若 a＞b，則 a²＞b²」不一定成立時，寫「舉反例 a＝−2、b＝−3：a²＝4、b²＝9，但只舉一個反例不夠，還要用代數證明它不成立，才能說這句話不一定成立」",
    "remedy": "反例只要一個：條件成立、結論不成立，就足以說明「不一定成立」。對照「舉例不能證明一定成立」：要說一定成立，例子再多也不夠，要用代數證明；要說不一定成立，一個反例就夠。",
    "source": "依教學經驗（課本查核：三版 3-1 學生課本未見「只要舉一個反例」明文；翰林例7、例8「如果不正確，請舉一個反例」）"
+  },
+  {
+   "code": "PV18",
+   "name": "以為輔助線自帶條件",
+   "desc": "畫了一條輔助線，就以為它同時會平分角、垂直或通過中點",
+   "example": "連接 BD 後，以為 BD 一定平分 ∠ABC，寫 ∠DBC＝∠ABC÷2",
+   "remedy": "請學生寫出「這條線是怎麼畫的」，只能用畫法給的那一個條件；其他關係要另外證明。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九上3-1-S2T2"
+   ]
+  },
+  {
+   "code": "PV19",
+   "name": "外角只等於一個內角（先備）",
+   "desc": "用三角形的外角性質時，只算一個不相鄰的內角，漏加另一個",
+   "example": "∠BDE 是 △ABD 的外角，寫 ∠BDE＝∠B，漏掉 ∠BAD",
+   "remedy": "把外角和兩個不相鄰的內角塗上顏色，再寫成「外角＝內角＋內角」。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PV20",
+   "name": "把部分當成全長（先備）",
+   "desc": "列比例式時，用線段的一部分代替三角形的整條邊",
+   "example": "D 在 AC 上，△ABD∼△ACB，卻寫 AB：CD＝AD：AB",
+   "remedy": "把兩個三角形分開畫，在每一邊標出端點，再照頂點順序寫比例式。",
+   "source": "先備（九上1-2 迷思「把 DE：BC 寫成 AD：DB（部分比部分），應為 AD：AB」）：南一 p.26 例3、p.27 隨堂；翰林只在備課用書；康軒未見明文提醒（–／✓／備）",
+   "tiers": [
+    "九上3-1-S2T1"
+   ]
+  },
+  {
+   "code": "PV21",
+   "name": "外角與內角弄混（先備）",
+   "desc": "把外角當成三角形的內角，或把旁邊的內角當成要求的外角",
+   "example": "∠BDE 是 △ABD 的外角，卻寫 ∠BDE＋∠B＋∠BAD＝180°",
+   "remedy": "先描出三角形的三邊，看角在裡面還是外面，再決定用內角和或外角性質。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "PV22",
+   "name": "等腰三角形的底角找錯（先備）",
+   "desc": "由兩邊相等推角相等時，選到的不是這兩邊所對的角",
+   "example": "△ABC 中 AB＝AC，卻寫 ∠A＝∠C",
+   "remedy": "請學生把相等的兩邊描粗，找出兩腰所對的角；底角在底邊的兩端。",
+   "source": "依教學經驗"
   }
  ],
  "items": [
@@ -748,8 +794,1952 @@
    "hint": "含 AB 和含 CD 的是哪兩個三角形？兩組邊成比例嗎？夾角呢？",
    "seg": "九上3-1-S2",
    "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"130.4\" y1=\"50.5\" x2=\"47.5\" y2=\"110.5\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"37.1\" y1=\"28.0\" x2=\"202.9\" y2=\"148.0\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"130.4\" y1=\"50.5\" x2=\"37.1\" y2=\"28.0\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"47.5\" y1=\"110.5\" x2=\"202.9\" y2=\"148.0\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"141\" y=\"48\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"27\" y=\"25\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"37\" y=\"123\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"213\" y=\"161\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"99\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text><text x=\"122\" y=\"77\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"66\" y=\"86\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">10</text><text x=\"61\" y=\"66\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">12</text><text x=\"159\" y=\"105\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">20</text><text x=\"87\" y=\"32\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">15</text></svg>"
+  },
+  {
+   "id": "P08A",
+   "set": "A",
+   "pair": "P08",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，△ABC 中，AB＝AC，D、E 分別是 AC、AB 的中點。下列哪一個做法，可以證明「等腰三角形兩腰上的中線相等」（BD＝CE）？",
+   "options": [
+    {
+     "key": "A",
+     "text": "畫 5 個大小不同的等腰三角形，量出每一個的 BD 和 CE 都一樣長，得到 BD＝CE 一定成立",
+     "mis": "PV01",
+     "feedback": "你量了 5 個都相等，就說一定成立。等腰三角形有無限多個，測量只能猜測；要從已知條件推理。"
+    },
+    {
+     "key": "B",
+     "text": "從 AB＝AC 和中點得 AD＝AE，加上共用角 ∠A，證出 △ABD≅△ACE，得到 BD＝CE",
+     "mis": null,
+     "feedback": "正確！從題目給的 AB＝AC 和中點出發，用 SAS 證出全等，再由對應邊相等得到 BD＝CE。"
+    },
+    {
+     "key": "C",
+     "text": "從 AB＝AC、BD＝CE、AD＝AE，用 SSS 證出 △ABD≅△ACE，得到 BD＝CE",
+     "mis": "PV02",
+     "feedback": "你把 BD＝CE 當成條件，又用它得到 BD＝CE。BD＝CE 是要證明的，不能先拿來用。"
+    },
+    {
+     "key": "D",
+     "text": "從 BD＝CE 和 D、E 是中點出發，證出 AB＝AC",
+     "mis": "PV07",
+     "feedback": "你把已知和求證對調了。AB＝AC 是題目給的條件，要證明的是 BD＝CE。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "先分清楚：題目給了什麼？要證明什麼？再看每個做法從哪裡開始、最後得到什麼。",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 210\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"22.0\" x2=\"54.8\" y2=\"188.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"185.2\" y2=\"188.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"54.8\" y1=\"188.0\" x2=\"185.2\" y2=\"188.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"54.8\" y1=\"188.0\" x2=\"152.6\" y2=\"105.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"185.2\" y1=\"188.0\" x2=\"87.4\" y2=\"105.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"108.4\" y1=\"65.3\" x2=\"99.0\" y2=\"61.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"75.7\" y1=\"148.3\" x2=\"66.4\" y2=\"144.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"141.0\" y1=\"61.7\" x2=\"131.6\" y2=\"65.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"173.6\" y1=\"144.7\" x2=\"164.3\" y2=\"148.3\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"120.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"45.1\" y=\"195.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"194.9\" y=\"195.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"163.9\" y=\"103.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"76.1\" y=\"103.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P08B",
+   "set": "B",
+   "pair": "P08",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，平行四邊形 ABCD 的對角線交於 O 點。下列哪一個做法，可以證明「平行四邊形的對角線互相平分」（AO＝CO，BO＝DO）？",
+   "options": [
+    {
+     "key": "A",
+     "text": "從 AO＝CO、BO＝DO 和對頂角相等，證出 △AOB≅△COD，得到 AO＝CO、BO＝DO",
+     "mis": "PV02",
+     "feedback": "你把 AO＝CO、BO＝DO 當成條件，又用它們得到自己。這是要證明的結論，不能先拿來用。"
+    },
+    {
+     "key": "B",
+     "text": "從 AO＝CO、BO＝DO 出發，證出 ABCD 是平行四邊形",
+     "mis": "PV07",
+     "feedback": "你把已知和求證對調了。平行四邊形是題目給的條件，要證明的是 AO＝CO、BO＝DO。"
+    },
+    {
+     "key": "C",
+     "text": "畫 5 個不同的平行四邊形，量出每一個都是 AO＝CO、BO＝DO，得到對角線一定互相平分",
+     "mis": "PV01",
+     "feedback": "你量了 5 個都成立，就說一定成立。平行四邊形有無限多個，測量只能猜測；要從已知條件推理。"
+    },
+    {
+     "key": "D",
+     "text": "從 AB∥CD、AB＝CD 出發，用內錯角相等證出 △AOB≅△COD，得到 AO＝CO、BO＝DO",
+     "mis": null,
+     "feedback": "正確！從平行四邊形的對邊平行且相等出發，用 ASA 證出全等，再由對應邊相等得到 AO＝CO、BO＝DO。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "先分清楚：題目給了什麼？要證明什麼？再看每個做法從哪裡開始、最後得到什麼。",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"64.9\" y1=\"47.1\" x2=\"22.0\" y2=\"132.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"132.9\" x2=\"175.1\" y2=\"132.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"175.1\" y1=\"132.9\" x2=\"218.0\" y2=\"47.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"218.0\" y1=\"47.1\" x2=\"64.9\" y2=\"47.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"64.9\" y1=\"47.1\" x2=\"175.1\" y2=\"132.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"132.9\" x2=\"218.0\" y2=\"47.1\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"55.7\" y=\"43.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"12.3\" y=\"140.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"184.3\" y=\"147.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"227.7\" y=\"49.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"123.4\" y=\"82.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P09A",
+   "set": "A",
+   "pair": "P09",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，AC 與 BD 交於 O 點，AO＝CO，∠A＝∠C。求證 BO＝DO。\n① AO＝CO，∠A＝∠C（已知）\n② ＿＿＿＿\n③ △AOB≅△COD（ASA 全等性質）\n第②行應該寫什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "BO＝DO（已知）",
+     "mis": "PV02",
+     "feedback": "你把要證明的 BO＝DO 當成已知。BO＝DO 要等第③行全等之後，才能由對應邊相等得到。"
+    },
+    {
+     "key": "B",
+     "text": "AB＝CD（已知）",
+     "mis": "PV10",
+     "feedback": "你看圖上 AB、CD 一樣長，就寫 AB＝CD（已知）。題目沒有給這個條件，不能寫已知。"
+    },
+    {
+     "key": "C",
+     "text": "∠AOB＝∠COD（內錯角相等）",
+     "mis": "PV03",
+     "feedback": "你找對了角，理由卻寫成內錯角相等。這兩個角是 AC、BD 相交形成的，理由是對頂角相等。"
+    },
+    {
+     "key": "D",
+     "text": "∠AOB＝∠COD（對頂角相等）",
+     "mis": null,
+     "feedback": "正確！AC 與 BD 相交，∠AOB、∠COD 是對頂角。夾邊 AO＝CO，兩旁的角都相等，就是 ASA。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "proofStep",
+    "ask": "next",
+    "t1": "AOB",
+    "t2": "COD",
+    "given": "AO＝CO；∠A＝∠C",
+    "lines": "AOC,BOD",
+    "pos": "A:-1.250,0.750;B:-1.050,-0.750;C:1.250,-0.750;D:1.050,0.750;O:0.000,0.000",
+    "goal": "BO＝DO",
+    "proof": "AO＝CO（已知）；∠A＝∠C（已知）",
+    "marks": "AO＝CO；∠A＝∠C",
+    "diagMis": {
+     "PV02": "goal",
+     "PV03": "badReason|noCong",
+     "PV04": "wrongName|notSure",
+     "PV10": "notGiven"
+    }
+   },
+   "hint": "第③行寫 ASA，第①行已有一邊一角，還缺哪一個角？圖上不用題目給就知道相等的是什麼？",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"31.2\" x2=\"218.0\" y2=\"148.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"37.7\" y1=\"148.8\" x2=\"202.3\" y2=\"31.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"31.2\" x2=\"37.7\" y2=\"148.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"218.0\" y1=\"148.8\" x2=\"202.3\" y2=\"31.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"73.6\" y1=\"56.3\" x2=\"68.4\" y2=\"64.9\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"166.4\" y1=\"123.7\" x2=\"171.6\" y2=\"115.1\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M34.9 38.9 A15.0 15.0 0 0 1 24.0 46.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M205.1 141.1 A15.0 15.0 0 0 1 216.0 133.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"12.3\" y=\"33.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"26.4\" y=\"160.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"227.7\" y=\"156.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"213.6\" y=\"29.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"120.0\" y=\"82.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P09B",
+   "set": "B",
+   "pair": "P09",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，△PQR 中，S 在 PR 上，T 在 PQ 上，PQ＝PR，∠PQS＝∠PRT。求證 QS＝RT。\n① PQ＝PR，∠PQS＝∠PRT（已知）\n② ＿＿＿＿\n③ △PQS≅△PRT（ASA 全等性質）\n第②行應該寫什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠P＝∠P（共用角）",
+     "mis": null,
+     "feedback": "正確！∠P 同時是兩個三角形的角。夾邊 PQ＝PR，兩旁的角都相等，就是 ASA。"
+    },
+    {
+     "key": "B",
+     "text": "∠P＝∠P（對應角相等）",
+     "mis": "PV03",
+     "feedback": "你找對了角，理由卻寫成對應角相等。這時還沒有證出全等；∠P 是兩個三角形共用的角，理由是共用角。"
+    },
+    {
+     "key": "C",
+     "text": "QS＝RT（已知）",
+     "mis": "PV02",
+     "feedback": "你把要證明的 QS＝RT 當成已知。QS＝RT 要等第③行全等之後，才能由對應邊相等得到。"
+    },
+    {
+     "key": "D",
+     "text": "PS＝PT（已知）",
+     "mis": "PV10",
+     "feedback": "你看圖上 PS、PT 一樣長，就寫 PS＝PT（已知）。題目沒有給這個條件，不能寫已知。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "proofStep",
+    "ask": "next",
+    "t1": "PQS",
+    "t2": "PRT",
+    "given": "PQ＝PR；∠PQS＝∠PRT",
+    "lines": "PSR,PTQ",
+    "pos": "P:0.000,1.750;Q:-1.050,0.000;R:1.050,0.000;S:0.588,0.770;T:-0.588,0.770",
+    "goal": "QS＝RT",
+    "proof": "PQ＝PR（已知）；∠PQS＝∠PRT（已知）",
+    "marks": "PQ＝PR；∠PQS＝∠PRT",
+    "diagMis": {
+     "PV02": "goal",
+     "PV03": "badReason|noCong",
+     "PV04": "wrongName|notSure",
+     "PV10": "notGiven"
+    }
+   },
+   "hint": "第③行寫 ASA，第①行已有一邊一角，還缺哪一個角？兩個三角形重疊在哪裡？",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"22.0\" x2=\"38.4\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"201.6\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"38.4\" y1=\"158.0\" x2=\"201.6\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"38.4\" y1=\"158.0\" x2=\"165.7\" y2=\"98.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"201.6\" y1=\"158.0\" x2=\"74.3\" y2=\"98.2\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M50.7 137.4 A24.0 24.0 0 0 1 60.1 147.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M189.3 137.4 A24.0 24.0 0 0 0 179.9 147.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"120.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"28.7\" y=\"165.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"211.3\" y=\"165.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"178.3\" y=\"99.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"61.7\" y=\"99.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text></svg>"
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，C 在 BD 上，AB⊥BD，ED⊥BD，AC＝EC，BC＝DC。求證 AB＝ED。\n① ∠ABC＝∠EDC＝90°（AB⊥BD，ED⊥BD）\n② AC＝EC（已知）　③ BC＝DC（已知）\n④ ＿＿＿＿　⑤ AB＝ED（對應邊相等）\n第④行應該寫什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "∠A＝∠E（已知）",
+     "mis": "PV10",
+     "feedback": "你看圖上 ∠A、∠E 一樣大，就寫 ∠A＝∠E（已知）。題目沒有給，而且前三行已經夠判定全等了。"
+    },
+    {
+     "key": "B",
+     "text": "△ABC≅△EDC（SAS 全等性質）",
+     "mis": "PV04",
+     "feedback": "你看到兩邊和一個角，就寫成 SAS。直角不在 AC、BC 的中間，AC 是斜邊，要用 RHS。"
+    },
+    {
+     "key": "C",
+     "text": "△ABC≅△EDC（RHS 全等性質）",
+     "mis": null,
+     "feedback": "正確！有直角，斜邊 AC＝EC，一股 BC＝DC，用 RHS 判定全等。"
+    },
+    {
+     "key": "D",
+     "text": "△ABC≅△EDC（對應邊相等）",
+     "mis": "PV03",
+     "feedback": "你把全等的理由寫成對應邊相等。對應邊相等是全等之後才得到的；這一行要寫用哪一個全等性質。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "proofStep",
+    "ask": "next",
+    "t1": "ABC",
+    "t2": "EDC",
+    "given": "AB⊥BD 於 B；ED⊥BD 於 D；AC＝EC；BC＝DC",
+    "lines": "BCD",
+    "pos": "A:-1.200,1.500;B:-1.200,0.000;C:0.000,0.000;D:1.200,0.000;E:1.200,-1.500",
+    "goal": "AB＝ED",
+    "proof": "∠ABC＝∠EDC＝90°（AB⊥BD，ED⊥BD）；AC＝EC（已知）；BC＝DC（已知）",
+    "marks": "AB⊥BD 於 B；ED⊥BD 於 D；AC＝EC；BC＝DC",
+    "diagMis": {
+     "PV02": "goal",
+     "PV03": "badReason|noCong",
+     "PV04": "wrongName|notSure",
+     "PV10": "notGiven"
+    }
+   },
+   "hint": "在圖上找出直角和兩組相等的邊，看看直角是不是夾在這兩邊中間。",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"65.6\" y1=\"22.0\" x2=\"65.6\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"65.6\" y1=\"90.0\" x2=\"174.4\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"174.4\" y1=\"90.0\" x2=\"174.4\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"65.6\" y1=\"22.0\" x2=\"120.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"95.5\" y1=\"51.3\" x2=\"87.6\" y2=\"57.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"98.0\" y1=\"54.4\" x2=\"90.1\" y2=\"60.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"90.0\" x2=\"174.4\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"149.9\" y1=\"119.3\" x2=\"142.0\" y2=\"125.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"152.4\" y1=\"122.4\" x2=\"144.5\" y2=\"128.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"92.8\" y1=\"85.0\" x2=\"92.8\" y2=\"95.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"147.2\" y1=\"85.0\" x2=\"147.2\" y2=\"95.0\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M65.6 82.0 L73.6 82.0 L73.6 90.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M166.4 90.0 L166.4 98.0 L174.4 98.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"56.4\" y=\"17.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"55.6\" y=\"95.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"126.5\" y=\"83.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"184.4\" y=\"95.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"183.6\" y=\"172.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，S、T 在 QR 上，PQ＝PR，PS＝PT，QS＝RT。求證 ∠QPS＝∠RPT。\n① PQ＝PR（已知）　② PS＝PT（已知）\n③ QS＝RT（已知）\n④ ＿＿＿＿　⑤ ∠QPS＝∠RPT（對應角相等）\n第④行應該寫什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "△PQS≅△PRT（SAS 全等性質）",
+     "mis": "PV04",
+     "feedback": "你看到相等的條件有三組就寫成 SAS。前三行都是邊，沒有用到角，是 SSS。"
+    },
+    {
+     "key": "B",
+     "text": "△PQS≅△PRT（SSS 全等性質）",
+     "mis": null,
+     "feedback": "正確！前三行是三組邊相等，用 SSS 判定全等，才能得到第⑤行的對應角相等。"
+    },
+    {
+     "key": "C",
+     "text": "△PQS≅△PRT（對應角相等）",
+     "mis": "PV03",
+     "feedback": "你把全等的理由寫成對應角相等。對應角相等是全等之後才得到的；這一行要寫用哪一個全等性質。"
+    },
+    {
+     "key": "D",
+     "text": "∠PSQ＝∠PTR（已知）",
+     "mis": "PV10",
+     "feedback": "你看圖上 ∠PSQ、∠PTR 一樣大，就寫成已知。題目沒有給，而且前三行已經夠判定全等了。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "proofStep",
+    "ask": "next",
+    "t1": "PQS",
+    "t2": "PRT",
+    "given": "PQ＝PR；PS＝PT；QS＝RT",
+    "lines": "QSTR",
+    "pos": "P:0.000,1.600;Q:-1.500,0.000;S:-0.550,0.000;T:0.550,0.000;R:1.500,0.000",
+    "goal": "∠QPS＝∠RPT",
+    "proof": "PQ＝PR（已知）；PS＝PT（已知）；QS＝RT（已知）",
+    "marks": "PQ＝PR；PS＝PT；QS＝RT",
+    "diagMis": {
+     "PV02": "goal",
+     "PV03": "badReason|noCong",
+     "PV04": "wrongName|notSure",
+     "PV10": "notGiven"
+    }
+   },
+   "hint": "數一數前三行有幾組邊、幾組角。第⑤行的「對應角相等」要先有什麼才能寫？",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"37.7\" x2=\"22.0\" y2=\"142.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"74.6\" y1=\"93.4\" x2=\"67.4\" y2=\"86.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"37.7\" x2=\"218.0\" y2=\"142.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"172.6\" y1=\"86.6\" x2=\"165.4\" y2=\"93.4\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"22.0\" y1=\"142.3\" x2=\"218.0\" y2=\"142.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"37.7\" x2=\"84.1\" y2=\"142.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"107.4\" y1=\"89.7\" x2=\"98.0\" y2=\"86.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"106.1\" y1=\"93.5\" x2=\"96.7\" y2=\"90.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"37.7\" x2=\"155.9\" y2=\"142.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"142.0\" y1=\"86.5\" x2=\"132.6\" y2=\"89.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"143.3\" y1=\"90.3\" x2=\"133.9\" y2=\"93.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"49.0\" y1=\"137.3\" x2=\"49.0\" y2=\"147.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"53.0\" y1=\"137.3\" x2=\"53.0\" y2=\"147.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"57.0\" y1=\"137.3\" x2=\"57.0\" y2=\"147.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"183.0\" y1=\"137.3\" x2=\"183.0\" y2=\"147.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"187.0\" y1=\"137.3\" x2=\"187.0\" y2=\"147.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"191.0\" y1=\"137.3\" x2=\"191.0\" y2=\"147.3\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"120.0\" y=\"32.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"12.3\" y=\"149.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"77.6\" y=\"158.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"162.4\" y=\"158.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text><text x=\"227.7\" y=\"149.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text></svg>"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，AD 平分 ∠BAC，DE⊥AB 於 E，DF⊥AC 於 F。求證 DE＝DF。\n∵ ∠EAD＝∠FAD（甲），∠AED＝∠AFD＝90°（DE⊥AB，DF⊥AC），AD＝AD（共用邊）\n∴ △AED≅△AFD（AAS 全等性質），得 DE＝DF（乙）。甲、乙依序是什麼理由？",
+   "options": [
+    {
+     "key": "A",
+     "text": "AD 平分 ∠BAC；對應邊相等",
+     "mis": null,
+     "feedback": "正確！角平分線把角分成相等的兩份，甲是 AD 平分 ∠BAC；DE＝DF 是由全等得到的對應邊相等。"
+    },
+    {
+     "key": "B",
+     "text": "AD 平分 ∠BAC；已知",
+     "mis": "PV02",
+     "feedback": "你把 DE＝DF 的理由寫成已知。它是求證，要由前面的全等得到，理由是對應邊相等。"
+    },
+    {
+     "key": "C",
+     "text": "AD 平分 ∠BAC；AAS 全等性質",
+     "mis": "PV03",
+     "feedback": "你把 AAS 寫在乙。AAS 是判定兩個三角形全等的理由；由全等得到邊相等，理由是對應邊相等。"
+    },
+    {
+     "key": "D",
+     "text": "D 為 BC 中點；對應邊相等",
+     "mis": "PV10",
+     "feedback": "你看圖上 D 在 BC 的正中間，就拿 D 為 BC 中點當理由。題目沒有給中點，兩角相等是由 AD 平分 ∠BAC 得到的。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "proofStep",
+    "ask": "fill",
+    "t1": "AED",
+    "t2": "AFD",
+    "given": "AD 平分 ∠BAC；DE⊥AB 於 E；DF⊥AC 於 F",
+    "lines": "AEB,AFC,BDC",
+    "pos": "A:0.000,1.500;B:-1.200,0.000;C:1.200,0.000;D:0.000,0.000;E:-0.732,0.585;F:0.732,0.585",
+    "goal": "DE＝DF",
+    "proof": "∠EAD＝∠FAD（甲）；∠AED＝∠AFD＝90°（DE⊥AB，DF⊥AC）；AD＝AD（共用邊）；△AED≅△AFD（AAS 全等性質）；DE＝DF（乙）",
+    "marks": "AD 平分 ∠BAC；DE⊥AB 於 E；DF⊥AC 於 F",
+    "diagMis": {
+     "PV02": "goal",
+     "PV03": "badReason|noCong",
+     "PV04": "wrongName|notSure",
+     "PV10": "notGiven"
+    }
+   },
+   "hint": "甲：題目的哪一個條件會產生兩個相等的角？乙：這一行是從哪一行推出來的？",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"28.8\" x2=\"22.0\" y2=\"151.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"28.8\" x2=\"218.0\" y2=\"151.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"151.3\" x2=\"218.0\" y2=\"151.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"28.8\" x2=\"120.0\" y2=\"151.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"151.3\" x2=\"60.2\" y2=\"103.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"151.3\" x2=\"179.8\" y2=\"103.4\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M106.3 45.9 A22.0 22.0 0 0 0 120.0 50.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M120.0 50.8 A22.0 22.0 0 0 0 133.7 45.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M66.5 108.4 L61.5 114.7 L55.2 109.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><path d=\"M173.5 108.4 L178.5 114.7 L184.8 109.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.1\"/><text x=\"120.0\" y=\"23.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"12.3\" y=\"158.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"227.7\" y=\"158.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"120.0\" y=\"166.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"49.0\" y=\"102.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"191.0\" y=\"102.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text></svg>"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "理解",
+   "lc": "S-9-11",
+   "stem": "如圖，AC 與 BD 交於 E 點，E 是 AC 的中點，∠A＝∠C。求證 AB＝CD。\n∵ AE＝CE（甲），∠A＝∠C（已知），∠AEB＝∠CED（對頂角相等）\n∴ △ABE≅△CDE（ASA 全等性質），得 AB＝CD（乙）。甲、乙依序是什麼理由？",
+   "options": [
+    {
+     "key": "A",
+     "text": "E 為 AC 中點；ASA 全等性質",
+     "mis": "PV03",
+     "feedback": "你把 ASA 寫在乙。ASA 是判定兩個三角形全等的理由；由全等得到邊相等，理由是對應邊相等。"
+    },
+    {
+     "key": "B",
+     "text": "BD⊥AC；對應邊相等",
+     "mis": "PV10",
+     "feedback": "你看圖上 BD 和 AC 好像垂直，就拿 BD⊥AC 當理由。題目沒有給垂直，AE＝CE 是由中點得到的。"
+    },
+    {
+     "key": "C",
+     "text": "E 為 AC 中點；對應邊相等",
+     "mis": null,
+     "feedback": "正確！中點把 AC 分成相等的兩段，甲是 E 為 AC 中點；AB＝CD 是由全等得到的對應邊相等。"
+    },
+    {
+     "key": "D",
+     "text": "E 為 AC 中點；已知",
+     "mis": "PV02",
+     "feedback": "你把 AB＝CD 的理由寫成已知。它是求證，要由前一行的全等得到，理由是對應邊相等。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "proofStep",
+    "ask": "fill",
+    "t1": "ABE",
+    "t2": "CDE",
+    "given": "E 為 AC 中點；∠A＝∠C",
+    "lines": "AEC,BED",
+    "pos": "A:-1.300,0.950;B:-0.620,-0.980;C:1.300,-0.950;D:0.620,0.980;E:0.000,0.000",
+    "goal": "AB＝CD",
+    "proof": "AE＝CE（甲）；∠A＝∠C（已知）；∠AEB＝∠CED（對頂角相等）；△ABE≅△CDE（ASA 全等性質）；AB＝CD（乙）",
+    "marks": "E 為 AC 中點；∠A＝∠C",
+    "diagMis": {
+     "PV02": "goal",
+     "PV03": "badReason|noCong",
+     "PV04": "wrongName|notSure",
+     "PV10": "notGiven"
+    }
+   },
+   "hint": "甲：題目的哪一個條件會產生兩段相等？乙：這一行是從哪一行推出來的？",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"29.8\" y1=\"24.1\" x2=\"210.2\" y2=\"155.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"77.0\" y1=\"158.0\" x2=\"163.0\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"29.8\" y1=\"24.1\" x2=\"77.0\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"210.2\" y1=\"155.9\" x2=\"163.0\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"77.8\" y1=\"53.0\" x2=\"71.9\" y2=\"61.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"162.2\" y1=\"127.0\" x2=\"168.1\" y2=\"118.9\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M41.9 32.9 A15.0 15.0 0 0 1 34.8 38.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M198.1 147.1 A15.0 15.0 0 0 1 205.2 141.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"20.1\" y=\"26.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"70.5\" y=\"174.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"219.9\" y=\"163.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"169.5\" y=\"15.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"141.0\" y=\"95.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，四邊形 ABCD 的對角線交於 O 點，AB＝CD，AD＝CB。不先證別的三角形全等，可以直接判定哪兩個三角形全等，並得到 ∠BAC＝∠DCA？",
+   "options": [
+    {
+     "key": "A",
+     "text": "△ABD≅△CDB",
+     "mis": "PV07",
+     "feedback": "你找到一對全等的三角形，但 ∠BAC、∠DCA 不是它們的內角。要找分別含有這兩個角的三角形。"
+    },
+    {
+     "key": "B",
+     "text": "△ABC≅△CDA",
+     "mis": null,
+     "feedback": "正確！AB＝CD，CB＝AD，AC 是共用邊，用 SSS 得 △ABC≅△CDA，∠BAC 和 ∠DCA 是對應角。"
+    },
+    {
+     "key": "C",
+     "text": "△ABO≅△CDO",
+     "mis": "PV02",
+     "feedback": "你拿 ∠BAC＝∠DCA 來補缺少的一組角，但這正是要證明的。只用題目條件和對頂角，還不能直接判定這兩個三角形全等。"
+    },
+    {
+     "key": "D",
+     "text": "△ABC≅△ADC",
+     "mis": "PV04",
+     "feedback": "你找對了三角形，但頂點順序寫成 B 對應 D、A 對應 A。AB＝CD、CB＝AD，所以 A、B、C 依序對應 C、D、A。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "pairCong",
+    "marks": "AB＝CD；AD＝CB",
+    "given": "AB＝CD；AD＝CB",
+    "lines": "AOC,BOD",
+    "segs": "AB,BC,CD,DA,AC,BD",
+    "pos": "A:0.750,1.350;B:0.000,0.000;C:2.200,0.000;D:2.950,1.350;O:1.475,0.675",
+    "goal": "∠BAC＝∠DCA",
+    "diagMis": {
+     "PV07": "notX",
+     "PV02": "needGoal",
+     "PV10": "needLook",
+     "PV04": "badOrder|ssa"
+    }
+   },
+   "hint": "可以用共用邊、對頂角相等。先圈出這兩個角各在哪些三角形裡，再看哪一對的條件夠。",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"71.8\" y1=\"45.2\" x2=\"22.0\" y2=\"134.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"51.3\" y1=\"92.4\" x2=\"42.5\" y2=\"87.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"168.2\" y1=\"134.8\" x2=\"218.0\" y2=\"45.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"188.7\" y1=\"87.6\" x2=\"197.5\" y2=\"92.4\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"71.8\" y1=\"45.2\" x2=\"218.0\" y2=\"45.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"142.9\" y1=\"40.2\" x2=\"142.9\" y2=\"50.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"146.9\" y1=\"40.2\" x2=\"146.9\" y2=\"50.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"22.0\" y1=\"134.8\" x2=\"168.2\" y2=\"134.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"93.1\" y1=\"129.8\" x2=\"93.1\" y2=\"139.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"97.1\" y1=\"129.8\" x2=\"97.1\" y2=\"139.8\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"71.8\" y1=\"45.2\" x2=\"168.2\" y2=\"134.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"134.8\" x2=\"218.0\" y2=\"45.2\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"62.6\" y=\"41.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"12.3\" y=\"142.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"177.4\" y=\"149.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"227.7\" y=\"47.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"123.4\" y=\"82.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，四邊形 PQRS 的對角線交於 T 點，PQ＝RS，PS＝RQ。不先證別的三角形全等，可以直接判定哪兩個三角形全等，並得到 ∠PSQ＝∠RQS？",
+   "options": [
+    {
+     "key": "A",
+     "text": "△PQS≅△RQS",
+     "mis": "PV04",
+     "feedback": "你找對了三角形，但頂點順序寫成 Q 對應 Q、S 對應 S。PQ＝RS、PS＝RQ，所以 P、Q、S 依序對應 R、S、Q。"
+    },
+    {
+     "key": "B",
+     "text": "△PST≅△RQT",
+     "mis": "PV02",
+     "feedback": "你拿 ∠PSQ＝∠RQS 來補缺少的一組角，但這正是要證明的。只用題目條件和對頂角，還不能直接判定這兩個三角形全等。"
+    },
+    {
+     "key": "C",
+     "text": "△PQS≅△RSQ",
+     "mis": null,
+     "feedback": "正確！PQ＝RS，PS＝RQ，QS 是共用邊，用 SSS 得 △PQS≅△RSQ，∠PSQ 和 ∠RQS 是對應角。"
+    },
+    {
+     "key": "D",
+     "text": "△PQR≅△RSP",
+     "mis": "PV07",
+     "feedback": "你找到一對全等的三角形，但 ∠PSQ、∠RQS 不是它們的內角。要找分別含有這兩個角的三角形。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "pairCong",
+    "marks": "PQ＝RS；PS＝RQ",
+    "given": "PQ＝RS；PS＝RQ",
+    "lines": "PTR,QTS",
+    "segs": "PQ,QR,RS,SP,PR,QS",
+    "pos": "P:0.000,1.750;Q:0.550,0.000;R:2.350,0.000;S:1.800,1.750;T:1.175,0.875",
+    "goal": "∠PSQ＝∠RQS",
+    "diagMis": {
+     "PV07": "notX",
+     "PV02": "needGoal",
+     "PV10": "needLook",
+     "PV04": "badOrder|ssa"
+    }
+   },
+   "hint": "可以用共用邊、對頂角相等。先圈出這兩個角各在哪些三角形裡，再看哪一對的條件夠。",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"28.7\" y1=\"22.0\" x2=\"71.4\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"54.8\" y1=\"88.5\" x2=\"45.3\" y2=\"91.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"211.3\" y1=\"158.0\" x2=\"168.6\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"185.2\" y1=\"91.5\" x2=\"194.7\" y2=\"88.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"28.7\" y1=\"22.0\" x2=\"168.6\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"96.6\" y1=\"17.0\" x2=\"96.6\" y2=\"27.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"100.6\" y1=\"17.0\" x2=\"100.6\" y2=\"27.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"71.4\" y1=\"158.0\" x2=\"211.3\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"139.4\" y1=\"153.0\" x2=\"139.4\" y2=\"163.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"143.4\" y1=\"153.0\" x2=\"143.4\" y2=\"163.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"28.7\" y1=\"22.0\" x2=\"211.3\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"71.4\" y1=\"158.0\" x2=\"168.6\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"19.0\" y=\"24.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"64.9\" y=\"174.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"221.0\" y=\"165.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"175.1\" y=\"15.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"141.0\" y=\"95.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text></svg>"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，四邊形 ABCD 的對角線交於 O 點，AO＝DO，∠ABD＝∠DCA。不先證別的三角形全等，可以直接判定哪兩個三角形全等，並得到對應邊 AC＝DB？",
+   "options": [
+    {
+     "key": "A",
+     "text": "△ABD≅△ACD",
+     "mis": "PV04",
+     "feedback": "你找對了三角形，但頂點順序寫成 B 對應 C、A 對應 A。∠ABD＝∠DCA、∠ADB＝∠DAC，所以 A、B、D 依序對應 D、C、A。"
+    },
+    {
+     "key": "B",
+     "text": "△ABO≅△DCO",
+     "mis": "PV07",
+     "feedback": "你找到一對全等的三角形，但 AC、DB 不是它們的邊，全等後得到的是 AB＝DC、BO＝CO，還要再加 AO＝DO 才行。"
+    },
+    {
+     "key": "C",
+     "text": "△ABC≅△DCB",
+     "mis": "PV10",
+     "feedback": "你看圖上 ∠ABC、∠DCB 一樣大，就直接拿來用。題目沒有給這組角，要先證別的三角形全等才知道，不能直接判定。"
+    },
+    {
+     "key": "D",
+     "text": "△ABD≅△DCA",
+     "mis": null,
+     "feedback": "正確！由 AO＝DO 得 ∠ADB＝∠DAC，加上 ∠ABD＝∠DCA、共用邊 AD，用 AAS 得全等，DB 和 AC 是對應邊。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "pairCong",
+    "marks": "AO＝DO；∠ABD＝∠DCA",
+    "given": "AO＝DO；∠ABD＝∠DCA",
+    "lines": "AOC,BOD",
+    "segs": "AB,BC,CD,DA,AC,BD",
+    "pos": "A:-0.750,1.450;B:-1.500,0.000;C:1.500,0.000;D:0.750,1.450;O:0.000,0.967",
+    "goal": "AC＝DB",
+    "diagMis": {
+     "PV07": "notX",
+     "PV02": "needGoal",
+     "PV10": "needLook",
+     "PV04": "badOrder|ssa"
+    }
+   },
+   "hint": "可以用共用邊和等腰三角形底角相等。由 AO＝DO 能多得到哪一組角相等？",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"71.0\" y1=\"42.6\" x2=\"22.0\" y2=\"137.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"137.4\" x2=\"218.0\" y2=\"137.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"218.0\" y1=\"137.4\" x2=\"169.0\" y2=\"42.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"169.0\" y1=\"42.6\" x2=\"71.0\" y2=\"42.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"71.0\" y1=\"42.6\" x2=\"218.0\" y2=\"137.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"137.4\" x2=\"169.0\" y2=\"42.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"98.2\" y1=\"54.2\" x2=\"92.8\" y2=\"62.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"147.2\" y1=\"62.6\" x2=\"141.8\" y2=\"54.2\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M31.2 119.6 A20.0 20.0 0 0 1 38.8 126.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M201.2 126.5 A20.0 20.0 0 0 1 208.8 119.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"61.8\" y=\"38.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"12.3\" y=\"145.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"227.7\" y=\"145.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"178.2\" y=\"38.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"120.0\" y=\"66.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">O</text></svg>"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，四邊形 EFGH 的對角線交於 K 點，FK＝GK，∠FEG＝∠GHF。不先證別的三角形全等，可以直接判定哪兩個三角形全等，並得到對應邊 EG＝HF？",
+   "options": [
+    {
+     "key": "A",
+     "text": "△EFH≅△HGE",
+     "mis": "PV10",
+     "feedback": "你看圖上 ∠FEH、∠GHE 一樣大，就直接拿來用。題目沒有給這組角，要先證別的三角形全等才知道，不能直接判定。"
+    },
+    {
+     "key": "B",
+     "text": "△EFG≅△HGF",
+     "mis": null,
+     "feedback": "正確！由 FK＝GK 得 ∠EGF＝∠HFG，加上 ∠FEG＝∠GHF、共用邊 FG，用 AAS 得全等，EG 和 HF 是對應邊。"
+    },
+    {
+     "key": "C",
+     "text": "△EFG≅△HFG",
+     "mis": "PV04",
+     "feedback": "你找對了三角形，但頂點順序寫成 F 對應 F、G 對應 G。∠FEG＝∠GHF、∠EGF＝∠HFG，所以 E、F、G 依序對應 H、G、F。"
+    },
+    {
+     "key": "D",
+     "text": "△EFK≅△HGK",
+     "mis": "PV07",
+     "feedback": "你找到一對全等的三角形，但 EG、HF 不是它們的邊，全等後得到的是 EF＝HG、EK＝HK，還要再加 FK＝GK 才行。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "pairCong",
+    "marks": "FK＝GK；∠FEG＝∠GHF",
+    "given": "FK＝GK；∠FEG＝∠GHF",
+    "lines": "EKG,FKH",
+    "segs": "EF,FG,GH,HE,EG,FH",
+    "pos": "E:-1.000,1.900;F:-1.450,0.000;G:1.450,0.000;H:1.000,1.900;K:0.000,1.124",
+    "goal": "EG＝HF",
+    "diagMis": {
+     "PV07": "notX",
+     "PV02": "needGoal",
+     "PV10": "needLook",
+     "PV04": "badOrder|ssa"
+    }
+   },
+   "hint": "可以用共用邊和等腰三角形底角相等。由 FK＝GK 能多得到哪一組角相等？",
+   "seg": "九上3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"52.4\" y1=\"25.8\" x2=\"22.0\" y2=\"154.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"154.2\" x2=\"218.0\" y2=\"154.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"218.0\" y1=\"154.2\" x2=\"187.6\" y2=\"25.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"187.6\" y1=\"25.8\" x2=\"52.4\" y2=\"25.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"52.4\" y1=\"25.8\" x2=\"218.0\" y2=\"154.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"154.2\" x2=\"187.6\" y2=\"25.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"67.9\" y1=\"112.3\" x2=\"74.1\" y2=\"120.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"165.9\" y1=\"120.2\" x2=\"172.1\" y2=\"112.3\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M47.8 45.3 A20.0 20.0 0 0 0 68.2 38.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M171.8 38.0 A20.0 20.0 0 0 0 192.2 45.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"43.2\" y=\"21.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"12.3\" y=\"161.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"227.7\" y=\"161.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"196.8\" y=\"21.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text><text x=\"120.0\" y=\"70.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">K</text></svg>"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，△ABC 中，AB＝AC，D 在 AC 上，E 在 AB 上，BD＝CE。小明想用 AB＝AC、BD＝CE、∠A＝∠A 證明 △ABD≅△ACE。下列哪一個說法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "可以，由 AB＝AC 得 ∠ABD＝∠ACE，再用 SAS 判定",
+     "mis": "PV22",
+     "feedback": "你把 ∠ABD、∠ACE 當成等腰三角形的底角。AB＝AC 得到的是 ∠ABC＝∠ACB，不是 ∠ABD＝∠ACE。"
+    },
+    {
+     "key": "B",
+     "text": "可以，兩組邊和一組角相等，就是 SAS 全等性質",
+     "mis": "PV04",
+     "feedback": "你看到兩邊一角就用 SAS。SAS 的角要夾在兩邊中間，∠A 不在 AB、BD 中間。"
+    },
+    {
+     "key": "C",
+     "text": "只靠這三組不能判定，因為 ∠A 不是 AB 和 BD 的夾角",
+     "mis": null,
+     "feedback": "正確！∠A 夾在 AB、AD 中間，不在 AB、BD 中間，這是 SSA，不能判定全等。"
+    },
+    {
+     "key": "D",
+     "text": "不能判定，因為題目沒有給 ∠A＝∠A，不能拿來當理由",
+     "mis": "PV03",
+     "feedback": "你以為題目沒寫的就不能用。∠A 是兩個三角形共用的角，寫 ∠A＝∠A（共用角）就是正確的理由；問題出在它不是夾角。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "在 △ABD 上描出 AB、BD 和 ∠A，看看 ∠A 在不在這兩邊中間。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"22.0\" x2=\"48.4\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"22.0\" x2=\"191.6\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"48.4\" y1=\"158.0\" x2=\"191.6\" y2=\"158.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"48.4\" y1=\"158.0\" x2=\"162.9\" y2=\"103.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"101.7\" y1=\"127.1\" x2=\"106.0\" y2=\"136.2\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"105.3\" y1=\"125.4\" x2=\"109.6\" y2=\"134.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"191.6\" y1=\"158.0\" x2=\"77.1\" y2=\"103.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"134.0\" y1=\"136.2\" x2=\"138.3\" y2=\"127.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"130.4\" y1=\"134.5\" x2=\"134.7\" y2=\"125.4\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"120.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"38.8\" y=\"165.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"201.2\" y=\"165.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"175.5\" y=\"105.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"64.5\" y=\"105.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，△PQR 中，PQ＝PR，S、T 在 QR 上，PS＝PT。小明想用 PQ＝PR、PS＝PT、∠Q＝∠R 證明 △PQS≅△PRT。下列哪一個說法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "可以，兩組邊和一組角相等，就是 SAS 全等性質",
+     "mis": "PV04",
+     "feedback": "你看到兩邊一角就用 SAS。SAS 的角要夾在兩邊中間，∠Q 不在 PQ、PS 中間。"
+    },
+    {
+     "key": "B",
+     "text": "不能判定，因為題目沒有給 ∠Q＝∠R，不能拿來當理由",
+     "mis": "PV03",
+     "feedback": "你以為題目沒寫的就不能用。由 PQ＝PR 可得 ∠Q＝∠R，理由是等腰三角形底角相等；問題出在它不是夾角。"
+    },
+    {
+     "key": "C",
+     "text": "可以，由 PQ＝PR 得 ∠QPS＝∠RPT，再用 SAS 判定",
+     "mis": "PV22",
+     "feedback": "你把 ∠QPS、∠RPT 當成等腰三角形的底角。PQ＝PR 得到的是 ∠Q＝∠R，不是 ∠QPS＝∠RPT。"
+    },
+    {
+     "key": "D",
+     "text": "只靠這三組不能判定，因為 ∠Q 不是 PQ 和 PS 的夾角",
+     "mis": null,
+     "feedback": "正確！∠Q 夾在 PQ、QS 中間，不在 PQ、PS 中間，這是 SSA，不能判定全等。要再由 PS＝PT 得 ∠PST＝∠PTS，才能繼續證。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "在 △PQS 上描出 PQ、PS 和 ∠Q，看看 ∠Q 在不在這兩邊中間。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"41.0\" x2=\"22.0\" y2=\"139.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"74.5\" y1=\"93.5\" x2=\"67.5\" y2=\"86.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"41.0\" x2=\"218.0\" y2=\"139.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"172.5\" y1=\"86.5\" x2=\"165.5\" y2=\"93.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"22.0\" y1=\"139.0\" x2=\"218.0\" y2=\"139.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"41.0\" x2=\"80.8\" y2=\"139.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"105.8\" y1=\"90.0\" x2=\"96.5\" y2=\"86.3\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"104.3\" y1=\"93.7\" x2=\"95.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"41.0\" x2=\"159.2\" y2=\"139.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"143.5\" y1=\"86.3\" x2=\"134.2\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"145.0\" y1=\"90.0\" x2=\"135.7\" y2=\"93.7\" stroke=\"#333\" stroke-width=\"1.3\"/><text x=\"120.0\" y=\"36.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"12.3\" y=\"146.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"74.3\" y=\"155.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"165.7\" y=\"155.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text><text x=\"227.7\" y=\"146.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text></svg>"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，△ABC 中，D 在 AC 上，∠ABD＝∠C。求證 AB^2＝AD×AC。\n① △ABD∼△ACB（AA 相似性質）\n② ＿＿＿＿　③ AB^2＝AD×AC\n第②行應該寫什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "AB：AC＝AD：AB（對應邊成比例）",
+     "mis": null,
+     "feedback": "正確！△ABD∼△ACB，AB 對應 AC，AD 對應 AB。外項乘積等於內項乘積，就得到第③行。"
+    },
+    {
+     "key": "B",
+     "text": "AB：AC＝AB：AD（對應邊成比例）",
+     "mis": "PV16",
+     "feedback": "你把後面那個比的前後項寫反了。前面是「△ABD 的邊：△ACB 的邊」，後面也要照這個順序，寫成 AD：AB。"
+    },
+    {
+     "key": "C",
+     "text": "AD：AB＝AB：AC（AA 相似性質）",
+     "mis": "PV03",
+     "feedback": "你的比例式對，但理由寫成 AA 相似性質。AA 是第①行判定相似的理由；由相似得到比例式，理由是對應邊成比例。"
+    },
+    {
+     "key": "D",
+     "text": "AB：CD＝AD：AB（對應邊成比例）",
+     "mis": "PV20",
+     "feedback": "你用 CD 代替 AC。CD 只是 AC 的一部分，△ACB 的邊是整段 AC，不是 CD。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "照 △ABD∼△ACB 的頂點順序，AB 對應哪一邊？AD 對應哪一邊？",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"22.0\" y1=\"147.4\" x2=\"73.1\" y2=\"32.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"73.1\" y1=\"32.6\" x2=\"218.0\" y2=\"147.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"147.4\" x2=\"218.0\" y2=\"147.4\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"73.1\" y1=\"32.6\" x2=\"102.5\" y2=\"147.4\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M65.0 50.9 A20.0 20.0 0 0 0 78.1 52.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M199.2 132.5 A24.0 24.0 0 0 0 194.0 147.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"12.3\" y=\"155.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"73.1\" y=\"27.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"227.7\" y=\"155.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"102.5\" y=\"162.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，△PQR 中，S 在 QR 上，∠QPS＝∠R。求證 PQ^2＝QS×QR。\n① △PQS∼△RQP（AA 相似性質）\n② ＿＿＿＿　③ PQ^2＝QS×QR\n第②行應該寫什麼？",
+   "options": [
+    {
+     "key": "A",
+     "text": "QS：PQ＝PQ：QR（AA 相似性質）",
+     "mis": "PV03",
+     "feedback": "你的比例式對，但理由寫成 AA 相似性質。AA 是第①行判定相似的理由；由相似得到比例式，理由是對應邊成比例。"
+    },
+    {
+     "key": "B",
+     "text": "PQ：RS＝QS：PQ（對應邊成比例）",
+     "mis": "PV20",
+     "feedback": "你用 RS 代替 QR。RS 只是 QR 的一部分，△RQP 的邊是整段 QR，不是 RS。"
+    },
+    {
+     "key": "C",
+     "text": "PQ：QR＝PQ：QS（對應邊成比例）",
+     "mis": "PV16",
+     "feedback": "你把後面那個比的前後項寫反了。前面是「△PQS 的邊：△RQP 的邊」，後面也要照這個順序，寫成 QS：PQ。"
+    },
+    {
+     "key": "D",
+     "text": "PQ：QR＝QS：PQ（對應邊成比例）",
+     "mis": null,
+     "feedback": "正確！△PQS∼△RQP，PQ 對應 QR，QS 對應 PQ。外項乘積等於內項乘積，就得到第③行。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "照 △PQS∼△RQP 的頂點順序，PQ 對應哪一邊？QS 對應哪一邊？",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 200\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"158.8\" y1=\"22.0\" x2=\"81.2\" y2=\"42.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"81.2\" y1=\"42.8\" x2=\"144.3\" y2=\"178.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"158.8\" y1=\"22.0\" x2=\"144.3\" y2=\"178.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"158.8\" y1=\"22.0\" x2=\"99.5\" y2=\"82.0\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M139.5 27.2 A20.0 20.0 0 0 0 144.7 36.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M146.5 154.1 A24.0 24.0 0 0 0 134.1 156.2\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"165.3\" y=\"15.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"71.5\" y=\"45.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"144.3\" y=\"193.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"86.5\" y=\"87.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text></svg>"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，平行四邊形 EFGH 中，K 在 EF 上，GK 與 FH 交於 L 點。EF＝15，FK＝5，KL＝12，GL 的長是多少？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "24",
+     "mis": "PV20",
+     "feedback": "你把 1：3 當成 KL：GK，得 GK＝36，再減 12 得 24。GK 是整段；和 KL 對應的是 GL，KL：GL＝1：3。"
+    },
+    {
+     "key": "B",
+     "text": "36",
+     "mis": null,
+     "feedback": "正確！EF∥GH，所以 △FKL∼△HGL（AA）。FK：HG＝5：15＝1：3，KL：GL＝1：3，GL＝36。"
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "mis": "PV16",
+     "feedback": "你把比寫反，算成 KL：GL＝3：1。FK＝5 比 HG＝15 短，所以 KL 也要比 GL 短。"
+    },
+    {
+     "key": "D",
+     "text": "18",
+     "mis": "PV04",
+     "feedback": "你用 EK＝10 和 HG＝15 配對，算成 10：15＝12：GL。EK 不是 △FKL 的邊，和 HG 對應的是 FK。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "12×15/5"
+   },
+   "hint": "EF∥GH 可以得到哪兩個三角形相似？和 HG 對應的是哪一段？",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 260 220\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"37.8\" y1=\"198.0\" x2=\"146.8\" y2=\"198.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"146.8\" y1=\"198.0\" x2=\"222.2\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"222.2\" y1=\"22.0\" x2=\"113.2\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.2\" y1=\"22.0\" x2=\"37.8\" y2=\"198.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"222.2\" y1=\"22.0\" x2=\"98.8\" y2=\"198.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"146.8\" y1=\"198.0\" x2=\"113.2\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><circle cx=\"98.8\" cy=\"198.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"122.8\" y=\"214.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"127.5\" y=\"182.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">12</text><text x=\"28.2\" y=\"205.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"146.8\" y=\"213.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"231.4\" y=\"17.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"113.2\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text><text x=\"95.5\" y=\"215.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">K</text><text x=\"149.1\" y=\"152.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">L</text></svg>"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，平行四邊形 PQRS 中，T 在 PQ 上，RT 與 QS 交於 U 點。PQ＝20，QT＝8，RU＝15，TU 的長是多少？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "mis": null,
+     "feedback": "正確！PQ∥RS，所以 △QTU∼△SRU（AA）。QT：SR＝8：20＝2：5，TU：RU＝2：5，TU＝6。"
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "mis": "PV04",
+     "feedback": "你用 PT＝12 和 SR＝20 配對，算成 12：20＝TU：15。PT 不是 △QTU 的邊，和 SR 對應的是 QT。"
+    },
+    {
+     "key": "C",
+     "text": "37.5",
+     "mis": "PV16",
+     "feedback": "你把比寫反，算成 TU：RU＝5：2。QT＝8 比 SR＝20 短，所以 TU 也要比 RU 短。"
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "mis": "PV20",
+     "feedback": "你把 2：5 當成 TU：RT，算成 TU：(TU＋15)＝2：5。RT 是整段；和 TU 對應的是 RU，TU：RU＝2：5。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "15×8/20"
+   },
+   "hint": "PQ∥RS 可以得到哪兩個三角形相似？和 SR 對應的是哪一段？",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 260 210\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"88.2\" y1=\"188.0\" x2=\"233.1\" y2=\"188.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"233.1\" y1=\"188.0\" x2=\"171.8\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"171.8\" y1=\"22.0\" x2=\"26.9\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"26.9\" y1=\"22.0\" x2=\"88.2\" y2=\"188.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"171.8\" y1=\"22.0\" x2=\"196.8\" y2=\"188.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"233.1\" y1=\"188.0\" x2=\"26.9\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><circle cx=\"196.8\" cy=\"188.0\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"214.9\" y=\"204.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">8</text><text x=\"169.9\" y=\"94.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">15</text><text x=\"79.0\" y=\"202.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"242.7\" y=\"195.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"171.8\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"17.3\" y=\"24.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"200.2\" y=\"205.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text><text x=\"203.1\" y=\"153.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">U</text></svg>"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，D 在 AB 上，E 在 AC 上。AD＝6，DB＝10，AE＝8，EC＝4，DE＝9，BC 的長是多少？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "無法求出",
+     "mis": "PV15",
+     "feedback": "你以為沒有平行，就沒有相似三角形可用。∠A 是共用角，又夾在 AD：AC＝AE：AB＝1：2 的兩組邊中間，△ADE∼△ACB（SAS 相似）。"
+    },
+    {
+     "key": "B",
+     "text": "15",
+     "mis": "PV20",
+     "feedback": "你用 DB＝10 代替整段，算成 6：10＝9：BC。DB 只是 AB 的一部分，要用大三角形的邊 AB＝16、AC＝12 來比。"
+    },
+    {
+     "key": "C",
+     "text": "4.5",
+     "mis": "PV16",
+     "feedback": "你把比寫反，算成 DE：CB＝2：1。AD＝6 比 AC＝12 短，所以 DE 也要比 BC 短。"
+    },
+    {
+     "key": "D",
+     "text": "18",
+     "mis": null,
+     "feedback": "正確！AD：AC＝6：12＝1：2，AE：AB＝8：16＝1：2，夾角 ∠A 共用，△ADE∼△ACB（SAS 相似），DE：CB＝1：2，BC＝18。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "9×(8＋4)/6"
+   },
+   "hint": "先算出 AB、AC 的全長，再看夾 ∠A 的兩組邊怎麼配對，比值會相等。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"112.4\" y1=\"22.0\" x2=\"67.7\" y2=\"168.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"112.4\" y1=\"22.0\" x2=\"172.3\" y2=\"67.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"67.7\" y1=\"168.0\" x2=\"172.3\" y2=\"67.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"100.9\" y1=\"59.5\" x2=\"151.4\" y2=\"51.4\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"95.1\" y=\"41.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"72.8\" y=\"114.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">10</text><text x=\"139.1\" y=\"31.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">8</text><text x=\"169.0\" y=\"54.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"128.0\" y=\"72.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"112.4\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"67.7\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"182.3\" y=\"72.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"89.6\" y=\"58.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"154.7\" y=\"43.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>"
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "如圖，S 在 PQ 上，T 在 PR 上。PS＝5，SQ＝13，PT＝6，TR＝9，QR＝21，ST 的長是多少？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "63",
+     "mis": "PV16",
+     "feedback": "你把比寫反，算成 ST：RQ＝3：1。PS＝5 比 PR＝15 短，所以 ST 也要比 QR 短。"
+    },
+    {
+     "key": "B",
+     "text": "14",
+     "mis": "PV20",
+     "feedback": "你用 TR＝9 代替整段，算成 6：9＝ST：21。TR 只是 PR 的一部分，要用大三角形的邊 PQ＝18、PR＝15 來比。"
+    },
+    {
+     "key": "C",
+     "text": "7",
+     "mis": null,
+     "feedback": "正確！PS：PR＝5：15＝1：3，PT：PQ＝6：18＝1：3，夾角 ∠P 共用，△PST∼△PRQ（SAS 相似），ST：RQ＝1：3，ST＝7。"
+    },
+    {
+     "key": "D",
+     "text": "無法求出",
+     "mis": "PV15",
+     "feedback": "你以為沒有平行，就沒有相似三角形可用。∠P 是共用角，又夾在 PS：PR＝PT：PQ＝1：3 的兩組邊中間，△PST∼△PRQ（SAS 相似）。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "21×5/(6＋9)"
+   },
+   "hint": "先算出 PQ、PR 的全長，再看夾 ∠P 的兩組邊怎麼配對，比值會相等。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 280 200\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"134.7\" y1=\"34.0\" x2=\"22.0\" y2=\"166.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"134.7\" y1=\"34.0\" x2=\"258.0\" y2=\"92.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"166.0\" x2=\"258.0\" y2=\"92.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"113.6\" y1=\"58.8\" x2=\"169.9\" y2=\"50.8\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"115.0\" y=\"43.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"58.7\" y=\"109.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">13</text><text x=\"157.5\" y=\"36.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"219.1\" y=\"65.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"143.6\" y=\"145.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">21</text><text x=\"134.7\" y=\"29.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"12.3\" y=\"173.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"268.0\" y=\"97.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"101.0\" y=\"60.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"179.1\" y=\"46.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text></svg>"
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，△ABC 中，AB＝AC，D 在 AC 上，∠A＝50°，∠DBC＝35°，∠ADB 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "65°",
+     "mis": "PV19",
+     "feedback": "你算出 ∠C＝65°，就說外角 ∠ADB 也是 65°。外角等於不相鄰的兩個內角和，還要加 ∠DBC＝35°。"
+    },
+    {
+     "key": "B",
+     "text": "85°",
+     "mis": "PV22",
+     "feedback": "你把 ∠A 和 ∠C 當成底角，用 50°＋35°＝85°。AB＝AC，底角是 ∠ABC 和 ∠C，∠C＝65°。"
+    },
+    {
+     "key": "C",
+     "text": "100°",
+     "mis": null,
+     "feedback": "正確！AB＝AC，∠C＝(180°−50°)÷2＝65°。∠ADB 是 △DBC 的外角，等於 65°＋35°＝100°。"
+    },
+    {
+     "key": "D",
+     "text": "80°",
+     "mis": "PV21",
+     "feedback": "你算 180°−65°−35°＝80°，這是內角 ∠BDC。∠ADB 是它旁邊的外角，是 180°−80°＝100°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(180−50)/2＋35"
+   },
+   "hint": "先由 AB＝AC 找出 ∠C，再看 ∠ADB 是哪一個三角形的外角。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 260 200\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"130.0\" y1=\"22.0\" x2=\"57.3\" y2=\"178.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"57.3\" y1=\"178.0\" x2=\"202.7\" y2=\"178.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"57.3\" y1=\"178.0\" x2=\"154.2\" y2=\"74.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"130.0\" y1=\"22.0\" x2=\"202.7\" y2=\"178.0\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M124.5 33.8 A13.0 13.0 0 0 0 135.5 33.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M67.5 167.0 A15.0 15.0 0 0 1 72.3 178.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M150.0 64.9 A10.0 10.0 0 0 0 147.4 81.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"130.0\" y=\"60.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">50°</text><text x=\"89.4\" y=\"171.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">35°</text><text x=\"131.3\" y=\"79.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"130.0\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"47.6\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"212.4\" y=\"185.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"163.4\" y=\"69.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，△PQR 中，PQ＝PR，S 在 PR 上，∠P＝84°，∠SQR＝12°，∠PSQ 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "60°",
+     "mis": null,
+     "feedback": "正確！PQ＝PR，∠R＝(180°−84°)÷2＝48°。∠PSQ 是 △SQR 的外角，等於 48°＋12°＝60°。"
+    },
+    {
+     "key": "B",
+     "text": "120°",
+     "mis": "PV21",
+     "feedback": "你算 180°−48°−12°＝120°，這是內角 ∠QSR。∠PSQ 是它旁邊的外角，是 180°−120°＝60°。"
+    },
+    {
+     "key": "C",
+     "text": "48°",
+     "mis": "PV19",
+     "feedback": "你算出 ∠R＝48°，就說外角 ∠PSQ 也是 48°。外角等於不相鄰的兩個內角和，還要加 ∠SQR＝12°。"
+    },
+    {
+     "key": "D",
+     "text": "96°",
+     "mis": "PV22",
+     "feedback": "你把 ∠P 和 ∠R 當成底角，用 84°＋12°＝96°。PQ＝PR，底角是 ∠PQR 和 ∠R，∠R＝48°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(180−84)/2＋12"
+   },
+   "hint": "先由 PQ＝PR 找出 ∠R，再看 ∠PSQ 是哪一個三角形的外角。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"27.3\" x2=\"22.0\" y2=\"152.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"152.7\" x2=\"218.0\" y2=\"152.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"152.7\" x2=\"174.6\" y2=\"97.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"120.0\" y1=\"27.3\" x2=\"218.0\" y2=\"152.7\" stroke=\"#333\" stroke-width=\"1.6\"/><path d=\"M110.1 39.9 A16.0 16.0 0 0 0 129.9 39.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M57.7 139.7 A38.0 38.0 0 0 1 60.0 152.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M167.2 87.7 A12.0 12.0 0 0 0 163.3 101.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"120.0\" y=\"59.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">84°</text><text x=\"80.4\" y=\"149.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">12°</text><text x=\"150.6\" y=\"95.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"120.0\" y=\"22.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"12.3\" y=\"160.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"227.7\" y=\"160.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"185.9\" y=\"95.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text></svg>"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，△ABC 中，D 在 BC 上，AD＝BD，∠B＝38°，∠DAC＝50°，∠C 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "54°",
+     "mis": null,
+     "feedback": "正確！AD＝BD，∠BAD＝∠B＝38°，外角 ∠ADC＝38°＋38°＝76°，∠C＝180°−76°−50°＝54°。"
+    },
+    {
+     "key": "B",
+     "text": "92°",
+     "mis": "PV19",
+     "feedback": "你把外角 ∠ADC 當成只等於 ∠B＝38°，得 180°−38°−50°＝92°。外角是兩個內角的和，∠ADC＝∠B＋∠BAD＝76°。"
+    },
+    {
+     "key": "C",
+     "text": "26°",
+     "mis": "PV21",
+     "feedback": "你算出 ∠ADB＝104°，就拿來當 △ADC 的內角，得 180°−104°−50°＝26°。△ADC 的內角是 ∠ADC＝180°−104°＝76°。"
+    },
+    {
+     "key": "D",
+     "text": "42°",
+     "mis": "PV10",
+     "feedback": "你看圖以為 AD 平分 ∠BAC，把 ∠BAD 當成 50°，得 180°−38°−50°−50°＝42°。題目沒有給角平分線；由 AD＝BD 得 ∠BAD＝38°。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "180−(38＋38)−50"
+   },
+   "hint": "AD＝BD，哪兩個角相等？∠ADC 是哪一個三角形的外角？",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 290 200\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"211.2\" y1=\"36.2\" x2=\"22.0\" y2=\"163.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"211.2\" y1=\"36.2\" x2=\"268.0\" y2=\"163.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"163.8\" x2=\"268.0\" y2=\"163.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"211.2\" y1=\"36.2\" x2=\"159.6\" y2=\"163.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"190.0\" y1=\"101.9\" x2=\"180.8\" y2=\"98.1\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"90.8\" y1=\"158.8\" x2=\"90.8\" y2=\"168.8\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M41.9 150.4 A24.0 24.0 0 0 1 46.0 163.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M204.4 52.9 A18.0 18.0 0 0 0 218.5 52.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M263.1 152.8 A12.0 12.0 0 0 0 256.0 163.8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"63.8\" y=\"158.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">38°</text><text x=\"211.9\" y=\"79.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">50°</text><text x=\"245.6\" y=\"157.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"211.2\" y=\"31.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"12.3\" y=\"171.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"277.7\" y=\"171.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"159.6\" y=\"178.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，△PQR 中，S 在 QR 上，PS＝QS，∠Q＝25°，∠SPR＝32°，∠R 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "91°",
+     "mis": "PV10",
+     "feedback": "你看圖以為 PS 平分 ∠QPR，把 ∠QPS 當成 32°，得 180°−25°−32°−32°＝91°。題目沒有給角平分線；由 PS＝QS 得 ∠QPS＝25°。"
+    },
+    {
+     "key": "B",
+     "text": "98°",
+     "mis": null,
+     "feedback": "正確！PS＝QS，∠QPS＝∠Q＝25°，外角 ∠PSR＝25°＋25°＝50°，∠R＝180°−50°−32°＝98°。"
+    },
+    {
+     "key": "C",
+     "text": "123°",
+     "mis": "PV19",
+     "feedback": "你把外角 ∠PSR 當成只等於 ∠Q＝25°，得 180°−25°−32°＝123°。外角是兩個內角的和，∠PSR＝∠Q＋∠QPS＝50°。"
+    },
+    {
+     "key": "D",
+     "text": "18°",
+     "mis": "PV21",
+     "feedback": "你算出 ∠PSQ＝130°，就拿來當 △PSR 的內角，得 180°−130°−32°＝18°。△PSR 的內角是 ∠PSR＝180°−130°＝50°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180−(25＋25)−32"
+   },
+   "hint": "PS＝QS，哪兩個角相等？∠PSR 是哪一個三角形的外角？",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 360 240\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"320.0\" y1=\"218.0\" x2=\"40.0\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"320.0\" y1=\"218.0\" x2=\"309.1\" y2=\"94.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"22.0\" x2=\"309.1\" y2=\"94.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"320.0\" y1=\"218.0\" x2=\"215.7\" y2=\"69.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"263.7\" y1=\"146.4\" x2=\"271.9\" y2=\"140.7\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"129.1\" y1=\"40.7\" x2=\"126.6\" y2=\"50.4\" stroke=\"#333\" stroke-width=\"1.3\"/><path d=\"M84.3 53.0 A54.0 54.0 0 0 0 92.2 36.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M308.5 201.6 A20.0 20.0 0 0 1 318.2 198.1\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M310.2 106.1 A12.0 12.0 0 0 1 297.5 91.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"108.0\" y=\"58.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">25°</text><text x=\"298.4\" y=\"163.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">32°</text><text x=\"293.4\" y=\"118.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"329.2\" y=\"232.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"30.4\" y=\"24.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"322.1\" y=\"99.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"212.3\" y=\"61.5\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text></svg>"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，四邊形 ABCD 中，AB＝AD，∠A＝46°，∠ABC＝112°，∠C＝66°。連接 BD，∠BDC 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "58°",
+     "mis": "PV18",
+     "feedback": "你以為連接 BD 就會平分 ∠ABC，把 ∠DBC 當成 56°，得 180°−66°−56°＝58°。BD 只是把 B、D 連起來，不一定平分角。"
+    },
+    {
+     "key": "B",
+     "text": "48°",
+     "mis": "PV22",
+     "feedback": "你把 ∠A 和 ∠ABD 當成底角，用 ∠ABD＝46° 得 ∠DBC＝66°，算出 48°。AB＝AD，底角是 ∠ABD 和 ∠ADB，各是 67°。"
+    },
+    {
+     "key": "C",
+     "text": "111°",
+     "mis": "PV21",
+     "feedback": "你算出 ∠DBC＝45°，再用 66°＋45°＝111°，這是 △BCD 在 D 點的外角。∠BDC 是內角，是 180°−111°＝69°。"
+    },
+    {
+     "key": "D",
+     "text": "69°",
+     "mis": null,
+     "feedback": "正確！AB＝AD，∠ABD＝(180°−46°)÷2＝67°，∠DBC＝112°−67°＝45°，∠BDC＝180°−66°−45°＝69°。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "180−66−(112−(180−46)/2)"
+   },
+   "hint": "連接 BD 後，先在 △ABD 找出底角，再看 △BCD 的內角和。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 280 220\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"70.7\" y1=\"198.0\" x2=\"209.3\" y2=\"147.5\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"138.3\" y1=\"168.1\" x2=\"141.7\" y2=\"177.5\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"70.7\" y1=\"198.0\" x2=\"130.7\" y2=\"63.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"96.1\" y1=\"128.5\" x2=\"105.2\" y2=\"132.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"209.3\" y1=\"147.5\" x2=\"191.7\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"191.7\" y1=\"22.0\" x2=\"130.7\" y2=\"63.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"209.3\" y1=\"147.5\" x2=\"130.7\" y2=\"63.2\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M89.4 191.2 A20.0 20.0 0 0 0 78.8 179.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M193.9 37.8 A16.0 16.0 0 0 1 178.4 30.9\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M140.2 73.4 A14.0 14.0 0 0 0 142.3 55.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"102.8\" y=\"177.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">46°</text><text x=\"179.9\" y=\"53.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">66°</text><text x=\"157.5\" y=\"70.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"61.5\" y=\"212.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"219.0\" y=\"155.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"191.7\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"124.2\" y=\"56.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>",
+   "optional": true
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，四邊形 PQRS 中，PQ＝PS，∠P＝84°，∠PQR＝122°，∠R＝65°。連接 QS，∠QSR 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "139°",
+     "mis": "PV21",
+     "feedback": "你算出 ∠SQR＝74°，再用 65°＋74°＝139°，這是 △QRS 在 S 點的外角。∠QSR 是內角，是 180°−139°＝41°。"
+    },
+    {
+     "key": "B",
+     "text": "41°",
+     "mis": null,
+     "feedback": "正確！PQ＝PS，∠PQS＝(180°−84°)÷2＝48°，∠SQR＝122°−48°＝74°，∠QSR＝180°−65°−74°＝41°。"
+    },
+    {
+     "key": "C",
+     "text": "54°",
+     "mis": "PV18",
+     "feedback": "你以為連接 QS 就會平分 ∠PQR，把 ∠SQR 當成 61°，得 180°−65°−61°＝54°。QS 只是把 Q、S 連起來，不一定平分角。"
+    },
+    {
+     "key": "D",
+     "text": "77°",
+     "mis": "PV22",
+     "feedback": "你把 ∠P 和 ∠PQS 當成底角，用 ∠PQS＝84° 得 ∠SQR＝38°，算出 77°。PQ＝PS，底角是 ∠PQS 和 ∠PSQ，各是 48°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "180−65−(122−(180−84)/2)"
+   },
+   "hint": "連接 QS 後，先在 △PQS 找出底角，再看 △QRS 的內角和。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 280 220\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"208.6\" y1=\"198.0\" x2=\"184.7\" y2=\"62.9\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"191.7\" y1=\"131.3\" x2=\"201.6\" y2=\"129.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"208.6\" y1=\"198.0\" x2=\"71.4\" y2=\"193.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"139.8\" y1=\"200.6\" x2=\"140.2\" y2=\"190.6\" stroke=\"#333\" stroke-width=\"1.3\"/><line x1=\"184.7\" y1=\"62.9\" x2=\"107.8\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"107.8\" y1=\"22.0\" x2=\"71.4\" y2=\"193.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"184.7\" y1=\"62.9\" x2=\"71.4\" y2=\"193.2\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M205.1 178.3 A20.0 20.0 0 0 0 188.6 197.3\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M122.0 29.5 A16.0 16.0 0 0 1 104.5 37.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M87.2 175.1 A24.0 24.0 0 0 0 76.4 169.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><text x=\"186.8\" y=\"177.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">84°</text><text x=\"120.1\" y=\"53.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">65°</text><text x=\"91.5\" y=\"157.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"217.7\" y=\"212.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"191.2\" y=\"56.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"107.8\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"61.8\" y=\"200.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text></svg>",
+   "optional": true
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，∠BDC＝130°，∠B＝40°，∠BAD＝35°。延長 AD 到 E 點，∠CDE 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "65°",
+     "mis": "PV18",
+     "feedback": "你以為延長線會平分 ∠BDC，算 130°÷2＝65°。題目沒說 DE 是角平分線，要用外角算出 ∠BDE。"
+    },
+    {
+     "key": "B",
+     "text": "55°",
+     "mis": null,
+     "feedback": "正確！∠BDE 是 △ABD 的外角，∠BDE＝40°＋35°＝75°，∠CDE＝130°−75°＝55°。"
+    },
+    {
+     "key": "C",
+     "text": "90°",
+     "mis": "PV19",
+     "feedback": "你把外角 ∠BDE 當成只等於 ∠B＝40°，算 130°−40°＝90°。外角是兩個內角的和，還要加 ∠BAD＝35°。"
+    },
+    {
+     "key": "D",
+     "text": "25°",
+     "mis": "PV21",
+     "feedback": "你把 180°−40°−35°＝105° 當成 ∠BDE，算 130°−105°＝25°。105° 是內角 ∠ADB，外角 ∠BDE 是 75°。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "130−(40＋35)"
+   },
+   "hint": "∠BDE 是哪一個三角形的外角？先算出它，再從 ∠BDC 扣掉。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 280 230\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"129.5\" y1=\"22.0\" x2=\"43.1\" y2=\"184.6\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"43.1\" y1=\"184.6\" x2=\"150.9\" y2=\"143.2\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"150.9\" y1=\"143.2\" x2=\"236.9\" y2=\"208.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"236.9\" y1=\"208.0\" x2=\"129.5\" y2=\"22.0\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"129.5\" y1=\"22.0\" x2=\"160.5\" y2=\"197.7\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M52.5 166.9 A20.0 20.0 0 0 1 61.8 177.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M120.1 39.7 A20.0 20.0 0 0 0 133.0 41.7\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M162.9 152.2 A15.0 15.0 0 0 1 153.5 158.0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"150.9\" cy=\"143.2\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"75.7\" y=\"164.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">40°</text><text x=\"121.5\" y=\"77.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">35°</text><text x=\"169.7\" y=\"178.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"129.5\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"33.4\" y=\"192.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"246.6\" y=\"215.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"162.1\" y=\"141.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"160.5\" y=\"212.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text></svg>",
+   "optional": true
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "如圖，∠QSR＝160°，∠Q＝30°，∠QPS＝35°。延長 PS 到 T 點，∠RST 是幾度？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "45°",
+     "mis": "PV21",
+     "feedback": "你把 180°−30°−35°＝115° 當成 ∠QST，算 160°−115°＝45°。115° 是內角 ∠PSQ，外角 ∠QST 是 65°。"
+    },
+    {
+     "key": "B",
+     "text": "80°",
+     "mis": "PV18",
+     "feedback": "你以為延長線會平分 ∠QSR，算 160°÷2＝80°。題目沒說 ST 是角平分線，要用外角算出 ∠QST。"
+    },
+    {
+     "key": "C",
+     "text": "95°",
+     "mis": null,
+     "feedback": "正確！∠QST 是 △PQS 的外角，∠QST＝30°＋35°＝65°，∠RST＝160°−65°＝95°。"
+    },
+    {
+     "key": "D",
+     "text": "130°",
+     "mis": "PV19",
+     "feedback": "你把外角 ∠QST 當成只等於 ∠Q＝30°，算 160°−30°＝130°。外角是兩個內角的和，還要加 ∠QPS＝35°。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "160−(30＋35)"
+   },
+   "hint": "∠QST 是哪一個三角形的外角？先算出它，再從 ∠QSR 扣掉。",
+   "seg": "九上3-1-S2",
+   "fig": "<svg viewBox=\"0 0 300 210\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"196.9\" y1=\"26.3\" x2=\"22.0\" y2=\"183.7\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"22.0\" y1=\"183.7\" x2=\"169.6\" y2=\"135.8\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"169.6\" y1=\"135.8\" x2=\"278.0\" y2=\"130.1\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"278.0\" y1=\"130.1\" x2=\"196.9\" y2=\"26.3\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"196.9\" y1=\"26.3\" x2=\"158.7\" y2=\"179.6\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M44.3 163.7 A30.0 30.0 0 0 1 50.5 174.5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M180.5 41.0 A22.0 22.0 0 0 0 191.6 47.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M182.6 135.1 A13.0 13.0 0 0 1 166.4 148.4\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><circle cx=\"169.6\" cy=\"135.8\" r=\"2.2\" fill=\"#333\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"87.0\" y=\"150.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">30°</text><text x=\"168.6\" y=\"78.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">35°</text><text x=\"186.1\" y=\"160.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#333\">?</text><text x=\"196.9\" y=\"21.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">P</text><text x=\"12.3\" y=\"191.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">Q</text><text x=\"288.0\" y=\"135.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">R</text><text x=\"160.4\" y=\"131.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">S</text><text x=\"158.7\" y=\"194.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">T</text></svg>",
+   "optional": true
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "a、b 是任意兩個奇數，要證明 3a^2＋b 是偶數。把 3a^2＋b 整理成 2(　)，括號裡應該是？（奇數用 2m＋1 或 2n＋1 表示，m、n 是整數）",
+   "options": [
+    {
+     "key": "A",
+     "text": "6m^2＋6m＋n＋2",
+     "mis": null,
+     "feedback": "正確！設 a＝2m＋1、b＝2n＋1，3a^2＋b＝3(4m^2＋4m＋1)＋2n＋1＝12m^2＋12m＋2n＋4＝2(6m^2＋6m＋n＋2)，括號裡是整數，所以是偶數。"
+    },
+    {
+     "key": "B",
+     "text": "6m^2＋7m＋2",
+     "mis": "PV05",
+     "feedback": "你把 a、b 都設成 2m＋1，得 12m^2＋14m＋4＝2(6m^2＋7m＋2)，只算到 a＝b 的情形。任意兩個奇數要用不同字母，設 a＝2m＋1、b＝2n＋1。"
+    },
+    {
+     "key": "C",
+     "text": "3m^2＋6m＋n＋2",
+     "mis": "PV13",
+     "feedback": "你把 (2m)^2 算成 2m^2，係數 2 沒有平方。(2m)^2＝2m×2m＝4m^2，乘 3 後是 12m^2。"
+    },
+    {
+     "key": "D",
+     "text": "6m^2＋n＋2",
+     "mis": "PV12",
+     "feedback": "你把 (2m＋1)^2 算成 4m^2＋1，漏了中間項。(2m＋1)^2＝4m^2＋4m＋1，乘 3 後會多出 12m。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "sameExpr",
+    "expr": "(3(2m＋1)^2＋(2n＋1))/2"
+   },
+   "hint": "兩個任意的奇數要用不同字母；整理完把 2 乘回去，看看是不是原式。",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "a、b 是任意兩個奇數，要證明 a^2＋3b 是偶數。把 a^2＋3b 整理成 2(　)，括號裡應該是？（奇數用 2m＋1 或 2n＋1 表示，m、n 是整數）",
+   "options": [
+    {
+     "key": "A",
+     "text": "m^2＋2m＋3n＋2",
+     "mis": "PV13",
+     "feedback": "你把 (2m)^2 算成 2m^2，係數 2 沒有平方。(2m)^2＝2m×2m＝4m^2。"
+    },
+    {
+     "key": "B",
+     "text": "2m^2＋3n＋2",
+     "mis": "PV12",
+     "feedback": "你把 (2m＋1)^2 算成 4m^2＋1，漏了中間項。(2m＋1)^2＝4m^2＋4m＋1，還有 4m。"
+    },
+    {
+     "key": "C",
+     "text": "2m^2＋5m＋2",
+     "mis": "PV05",
+     "feedback": "你把 a、b 都設成 2m＋1，得 4m^2＋10m＋4＝2(2m^2＋5m＋2)，只算到 a＝b 的情形。任意兩個奇數要用不同字母，設 a＝2m＋1、b＝2n＋1。"
+    },
+    {
+     "key": "D",
+     "text": "2m^2＋2m＋3n＋2",
+     "mis": null,
+     "feedback": "正確！設 a＝2m＋1、b＝2n＋1，a^2＋3b＝4m^2＋4m＋1＋6n＋3＝4m^2＋4m＋6n＋4＝2(2m^2＋2m＋3n＋2)，括號裡是整數，所以是偶數。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "sameExpr",
+    "expr": "((2m＋1)^2＋3(2n＋1))/2"
+   },
+   "hint": "兩個任意的奇數要用不同字母；整理完把 2 乘回去，看看是不是原式。",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "n 是整數，要證明 (3n＋1)^2＋4(3n＋5) 是 3 的倍數。把它整理成 3(　)，括號裡應該是？",
+   "options": [
+    {
+     "key": "A",
+     "text": "3n^2＋6n＋2",
+     "mis": "PV14",
+     "feedback": "你把 4(3n＋5) 算成 12n＋5，括號裡的 5 沒有乘 4。4(3n＋5)＝12n＋20，常數項是 1＋20＝21。"
+    },
+    {
+     "key": "B",
+     "text": "3n^2＋4n＋7",
+     "mis": "PV12",
+     "feedback": "你把 (3n＋1)^2 算成 9n^2＋1，漏了中間項。(3n＋1)^2＝9n^2＋6n＋1，n 項是 6n＋12n＝18n。"
+    },
+    {
+     "key": "C",
+     "text": "3n^2＋6n＋7",
+     "mis": null,
+     "feedback": "正確！原式＝9n^2＋6n＋1＋12n＋20＝9n^2＋18n＋21＝3(3n^2＋6n＋7)，括號裡是整數，所以是 3 的倍數。"
+    },
+    {
+     "key": "D",
+     "text": "9n^2＋18n＋21",
+     "mis": "PV11",
+     "feedback": "你展開得 9n^2＋18n＋21 就整串放進括號，沒有先提出 3。乘開 3(9n^2＋18n＋21) 會是原式的 3 倍，要把每一項都除以 3。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "sameExpr",
+    "expr": "((3n＋1)^2＋4(3n＋5))/3"
+   },
+   "hint": "平方和括號各自展開，合併後每一項都除以 3；寫完把 3 乘回去檢查。",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "應用",
+   "lc": "S-9-11",
+   "stem": "n 是整數，要證明 (5n＋3)^2＋6(5n＋1) 是 5 的倍數。把它整理成 5(　)，括號裡應該是？",
+   "options": [
+    {
+     "key": "A",
+     "text": "25n^2＋60n＋15",
+     "mis": "PV11",
+     "feedback": "你展開得 25n^2＋60n＋15 就整串放進括號，沒有先提出 5。乘開 5(25n^2＋60n＋15) 會是原式的 5 倍，要把每一項都除以 5。"
+    },
+    {
+     "key": "B",
+     "text": "5n^2＋12n＋3",
+     "mis": null,
+     "feedback": "正確！原式＝25n^2＋30n＋9＋30n＋6＝25n^2＋60n＋15＝5(5n^2＋12n＋3)，括號裡是整數，所以是 5 的倍數。"
+    },
+    {
+     "key": "C",
+     "text": "5n^2＋12n＋2",
+     "mis": "PV14",
+     "feedback": "你把 6(5n＋1) 算成 30n＋1，括號裡的 1 沒有乘 6。6(5n＋1)＝30n＋6，常數項是 9＋6＝15。"
+    },
+    {
+     "key": "D",
+     "text": "5n^2＋6n＋3",
+     "mis": "PV12",
+     "feedback": "你把 (5n＋3)^2 算成 25n^2＋9，漏了中間項。(5n＋3)^2＝25n^2＋30n＋9，n 項是 30n＋30n＝60n。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "sameExpr",
+    "expr": "((5n＋3)^2＋6(5n＋1))/5"
+   },
+   "hint": "平方和括號各自展開，合併後每一項都除以 5；寫完把 5 乘回去檢查。",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "n 是正整數，化簡 (5n＋7)^2−(5n−1)^2 之後，可以說明它一定是下列哪一個數的倍數？",
+   "options": [
+    {
+     "key": "A",
+     "text": "48",
+     "mis": "PV12",
+     "feedback": "你把兩個平方展開成 25n^2＋49 和 25n^2＋1，相減得 48，漏了中間項。補上中間項是 80n＋48，n＝1 時是 128，不是 48 的倍數。"
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "mis": "PV14",
+     "feedback": "你去括號時只把 −10n 變號，常數寫成 49＋1，得 80n＋50，就提出 10。減號要變括號裡的每一項，常數是 49−1＝48。"
+    },
+    {
+     "key": "C",
+     "text": "128",
+     "mis": "PV01",
+     "feedback": "你只代 n＝1，算出 128，就說一定是 128 的倍數。代一個數不能代表所有正整數，n＝2 時是 208，就不是 128 的倍數。"
+    },
+    {
+     "key": "D",
+     "text": "16",
+     "mis": null,
+     "feedback": "正確！原式＝(25n^2＋70n＋49)−(25n^2−10n＋1)＝80n＋48＝16(5n＋3)，5n＋3 是整數，所以一定是 16 的倍數。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "5×((5×2＋7)^2−(5×2−1)^2)−8×((5＋7)^2−(5−1)^2)"
+   },
+   "hint": "先展開兩個平方再相減；把結果寫成「某數×(整數)」，才能代表所有的 n。",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "n 是正整數，化簡 (5n＋14)^2−(5n−8)^2 之後，可以說明它一定是下列哪一個數的倍數？",
+   "options": [
+    {
+     "key": "A",
+     "text": "44",
+     "mis": null,
+     "feedback": "正確！原式＝(25n^2＋140n＋196)−(25n^2−80n＋64)＝220n＋132＝44(5n＋3)，5n＋3 是整數，所以一定是 44 的倍數。"
+    },
+    {
+     "key": "B",
+     "text": "20",
+     "mis": "PV14",
+     "feedback": "你去括號時只把 −80n 變號，常數寫成 196＋64，得 220n＋260，就提出 20。減號要變括號裡的每一項，常數是 196−64＝132。"
+    },
+    {
+     "key": "C",
+     "text": "352",
+     "mis": "PV01",
+     "feedback": "你只代 n＝1，算出 352，就說一定是 352 的倍數。代一個數不能代表所有正整數，n＝2 時是 572，就不是 352 的倍數。"
+    },
+    {
+     "key": "D",
+     "text": "132",
+     "mis": "PV12",
+     "feedback": "你把兩個平方展開成 25n^2＋196 和 25n^2＋64，相減得 132，漏了中間項。補上中間項是 220n＋132，n＝1 時是 352，不是 132 的倍數。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "5×((5＋14)^2−(5−8)^2)−3×((5×2＋14)^2−(5×2−8)^2)"
+   },
+   "hint": "先展開兩個平方再相減；把結果寫成「某數×(整數)」，才能代表所有的 n。",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "小華想說明「若 a、b 都是奇數，則 ab 是奇數」一定成立或不一定成立。下列哪一個做法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "設 a＝2s−1、b＝2s−1（s 是整數），則 ab＝4s^2−4s＋1＝2(2s^2−2s)＋1，其中 2s^2−2s 是整數，所以 ab 是奇數，這句話一定成立",
+     "mis": "PV05",
+     "feedback": "你把 a、b 都設成 2s−1，只算到兩個數相等的情形，像 a＝3、b＝5 就沒算到。任意兩個奇數要設成 2s−1、2t−1。"
+    },
+    {
+     "key": "B",
+     "text": "設 a＝2s−1、b＝2t−1（s、t 是整數），則 ab＝4st−2s−2t＋1＝2(2st−s−t)＋1，其中 2st−s−t 是整數，所以 ab 是奇數，這句話一定成立",
+     "mis": null,
+     "feedback": "正確！a、b 用不同字母，可以代表任意兩個奇數；整理成 2(整數)＋1，就證明 ab 一定是奇數。"
+    },
+    {
+     "key": "C",
+     "text": "舉反例 a＝2、b＝7：ab＝14 不是奇數，所以這句話不一定成立",
+     "mis": "PV09",
+     "feedback": "你看到 ab＝14 不是奇數，就說找到反例。但 a＝2 不是奇數，不符合「若」後面的條件，不能當反例。"
+    },
+    {
+     "key": "D",
+     "text": "舉反例 a＝9、b＝7：a 是奇數、b 是奇數，ab＝63，所以這句話不一定成立",
+     "mis": "PV08",
+     "feedback": "你把符合條件的 a＝9、b＝7 當成反例。但 ab＝63 是奇數，結論也成立，這是支持的例子；反例要讓結論不成立。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "judgeArg",
+    "stmt": "若 a、b 都是奇數，則 ab 是奇數",
+    "diagMis": {
+     "PV01": "examplesOnly",
+     "PV05": "sameLetter",
+     "PV02": "assumeResult",
+     "PV17": "oneNotEnough",
+     "PV08": "supports",
+     "PV09": "hypFalse",
+     "PV06": "examplesOnly",
+     "PV14": "calcWrong"
+    }
+   },
+   "hint": "先判斷這句話會不會有例外。要說「一定成立」和「不一定成立」，各需要做到什麼？",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "小華想說明「若 a 是奇數，b 是偶數，則 ab 是偶數」一定成立或不一定成立。下列哪一個做法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "設 a＝2s＋1、b＝2t（s、t 是整數），則 ab＝4st＋2t＝2(2st＋t)，其中 2st＋t 是整數，所以 ab 是偶數，這句話一定成立",
+     "mis": null,
+     "feedback": "正確！a、b 用不同字母，可以代表任意的奇數和偶數；整理成 2(整數)，就證明 ab 一定是偶數。"
+    },
+    {
+     "key": "B",
+     "text": "舉反例 a＝9、b＝4：a 是奇數、b 是偶數，ab＝36，所以這句話不一定成立",
+     "mis": "PV08",
+     "feedback": "你把符合條件的 a＝9、b＝4 當成反例。但 ab＝36 是偶數，結論也成立，這是支持的例子；反例要讓結論不成立。"
+    },
+    {
+     "key": "C",
+     "text": "設 a＝2s−1、b＝2s（s 是整數），則 ab＝4s^2−2s＝2(2s^2−s)，其中 2s^2−s 是整數，所以 ab 是偶數，這句話一定成立",
+     "mis": "PV05",
+     "feedback": "你把 a、b 設成 2s−1、2s，只算到相鄰的兩個數，像 a＝3、b＝8 就沒算到。任意的奇數和偶數要用不同字母，設成 2s＋1、2t。"
+    },
+    {
+     "key": "D",
+     "text": "舉反例 a＝7、b＝5：ab＝35 不是偶數，所以這句話不一定成立",
+     "mis": "PV09",
+     "feedback": "你看到 ab＝35 不是偶數，就說找到反例。但 b＝5 不是偶數，不符合「若」後面的條件，不能當反例。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "judgeArg",
+    "stmt": "若 a 是奇數，b 是偶數，則 ab 是偶數",
+    "diagMis": {
+     "PV01": "examplesOnly",
+     "PV05": "sameLetter",
+     "PV02": "assumeResult",
+     "PV17": "oneNotEnough",
+     "PV08": "supports",
+     "PV09": "hypFalse",
+     "PV06": "examplesOnly",
+     "PV14": "calcWrong"
+    }
+   },
+   "hint": "先判斷這句話會不會有例外。要說「一定成立」和「不一定成立」，各需要做到什麼？",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "小明猜測「若 a 是奇數，b 是偶數，則 2a−b 是奇數」。要說明這個猜測一定成立或不一定成立，下列哪一個做法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "舉反例 a＝9、b＝4：a 是奇數、b 是偶數，2a−b＝14 不是奇數，結論不成立，但只舉一個反例不夠，還要用代數證明它不成立，才能說這句話不一定成立",
+     "mis": "PV17",
+     "feedback": "你已經找到反例 a＝9、b＝4，卻以為一個不夠。要說「一定成立」才需要證明；要說「不一定成立」，一個反例就夠了。"
+    },
+    {
+     "key": "B",
+     "text": "設 2a−b＝2s＋1（s 是整數），所以 2a−b 是奇數，這句話一定成立",
+     "mis": "PV02",
+     "feedback": "你一開始就設 2a−b＝2s＋1，等於先把它當成奇數。它是不是奇數正是要判斷的，要從 a、b 的條件算起。"
+    },
+    {
+     "key": "C",
+     "text": "舉反例 a＝1、b＝6：a 是奇數、b 是偶數，2a−b＝−4 不是奇數，結論不成立，所以這句話不一定成立",
+     "mis": null,
+     "feedback": "正確！a＝1、b＝6 符合條件，但 2a−b＝−4 不是奇數。一個這樣的反例，就足以說明不一定成立。"
+    },
+    {
+     "key": "D",
+     "text": "設 a＝2s−1、b＝2t（s、t 是整數），則 2a−b＝4s−1−2t＝2(2s−t−1)＋1，其中 2s−t−1 是整數，所以 2a−b 是奇數，這句話一定成立",
+     "mis": "PV14",
+     "feedback": "你把 2(2s−1) 算成 4s−1，括號裡的 1 沒有乘 2。正確是 4s−2，所以 2a−b＝4s−2−2t＝2(2s−1−t)，是偶數。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "judgeArg",
+    "stmt": "若 a 是奇數，b 是偶數，則 2a−b 是奇數",
+    "diagMis": {
+     "PV01": "examplesOnly",
+     "PV05": "sameLetter",
+     "PV02": "assumeResult",
+     "PV17": "oneNotEnough",
+     "PV08": "supports",
+     "PV09": "hypFalse",
+     "PV06": "examplesOnly",
+     "PV14": "calcWrong"
+    }
+   },
+   "hint": "先判斷這句話會不會有例外。要說「一定成立」和「不一定成立」，各需要做到什麼？",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "小明猜測「若 k 是正整數，則 4(k−1) 是奇數」。要說明這個猜測一定成立或不一定成立，下列哪一個做法正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "設 4(k−1)＝2n＋1（n 是整數），2n＋1 是奇數，所以 4(k−1) 是奇數，這句話一定成立",
+     "mis": "PV02",
+     "feedback": "你一開始就設 4(k−1)＝2n＋1，等於先把它當成奇數。它是不是奇數正是要判斷的，要從 k 的條件算起。"
+    },
+    {
+     "key": "B",
+     "text": "4(k−1)＝4k−1＝2(2k−1)＋1，其中 2k−1 是整數，所以 4(k−1) 是奇數，這句話一定成立",
+     "mis": "PV14",
+     "feedback": "你把 4(k−1) 算成 4k−1，括號裡的 1 沒有乘 4。正確是 4k−4＝2(2k−2)，是偶數。"
+    },
+    {
+     "key": "C",
+     "text": "舉反例 k＝8：k 是正整數，4(k−1)＝28 不是奇數，結論不成立，但只舉一個反例不夠，還要用代數證明它不成立，才能說這句話不一定成立",
+     "mis": "PV17",
+     "feedback": "你已經找到反例 k＝8，卻以為一個不夠。要說「一定成立」才需要證明；要說「不一定成立」，一個反例就夠了。"
+    },
+    {
+     "key": "D",
+     "text": "舉反例 k＝3：k 是正整數，但 4(k−1)＝8 不是奇數，結論不成立，所以這句話不一定成立",
+     "mis": null,
+     "feedback": "正確！k＝3 符合條件，但 4(k−1)＝8 不是奇數。一個這樣的反例，就足以說明不一定成立。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "judgeArg",
+    "stmt": "若 k 是正整數，則 4(k−1) 是奇數",
+    "diagMis": {
+     "PV01": "examplesOnly",
+     "PV05": "sameLetter",
+     "PV02": "assumeResult",
+     "PV17": "oneNotEnough",
+     "PV08": "supports",
+     "PV09": "hypFalse",
+     "PV06": "examplesOnly",
+     "PV14": "calcWrong"
+    }
+   },
+   "hint": "先判斷這句話會不會有例外。要說「一定成立」和「不一定成立」，各需要做到什麼？",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "「a、b 為正數，若 a＞b，則 a^2＞b^2」這句話一定成立嗎？下列哪一個說明正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "因為 a^2−b^2＝(a＋b)(a−b)，已知 a＞b，所以 a−b 為正數，又 a＋b 為正數，故 a^2−b^2＞0，即 a^2＞b^2，這句話一定成立",
+     "mis": null,
+     "feedback": "正確！a、b 是正數又 a＞b，a＋b、a−b 都是正數，相乘大於 0，所以 a^2＞b^2 一定成立。"
+    },
+    {
+     "key": "B",
+     "text": "舉反例 a＝2、b＝−7：因為 a＞b 成立，但 a^2＝4、b^2＝49，a^2＞b^2 不成立，故這句話不一定成立",
+     "mis": "PV09",
+     "feedback": "你看到 4＞49 不成立，就說找到反例。但 b＝−7 不是正數，不符合「a、b 為正數」的條件，不能當反例。"
+    },
+    {
+     "key": "C",
+     "text": "舉反例 a＝6、b＝4：a＞b 成立，a^2＝36、b^2＝16，所以這句話不一定成立",
+     "mis": "PV08",
+     "feedback": "你把符合條件的 a＝6、b＝4 當成反例。但 36＞16，結論也成立，這是支持的例子；反例要讓結論不成立。"
+    },
+    {
+     "key": "D",
+     "text": "代入 a＝6、b＝1 時 a^2＝36、b^2＝1；a＝5、b＝4 時 a^2＝25、b^2＝16；a＝8、b＝3 時 a^2＝64、b^2＝9，a^2＞b^2 都成立，所以這句話一定成立",
+     "mis": "PV01",
+     "feedback": "你代了 3 組數都成立，就說一定成立。正數有無限多個，舉例只能猜測；要用 a^2−b^2＝(a＋b)(a−b) 說明所有情形。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "judgeArg",
+    "stmt": "a、b 為正數，若 a＞b，則 a^2＞b^2",
+    "diagMis": {
+     "PV01": "examplesOnly",
+     "PV05": "sameLetter",
+     "PV02": "assumeResult",
+     "PV17": "oneNotEnough",
+     "PV08": "supports",
+     "PV09": "hypFalse",
+     "PV06": "examplesOnly",
+     "PV14": "calcWrong"
+    }
+   },
+   "hint": "先判斷這句話會不會有例外。要說「一定成立」和「不一定成立」，各需要做到什麼？",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "「p、q 為正數，若 p＞q，則 p^2＞q^2」這句話一定成立嗎？下列哪一個說明正確？",
+   "options": [
+    {
+     "key": "A",
+     "text": "代入 p＝3、q＝2 時 p^2＝9、q^2＝4；p＝7、q＝5 時 p^2＝49、q^2＝25；p＝4、q＝1 時 p^2＝16、q^2＝1，p^2＞q^2 都成立，所以這句話一定成立",
+     "mis": "PV01",
+     "feedback": "你代了 3 組數都成立，就說一定成立。正數有無限多個，舉例只能猜測；要用 p^2−q^2＝(p＋q)(p−q) 說明所有情形。"
+    },
+    {
+     "key": "B",
+     "text": "舉反例 p＝7、q＝1：p＞q 成立，p^2＝49、q^2＝1，所以這句話不一定成立",
+     "mis": "PV08",
+     "feedback": "你把符合條件的 p＝7、q＝1 當成反例。但 49＞1，結論也成立，這是支持的例子；反例要讓結論不成立。"
+    },
+    {
+     "key": "C",
+     "text": "p^2−q^2＝(p＋q)(p−q)，因為 p＞q＞0，所以 p＋q＞0、p−q＞0，則 (p＋q)(p−q)＞0，即 p^2−q^2＞0，故 p^2＞q^2，這句話一定成立",
+     "mis": null,
+     "feedback": "正確！p、q 是正數又 p＞q，p＋q、p−q 都是正數，相乘大於 0，所以 p^2＞q^2 一定成立。"
+    },
+    {
+     "key": "D",
+     "text": "舉反例 p＝1、q＝−3：因為 p＞q 成立，但 p^2＝1、q^2＝9，p^2＞q^2 不成立，故這句話不一定成立",
+     "mis": "PV09",
+     "feedback": "你看到 1＞9 不成立，就說找到反例。但 q＝−3 不是正數，不符合「p、q 為正數」的條件，不能當反例。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "judgeArg",
+    "stmt": "p、q 為正數，若 p＞q，則 p^2＞q^2",
+    "diagMis": {
+     "PV01": "examplesOnly",
+     "PV05": "sameLetter",
+     "PV02": "assumeResult",
+     "PV17": "oneNotEnough",
+     "PV08": "supports",
+     "PV09": "hypFalse",
+     "PV06": "examplesOnly",
+     "PV14": "calcWrong"
+    }
+   },
+   "hint": "先判斷這句話會不會有例外。要說「一定成立」和「不一定成立」，各需要做到什麼？",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "考慮「若 a＞b，則 a^2＞b^2」。取 a＝3，b 是 −5 到 5 的整數（含 −5、5），有幾個 b 可以和 a＝3 組成反例？",
+   "options": [
+    {
+     "key": "A",
+     "text": "0 個",
+     "mis": "PV06",
+     "feedback": "你只代 0、1、2，看到平方都小於 9，就以為沒有反例。b 也可以是負數，例如 b＝−4，3＞−4，但 9＜16。"
+    },
+    {
+     "key": "B",
+     "text": "5 個",
+     "mis": "PV08",
+     "feedback": "你數的是 b＝−2、−1、0、1、2，這些數的條件和結論都成立，是支持的例子。反例要讓結論不成立。"
+    },
+    {
+     "key": "C",
+     "text": "6 個",
+     "mis": "PV09",
+     "feedback": "你只看 9＞b^2 不成立，把 b＝3、4、5 也算進去。這三個數不符合 3＞b，不能當反例。"
+    },
+    {
+     "key": "D",
+     "text": "3 個",
+     "mis": null,
+     "feedback": "正確！反例要符合 b＜3，而且 b^2 不小於 9，只有 b＝−5、−4、−3，共 3 個。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "count",
+    "cond": "x^2>=9",
+    "range": [
+     -5,
+     2
+    ]
+   },
+   "hint": "一個 b 要先符合 3＞b，再看 9＞b^2 是不是不成立。負數也要試。",
+   "seg": "九上3-1-S3"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-9-11",
+   "stem": "考慮「若 a^2＞b^2，則 a＞b」。取 b＝2，a 是 −6 到 4 的整數（含 −6、4），有幾個 a 可以和 b＝2 組成反例？",
+   "options": [
+    {
+     "key": "A",
+     "text": "0 個",
+     "mis": "PV06",
+     "feedback": "你只代 3、4，看到都大於 2，就以為沒有反例。a 也可以是負數，例如 a＝−5，25＞4，但 −5＜2。"
+    },
+    {
+     "key": "B",
+     "text": "4 個",
+     "mis": null,
+     "feedback": "正確！反例要符合 a^2＞4，而且 a 不大於 2，只有 a＝−6、−5、−4、−3，共 4 個。"
+    },
+    {
+     "key": "C",
+     "text": "2 個",
+     "mis": "PV08",
+     "feedback": "你數的是 a＝3、4，這兩個數的條件和結論都成立，是支持的例子。反例要讓結論不成立。"
+    },
+    {
+     "key": "D",
+     "text": "9 個",
+     "mis": "PV09",
+     "feedback": "你只看 a＞2 不成立，把 −6 到 2 的整數都算進去。a＝−2、−1、0、1、2 不符合 a^2＞4，不能當反例。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "count",
+    "cond": "x^2>4",
+    "range": [
+     -6,
+     2
+    ]
+   },
+   "hint": "一個 a 要先符合 a^2＞4，再看 a＞2 是不是不成立。負數也要試。",
+   "seg": "九上3-1-S3"
   }
  ],
- "note": "每組平行題（P01～P07）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境",
- "updated": "2026-11-05T01:48"
+ "note": "每組平行題（P01～P28）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或情境。P08～P28 為擴充題（2026-12-16 重整）；P20、P21 考輔助線（南一 3-1 課本 p.143、翰林 3-1 課本 p.146～147 和習作 p.45 有，康軒 3-1 課本沒有）。",
+ "updated": "2026-12-16T12:00"
 }

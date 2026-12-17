@@ -12862,6 +12862,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   //   老師 2026-11-14 裁定：正解＝兩個三角形各含 X 的一個量，只用題目給的條件＋圖上位置關係就能證全等；誘答從 PV07、PV10、PV02、PV04 挑 3 個不同代碼；
   //   PV04 兩種都用：(a) 三角形選對、對應頂點寫錯　(b) 給的條件只湊得出 SSA（AAA），依情境輪流
   //   審核後老師裁定（2026-11-14）：題幹改「要證明 X，哪兩個三角形全等後，X 就是它們的對應邊（角）？」；驗算器收等角對等邊後找不到 (b) 的情境，拿掉 (b)（原 Q5、Q6 加連 DE 的圖）
+  //   v3.112（老師 2026-12-16「照建議」）：PV02、PV10 的三角形其實推得出全等、X 也是對應部分，照舊題幹字面也對 → 題幹改「不先證別的三角形全等，可以直接判定哪兩個三角形全等，並由對應邊（角）相等得到它？」
   //   情境（課本查核報告 1-A）：H6＝翰林 p.143 隨堂（BD⊥AC、CE⊥AB 交於 F，連 AF；S2 v2 的圖），三組已知：
   //     G1 AB＝AC（翰林 p.143 隨堂⑴、康軒 p.135 例1、南一 p.139 例1）、G2 AD＝AE（翰林 p.143 ⑴ 的結果當已知，S2 v2）、G3 BD＝CE（南一 p.139 隨堂）；
   //     S3＝康軒 p.135 隨堂（等腰△兩腰中點，BE、CD 交於 F；課本圖交點沒有標字母，這裡標 F）；Q11、Q12 再加連 AF（改編，多一種 PV10，請老師判斷）
@@ -12919,7 +12920,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   const ppKind = S => S.X.startsWith('∠') ? '角' : '邊';
   const ppAka = (S, rn) => { const [a, b] = ppXs(rn, S); if (!S.XA) return [a, b]; const [c, d] = S.XA.split('＝').map(rn); return [`${a}（就是 ${c}）`, `${b}（就是 ${d}）`]; };
   const ppHow = (S, rn) => { const [a, b] = ppAka(S, rn); return `要找全等後 ${rn(S.X)} 就是對應${ppKind(S)}的兩個三角形：先找分別含 ${a}、${b} 的 △${rn(S.ans[0])}、△${rn(S.ans[1])}，再數條件：${rn(S.aw)} 全等性質，△${rn(S.ans[0])}≅△${rn(S.ans[1])}`; };
-  F.registerFn('pp9Stem', (s, L, xv) => { const S = ppQ(s, xv), G = PPG[S.g], rn = ppRn(L); return `如圖，${rn(S.de ? G.d.replace('連接 AF', '連接 AF、DE') : G.d)}${S.af ? `，連接 ${rn('AF')}` : ''}。要證明 ${rn(S.X)}，哪兩個三角形全等後，${rn(S.X)} 就是它們的對應${ppKind(S)}？`; });
+  F.registerFn('pp9Stem', (s, L, xv) => { const S = ppQ(s, xv), G = PPG[S.g], rn = ppRn(L); return `如圖，${rn(S.de ? G.d.replace('連接 AF', '連接 AF、DE') : G.d)}${S.af ? `，連接 ${rn('AF')}` : ''}。要證明 ${rn(S.X)}，不先證別的三角形全等，可以直接判定哪兩個三角形全等，並由對應${ppKind(S)}相等得到它？`; });
   F.registerFn('pp9Ans', (s, L, ov) => ppT(ppRn(L), ppQ(s).ans, ppBit(ov, 0)));
   F.registerFn('pp9Giv', (s, L) => PPG[ppQ(s).g].giv.map(ppRn(L)).join('；'));
   F.registerFn('pp9Mk', (s, L) => ppRn(L)(PPG[ppQ(s).g].mk));
@@ -12959,10 +12960,10 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
         fix: `${tri2(rn, S.o07, ppBit(P.ov, 1))} 全等後，${xs[0]}、${xs[1]} 不是它們的對應${ppKind(S)}：${ppN07(S, rn, X)}。${how}` }; } },
     PV02: { mis: 'PV02', name: '要用要證的 X 才證得出全等', fn: P => { const { S, rn, X, how } = PPZ(P); if (!S.o02 || P.d === 1) return null;
       return { text: ppT(rn, S.o02, ppBit(P.ov, 2)), trace: `選 ${tri2(rn, S.o02, ppBit(P.ov, 2))}：用 ${rn(S.c02)}，再加上要證的 ${X}，就湊出 ${S.x02}`,
-        fix: `${X} 正是要證明的，不能先拿來證全等；${tri2(rn, S.o02, ppBit(P.ov, 2))} 只有 ${rn(S.c02)} 兩組條件，判不出全等。${how}` }; } },
+        fix: `${X} 正是要證明的，不能先拿來證全等；${tri2(rn, S.o02, ppBit(P.ov, 2))} 只有 ${rn(S.c02)} 兩組條件，要先證別的三角形全等才補得齊，不能直接判定。${how}` }; } },
     PV10: { mis: 'PV10', name: '用圖上看起來相等的關係證全等', fn: P => { const { S, rn, how } = PPZ(P); if (!S.o10 || P.d !== 1) return null; const lk = rn(S.l10);
       return { text: ppT(rn, S.o10, ppBit(P.ov, 2)), trace: `看圖覺得 ${lk}，再加上 ${rn(S.c10)}，就以為 ${tri2(rn, S.o10, ppBit(P.ov, 2))} 依 ${S.x10} 全等`,
-        fix: `${lk} 題目沒有給、圖上也沒有記號，不能拿來用；${tri2(rn, S.o10, ppBit(P.ov, 2))} 只有 ${rn(S.c10)} 兩組條件，判不出全等。${how}` }; } },
+        fix: `${lk} 題目沒有給、圖上也沒有記號，不能直接拿來用；${tri2(rn, S.o10, ppBit(P.ov, 2))} 只有 ${rn(S.c10)} 兩組條件，要先證別的三角形全等才補得齊，不能直接判定。${how}` }; } },
     PV04a: { mis: 'PV04', name: '三角形選對，對應頂點寫錯', excl: 'PV04', fn: P => { const { S, rn, X, how } = PPZ(P); const bad = ppBad(S, P.o4);
       const mp = [0, 1, 2].map(i => `${rn(S.ans[0][i])} 對應 ${rn(S.ans[1][i])}`).join('、');
       const tx = ppT(rn, bad, ppBit(P.ov, 3));
