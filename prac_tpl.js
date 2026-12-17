@@ -4422,6 +4422,8 @@ sup .mf{font-size:.9em}
 .mt{margin:0 .12em}
 .mq.mqn{margin:0 .18em}
 .mh{letter-spacing:-.5em}
+.mc{display:inline-block;width:.68em;height:.56em;margin:0 .14em;vertical-align:.08em}
+.mc>svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:8.5}
 .mq,.ms{font-family:"PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",sans-serif;font-style:normal}`;
   const MX_ESC = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const MX_SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺';
@@ -4507,6 +4509,7 @@ sup .mf{font-size:.9em}
   // v3.64：減號前面是這些＝二元減號（式子裡的減法），左右加間距；一元負號不加
   const mxBinLeft = t => !!t && (mxOperand(t) || t.t === 'frac' || t.t === 'mix' || (t.t === 'op' && /^[°%′″)\]]$/.test(t.raw)));
   // v3.64：括號裡有上下式（分數、帶分數）時，括號用 SVG 畫、跟著內容長高；隱藏的 ( ) 讓複製與報讀不變
+  const MX_CONG = '<span class="mc"><span class="mx">≅</span><svg viewBox="0 0 68 56" aria-hidden="true"><path d="M4 18C8 4 20 2 34 10S60 16 64 2M4 33H64M4 52H64"/></svg></span>';
   const MX_PS = d => `<svg class="mp-s" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/></svg>`;
   const MX_PL = MX_PS('M9.5 1 Q-2 20 9.5 39'), MX_PR = MX_PS('M0.5 1 Q12 20 0.5 39');   // v3.98：弧度加大（縮小看像絕對值），寬度不變
   function mxCombine(T, st, src) {
@@ -4562,17 +4565,18 @@ sup .mf{font-size:.9em}
   function mxPart(T, st, inM) { const s = mxStrip(T); return s !== null ? mxMath(s, st, true) : mxRender(T, st, inM); }
   let MX_NOWRAP = 0;   // 正在畫已經包成不換行的短括號（v3.42）
   // v3.76（老師 2026-11-22：「91=7x13 和座號不換行也修一下」）：沒有空格的短式子（數、字母、分數、根號、括號＋運算符號，至少一個運算符號）整串不換行
-  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧：±]$/;   // v3.98：± 也算（x＝−1±5√3 不在 ± 前斷開）   // v3.84：比的「：」也算（答案是 3：16 不拆行，看圖驗收 2026-12-01）
+  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧：±≅]$/;   // v3.113：△ABC≅△DEF、∠A＝∠D 也不拆行（△、∠ 當成後面字母的一部分，見 isPre）   // v3.98：± 也算（x＝−1±5√3 不在 ± 前斷開）   // v3.84：比的「：」也算（答案是 3：16 不拆行，看圖驗收 2026-12-01）
   function mxRuns(T) {
     const isOpd = x => x && /^(num|let|frac|mix|sqrt|grp|abs)$/.test(x.t), isOp = x => x && x.t === 'op' && MX_RUN_OP.test(x.raw);
     const isPost = x => x && x.t === 'op' && /^[%°]$/.test(x.raw), opdL = x => isOpd(x) || isPost(x);   // v3.98（判斷清單：「84%−8%」被拆兩行）：數後面的 %、° 算在數裡
+    const isPre = j => T[j] && T[j].t === 'op' && /^[△∠]$/.test(T[j].raw) && isOpd(T[j + 1]);
     const len = x => x.t === 'frac' ? 3 : x.t === 'mix' ? 3 : String(x.raw || '').length + (x.inner ? String(x.inner).length : 0) + (x.rad ? String(x.rad).length : 0) + 1;
     const runs = new Map();
     for (let k = 0; k < T.length;) {
-      if (!(isOpd(T[k]) || (isOp(T[k]) && T[k].raw !== '：' && isOpd(T[k + 1])))) { k++; continue; }   // 「：」不當開頭（中文句子的冒號）
-      let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isOp(T[e]) || (isPost(T[e]) && opdL(T[e - 1])))) { L += len(T[e]); e++; }
+      if (!(isOpd(T[k]) || isPre(k) || (isOp(T[k]) && T[k].raw !== '：' && isOpd(T[k + 1])))) { k++; continue; }   // 「：」不當開頭（中文句子的冒號）
+      let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isPre(e) || isOp(T[e]) || (isPost(T[e]) && opdL(T[e - 1])))) { L += len(T[e]); e++; }
       let last = e - 1; while (last > k && isOp(T[last])) last--;
-      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && opdL(T[j - 1]) && (isOpd(T[j + 1]) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
+      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && opdL(T[j - 1]) && (isOpd(T[j + 1]) || isPre(j + 1) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
       for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') ops++;   // v3.93（看圖驗收：(76＋44)(76−44) 被拆兩行）：括號直接相乘也算運算
       if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
       else for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') { let m = j + 1; while (m < last && T[m + 1].t === 'grp') m++; runs.set(j, m); j = m; }   // v3.93 看圖驗收第 2 輪：長式子 a^2−b^2＝(a＋b)(a−b)＝(76＋44)(76−44) 整串太長不包時，括號相乘那一段自己不拆行
@@ -4623,7 +4627,9 @@ sup .mf{font-size:.9em}
         // v3.42（老師 2026-11-19 截圖：選項的「−」和分數被拆成兩行）：一元負號和後面的數、分數、帶分數、根號、括號包成不換行的一組
         if (c === '−' && mxBinLeft(T[k - 1]) && T[k + 1] && !(T[k + 1].t === 'op' && /^\s$/.test(T[k + 1].raw))) { h += '<span class="mb">−</span>' + mxSup(t.sup, st); continue; }   // v3.64 二元減號加間距
         // v3.81（2026-11-26 看圖驗收：∠⊥△ 在 iPad 比字小、偏低；≦≧ 比 ＜＞ 小、細）：-apple-system 在 WebKit 遇到這些符號會退到系統的小號符號字型，包 .ms／.mq 指定 PingFang TC
-        if (/^[∠⊥△∥]$/.test(c)) { h += `<span class="ms">${c}</span>` + mxSup(t.sup, st); continue; }
+        // v3.113（老師 2026-12-17：≅ 在 iPad 字太小）：PingFang TC 的 ≅ 字面本來就小，換字型沒用 → 用 SVG 畫；原字留在 .mx 讓複製文字不變。∵∴ 也退到小號字型，包 .ms
+        if (c === '≅') { h += MX_CONG + mxSup(t.sup, st); continue; }
+        if (/^[∠⊥△∥∵∴]$/.test(c)) { h += `<span class="ms">${c}</span>` + mxSup(t.sup, st); continue; }
         if (/^[＜＞≦≧<>]$/.test(c)) { h += `<span class="mq${/[≦≧]/.test(c) ? ' mqn' : ''}">${MX_ESC(c)}</span>` + mxSup(t.sup, st); continue; }   // v3.64 不等號兩側補間距（上標不貼著）
         if (c === '−' && !inM && !MX_NOWRAP) {   // 指數、分數、短括號裡面本來就不會換行；「−5」這種負號接數字瀏覽器也不會拆，只處理分數、帶分數、根號、括號
           const P = T[k - 1], N = T[k + 1];
@@ -12488,14 +12494,20 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     return { A, B: [-A[0], -A[1]], C, D: [-C[0], -C[1]], O: [0, 0] };
   }
   const SEGS = { S1: ['AB', 'AC', 'BD', 'DC', 'AD'], S2: ['AB', 'AC', 'BC', 'BD', 'CE'], S4: ['AB', 'AC', 'BD', 'DE', 'EC', 'AD', 'AE'], S8pg: ['AB', 'BC', 'CD', 'DA', 'BD'], S8tz: ['AB', 'AC', 'DB', 'DC', 'BC'], S8kt: ['AB', 'BC', 'CD', 'DA', 'AC', 'BD'], S10: ['AO', 'OB', 'CO', 'OD', 'AC', 'BD'] };
+  // v3.113（老師 2026-12-17）：等長記號畫在線段正中間；中間還有別的點時（BD⊥AC 的 AC、交點 F 在 BD 上）會被看成小段的記號 → 不畫，題幹已寫相等
+  //   和別的線段在中間相交（交點沒標字母，例：S2 的 BD、CE）也一樣；sg＝圖上畫的線段
+  const tkOk = (C, s, sg) => { const p = C[s[0]], q = C[s[1]]; if (!p || !q) return true; const dx = q[0] - p[0], dy = q[1] - p[1], L2 = dx * dx + dy * dy;
+    const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    if (sg.some(x => { const a = C[x[0]], b = C[x[1]]; if (!a || !b) return false; const e = 1e-6; return cr(p, q, a) * cr(p, q, b) < -e && cr(a, b, p) * cr(a, b, q) < -e; })) return false;
+    return !Object.keys(C).some(k => { if (k === s[0] || k === s[1]) return false; const x = C[k][0] - p[0], y = C[k][1] - p[1], t = (x * dx + y * dy) / L2; return Math.abs(x * dy - y * dx) / L2 < 1e-6 && t > 1e-6 && t < 1 - 1e-6; }); };
   // geo 參數（pts、segs、angles、rights）：點名換字母；等長記號、角弧、直角記號只畫在題目給的條件（mk）
   function pfFig(sc, v, L, sh) {
     const V = sv(sc, v), rn = rnOf(V.S, L), C = pfXY(V, sh), f = V.f || {}, id = V.S.id;
     const pts = Object.keys(C).map(k => ({ n: rn(k), x: +C[k][0].toFixed(4), y: +C[k][1].toFixed(4), dot: 0 }));
     let sg = SEGS[id === 'S8' ? 'S8' + f.q : id].slice(); if (f.F) sg.push('AF');
-    const tk = {}; (f.tk || []).forEach(([s, n]) => { tk[s] = n; tk[s[1] + s[0]] = n; });
+    const ftk = (f.tk || []).filter(([s]) => tkOk(C, s, sg)), tk = {}; ftk.forEach(([s, n]) => { tk[s] = n; tk[s[1] + s[0]] = n; });
     const segs = sg.map(s => [rn(s[0]), rn(s[1]), tk[s] ? { ticks: tk[s] } : {}]);
-    (f.tk || []).forEach(([s, n]) => { if (!sg.includes(s) && !sg.includes(s[1] + s[0])) segs.push([rn(s[0]), rn(s[1]), { draw: 0, ticks: n }]); });   // 只畫記號（AB 上的 AE 段）
+    ftk.forEach(([s, n]) => { if (!sg.includes(s) && !sg.includes(s[1] + s[0])) segs.push([rn(s[0]), rn(s[1]), { draw: 0, ticks: n }]); });   // 只畫記號（AB 上的 AE 段）
     const angles = (f.an || []).map(([at, p, q, n, r]) => ({ at: rn(at), p: rn(p), q: rn(q), arcs: n, r: r || 17 }));
     const rights = (f.rt || []).map(([at, p, q]) => ({ at: rn(at), p: rn(p), q: rn(q) }));
     return { pts, segs, angles, rights };
@@ -12939,11 +12951,10 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   function ppFig(s, L, sh) {
     const S = ppQ(s), G = PPG[S.g], rn = ppRn(L), C = ppXY(S, sh), sg = ppSegs(S);
     const pts = Object.keys(C).map(k => ({ n: rn(k), x: +C[k][0].toFixed(4), y: +C[k][1].toFixed(4), dot: 0 }));
-    // 等長記號畫在線段正中點（審核建議 2 試過改畫在 0.36、0.64 處避開垂足、交點，但那一段中間有垂足或交點時，記號會落在子線段上、看起來像標 BF、AE，
-    //   意思更錯，所以維持中點；要避開重疊得改 _figs_geo 的記號畫法，請主程式判斷）
-    const tk = {}; G.tk.forEach(([x, n]) => { tk[x] = n; tk[x[1] + x[0]] = n; });
+    // 等長記號畫在線段正中點；線段中間還有垂足、交點時不畫（v3.113，見 tkOk；審核建議 2 試過移到 0.36、0.64 處，會更像標在子線段上）
+    const gtk = G.tk.filter(([x]) => tkOk(C, x, sg)), tk = {}; gtk.forEach(([x, n]) => { tk[x] = n; tk[x[1] + x[0]] = n; });
     const segs = sg.map(x => [rn(x[0]), rn(x[1]), tk[x] ? { ticks: tk[x] } : {}]);
-    G.tk.forEach(([x, n]) => { if (!sg.includes(x) && !sg.includes(x[1] + x[0])) segs.push([rn(x[0]), rn(x[1]), { draw: 0, ticks: n }]); });
+    gtk.forEach(([x, n]) => { if (!sg.includes(x) && !sg.includes(x[1] + x[0])) segs.push([rn(x[0]), rn(x[1]), { draw: 0, ticks: n }]); });
     const rights = G.rt ? [['D', 'A', 'B'], ['E', 'A', 'C']].map(([at, p, q]) => ({ at: rn(at), p: rn(p), q: rn(q) })) : [];
     return { pts, segs, angles: [], rights };
   }
