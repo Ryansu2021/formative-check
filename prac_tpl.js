@@ -1025,6 +1025,7 @@ var __PV = window.FAVerify;
       let r;
       if ((r = /^開口向(上|下)$/.exec(c))) { pbVertex(F); return (r[1] === '上') === (pbSg(F.a) > 0); }
       if ((r = /^頂點(?:坐標)?(?:都)?(?:是|為)?(\(.+\))(?:在x軸(上方|下方|上))?$/.exec(c))) { const [p, q] = pbPt(r[1]), V0 = pbVertex(F); let ok = qEq(p, V0.h) && qEq(q, V0.k); if (r[2]) ok = ok && (r[2] === '上' ? pbSg(V0.k) === 0 : r[2] === '上方' ? pbSg(V0.k) > 0 : pbSg(V0.k) < 0); return ok; }
+      if ((r = /^頂點(\(.+\))只是碰到x軸$/.exec(c))) { const [p, q] = pbPt(r[1]), V0 = pbVertex(F); return pbSg(V0.k) === 0 && qEq(p, V0.h) && qEq(q, V0.k); }   // v3.122（九下1-2 P25 的 QV16）
       if ((r = /^頂點在x軸(上方|下方|上)$/.exec(c))) { const k = pbVertex(F).k; return r[1] === '上' ? pbSg(k) === 0 : r[1] === '上方' ? pbSg(k) > 0 : pbSg(k) < 0; }
       if ((r = /^對稱軸(?:都)?(?:是|為)(?:直線)?x＝(.+)$/.exec(c))) return qEq(pbNum(r[1]), pbVertex(F).h);
       if ((r = /^對稱軸(?:都)?(?:是|為)y軸$/.exec(c))) return pbSg(pbVertex(F).h) === 0;
@@ -13833,7 +13834,7 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   const onX = h => `頂點 ${pt(h, 0)} 在 x 軸上`;
   F.registerFn('qf9mToOk', h => `${onX(h)}，所以${Xt(1)}；${Y1}`);
   add('qf9mTouch', K.text, {
-    QV16: { mis: 'QV16', name: '頂點在 x 軸上當成沒交點', fn: ({ h }) => ({ text: `${onX(h)}，所以${Xt(0)}；${Y1}`, trace: `${onX(h)}，卻以為只是碰到、不算交點`, fix: `頂點 ${pt(h, 0)} 的 y 坐標是 0，它本身就是圖形和 x 軸的 1 個交點` }) },
+    QV16: { mis: 'QV16', name: '頂點在 x 軸上當成沒交點', fn: ({ h }) => ({ text: `頂點 ${pt(h, 0)} 只是碰到 x 軸，所以${Xt(0)}；${Y1}`, trace: `${onX(h)}，卻以為只是碰到、不算交點`, fix: `頂點 ${pt(h, 0)} 的 y 坐標是 0，它本身就是圖形和 x 軸的 1 個交點` }) },
     QV08: { mis: 'QV08', name: '交點只看開口或頂點', fn: ({ a, h }) => { const n = a > 0 ? 2 : 0; return { text: `頂點 ${pt(h, 0)}、${Ot(a)}，所以${Xt(n)}；${Y1}`, trace: `只看${Ot(a)}，就說${Xt(n)}`, fix: `還要看頂點的位置，頂點 ${pt(h, 0)} 就在 x 軸上，從頂點往${a > 0 ? '上' : '下'}開，只有頂點這 1 個交點` }; } },
     QV07: { mis: 'QV07', name: '以為和 y 軸不相交', fn: ({ a, h }) => ({ text: `${onX(h)}，所以${Xt(1)}；頂點離 y 軸 ${ab(h)} 單位，所以和 y 軸沒有交點`, trace: `頂點離 y 軸 ${ab(h)} 單位，就以為圖形碰不到 y 軸`, fix: `代 x＝0，得 y＝${aMul(a)}(${bT(h, 0)})^2＝${sgn(a * h * h)}，圖形和 y 軸交於 ${pt(0, a * h * h)}` }) },
     QV03: { mis: 'QV03', name: '左右方向弄反（頂點 x 坐標寫成 −h）', fn: ({ h }) => ({ text: `${onX(-h)}，所以${Xt(1)}；${Y1}`, trace: `看到 ${sq2(h)}，就以為頂點的 x 坐標是 ${sgn(-h)}`, fix: `讓括號等於 0 的 x 才是頂點的 x 坐標，頂點是 ${pt(h, 0)}` }) }
