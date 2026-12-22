@@ -76,6 +76,16 @@ h2{font-size:22px;margin:0 0 6px}
 .p-nc{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;min-height:48px;font-weight:700;background:var(--card)}
 .p-nc.on{border-color:var(--dai);background:var(--dai-l)}
 .p-nc input{width:84px;font:inherit;font-size:18px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px}
+.p-opt:disabled{cursor:default}.p-opt.right{border-color:var(--qing);background:var(--qing-l)}.p-opt.wrong{border-color:var(--zhu);background:var(--zhu-l)}
+.ch-bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.ch-bar .btn{margin-left:auto}
+.ch-bar{position:sticky;top:78px;z-index:4;padding:10px 16px}.ch-go{position:sticky;bottom:0;z-index:3;padding:8px 0;background:var(--bg)}#ch-fb{scroll-margin:170px 0 8px}#ch-fb .ch-go{background:inherit}
+.ch-tag{margin-left:auto;flex:none;font-size:17px;white-space:nowrap}.ch-tag.ok{color:var(--qing)}.ch-tag.no{color:var(--zhu)}.ch-gold{color:#e0a21a}
+.ch-stars{display:inline-flex;gap:4px;font-size:32px;line-height:1}.ch-stars i{font-style:normal;color:#d5dee8}.ch-stars i.on{color:#e0a21a}
+.ch-run{display:inline-flex;gap:6px;align-items:center;font-weight:700}.ch-run i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}.ch-run i.on{background:var(--qing);border-color:var(--qing)}
+@media (max-width:520px){.ch-bar{gap:4px 14px;padding:8px 12px}.ch-bar .ch-stars{font-size:24px;gap:3px}.ch-run i{width:15px;height:15px}.ch-run{gap:4px}.ch-bar .btn{min-height:44px;padding:6px 14px;font-size:16px}}
+.ch-t{font-variant-numeric:tabular-nums;white-space:nowrap}.ch-rule{margin:12px 0 0;padding-left:24px}
+.ch-end{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}.ch-end .ch-stars{font-size:52px}.ch-end.win{background:var(--huang-l);border-color:#e0a21a}.ch-end h2{font-size:30px;margin:0}.ch-big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.ch-end .row{justify-content:center;margin-top:8px}
+.unit .ch-u{color:var(--huang)}
 footer{text-align:center;color:var(--ink3);font-size:14px;padding:10px}
 
 </style>
@@ -428,7 +438,7 @@ sup .mf{font-size:.9em}
 })(window);
 </script>
 <script>
-const APP_VERSION = 'v3.117（2026-12-22）';
+const APP_VERSION = 'v3.118（2026-12-22）';
 // 由 tools/mksegnames.py 從 115-教科書 prep_core.json 產生，不要手改
 const SEG_NAMES = {"七上1-1-S1": "正負數、數線與比大小", "七上1-1-S2": "相反數與絕對值", "七上1-1-S3": "基準與正負數", "七上1-2-S1": "整數的加法", "七上1-2-S2": "減法與去括號", "七上1-2-S3": "數線上兩點的距離", "七上1-3-S1": "整數的乘法與符號", "七上1-3-S2": "四則運算的順序", "七上1-3-S3": "分配律與簡算", "七上1-4-S1": "乘方", "七上1-4-S2": "10 的次方與科學記號", "七上1-4-S3": "科學記號比大小", "七上2-1-S1": "倍數判別", "七上2-1-S2": "質數與質因數分解", "七上2-1-S3": "因數與倍數：成對出現", "七上2-2-S1": "最大公因數與互質", "七上2-2-S2": "最小公倍數", "七上2-2-S3": "應用問題", "七上2-3-S1": "負分數、比大小與加減", "七上2-3-S2": "乘除與倒數", "七上2-3-S3": "四則混合與分配律", "七上2-4-S1": "分數的乘方與比大小", "七上2-4-S2": "同底數的乘除與零次方", "七上2-4-S3": "乘方的乘方與積的乘方", "七上3-1-S1": "用字母表示數、簡記與代入", "七上3-1-S2": "同類項合併", "七上3-1-S3": "去括號、分配律與分式化簡", "七上3-2-S1": "方程式與解", "七上3-2-S2": "等量公理與移項", "七上3-2-S3": "含括號與分數的方程式", "七上3-3-S1": "找出相等關係", "七上3-3-S2": "年齡、折扣與盈虧", "七上3-3-S3": "速率與解的合理性", "七下1-1-S1": "二元一次式與它的值", "七下1-1-S2": "同類項與去括號", "七下1-1-S3": "二元一次方程式的解", "七下1-2-S1": "聯立方程式的解與代入消去法", "七下1-2-S2": "加減消去法", "七下1-2-S3": "先整理再消去", "七下1-3-S1": "找等量關係、列式", "七下1-3-S2": "前後變化問題", "七下1-3-S3": "檢驗答案與合理性", "七下2-1-S1": "數對與坐標平面", "七下2-1-S2": "點到兩軸的距離與點的移動", "七下2-1-S3": "象限與性質符號", "七下2-2-S1": "二元一次方程式的圖形是直線", "七下2-2-S2": "水平線與鉛垂線", "七下2-2-S3": "聯立方程式的圖形", "七下3-1-S1": "比、比值與相等的比", "七下3-1-S2": "比例式與它的性質", "七下3-1-S3": "設 r 與比例式的應用", "七下3-2-S1": "正比", "七下3-2-S2": "反比", "七下3-2-S3": "正比、反比的判斷與應用", "七下4-1-S1": "生活用語與列式", "七下4-1-S2": "不等式的解", "七下4-1-S3": "在數線上圖示解", "七下4-2-S1": "不等式的運算性質", "七下4-2-S2": "解不等式與移項", "七下4-2-S3": "應用問題與取整數", "七下5-1-S1": "統計圖表的選用", "七下5-1-S2": "次數分配表、直方圖與折線圖", "七下5-1-S3": "平均數、中位數與眾數", "七下6-1-S1": "記號、垂直與中垂線", "七下6-1-S2": "線對稱圖形", "七下6-1-S3": "視圖與三視圖", "九上1-1-S1": "連比的意義與相等的連比", "九上1-1-S2": "由兩個比或關係式求連比", "九上1-1-S3": "連比例式與設 r", "九上1-2-S1": "等高三角形與平行線截比例線段", "九上1-2-S2": "平行線段的比與判別平行", "九上1-2-S3": "中點連線與拆成三角形", "九上1-3-S1": "縮放：線段、角與多邊形", "九上1-3-S2": "相似多邊形的意義與判別", "九上1-3-S3": "三角形的相似性質", "九上1-4-S1": "對應高與面積比", "九上1-4-S2": "簡易測量", "九上1-4-S3": "直角三角形的邊長比", "九上2-1-S1": "弧長、扇形與弓形", "九上2-1-S2": "直線與圓、切線與切線段", "九上2-1-S3": "弦與弦心距", "九上2-2-S1": "弧的度數、等弧與等弦", "九上2-2-S2": "圓周角", "九上2-2-S3": "半圓的圓周角與圓內接四邊形", "九上3-1-S1": "證明的意義與格式", "九上3-1-S2": "幾何證明與輔助線", "九上3-1-S3": "代數證明", "九上3-2-S1": "外心", "九上3-2-S2": "內心", "九上3-2-S3": "重心", "九下1-1-S1": "二次函數的意義", "九下1-1-S2": "y＝x² 的圖形：描點與對稱", "九下1-1-S3": "y＝ax²：開口方向與大小", "九下1-2-S1": "平移：追蹤頂點", "九下1-2-S2": "最大值與最小值", "九下1-2-S3": "與 x 軸、y 軸的交點", "九下2-1-S1": "四分位數：找位置", "九下2-1-S2": "盒狀圖：五個數看分布", "九下2-1-S3": "全距與四分位距：比較兩組資料", "九下2-2-S1": "試驗與機會均等", "九下2-2-S2": "事件的機率與 0、1", "九下2-2-S3": "樹狀圖與數對表", "九下3-1-S1": "線與平面的垂直", "九下3-1-S2": "平行與歪斜", "九下3-1-S3": "柱體的展開圖、表面積與體積", "九下3-2-S1": "角錐的構造與展開圖", "九下3-2-S2": "角錐的表面積", "九下3-2-S3": "圓錐的展開圖與表面積", "八上1-1-S1": "分配律與兩項×兩項", "八上1-1-S2": "和的平方與差的平方", "八上1-1-S3": "平方差與公式反用", "八上1-2-S1": "認識多項式：項、係數、次數", "八上1-2-S2": "同類項與多項式的加法", "八上1-2-S3": "多項式的減法", "八上1-3-S1": "多項式的乘法", "八上1-3-S2": "多項式的除法", "八上1-3-S3": "被除式＝除式×商式＋餘式", "八上2-1-S1": "根號的意義與大小比較", "八上2-1-S2": "√a 的值：完全平方數與近似值", "八上2-1-S3": "平方根的意義", "八上2-2-S1": "根式的乘除與最簡根式", "八上2-2-S2": "同類方根與根式的加減", "八上2-2-S3": "四則運算與乘法公式", "八上2-3-S1": "發現畢氏定理", "八上2-3-S2": "用畢氏定理求長度", "八上2-3-S3": "坐標平面上兩點的距離", "八上3-1-S1": "因式、倍式與因式分解", "八上3-1-S2": "提公因式", "八上3-1-S3": "利用乘法公式分解", "八上3-2-S1": "二次項係數為 1", "八上3-2-S2": "二次項係數不為 1", "八上3-2-S3": "先提公因數或負號，與乘法公式比較", "八上4-1-S1": "一元二次方程式與它的解", "八上4-1-S2": "零積性質與因式分解法", "八上4-1-S3": "先讓一邊為 0，不能同除", "八上4-2-S1": "用平方根解方程式", "八上4-2-S2": "配方法", "八上4-2-S3": "公式解與判別式", "八上4-3-S1": "把題意列成方程式", "八上4-3-S2": "檢查解合不合理", "八上4-3-S3": "每增減一單位型問題", "八上5-1-S1": "相對次數", "八上5-1-S2": "累積次數與累積折線圖", "八上5-1-S3": "讀累積折線圖", "八下1-1-S1": "數列與等差數列", "八下1-1-S2": "第 n 項公式", "八下1-1-S3": "圖形規律與等差中項", "八下1-2-S1": "級數與倒序相加", "八下1-2-S2": "兩個公式與項數", "八下1-2-S3": "情境應用", "八下1-3-S1": "等比數列與公比", "八下1-3-S2": "第 n 項公式", "八下1-3-S3": "倍增情境與等比中項", "八下2-1-S1": "函數的意義與判斷", "八下2-1-S2": "函數值、一次函數與常數函數", "八下2-1-S3": "函數圖形與由兩點求式", "八下3-1-S1": "餘角、補角與對頂角", "八下3-1-S2": "三角形的內角與外角", "八下3-1-S3": "多邊形的內角和與正多邊形", "八下3-2-S1": "作圖規範、等線段與等角", "八下3-2-S2": "中垂線與角平分線", "八下3-2-S3": "過一點作垂線", "八下3-3-S1": "全等的意義與 SSS", "八下3-3-S2": "兩邊一角：SAS、SSA 與 RHS", "八下3-3-S3": "兩角一邊：ASA、AAS 與 AAA", "八下3-4-S1": "中垂線的性質與判別", "八下3-4-S2": "角平分線的性質與判別", "八下3-4-S3": "等腰三角形的性質與判別", "八下3-5-S1": "三邊關係與第三邊的範圍", "八下3-5-S2": "大邊對大角、大角對大邊", "八下3-5-S3": "只能在同一個三角形裡比較", "八下4-1-S1": "平行的意義與截角名稱", "八下4-1-S2": "平行線的截角性質", "八下4-1-S3": "平行的判別與作平行線", "八下4-2-S1": "對邊、對角與鄰角", "八下4-2-S2": "對角線與面積", "八下4-2-S3": "平行四邊形的判別", "八下4-3-S1": "長方形、菱形、正方形的對角線", "八下4-3-S2": "箏形與對角線互相垂直的四邊形面積", "八下4-3-S3": "梯形的中點連線段與等腰梯形"};
 
@@ -456,7 +466,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
   $('p-ver').textContent = APP_VERSION;
 
   // P：畫面狀態；cur：進行中的這一回（存平板，重新整理不會丟）
-  const P = { view: 'home', grade: null, unit: null, bank: null, err: null, n: Math.max(1, Math.min(30, +lsGet('fa-prac-n', 5) || 5)), segs: null, opt: false };
+  const P = { view: 'home', grade: null, unit: null, bank: null, err: null, n: Math.max(1, Math.min(30, +lsGet('fa-prac-n', 5) || 5)), segs: null, opt: false, mode: 'n' };
   let cur = lsGet('fa-prac-cur', null);   // {unit, try, ids:[], ans:{id:{choice,conf}}, idx, done, prev:{wrong:[pair], mis:{pair:code}}}
   const save = () => lsSet('fa-prac-cur', cur);
   // v3.108（老師：「已經開了新的練習班，但畫面仍然留下之前班級的學生紀錄」）：紀錄、做過的題目依練習班分開存（fa-prac-hist:代碼），
@@ -550,18 +560,41 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
   // ---------- 首頁：年級 → 單元 ----------
   function renderHome() {
     $('p-home').hidden = true; $('p-title').textContent = '自主練習';
-    const h = hist();
+    const h = hist(), cb = chBest();
     const units = P.grade ? PR_INDEX.filter(x => x.grade === P.grade) : [];
     $('p-main').innerHTML = `<div class="card"><h2>自己選單元練習</h2><div class="hint">選年級、單元和想練的概念，做完馬上看對錯與說明；錯的題目可以用「平行題」（數字換了、想法一樣）再練一次。</div></div>
       <div class="card" id="p-aicard">${AI.code() ? `🤖 AI 指導：練習班 <b class="p-pc">${esc(AI.code())}</b>　<span class="hint">做完後，錯的題目可以和 AI 一起想</span>　<button class="btn" id="p-pc-chg">更換代碼</button>`
         : `<div>🤖 有老師給的「練習班代碼」，錯的題目就能和 AI 一起想</div><div class="row" style="margin-top:8px"><input id="p-pc" maxlength="8" placeholder="例如 AB12CD" autocomplete="off" autocapitalize="characters"><button class="btn pri" id="p-pc-save">加入</button></div>`}</div>
       <div class="card"><div class="grades">${GRADES.map(g => `<button class="btn ${P.grade === g ? 'on' : ''}" data-grade="${g}">${g}</button>`).join('')}</div></div>
       ${P.grade ? `<div class="units">${units.map(x => { const l = (h[x.u] || []).slice(-1)[0];
-        return `<button class="unit" data-unit="${esc(x.u)}"><b>${esc(x.code)}　${M(x.name)}</b>${l ? `<span class="u-last">上次：對 ${l.ok} 題（共 ${l.n} 題）・${esc(l.day)}</span>` : ''}</button>`; }).join('') || '<div class="muted">這個年級還沒有題庫。</div>'}</div>` : '<div class="hint">先選年級。</div>'}`;
+        return `<button class="unit" data-unit="${esc(x.u)}"><b>${esc(x.code)}　${M(x.name)}</b>${l ? `<span class="u-last">上次：對 ${l.ok} 題（共 ${l.n} 題）・${esc(l.day)}</span>` : ''}${cb[x.u] ? `<span class="u-last ch-u">★ 挑戰成功 ${cb[x.u].n} 次・最快 ${fmtT(cb[x.u].best)}</span>` : ''}</button>`; }).join('') || '<div class="muted">這個年級還沒有題庫。</div>'}</div>` : '<div class="hint">先選年級。</div>'}`;
     document.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => { P.grade = b.dataset.grade; renderHome(); });
     if ($('p-pc-chg')) $('p-pc-chg').onclick = () => { setPC(null); renderHome(); };
     if ($('p-pc-save')) $('p-pc-save').onclick = () => { const v = $('p-pc').value.trim().toUpperCase(); if (!/^[A-Z0-9]{4,8}$/.test(v)) { toast('代碼是 4～8 個英文字母或數字'); return; } setPC(v); renderHome(); toast('已加入練習班 ' + v); };
     document.querySelectorAll('[data-unit]').forEach(b => b.onclick = async () => { $('p-main').innerHTML = '<div class="card">題庫下載中…</div>'; await loadBank(b.dataset.unit); P.segs = null; P.view = 'setup'; render(); });
+  }
+
+  // 出一批題目（v3.118 從「開始練習」抽出來，挑戰模式也用）：回傳 {ids, gen}，出不了題回傳 null
+  async function drawRound(N, segs, opt) {
+    // v3.60（老師：「照這兩項改」）：現成題先出這台裝置還沒做過的（fa-prac-seen）；每組只出一卷（另一卷留給平行題再練）；
+    //   還沒做過的不夠前半 → 其餘用模板題；全部做過 → 只放 2 題做過的現成題，其餘模板題；模板題出不了才用做過的現成題補滿
+    const cand = bankItems().filter(it => (!it.optional || opt) && segs.includes(it.seg || '')), seen = seenOf(P.unit);
+    const prs = shuffle([...new Set(cand.map(it => it.pair))]), pickOf = arr => iid(arr[Math.floor(Math.random() * arr.length)]);
+    const fresh = prs.filter(pr => cand.some(it => it.pair === pr && !seen.has(iid(it)))).map(pr => pickOf(cand.filter(it => it.pair === pr && !seen.has(iid(it)))));
+    const old = prs.filter(pr => !cand.some(it => it.pair === pr && !seen.has(iid(it)))).map(pr => pickOf(cand.filter(it => it.pair === pr)));
+    const half = Math.ceil(N / 2);
+    let bank = fresh.length ? fresh.slice(0, half) : old.slice(0, Math.min(2, N)), gen = null;
+    if (N - bank.length > 0) { const T0 = await loadTpl(P.unit);
+      const tpls = T0.tpl ? T0.tpl.tpls.filter(tp => (!tp.optional || opt) && (!tp.seg || segs.includes(tp.seg))) : [];
+      if (tpls.length) { const need = N - bank.length; try { gen = pickGen(makeGen(T0, tplOrder(P.unit, tpls), Math.max(need, Math.min(tpls.length, need * 2))), need, bank.map(byId)); } catch (e) { console.warn(e); } } }
+    if (!gen) bank = fresh.concat(old).slice(0, N);   // 模板題出不了：現成題補滿（沒做過的先）
+    if (!bank.length && !gen) return null;
+    const genA = gen ? gen.items.filter(it => it.set === 'A') : [];
+    const find = id => bankItems().concat(genA).find(it => iid(it) === id), fk = pcKey('fa-prac-first'), fs = lsGet(fk, {}) || {};
+    const ids = mixIds(bank.concat(genA.map(iid)), find, null, fs[P.unit]);
+    fs[P.unit] = [stemKey(find(ids[0]))].concat(fs[P.unit] || []).slice(0, 3); lsSet(fk, fs);
+    if (genA.length) { const k = pcKey('fa-prac-rtp'), rt = lsGet(k, {}) || {}; rt[P.unit] = [...new Set(genA.map(it => it.tp))]; lsSet(k, rt); }
+    return { ids, gen };
   }
 
   // ---------- 選概念、題數 ----------
@@ -577,39 +610,95 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
     const hasOpt = bankItems().some(it => it.optional);
     $('p-main').innerHTML = `<div class="card"><h2>想練哪些概念？</h2><div class="segs">${segs.map(s => `<label><input type="checkbox" data-seg="${esc(s)}" ${P.segs.includes(s) ? 'checked' : ''}><span>${M(segName(s))}</span></label>`).join('')}</div>
       ${hasOpt ? `<label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="p-opt" ${P.opt ? 'checked' : ''} style="width:22px;height:22px"> 也要進階題</label>` : ''}</div>
-      <div class="card"><h2>做幾題？</h2><div class="row">${[5, 10].map(n => `<button class="btn ${P.n === n ? 'on' : ''}" data-n="${n}">${n} 題</button>`).join('')}
-        <label class="p-nc ${[5, 10].includes(P.n) ? '' : 'on'}">自訂 <input type="number" id="p-nc" min="1" max="${NMAX}" inputmode="numeric" value="${[5, 10].includes(P.n) ? '' : P.n}" placeholder="1～${NMAX}"> 題</label></div></div>
-      <div class="row"><button class="btn go" id="p-start">開始練習</button><span class="hint" id="p-avail"></span></div>`;
+      <div class="card"><h2>怎麼練？</h2><div class="row"><button class="btn ${P.mode === 'ch' ? '' : 'on'}" data-mode="n">一般練習</button><button class="btn ${P.mode === 'ch' ? 'on' : ''}" data-mode="ch">★ 挑戰模式</button></div>
+        ${P.mode === 'ch' ? `<ul class="ch-rule"><li>連對 ${CH_RUN} 題過一關，得到 1 顆星。</li><li>答錯了，連對從 0 重新算，星星不會少。</li><li>集滿 ${CH_STAR} 顆星就挑戰成功，看誰最快！</li></ul>` : ''}</div>
+      ${P.mode === 'ch' ? '' : `<div class="card"><h2>做幾題？</h2><div class="row">${[5, 10].map(n => `<button class="btn ${P.n === n ? 'on' : ''}" data-n="${n}">${n} 題</button>`).join('')}
+        <label class="p-nc ${[5, 10].includes(P.n) ? '' : 'on'}">自訂 <input type="number" id="p-nc" min="1" max="${NMAX}" inputmode="numeric" value="${[5, 10].includes(P.n) ? '' : P.n}" placeholder="1～${NMAX}"> 題</label></div></div>`}
+      <div class="row"><button class="btn go" id="p-start">${P.mode === 'ch' ? '開始挑戰' : '開始練習'}</button><span class="hint" id="p-avail"></span></div>`;
     document.querySelectorAll('[data-seg]').forEach(c => c.onchange = () => { P.segs = [...document.querySelectorAll('[data-seg]:checked')].map(x => x.dataset.seg); });
     // v3.60 自訂題數（老師：「要加入自定義練習題數的功能」）：5、10 兩顆按鈕＋自訂 1～NMAX 題，記在這台裝置
     const setN = n => { P.n = n; lsSet('fa-prac-n', n); document.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('on', +x.dataset.n === n)); };
     document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { setN(+b.dataset.n); $('p-nc').value = ''; $('p-nc').closest('.p-nc').classList.remove('on'); });
-    $('p-nc').oninput = () => { const v = parseInt($('p-nc').value, 10); $('p-nc').closest('.p-nc').classList.toggle('on', !!$('p-nc').value); if (v >= 1 && v <= NMAX) { setN(v); $('p-toast').hidden = true; } else document.querySelectorAll('[data-n]').forEach(x => x.classList.remove('on')); };
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { P.mode = b.dataset.mode; renderSetup(); });
+    if ($('p-nc')) $('p-nc').oninput = () => { const v = parseInt($('p-nc').value, 10); $('p-nc').closest('.p-nc').classList.toggle('on', !!$('p-nc').value); if (v >= 1 && v <= NMAX) { setN(v); $('p-toast').hidden = true; } else document.querySelectorAll('[data-n]').forEach(x => x.classList.remove('on')); };
     if ($('p-opt')) $('p-opt').onchange = e => { P.opt = e.target.checked; renderSetup(); };
     $('p-start').onclick = async () => {
       if (!P.segs.length) { toast('請至少勾一個概念'); return; }
-      if ($('p-nc').value && !(+$('p-nc').value >= 1 && +$('p-nc').value <= NMAX)) { toast(`題數請填 1～${NMAX}`); return; }
-      // v3.60（老師：「照這兩項改」）：現成題先出這台裝置還沒做過的（fa-prac-seen）；每組只出一卷（另一卷留給平行題再練）；
-      //   還沒做過的不夠前半 → 其餘用模板題；全部做過 → 只放 2 題做過的現成題，其餘模板題；模板題出不了才用做過的現成題補滿
-      const cand = pool.filter(it => P.segs.includes(it.seg || '')), seen = seenOf(P.unit);
-      const prs = shuffle([...new Set(cand.map(it => it.pair))]), pickOf = arr => iid(arr[Math.floor(Math.random() * arr.length)]);
-      const fresh = prs.filter(pr => cand.some(it => it.pair === pr && !seen.has(iid(it)))).map(pr => pickOf(cand.filter(it => it.pair === pr && !seen.has(iid(it)))));
-      const old = prs.filter(pr => !cand.some(it => it.pair === pr && !seen.has(iid(it)))).map(pr => pickOf(cand.filter(it => it.pair === pr)));
-      const N = P.n, half = Math.ceil(N / 2);
-      let bank = fresh.length ? fresh.slice(0, half) : old.slice(0, Math.min(2, N)), gen = null;
-      $('p-start').disabled = true; $('p-avail').textContent = '出題中…';
-      if (N - bank.length > 0) { const T0 = await loadTpl(P.unit);
-        const tpls = T0.tpl ? T0.tpl.tpls.filter(tp => (!tp.optional || P.opt) && (!tp.seg || P.segs.includes(tp.seg))) : [];
-        if (tpls.length) { const need = N - bank.length; try { gen = pickGen(makeGen(T0, tplOrder(P.unit, tpls), Math.max(need, Math.min(tpls.length, need * 2))), need, bank.map(byId)); } catch (e) { console.warn(e); } } }
-      if (!gen) bank = fresh.concat(old).slice(0, N);   // 模板題出不了：現成題補滿（沒做過的先）
-      if (!bank.length && !gen) { $('p-start').disabled = false; $('p-avail').textContent = ''; toast('題目下載失敗，請檢查網路再試一次'); return; }
-      const genA = gen ? gen.items.filter(it => it.set === 'A') : [];
-      const find = id => bankItems().concat(genA).find(it => iid(it) === id), fk = pcKey('fa-prac-first'), fs = lsGet(fk, {}) || {};
-      const ids = mixIds(bank.concat(genA.map(iid)), find, null, fs[P.unit]);
-      fs[P.unit] = [stemKey(find(ids[0]))].concat(fs[P.unit] || []).slice(0, 3); lsSet(fk, fs);
-      if (genA.length) { const k = pcKey('fa-prac-rtp'), rt = lsGet(k, {}) || {}; rt[P.unit] = [...new Set(genA.map(it => it.tp))]; lsSet(k, rt); }
+      if ($('p-nc') && $('p-nc').value && !(+$('p-nc').value >= 1 && +$('p-nc').value <= NMAX)) { toast(`題數請填 1～${NMAX}`); return; }
+      const ch = P.mode === 'ch'; $('p-start').disabled = true; $('p-avail').textContent = '出題中…';
+      const d = await drawRound(ch ? CH_BATCH : P.n, P.segs, P.opt);
+      if (!d) { $('p-start').disabled = false; $('p-avail').textContent = ''; toast('題目下載失敗，請檢查網路再試一次'); return; }
+      if (ch) { startCh(d, P.segs, P.opt); return; }
+      const { ids, gen } = d;
       cur = { pc: lsGet('fa-prac-class', '') || '', unit: P.unit, try: 1, ids, ans: {}, idx: 0, done: false, prev: null, gen, from: {} }; save(); P.view = 'quiz'; render();
     };
+  }
+
+  // ---------- v3.118 挑戰模式 ----------
+  // 老師 2026-12-22：「加入挑戰模式，例如連對5題挑戰模式，每過一關加1顆星，看推先累積5顆星。」
+  // 連對 CH_RUN 題＝1 顆星；答錯連對歸零、星星不少；CH_STAR 顆星＝完成。時間從開始一直算（重新整理也不停），完成時記用時與完成時刻，方便全班比誰先
+  // cur.mode＝'ch'，cur.ch：{stars, streak, right, total, t0, t1, pick（這題確定的答案）, got（這題剛得到星星）, wrong:[最近 10 題錯題]}；題目每批 CH_BATCH 題，用完再出
+  const CH_RUN = 5, CH_STAR = 5, CH_BATCH = 10;
+  const chBest = () => lsGet(pcKey('fa-prac-ch'), {}) || {};
+  const fmtT = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), z = x => String(x).padStart(2, '0'); return (h ? h + ':' + z(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + z(s % 60); };
+  const starHTML = n => `<span class="ch-stars" role="img" aria-label="${n} 顆星（共 ${CH_STAR} 顆）">${Array.from({ length: CH_STAR }, (_, i) => `<i class="${i < n ? 'on' : ''}">★</i>`).join('')}</span>`;
+  function startCh(d, segs, opt) {
+    cur = { mode: 'ch', pc: lsGet('fa-prac-class', '') || '', unit: P.unit, segs: segs.slice(), opt: !!opt, try: 1, ids: d.ids, gen: d.gen, from: {}, ans: {}, idx: 0, done: false,
+      ch: { stars: 0, streak: 0, right: 0, total: 0, t0: Date.now(), t1: null, pick: null, got: false, wrong: [] } };
+    save(); P.view = 'quiz'; render(); scrollTo(0, 0);
+  }
+  function endCh() { const C = cur.ch; cur.done = true; if (!C.t1) C.t1 = Date.now(); save(); P.view = 'result'; render(); scrollTo(0, 0); }
+  setInterval(() => { const t = $('ch-time'); if (t && cur && cur.ch && !cur.ch.t1) t.textContent = fmtT(Date.now() - cur.ch.t0); }, 500);
+  let chSel = null;   // 選了還沒按確定的答案（不存）
+  function renderCh() {
+    const U = unitOf(cur.unit) || { code: cur.unit, name: '' }, C = cur.ch;
+    $('p-home').hidden = false; $('p-title').textContent = `${U.grade || ''} ${U.code}　${U.name}`;
+    if (cur.done) return renderChEnd();
+    const it = byId(cur.ids[cur.idx]);
+    if (!it) { cur.idx = cur.ids.length - 1; return nextCh(); }
+    const pick = C.pick, right = pick && pick === it.answer, o = pick && it.options.find(x => x.key === pick), all = C.stars >= CH_STAR;
+    const shown = C.got ? CH_RUN : C.streak;
+    const mark = x => !pick ? (chSel === x.key ? 'sel' : '') : x.key === it.answer ? 'right' : x.key === pick ? 'wrong' : '';
+    $('p-main').innerHTML = `<div class="card ch-bar">${starHTML(C.stars)}<div class="ch-run" role="img" aria-label="連對 ${shown} 題（共 ${CH_RUN} 題）"><span>連對</span>${Array.from({ length: CH_RUN }, (_, i) => `<i class="${i < shown ? 'on' : ''}"></i>`).join('')}</div><span class="ch-t">⏱ <b id="ch-time">${fmtT((C.t1 || Date.now()) - C.t0)}</b></span><button class="btn" id="ch-quit">結束挑戰</button></div>
+      <div class="card"><div class="hint">第 ${C.total + (pick ? 0 : 1)} 題</div><div class="p-stem">${M(it.stem)}</div>${it.fig ? `<div class="p-fig">${V.safeSVG(it.fig)}</div>` : ''}</div>
+      <div class="opts">${it.options.map(x => `<button class="p-opt ${mark(x)}" data-k="${esc(x.key)}" ${pick ? 'disabled' : ''}><span class="k" style="background:var(--o${'ABCD'.includes(x.key) ? x.key : 'E'})">${esc(x.key)}</span><span>${M(x.text)}</span>${mark(x) === 'right' ? '<b class="ch-tag ok">✓ 正解</b>' : mark(x) === 'wrong' ? '<b class="ch-tag no">✗ 你選的</b>' : ''}</button>`).join('')}</div>
+      ${!pick ? `<div class="row ch-go"><button class="btn go" id="ch-ok" ${chSel ? '' : 'disabled'}>確定</button><span class="hint">選好答案再按「確定」，按了就不能改。</span></div>`
+        : `<div class="card advice res ${right ? 'pass' : 'review'}" id="ch-fb" role="status">${right
+          ? (C.got ? `<h2><span class="ch-gold">★</span> 過關！得到第 ${C.stars} 顆星</h2><div>${all ? `${CH_STAR} 顆星都集滿了！` : `再連對 ${CH_RUN} 題，拿第 ${C.stars + 1} 顆星。`}</div>` : `<h2>○ 答對了</h2><div>再連對 ${CH_RUN - C.streak} 題就過關。</div>`)
+          : `<h2>✗ 答錯了</h2><div>正解：${esc(it.answer)}　${M((it.options.find(x => x.key === it.answer) || {}).text)}</div>${o && o.feedback ? `<div class="fb">${M(o.feedback)}</div>` : ''}<div>連對重新開始算${C.stars ? '，已拿到的星星不會少' : ''}。</div>`}
+          <div class="row ch-go"><button class="btn pri" id="ch-next">${all ? '看成績' : '下一題 ▶'}</button></div></div>`}`;
+    document.querySelectorAll('.p-opt').forEach(b => b.onclick = () => { chSel = b.dataset.k; document.querySelectorAll('.p-opt').forEach(x => x.classList.toggle('sel', x === b)); $('ch-ok').disabled = false; });
+    $('ch-quit').onclick = () => { if (all || confirm('要結束這次挑戰嗎？')) endCh(); };
+    if ($('ch-ok')) $('ch-ok').onclick = () => { if (!chSel || C.pick) return;
+      C.pick = chSel; chSel = null; C.total++; C.got = false;
+      if (C.pick === it.answer) { C.right++; if (++C.streak >= CH_RUN) { C.streak = 0; C.stars++; C.got = true; } }
+      else { C.streak = 0; const w = it.options.find(x => x.key === C.pick) || {}, r = it.options.find(x => x.key === it.answer) || {};
+        C.wrong = C.wrong.concat({ no: C.total, stem: it.stem, fig: it.fig || '', my: `${w.key}　${w.text}`, ans: `${r.key}　${r.text}`, fb: w.feedback || '' }).slice(-10); }
+      if (!it.tpl) { const k = pcKey('fa-prac-seen'), sa = lsGet(k, {}) || {}; sa[cur.unit] = [...new Set((sa[cur.unit] || []).concat(iid(it)))]; lsSet(k, sa); }
+      if (C.stars >= CH_STAR) { C.t1 = Date.now(); const k = pcKey('fa-prac-ch'), b = chBest(), x = b[cur.unit] || { n: 0, best: Infinity }; b[cur.unit] = { n: x.n + 1, best: Math.min(x.best, C.t1 - C.t0) }; lsSet(k, b); }
+      save(); renderCh(); $('ch-fb').scrollIntoView({ block: 'nearest' }); };
+    if ($('ch-next')) $('ch-next').onclick = () => { if (all) return endCh(); nextCh(); };
+  }
+  async function nextCh() {
+    const me = cur, b = $('ch-next'); if (b) { if (b.disabled) return; b.disabled = true; }
+    if (cur.idx >= cur.ids.length - 1) {
+      const d = await drawRound(CH_BATCH, cur.segs, cur.opt); if (cur !== me) return;
+      if (!d) { if (b) b.disabled = false; toast('題目下載失敗，請檢查網路再試一次'); return; }
+      cur.ids = d.ids; cur.gen = d.gen; cur.idx = 0;
+    } else cur.idx++;
+    cur.ch.pick = null; cur.ch.got = false; chSel = null; save(); renderCh(); scrollTo(0, 0);
+  }
+  function renderChEnd() {
+    const C = cur.ch, win = C.stars >= CH_STAR, d = new Date(C.t1), z = x => String(x).padStart(2, '0'), b = chBest()[cur.unit];
+    $('p-main').innerHTML = `<div class="card ch-end ${win ? 'win' : ''}">${starHTML(C.stars)}<h2>${win ? '挑戰成功！' : `這次得到 ${C.stars} 顆星`}</h2>
+        <div class="ch-big">用時 <b id="ch-time">${fmtT(C.t1 - C.t0)}</b></div>
+        <div>${win ? '完成時刻' : '結束時刻'} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}</div>
+        <div>答對 ${C.right} 題（共 ${C.total} 題）</div>${win && b && b.n > 1 ? `<div class="hint">這個單元挑戰成功 ${b.n} 次，最快 ${fmtT(b.best)}</div>` : ''}
+        <div class="row"><button class="btn go" id="ch-again">再挑戰一次</button><button class="btn" id="ch-new">重新選概念</button></div></div>
+      ${C.wrong.length ? `<div class="card"><h2>看看答錯的題目</h2>${C.total - C.right > C.wrong.length ? `<div class="hint">列出最近 ${C.wrong.length} 題。</div>` : ''}</div>${C.wrong.map(w => `<div class="card res"><div class="r-h"><span class="mark no">✗</span><b>第 ${w.no} 題</b></div><div class="p-stem" style="font-size:20px">${M(w.stem)}</div>${w.fig ? `<div class="p-fig">${V.safeSVG(w.fig)}</div>` : ''}<div>你選：${M(w.my)}</div><div>正解：${M(w.ans)}</div>${w.fb ? `<div class="fb">${M(w.fb)}</div>` : ''}</div>`).join('')}` : ''}`;
+    $('ch-again').onclick = async () => { const me = cur, b = $('ch-again'); b.disabled = true; const d = await drawRound(CH_BATCH, cur.segs, cur.opt); if (cur !== me) return;
+      if (!d) { b.disabled = false; toast('題目下載失敗，請檢查網路再試一次'); return; } startCh(d, cur.segs, cur.opt); };
+    $('ch-new').onclick = () => { P.segs = cur.segs.slice(); P.opt = cur.opt; cur = null; save(); P.view = 'setup'; render(); };
   }
 
   // ---------- 作答 ----------
@@ -743,10 +832,11 @@ ${AI.code() && r.o && !r.it.tpl ? `<div><button class="btn p-ai ${(lsGet(chatKey
     if (P.view === 'setup') return renderSetup();
     if (!cur) { P.view = 'home'; return renderHome(); }
     if (!P.bank || P.unit !== cur.unit) { $('p-main').innerHTML = '<div class="card">題庫下載中…</div>'; await loadBank(cur.unit); if (!P.bank) { P.view = 'setup'; return renderSetup(); } }
+    if (cur.mode === 'ch') return renderCh();
     if (P.view === 'quiz') return renderQuiz();
     return renderResult();
   }
-  $('p-home').onclick = () => { if (P.view === 'quiz' && cur && Object.keys(cur.ans).length && !confirm('離開這一回？已作答的會清掉。')) return; if (P.view !== 'result') cur = null; else cur = null; save(); P.view = 'home'; P.grade = P.grade || (unitOf(P.unit) || {}).grade || null; render(); };
+  $('p-home').onclick = () => { if (cur && cur.ch && !cur.done && cur.ch.total && !confirm('離開這次挑戰？星星會清掉。')) return; if (P.view === 'quiz' && cur && Object.keys(cur.ans).length && !confirm('離開這一回？已作答的會清掉。')) return; if (P.view !== 'result') cur = null; else cur = null; save(); P.view = 'home'; P.grade = P.grade || (unitOf(P.unit) || {}).grade || null; render(); };
   // 測試用
   window.__PR = { cur: () => { if (!cur) return null; const it = byId(cur.ids[cur.idx]); return it ? { ...it, id: iid(it) } : null; }, state: () => cur, dev: () => AI.dev(), byId };
   if (cur && cur.unit) { P.unit = cur.unit; P.grade = (unitOf(cur.unit) || {}).grade || null; P.view = cur.done ? 'result' : 'quiz'; }
