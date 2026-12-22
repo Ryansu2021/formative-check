@@ -14,14 +14,14 @@
  },
  "source": "Claude 依 115-教科書/知識卡/九下3-1.md（三版教學順序、迷思清單、教學建議、會考題）與比較頁迷思表頁碼產題；學習內容條文依備課用書所列；空間線面只在長方體內判斷，只用直角柱、直圓柱；2026-11-05 依老師決定：空心圓管題換成直三角柱表面積（P06），側面積相等比體積改簡單版（P08），原題留作進階 P09；能算的題目答案經驗算器重算，P02、P03、P04 為看圖判斷（manual），老師審題後使用",
  "createdAt": "2026-11-05",
- "updated": "2026-11-05T01:51",
+ "updated": "2026-12-22T15:00",
  "misconceptions": [
   {
    "code": "SP01",
    "name": "不相交就當成平行",
    "desc": "空間中兩直線不相交，就認定是平行，忽略「在同一平面上」，不知道還有歪斜",
    "example": "長方體中 AB 與 CG 不相交，就說 AB∥CG",
-   "remedy": "拿長方體模型找 AB 與 CG：能不能找到一個平面同時放下這兩條稜？放不下就是歪斜。",
+   "remedy": "拿長方體模型找 AB 與 CG：能不能找到一個平面同時放下這兩條邊？放不下就是歪斜。",
    "source": "知識卡迷思：康軒 p.102–103 定義、p.118 自評1；南一 p.107 解迷三角；翰林 p.101 歪斜與 Thinking（✓／✓／✓）",
    "card": "不相交的兩直線就是平行（忽略「在同一平面上」，漏掉歪斜）",
    "tiers": [
@@ -55,7 +55,7 @@
   {
    "code": "SP04",
    "name": "側面長與底周長不符",
-   "desc": "沒檢查側面繞底一圈的長是否等於底面周長（圓柱、角柱），或搞錯哪一邊繞底圓",
+   "desc": "判斷展開圖、捲成圓柱或算側面積時，沒檢查側面繞底一圈的長是否等於底面周長（圓柱、角柱）、漏掉其中一個側面，或搞錯哪一邊繞底圓",
    "example": "底半徑 2 的圓柱，側面長方形長 2π 也當展開圖",
    "remedy": "先問「哪一條邊會繞底圓一圈？」再算底圓周長，兩者相等才能接合。",
    "source": "知識卡迷思：康軒 p.109 隨堂；南一 p.97 隨堂；翰林 p.107 隨堂（✓／✓／✓）",
@@ -80,7 +80,7 @@
    "code": "SP06",
    "name": "表面積只算一個底",
    "desc": "算柱體表面積時只算一個底面",
-   "example": "圓柱表面積寫成 πr²＋2πrh",
+   "example": "圓柱表面積寫成 πr^2＋2πrh",
    "remedy": "先攤開展開圖一面一面數：上底、下底各一個，再加側面。",
    "source": "知識卡迷思：康軒 p.111 例4 Hint；南一 學生課本未見；翰林 備課 p.176 數問速答（只在備課用書）（✓／–／備）",
    "card": "表面積漏算：空心容器的內側面、只算一個底面",
@@ -102,7 +102,7 @@
    "name": "照立體圖畫面判斷位置",
    "desc": "用斜投影圖上「看起來」的樣子判斷：畫面交叉就當相交，畫面上不是直角就當不垂直",
    "example": "圖上 DH 穿過 AB，就說 DH 與 AB 相交",
-   "remedy": "回到模型：圖上交叉的兩條稜真的碰在一起嗎？圖上的直角也要用長方體的面來判斷，不能用量角器量圖。",
+   "remedy": "回到模型：圖上交叉的兩條邊真的碰在一起嗎？圖上的直角也要用長方體的面來判斷，不能用量角器量圖。",
    "source": "依教學經驗（對應主幹卡卡點「在立體圖上看不出哪裡是直角」「在立體圖上看起來交叉，就以為相交」）",
    "tiers": [
     "九下3-1-S1T1",
@@ -111,10 +111,10 @@
   },
   {
    "code": "SP10",
-   "name": "把平行的稜也算歪斜",
-   "desc": "以為不相交就是歪斜，把平行的稜也算進去",
-   "example": "與 AB 歪斜的稜，把 EF、HG 也算進去",
-   "remedy": "先問「這兩條稜在不在同一個面上？」在同一面又不相交是平行，不在同一平面才是歪斜。",
+   "name": "以為不相交就是歪斜",
+   "desc": "以為不相交就是歪斜，把平行的邊也算進去",
+   "example": "與 AB 歪斜的邊，把 EF、HG 也算進去",
+   "remedy": "先問「這兩條邊在不在同一個面上？」在同一面又不相交是平行，不在同一平面才是歪斜。",
    "source": "依教學經驗"
   },
   {
@@ -129,7 +129,7 @@
    "code": "SP12",
    "name": "側面積與體積公式混用",
    "desc": "把「底周長×高」和「底面積×高」搞混：側面積用底面積×高，或體積用底周長×高",
-   "example": "圓柱側面積寫成 πr²×h",
+   "example": "圓柱側面積寫成 πr^2×h",
    "remedy": "攤開側面：它是長方形，長＝底周長、寬＝高；體積才是一層一層的底面疊起來。",
    "source": "依教學經驗"
   },
@@ -137,7 +137,7 @@
    "code": "SP13",
    "name": "把直徑當成半徑",
    "desc": "題目給直徑（或由周長÷π 得到直徑），直接當半徑代入公式",
-   "example": "直徑 6 的圓，面積算成 π×6²",
+   "example": "直徑 6 的圓，面積算成 π×6^2",
    "remedy": "代公式前先寫「r＝？」，看清楚題目給的是直徑還是半徑。",
    "source": "依教學經驗"
   },
@@ -156,6 +156,224 @@
    "example": "底周長 12 與 8 的兩圓柱，體積比寫成 9：4",
    "remedy": "把兩個圓柱的「底面積」和「高」分別列出來，再相乘比較。",
    "source": "依教學經驗"
+  },
+  {
+   "code": "SP16",
+   "name": "只看長方體的面和邊，漏掉斜的",
+   "desc": "在長方體中找平行、垂直或同一平面時，只看六個面和十二條邊；對角線、切面，或不在同一個面上的兩條邊（如 BC 與 EH）就漏掉或判斷錯",
+   "example": "長方體中把 EH 算成和 BC 歪斜；找和平面 EFGH 垂直的平面時漏掉切面 BFHD",
+   "remedy": "把長方體沿對角線切開（或用一張紙片放進模型），讓學生看到切面也是平面，BC、EH 在同一個平面上又不相交。",
+   "source": "依教學經驗（可對照康軒 p.102 的 AB∥GH、南一 p.107 的 AC 與底面平行、翰林 p.100 的吐司切面 BFHD）",
+   "tiers": [
+    "九下3-1-S2T1"
+   ]
+  },
+  {
+   "code": "SP17",
+   "name": "同垂直一線就平行",
+   "desc": "把平面上「同時垂直一條直線的兩直線平行」搬到空間，以為空間中同時垂直一直線的兩直線一定平行",
+   "example": "AB⊥AD、DH⊥AD，就說 AB∥DH",
+   "remedy": "在長方體模型上找 AB、DH 都垂直 AD，問它們能不能放在同一個平面上；平面上的性質要在同一平面才成立。",
+   "source": "依教學經驗（知識卡教學建議提到：長方體中 AB 與 CG 都垂直 BC，卻不平行）",
+   "tiers": [
+    "九下3-1-S2T1"
+   ]
+  },
+  {
+   "code": "SP18",
+   "name": "面對角線當空間對角線",
+   "desc": "求長方體（正方體）的對角線時只用一次畢氏定理，把某個面的對角線當成答案",
+   "example": "AB＝3、AD＝4、AE＝12，AG 寫成 5",
+   "remedy": "在模型上把 AC、CG、AG 三條線指出來，先確認 ∠ACG 是直角，再算第二次畢氏定理。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九下3-1-S1T1"
+   ]
+  },
+  {
+   "code": "SP19",
+   "name": "用加減代替畢氏定理",
+   "desc": "求直角三角形的邊或空間中的距離時，用邊長直接相加或相減代替畢氏定理",
+   "example": "兩股 5、12 的斜邊寫成 17；長方體對角線寫成長＋寬＋高",
+   "remedy": "畫出直角三角形，提醒「兩邊之和一定大於第三邊」，斜邊不可能等於兩股相加，再用平方關係算。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP20",
+   "name": "平方和忘了開根號",
+   "desc": "用畢氏定理算出邊長的平方後，忘了開根號就當成答案",
+   "example": "AG^2＝169，答案寫 169",
+   "remedy": "算完先估一估：距離不可能比長寬高的總和還大很多，提醒最後一步要開根號。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP21",
+   "name": "旋轉時邊也掃出圓柱",
+   "desc": "以為長方形繞一邊旋轉時，和軸垂直的那一邊掃過的也是圓柱",
+   "example": "長方形 ABCD 以 AB 為軸旋轉，說 AD 掃過的是圓柱",
+   "remedy": "用一根竹籤（AD）黏在吸管（軸）上旋轉，看它掃出的是平面上的圓形；整個長方形轉才是圓柱。",
+   "source": "知識卡迷思：康軒 學生課本未見；南一 p.96 隨堂（長方形以 AB 為軸旋轉，AD 掃過形成圓形）；翰林 只在備課用書（備課 p.198 MATH 診療室錯例）（–／✓／備）",
+   "card": "以為長方形旋轉時，一邊掃過的區域也是圓柱"
+  },
+  {
+   "code": "SP22",
+   "name": "旋轉軸當成半徑",
+   "desc": "旋轉形成圓或圓柱時，把旋轉軸那一邊的長當成半徑",
+   "example": "以 AB 為軸旋轉，說 AD 掃出的圓半徑是 AB",
+   "remedy": "先指出哪一條是軸（不動），再看哪一條邊繞著軸轉、離軸多遠，那個距離才是半徑。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP23",
+   "name": "線段掃過當成圓周",
+   "desc": "把線段旋轉掃過的區域，當成只有端點走過的一條圓周",
+   "example": "說 AD 掃過的是一個圓周（一條線）",
+   "remedy": "在 AD 上取幾個點，各畫出它轉一圈的圓，看這些圓合起來是整個圓形。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP24",
+   "name": "重疊的面也算表面積",
+   "desc": "組合立體算表面積時，把兩個形體表面積直接相加，黏在一起看不到的面也算進去",
+   "example": "兩個圓柱疊在一起，表面積＝兩個圓柱表面積相加",
+   "remedy": "用兩個罐子疊起來，問「黏住的地方摸得到嗎？」摸不到的面不算。",
+   "source": "依教學經驗；康軒 p.111 隨堂提醒兩圓柱重疊部分不計（知識卡迷思「表面積漏算」那一列的說明）"
+  },
+  {
+   "code": "SP25",
+   "name": "漏算露出的圓環",
+   "desc": "組合圓柱算表面積時，漏了大圓柱上底沒被蓋住、露出來的圓環",
+   "example": "小圓柱疊在大圓柱上，只算大圓柱下底、側面和小圓柱上底、側面",
+   "remedy": "從正上方看，小圓柱上底加上露出的圓環剛好是大圓柱的上底；一面一面在模型上塗色檢查。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九下3-1-S3T1"
+   ]
+  },
+  {
+   "code": "SP26",
+   "name": "展開圖整排長當一邊",
+   "desc": "長方體展開圖上四個側面排成一排，把整排的長當成長方體的一邊",
+   "example": "整排長 14、寬 3、高 5，體積寫成 14×3×5",
+   "remedy": "在展開圖上把四個側面分別標出長、寬、長、寬，看整排長＝2×(長＋寬)＝底面周長。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九下3-1-S3T2"
+   ]
+  },
+  {
+   "code": "SP27",
+   "name": "以為四個側面一樣寬",
+   "desc": "長方體展開圖上四個側面排成一排，把整排的長平分成四份，當成底面的另一邊",
+   "example": "整排長 32、底面一邊 6，另一邊算成 32÷4＝8",
+   "remedy": "在展開圖上把四個側面塗色，相對的兩個同色，讓學生看到只有相對的側面一樣寬。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九下3-1-S3T2"
+   ]
+  },
+  {
+   "code": "SP28",
+   "name": "面積公式忘了除以 2",
+   "desc": "算三角形或梯形的底面積時忘了除以 2",
+   "example": "底 12、高 8 的三角形面積寫成 96",
+   "remedy": "畫出兩個一樣的三角形（梯形）拼成平行四邊形，看底面只是其中一半。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP29",
+   "name": "底面的高和柱高搞混",
+   "desc": "算柱體底面積時，把柱高當成底面圖形（梯形、三角形）的高",
+   "example": "梯形底面積用柱高代入",
+   "remedy": "在立體圖上用兩種顏色標出「底面的高」（在底面裡）和「柱高」（兩底之間），各用在哪一步。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP30",
+   "name": "把斜邊（腰）當成高",
+   "desc": "算三角形、梯形、平行四邊形的面積，或平行四邊形紙片捲成圓柱時，把斜的腰（斜邊）當成高",
+   "example": "梯形的腰 5、高 4，面積用 5 當高；底 6π、斜邊 5、高 4 的平行四邊形，捲成的圓柱高寫成 5",
+   "remedy": "提醒高要和底邊垂直；畫出垂直線，比一比腰和高哪一條長。捲紙片時量圓柱的高，看它是兩條底邊的距離。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP31",
+   "name": "以為底面積和半徑同倍數",
+   "desc": "以為圓柱的半徑變幾倍，底面積（體積）也跟著變幾倍",
+   "example": "半徑變 3 倍，就說底面積變 3 倍",
+   "remedy": "用半徑 1、2、3 的圓算面積列成表，看面積是 1、4、9 倍，和半徑的平方成正比。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP32",
+   "name": "半徑倍數立方當體積倍數",
+   "desc": "把正方體「邊長變 k 倍、體積變 k^3 倍」套到圓柱，以為半徑變幾倍，體積就變那個倍數的立方",
+   "example": "半徑變 3 倍、高不變，說體積變 27 倍",
+   "remedy": "分開看：半徑只影響底面積（變 k^2 倍），高另外算；正方體是三個方向都變，圓柱半徑只管兩個方向。",
+   "source": "依教學經驗"
+  },
+  {
+   "code": "SP33",
+   "name": "無蓋容器也算兩個底",
+   "desc": "算沒有蓋子的容器所需材料時，仍然算上、下兩個底面",
+   "example": "無蓋圓柱桶的鐵皮面積算成 2πr^2＋2πrh",
+   "remedy": "先畫出展開圖：沒有蓋子就少一個圓，一面一面數。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九下3-1-S3T1"
+   ]
+  },
+  {
+   "code": "SP34",
+   "name": "側面積和表面積搞混",
+   "desc": "題目問側面積卻加上底面，或問表面積只算側面積",
+   "example": "三角柱表面積只算三個長方形",
+   "remedy": "把展開圖的側面塗一種顏色、底面塗另一種，看題目要的是哪些顏色。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九下3-1-S3T1"
+   ]
+  },
+  {
+   "code": "SP35",
+   "name": "在平面上也算平行",
+   "desc": "直線就在平面上，也說這條直線和平面平行",
+   "example": "CD 在平面 DCGH 上，說 CD∥平面 DCGH",
+   "remedy": "問學生「這條直線有沒有碰到平面？」在平面上的直線整條都碰到，和平面平行的直線一點都不碰到。",
+   "source": "依教學經驗（康軒 p.102 說明 CD∥平面 EFGH 時，先註明 CD 不在平面 EFGH 上）",
+   "tiers": [
+    "九下3-1-S2T2"
+   ]
+  },
+  {
+   "code": "SP36",
+   "name": "兩平面相交就當成垂直",
+   "desc": "看到兩個平面相交，就認定互相垂直，沒有檢查是不是斜的",
+   "example": "平面 ABGH 和平面 EFGH 相交，就說互相垂直",
+   "remedy": "用長方體模型的相鄰兩面去貼合兩個平面，貼不緊、有空隙就不垂直。",
+   "source": "依教學經驗（檢驗方法見康軒 p.99、南一 p.104、翰林 p.97）"
+  },
+  {
+   "code": "SP37",
+   "name": "同一平面只想到平行",
+   "desc": "判斷兩直線在不在同一平面時，只想到平行，漏掉相交的兩直線也在同一平面上",
+   "example": "AB、BC 相交於 B，說 AB、BC 不在同一平面上",
+   "remedy": "拿兩枝筆交叉，放一張紙板貼上去，讓學生看到相交的兩直線一定在同一平面上。",
+   "source": "依教學經驗（翰林 p.101 說明相交或平行的兩直線在同一平面上）",
+   "tiers": [
+    "九下3-1-S2T1"
+   ]
+  },
+  {
+   "code": "SP38",
+   "name": "把垂直當成直立",
+   "desc": "把「和某平面垂直」想成「直立」（和地面垂直），平面不是水平時就判斷錯",
+   "example": "平面 ABFE 是直立的，說直立的 CG 和平面 ABFE 垂直",
+   "remedy": "把長方體模型放倒，讓原來的底面變成直立的，再問哪些邊和它垂直；垂直是兩者的關係，和水平無關。",
+   "source": "依教學經驗",
+   "tiers": [
+    "九下3-1-S1T1"
+   ]
   }
  ],
  "items": [
@@ -165,7 +383,7 @@
    "pair": "P01",
    "bloom": "分析",
    "lc": "S-9-12",
-   "stem": "如圖長方體 ABCD−EFGH（虛線是看不見的稜）。在 CG、DH、EF、HG、AD 這 5 條稜中，和 AB 歪斜的有幾條？",
+   "stem": "如圖長方體 ABCD−EFGH（虛線是看不見的邊）。在 CG、DH、EF、HG、AD 這 5 條邊中，和 AB 歪斜的有幾條？",
    "options": [
     {
      "key": "A",
@@ -189,7 +407,7 @@
      "key": "D",
      "text": "1 條",
      "mis": "SP09",
-     "feedback": "你看到圖上 DH 穿過 AB，就當成相交。DH 在後面，兩條稜其實沒有碰到，DH 和 AB 歪斜。"
+     "feedback": "你看到圖上 DH 穿過 AB，就當成相交。DH 在後面，兩條邊其實沒有碰到，DH 和 AB 歪斜。"
     }
    ],
    "answer": "C",
@@ -207,7 +425,7 @@
    "pair": "P01",
    "bloom": "分析",
    "lc": "S-9-12",
-   "stem": "如圖長方體 ABCD−EFGH（虛線是看不見的稜）。在 AE、BF、AB、AD、EF 這 5 條稜中，和 GH 歪斜的有幾條？",
+   "stem": "如圖長方體 ABCD−EFGH（虛線是看不見的邊）。在 AE、BF、AB、AD、EF 這 5 條邊中，和 GH 歪斜的有幾條？",
    "options": [
     {
      "key": "A",
@@ -507,7 +725,7 @@
      "key": "B",
      "text": "48π",
      "mis": null,
-     "feedback": "正確！半徑 3：兩底 2×π×3²＝18π，側面 2×π×3×5＝30π，合計 48π。"
+     "feedback": "正確！半徑 3：兩底 2×π×3^2＝18π，側面 2×π×3×5＝30π，合計 48π。"
     },
     {
      "key": "C",
@@ -560,7 +778,7 @@
      "key": "D",
      "text": "80π",
      "mis": null,
-     "feedback": "正確！半徑 5：兩底 2×π×5²＝50π，側面 2×π×5×3＝30π，合計 80π。"
+     "feedback": "正確！半徑 5：兩底 2×π×5^2＝50π，側面 2×π×5×3＝30π，合計 80π。"
     }
    ],
    "answer": "D",
@@ -611,7 +829,7 @@
    },
    "hint": "表面積＝2 個底面積＋側面積；側面攤開是長方形，長＝底面周長。",
    "seg": "九下3-1-S3",
-   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40.0\" y1=\"130.0\" x2=\"40.0\" y2=\"70.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"120.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"40.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"140.0\" y1=\"30.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"130.0\" x2=\"140.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"40,122 48,122 48,130\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"32.0\" y=\"104.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">3</text><text x=\"80.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"92.0\" y=\"90.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"178.0\" y=\"118.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">10</text></svg>"
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40.0\" y1=\"130.0\" x2=\"40.0\" y2=\"70.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"120.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"40.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"140.0\" y1=\"30.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"130.0\" x2=\"140.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"40,122 48,122 48,130\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"32.0\" y=\"104.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">3</text><text x=\"80.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"92.0\" y=\"90.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"182.0\" y=\"127.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">10</text></svg>"
   },
   {
    "id": "P06B",
@@ -653,7 +871,7 @@
    },
    "hint": "表面積＝2 個底面積＋側面積；側面攤開是長方形，長＝底面周長。",
    "seg": "九下3-1-S3",
-   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40.0\" y1=\"130.0\" x2=\"40.0\" y2=\"70.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"120.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"40.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"140.0\" y1=\"30.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"130.0\" x2=\"140.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"40,122 48,122 48,130\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"32.0\" y=\"104.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">9</text><text x=\"80.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">12</text><text x=\"92.0\" y=\"90.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">15</text><text x=\"178.0\" y=\"118.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">5</text></svg>"
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40.0\" y1=\"130.0\" x2=\"40.0\" y2=\"70.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"120.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"40.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"70.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"130.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"140.0\" y1=\"30.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"40.0\" y1=\"130.0\" x2=\"140.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"140.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"140.0\" y1=\"90.0\" x2=\"220.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"40,122 48,122 48,130\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"32.0\" y=\"104.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">9</text><text x=\"80.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">12</text><text x=\"92.0\" y=\"90.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">15</text><text x=\"182.0\" y=\"127.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">5</text></svg>"
   },
   {
    "id": "P07A",
@@ -673,19 +891,19 @@
      "key": "B",
      "text": "40π",
      "mis": "SP12",
-     "feedback": "你算的是底周長×高（側面積）。體積是底面積×高：半徑 4，π×4²×5＝80π。"
+     "feedback": "你算的是底周長×高（側面積）。體積是底面積×高：半徑 4，π×4^2×5＝80π。"
     },
     {
      "key": "C",
      "text": "320π",
      "mis": "SP13",
-     "feedback": "8π÷π＝8 是直徑，不是半徑。半徑 4：π×4²×5＝80π。"
+     "feedback": "8π÷π＝8 是直徑，不是半徑。半徑 4：π×4^2×5＝80π。"
     },
     {
      "key": "D",
      "text": "80π",
      "mis": null,
-     "feedback": "正確！底圓周長 8π，半徑 4，圓柱高＝平行四邊形的高 5，體積 π×4²×5＝80π。"
+     "feedback": "正確！底圓周長 8π，半徑 4，圓柱高＝平行四邊形的高 5，體積 π×4^2×5＝80π。"
     }
    ],
    "answer": "D",
@@ -695,7 +913,7 @@
    },
    "hint": "底邊繞底圓一圈：底圓周長＝8π，先求半徑；圓柱的高是平行四邊形的高。",
    "seg": "九下3-1-S3",
-   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"40.0,130.0 180.0,130.0 220.0,50.0 80.0,50.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"50.0\" x2=\"80.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"110.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">8π</text><text x=\"70.0\" y=\"95.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">5</text><text x=\"150.0\" y=\"44.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">8π</text></svg>"
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"40.0,130.0 180.0,130.0 220.0,50.0 80.0,50.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"50.0\" x2=\"80.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"110.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">8π</text><text x=\"87.0\" y=\"95.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#333\">5</text><text x=\"150.0\" y=\"44.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">8π</text></svg>"
   },
   {
    "id": "P07B",
@@ -709,13 +927,13 @@
      "key": "A",
      "text": "252π",
      "mis": "SP13",
-     "feedback": "6π÷π＝6 是直徑，不是半徑。半徑 3：π×3²×7＝63π。"
+     "feedback": "6π÷π＝6 是直徑，不是半徑。半徑 3：π×3^2×7＝63π。"
     },
     {
      "key": "B",
      "text": "63π",
      "mis": null,
-     "feedback": "正確！底圓周長 6π，半徑 3，圓柱高＝平行四邊形的高 7，體積 π×3²×7＝63π。"
+     "feedback": "正確！底圓周長 6π，半徑 3，圓柱高＝平行四邊形的高 7，體積 π×3^2×7＝63π。"
     },
     {
      "key": "C",
@@ -727,7 +945,7 @@
      "key": "D",
      "text": "42π",
      "mis": "SP12",
-     "feedback": "你算的是底周長×高（側面積）。體積是底面積×高：半徑 3，π×3²×7＝63π。"
+     "feedback": "你算的是底周長×高（側面積）。體積是底面積×高：半徑 3，π×3^2×7＝63π。"
     }
    ],
    "answer": "B",
@@ -737,7 +955,7 @@
    },
    "hint": "底邊繞底圓一圈：底圓周長＝6π，先求半徑；圓柱的高是平行四邊形的高。",
    "seg": "九下3-1-S3",
-   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"40.0,130.0 180.0,130.0 220.0,50.0 80.0,50.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"50.0\" x2=\"80.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"110.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">6π</text><text x=\"70.0\" y=\"95.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">7</text><text x=\"150.0\" y=\"44.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">6π</text></svg>"
+   "fig": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"40.0,130.0 180.0,130.0 220.0,50.0 80.0,50.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"50.0\" x2=\"80.0\" y2=\"130.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"110.0\" y=\"148.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">6π</text><text x=\"87.0\" y=\"95.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#333\">7</text><text x=\"150.0\" y=\"44.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">6π</text></svg>"
   },
   {
    "id": "P08A",
@@ -757,7 +975,7 @@
      "key": "B",
      "text": "3/2 倍",
      "mis": null,
-     "feedback": "正確！甲 π×6²×4＝144π，乙 π×4²×6＝96π，144π÷96π＝3/2，甲比較大。"
+     "feedback": "正確！甲 π×6^2×4＝144π，乙 π×4^2×6＝96π，144π÷96π＝3/2，甲比較大。"
     },
     {
      "key": "C",
@@ -804,7 +1022,7 @@
      "key": "C",
      "text": "2/3 倍",
      "mis": null,
-     "feedback": "正確！甲 π×2²×6＝24π，乙 π×3²×4＝36π，24π÷36π＝2/3，乙比較大。"
+     "feedback": "正確！甲 π×2^2×6＝24π，乙 π×3^2×4＝36π，24π÷36π＝2/3，乙比較大。"
     },
     {
      "key": "D",
@@ -845,13 +1063,13 @@
      "key": "C",
      "text": "9/4 倍",
      "mis": "SP14",
-     "feedback": "你只比了底面積（12²：8²），忘了甲的高 8、乙的高 12 也不同。"
+     "feedback": "你只比了底面積（12^2：8^2），忘了甲的高 8、乙的高 12 也不同。"
     },
     {
      "key": "D",
      "text": "3/2 倍",
      "mis": null,
-     "feedback": "正確！體積＝(周長²÷4π)×高，甲：乙＝(12²×8)：(8²×12)＝3：2。"
+     "feedback": "正確！體積＝(周長^2÷4π)×高，甲：乙＝(12^2×8)：(8^2×12)＝3：2。"
     }
    ],
    "answer": "D",
@@ -875,13 +1093,13 @@
      "key": "A",
      "text": "5/4 倍",
      "mis": null,
-     "feedback": "正確！體積＝(周長²÷4π)×高，甲：乙＝(20²×16)：(16²×20)＝5：4。"
+     "feedback": "正確！體積＝(周長^2÷4π)×高，甲：乙＝(20^2×16)：(16^2×20)＝5：4。"
     },
     {
      "key": "B",
      "text": "25/16 倍",
      "mis": "SP14",
-     "feedback": "你只比了底面積（20²：16²），忘了甲的高 16、乙的高 20 也不同。"
+     "feedback": "你只比了底面積（20^2：16^2），忘了甲的高 16、乙的高 20 也不同。"
     },
     {
      "key": "C",
@@ -904,7 +1122,1618 @@
    "hint": "先決定每個圓柱「哪一邊是底圓周長、哪一邊是高」，再分別算底面積×高。",
    "seg": "九下3-1-S3",
    "optional": true
+  },
+  {
+   "id": "P10A",
+   "set": "A",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的線段），DG 是長方形 DCGH 的對角線。把 5 條直線編號如下，1 號 AE、2 號 CD、3 號 BC、4 號 DG、5 號 DH。哪幾條直線和平面 ABFE 平行？",
+   "options": [
+    {
+     "key": "A",
+     "text": "1、2、4、5",
+     "mis": "SP35",
+     "feedback": "你把 1 號 AE 也算成和平面 ABFE 平行。AE 就在平面 ABFE 上，不是平行；和平面平行的直線不能在這個平面上。"
+    },
+    {
+     "key": "B",
+     "text": "2、4、5",
+     "mis": null,
+     "feedback": "正確！平面 ABFE 和平面 DCGH 互相平行，CD、DG、DH 都在平面 DCGH 上，都不會碰到平面 ABFE，所以都和平面 ABFE 平行。"
+    },
+    {
+     "key": "C",
+     "text": "只有 2",
+     "mis": "SP09",
+     "feedback": "你看到圖上 DG、DH 和平面 ABFE 的長方形重疊，就當成相交。其實 DG、DH 在後面的平面 DCGH 上，不會碰到前面的平面 ABFE，都是平行。"
+    },
+    {
+     "key": "D",
+     "text": "2、5",
+     "mis": "SP16",
+     "feedback": "你只選了邊 CD、DH，漏了 4 號 DG。DG 也在平面 DCGH 上，平面 DCGH 和平面 ABFE 平行，所以 DG 也不會碰到平面 ABFE，也是平行。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "2",
+     "4",
+     "5"
+    ]
+   },
+   "hint": "想一想，和平面平行的直線會不會碰到這個平面？圖上看起來重疊的地方，用長方體模型再檢查一次。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"35.0\" y1=\"65.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"65.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"145.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"145.0\" x2=\"35.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"65.0\" x2=\"80.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"200.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"115.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"80.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"25.0\" y=\"70.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"147.0\" y=\"61.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"161.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"25.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"70.0\" y=\"34.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"210.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"210.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"70.0\" y=\"114.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P10B",
+   "set": "B",
+   "pair": "P10",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的線段），AF 是長方形 ABFE 的對角線。把 5 條直線編號如下，1 號 EF、2 號 AF、3 號 CG、4 號 BF、5 號 FG。哪幾條直線和平面 DCGH 平行？",
+   "options": [
+    {
+     "key": "A",
+     "text": "1、4",
+     "mis": "SP16",
+     "feedback": "你只選了邊 EF、BF，漏了 2 號 AF。AF 也在平面 ABFE 上，平面 ABFE 和平面 DCGH 平行，所以 AF 也不會碰到平面 DCGH，也是平行。"
+    },
+    {
+     "key": "B",
+     "text": "1、2、3、4",
+     "mis": "SP35",
+     "feedback": "你把 3 號 CG 也算成和平面 DCGH 平行。CG 就在平面 DCGH 上，不是平行；和平面平行的直線不能在這個平面上。"
+    },
+    {
+     "key": "C",
+     "text": "只有 1",
+     "mis": "SP09",
+     "feedback": "你看到圖上 AF、BF 和平面 DCGH 的長方形重疊，就當成相交。其實 AF、BF 在前面的平面 ABFE 上，不會碰到後面的平面 DCGH，都是平行。"
+    },
+    {
+     "key": "D",
+     "text": "1、2、4",
+     "mis": null,
+     "feedback": "正確！平面 DCGH 和平面 ABFE 互相平行，EF、AF、BF 都在平面 ABFE 上，都不會碰到平面 DCGH，所以都和平面 DCGH 平行。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "1",
+     "2",
+     "4"
+    ]
+   },
+   "hint": "想一想，和平面平行的直線會不會碰到這個平面？圖上看起來重疊的地方，用長方體模型再檢查一次。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"33.0\" y1=\"62.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"62.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"152.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"152.0\" x2=\"33.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"88.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"193.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"120.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"88.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"23.0\" y=\"67.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"130.0\" y=\"58.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"144.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"23.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"78.0\" y=\"29.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"203.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"203.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"78.0\" y=\"119.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P11A",
+   "set": "A",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-9-12",
+   "stem": "一個正方體盒子的邊長是 6 公分。蜜蜂在盒子裡，從一個頂點直線飛到離它最遠的頂點，飛了多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6√2",
+     "mis": "SP18",
+     "feedback": "你算的 6√2 是一個面的對角線，終點還在同一個面上。最遠的頂點在對面，要再和垂直的邊 6 用一次畢氏定理，得 6√3。"
+    },
+    {
+     "key": "B",
+     "text": "108",
+     "mis": "SP20",
+     "feedback": "你算出 6^2＋6^2＋6^2＝108 就停了，這是距離的平方。再開根號，√108＝6√3。"
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "mis": "SP19",
+     "feedback": "你把 6＋6＋6＝18 當成距離，這是沿著三條邊走的長度。蜜蜂直線飛，要用畢氏定理，√(6^2＋6^2＋6^2)＝6√3。"
+    },
+    {
+     "key": "D",
+     "text": "6√3",
+     "mis": null,
+     "feedback": "正確！一個面的對角線＝√(6^2＋6^2)＝6√2，它和垂直的邊組成直角三角形，最遠距離＝√((6√2)^2＋6^2)＝6√3。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "piRad",
+    "expr": "√(6^2+6^2+6^2)"
+   },
+   "hint": "最遠的頂點和出發的頂點在同一個面上嗎？在模型上找一個直角三角形，讓飛行的路線當它的斜邊。",
+   "seg": "九下3-1-S1"
+  },
+  {
+   "id": "P11B",
+   "set": "B",
+   "pair": "P11",
+   "bloom": "應用",
+   "lc": "S-9-12",
+   "stem": "一個正方體盒子的邊長是 4 公分。蜜蜂在盒子裡，從一個頂點直線飛到離它最遠的頂點，飛了多少公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "4√3",
+     "mis": null,
+     "feedback": "正確！一個面的對角線＝√(4^2＋4^2)＝4√2，它和垂直的邊組成直角三角形，最遠距離＝√((4√2)^2＋4^2)＝4√3。"
+    },
+    {
+     "key": "B",
+     "text": "12",
+     "mis": "SP19",
+     "feedback": "你把 4＋4＋4＝12 當成距離，這是沿著三條邊走的長度。蜜蜂直線飛，要用畢氏定理，√(4^2＋4^2＋4^2)＝4√3。"
+    },
+    {
+     "key": "C",
+     "text": "48",
+     "mis": "SP20",
+     "feedback": "你算出 4^2＋4^2＋4^2＝48 就停了，這是距離的平方。再開根號，√48＝4√3。"
+    },
+    {
+     "key": "D",
+     "text": "4√2",
+     "mis": "SP18",
+     "feedback": "你算的 4√2 是一個面的對角線，終點還在同一個面上。最遠的頂點在對面，要再和垂直的邊 4 用一次畢氏定理，得 4√3。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "piRad",
+    "expr": "√(4^2+4^2+4^2)"
+   },
+   "hint": "最遠的頂點和出發的頂點在同一個面上嗎？在模型上找一個直角三角形，讓飛行的路線當它的斜邊。",
+   "seg": "九下3-1-S1"
+  },
+  {
+   "id": "P12A",
+   "set": "A",
+   "pair": "P12",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊），平面 BFHD 和平面 ABGH 是切開長方體得到的平面。把 5 個平面編號如下，1 號 BFHD、2 號 ABCD、3 號 ABFE、4 號 ABGH、5 號 BCGF。哪幾個平面和平面 EFGH 垂直？",
+   "options": [
+    {
+     "key": "A",
+     "text": "只有 3",
+     "mis": "SP09",
+     "feedback": "你看到圖上只有 ABFE 畫得直直的，BCGF、BFHD 畫成平行四邊形，就以為它們不垂直。那是立體圖的畫法，實際上平面 BCGF、BFHD 都和平面 EFGH 垂直。"
+    },
+    {
+     "key": "B",
+     "text": "1、3、4、5",
+     "mis": "SP36",
+     "feedback": "你把和平面 EFGH 相交的平面都當成垂直，連 4 號 ABGH 也算進去。平面 ABGH 是斜的，和平面 EFGH 相交但不垂直。"
+    },
+    {
+     "key": "C",
+     "text": "1、3、5",
+     "mis": null,
+     "feedback": "正確！平面 ABFE、BCGF 是和底面相鄰的面，都和平面 EFGH 垂直；平面 BFHD 是把長方體直直切下去的面，也和平面 EFGH 垂直。平面 ABCD 是平行，平面 ABGH 是斜的。"
+    },
+    {
+     "key": "D",
+     "text": "3、5",
+     "mis": "SP16",
+     "feedback": "你只選了長方體的面 ABFE、BCGF，漏了 1 號 BFHD。沿著 BD 直直往下切，切面 BFHD 也和底面 EFGH 垂直。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "1",
+     "3",
+     "5"
+    ]
+   },
+   "hint": "拿長方體模型比一比，哪些平面能和這個底面同時貼合長方體相鄰的兩面？圖上畫成平行四邊形的面，實際上是長方形。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"35.0\" y1=\"65.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"65.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"145.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"145.0\" x2=\"35.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"65.0\" x2=\"80.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"200.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"115.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"80.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"25.0\" y=\"70.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"147.0\" y=\"61.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"161.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"25.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"70.0\" y=\"34.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"210.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"210.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"70.0\" y=\"114.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P12B",
+   "set": "B",
+   "pair": "P12",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊），平面 ACGE 和平面 CDEF 是切開長方體得到的平面。把 5 個平面編號如下，1 號 EFGH、2 號 DCGH、3 號 ACGE、4 號 ADHE、5 號 CDEF。哪幾個平面和平面 ABCD 垂直？",
+   "options": [
+    {
+     "key": "A",
+     "text": "2、3、4、5",
+     "mis": "SP36",
+     "feedback": "你把和平面 ABCD 相交的平面都當成垂直，連 5 號 CDEF 也算進去。平面 CDEF 是斜的，和平面 ABCD 相交但不垂直。"
+    },
+    {
+     "key": "B",
+     "text": "2、3、4",
+     "mis": null,
+     "feedback": "正確！平面 DCGH、ADHE 是和上底面相鄰的面，都和平面 ABCD 垂直；平面 ACGE 是把長方體直直切下去的面，也和平面 ABCD 垂直。平面 EFGH 是平行，平面 CDEF 是斜的。"
+    },
+    {
+     "key": "C",
+     "text": "2、4",
+     "mis": "SP16",
+     "feedback": "你只選了長方體的面 DCGH、ADHE，漏了 3 號 ACGE。沿著 AC 直直往下切，切面 ACGE 也和上底面 ABCD 垂直。"
+    },
+    {
+     "key": "D",
+     "text": "只有 2",
+     "mis": "SP09",
+     "feedback": "你看到圖上只有 DCGH 畫得直直的，ADHE、ACGE 畫成平行四邊形，就以為它們不垂直。那是立體圖的畫法，實際上平面 ADHE、ACGE 都和平面 ABCD 垂直。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "hint": "拿長方體模型比一比，哪些平面能和這個底面同時貼合長方體相鄰的兩面？圖上畫成平行四邊形的面，實際上是長方形。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"33.0\" y1=\"62.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"62.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"152.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"152.0\" x2=\"33.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"88.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"193.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"120.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"88.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"23.0\" y=\"67.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"130.0\" y=\"58.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"144.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"23.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"78.0\" y=\"29.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"203.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"203.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"78.0\" y=\"119.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P13A",
+   "set": "A",
+   "pair": "P13",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "一根標示桿立在斜坡上。把坡面看成平面，要檢查標示桿是不是和坡面垂直，下列哪一種做法可以確定？",
+   "options": [
+    {
+     "key": "A",
+     "text": "把長方體模型的底面貼在坡面上，看標示桿能不能和模型的一條高緊密貼合",
+     "mis": null,
+     "feedback": "正確！長方體的高和底面垂直。底面貼合坡面，標示桿又能和一條高緊密貼合，標示桿就和坡面垂直。"
+    },
+    {
+     "key": "B",
+     "text": "在坡面上畫一條通過桿底的直線，看標示桿和這條直線是不是垂直",
+     "mis": "SP02",
+     "feedback": "你只檢查坡面上的一條直線，不能確定。標示桿可能和這條直線垂直，卻往另一個方向傾斜。用長方體的高來貼合，才能確定標示桿和坡面垂直。"
+    },
+    {
+     "key": "C",
+     "text": "拿一條下面掛重物的細線讓它自然下垂，看標示桿和這條線是不是平行",
+     "mis": "SP38",
+     "feedback": "你檢查的是標示桿有沒有直立（和水平面垂直）。坡面是斜的，直立的桿子和坡面不垂直；要拿長方體模型貼著坡面檢查。"
+    },
+    {
+     "key": "D",
+     "text": "把長方體模型的底面貼在坡面上，看標示桿能不能貼在模型的一個側面上",
+     "mis": "SP11",
+     "feedback": "你以為側面和坡面垂直，貼在側面上的桿子就和坡面垂直。側面上也有斜的直線（例如對角線），標示桿貼著側面仍然可能是斜的，要和「高」貼合才行。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "垂直的是「這個面」，不一定是水平的地面。長方體的哪一部分，一定和它的底面垂直？",
+   "seg": "九下3-1-S1"
+  },
+  {
+   "id": "P13B",
+   "set": "B",
+   "pair": "P13",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "一塊保麗龍板斜靠在書堆上，板面上插了一根竹籤。把板面看成平面，要檢查竹籤是不是和板面垂直，下列哪一種做法可以確定？",
+   "options": [
+    {
+     "key": "A",
+     "text": "拿一條下面掛重物的細線讓它自然下垂，看竹籤和這條線是不是平行",
+     "mis": "SP38",
+     "feedback": "你檢查的是竹籤有沒有直立（和水平面垂直）。板面是斜的，直立的竹籤和板面不垂直；要拿長方體盒子貼著板面檢查。"
+    },
+    {
+     "key": "B",
+     "text": "把長方體盒子的底面貼在板面上，看竹籤能不能貼在盒子的一個側面上",
+     "mis": "SP11",
+     "feedback": "你以為側面和板面垂直，貼在側面上的竹籤就和板面垂直。側面上也有斜的直線（例如對角線），竹籤貼著側面仍然可能是斜的，要和「高」貼合才行。"
+    },
+    {
+     "key": "C",
+     "text": "把長方體盒子的底面貼在板面上，看竹籤能不能和盒子的一條高緊密貼合",
+     "mis": null,
+     "feedback": "正確！長方體的高和底面垂直。底面貼合板面，竹籤又能和一條高緊密貼合，竹籤就和板面垂直。"
+    },
+    {
+     "key": "D",
+     "text": "在板面上畫一條通過竹籤底部的直線，看竹籤和這條直線是不是垂直",
+     "mis": "SP02",
+     "feedback": "你只檢查板面上的一條直線，不能確定。竹籤可能和這條直線垂直，卻往另一個方向傾斜。用長方體的高來貼合，才能確定竹籤和板面垂直。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "垂直的是「這個面」，不一定是水平的地面。長方體的哪一部分，一定和它的底面垂直？",
+   "seg": "九下3-1-S1"
+  },
+  {
+   "id": "P14A",
+   "set": "A",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊）。在 EH、DH、CG、FG、CD 這 5 條邊中，和 BC 歪斜的有幾條？",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 條",
+     "mis": "SP16",
+     "feedback": "你把 EH 也算成歪斜，因為它和 BC 不在長方體的同一個面上。把長方體斜切開，EH 和 BC 在同一個平面上又不相交，是平行。歪斜的只有 DH，共 1 條。"
+    },
+    {
+     "key": "B",
+     "text": "1 條",
+     "mis": null,
+     "feedback": "正確！CG、CD 和 BC 相交；FG、EH 和 BC 平行（EH 和 BC 在同一個斜切面上）。只有 DH 和 BC 既不相交、也不在同一平面上，是歪斜，共 1 條。"
+    },
+    {
+     "key": "C",
+     "text": "0 條",
+     "mis": "SP01",
+     "feedback": "你把不相交的都當成平行，所以一條歪斜也沒有。DH 和 BC 不相交，也找不到同一個平面放下它們，是歪斜，共 1 條。"
+    },
+    {
+     "key": "D",
+     "text": "3 條",
+     "mis": "SP10",
+     "feedback": "你把不相交的 DH、EH、FG 都算成歪斜。EH、FG 和 BC 平行，平行的邊在同一個平面上，不是歪斜；歪斜的只有 DH，共 1 條。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "boxCount",
+    "rel": "skew",
+    "edge": "BC",
+    "list": "EH、DH、CG、FG、CD"
+   },
+   "hint": "一條一條判斷，先看有沒有相交；不相交時，再找找看有沒有一個平面能同時放下兩條邊。這個平面不一定是長方體的面。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"35.0\" y1=\"65.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"65.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"145.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"145.0\" x2=\"35.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"65.0\" x2=\"80.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"200.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"115.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"80.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"25.0\" y=\"70.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"147.0\" y=\"61.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"161.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"25.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"70.0\" y=\"34.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"210.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"210.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"70.0\" y=\"114.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P14B",
+   "set": "B",
+   "pair": "P14",
+   "bloom": "分析",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊）。在 HG、CG、DC、EH、BF、DH、FG 這 7 條邊中，和 AB 歪斜的有幾條？",
+   "options": [
+    {
+     "key": "A",
+     "text": "4 條",
+     "mis": null,
+     "feedback": "正確！BF 和 AB 相交；DC、HG 和 AB 平行（HG 和 AB 在同一個斜切面上）。CG、DH、EH、FG 和 AB 既不相交、也不在同一平面上，是歪斜，共 4 條。"
+    },
+    {
+     "key": "B",
+     "text": "6 條",
+     "mis": "SP10",
+     "feedback": "你把不相交的都算成歪斜，連 DC、HG 也算進去。DC、HG 和 AB 平行，平行的邊在同一個平面上，不是歪斜；歪斜的是 CG、DH、EH、FG，共 4 條。"
+    },
+    {
+     "key": "C",
+     "text": "5 條",
+     "mis": "SP16",
+     "feedback": "你把 HG 也算成歪斜，因為它和 AB 不在長方體的同一個面上。把長方體斜切開，HG 和 AB 在同一個平面上又不相交，是平行。歪斜的是 CG、DH、EH、FG，共 4 條。"
+    },
+    {
+     "key": "D",
+     "text": "0 條",
+     "mis": "SP01",
+     "feedback": "你把不相交的都當成平行，所以一條歪斜也沒有。CG、DH、EH、FG 和 AB 不相交，也找不到同一個平面放下它們，是歪斜，共 4 條。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "boxCount",
+    "rel": "skew",
+    "edge": "AB",
+    "list": "HG、CG、DC、EH、BF、DH、FG"
+   },
+   "hint": "一條一條判斷，先看有沒有相交；不相交時，再找找看有沒有一個平面能同時放下兩條邊。這個平面不一定是長方體的面。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"33.0\" y1=\"62.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"62.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"152.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"152.0\" x2=\"33.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"88.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"193.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"120.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"88.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"23.0\" y=\"67.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"130.0\" y=\"58.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"144.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"23.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"78.0\" y=\"29.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"203.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"203.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"78.0\" y=\"119.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P15A",
+   "set": "A",
+   "pair": "P15",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊）中，AB⊥AD，DH⊥AD。關於 AB 和 DH，下列哪一個判斷正確，而且理由足以說明結論？",
+   "options": [
+    {
+     "key": "A",
+     "text": "AB 和 DH 平行，因為它們都和 AD 垂直",
+     "mis": "SP17",
+     "feedback": "同時垂直一條直線的兩直線，要在同一個平面上才會平行。AB 和 DH 不在同一個平面上，是歪斜。"
+    },
+    {
+     "key": "B",
+     "text": "AB 和 DH 相交，因為圖上這兩條線互相交叉",
+     "mis": "SP09",
+     "feedback": "圖上交叉是立體圖的畫法造成的，一條在前、一條在後，兩條邊沒有碰到。它們不相交、也不在同一個平面上，是歪斜。"
+    },
+    {
+     "key": "C",
+     "text": "AB 和 DH 歪斜，因為這兩條直線不會相交",
+     "mis": "SP10",
+     "feedback": "你以為不相交就是歪斜。平行的兩條直線也不相交，只說「不相交」還不能判斷。要再看有沒有一個平面能同時放下 AB 和 DH，找不到，才是歪斜。"
+    },
+    {
+     "key": "D",
+     "text": "AB 和 DH 歪斜，因為它們不在同一個平面上",
+     "mis": null,
+     "feedback": "正確！相交或平行的兩條直線都在同一個平面上；AB 和 DH 找不到同一個平面放下它們，所以是歪斜。同時垂直 AD 不能推出平行。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "平行要「不相交」而且「在同一平面上」。圖上交叉的兩條邊，在模型上真的碰在一起嗎？",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"35.0\" y1=\"65.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"65.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"145.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"145.0\" x2=\"35.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"65.0\" x2=\"80.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"200.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"115.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"80.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"25.0\" y=\"70.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"147.0\" y=\"62.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"161.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"25.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"72.0\" y=\"34.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"210.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"210.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"70.0\" y=\"114.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P15B",
+   "set": "B",
+   "pair": "P15",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊）中，BF⊥FG，HG⊥FG。關於 BF 和 HG，下列哪一個判斷正確，而且理由足以說明結論？",
+   "options": [
+    {
+     "key": "A",
+     "text": "BF 和 HG 歪斜，因為這兩條直線不會相交",
+     "mis": "SP10",
+     "feedback": "你以為不相交就是歪斜。平行的兩條直線也不相交，只說「不相交」還不能判斷。要再看有沒有一個平面能同時放下 BF 和 HG，找不到，才是歪斜。"
+    },
+    {
+     "key": "B",
+     "text": "BF 和 HG 歪斜，因為它們不在同一個平面上",
+     "mis": null,
+     "feedback": "正確！相交或平行的兩條直線都在同一個平面上；BF 和 HG 找不到同一個平面放下它們，所以是歪斜。同時垂直 FG 不能推出平行。"
+    },
+    {
+     "key": "C",
+     "text": "BF 和 HG 平行，因為它們都和 FG 垂直",
+     "mis": "SP17",
+     "feedback": "同時垂直一條直線的兩直線，要在同一個平面上才會平行。BF 和 HG 不在同一個平面上，是歪斜。"
+    },
+    {
+     "key": "D",
+     "text": "BF 和 HG 相交，因為圖上這兩條線互相交叉",
+     "mis": "SP09",
+     "feedback": "圖上交叉是立體圖的畫法造成的，一條在前、一條在後，兩條邊沒有碰到。它們不相交、也不在同一個平面上，是歪斜。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "平行要「不相交」而且「在同一平面上」。圖上交叉的兩條邊，在模型上真的碰在一起嗎？",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"33.0\" y1=\"62.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"62.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"152.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"152.0\" x2=\"33.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"88.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"193.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"120.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"88.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"23.0\" y=\"67.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"130.0\" y=\"58.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"144.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"23.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"78.0\" y=\"29.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"203.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"203.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"78.0\" y=\"119.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P16A",
+   "set": "A",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "如圖是一個長方體的展開圖，四個側面排成一排，整排長 32 公分、高 5 公分，底面的一邊長 6 公分。這個長方體的體積是多少立方公分？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "960 立方公分",
+     "mis": "SP26",
+     "feedback": "你把整排的長 32 當成底面的另一邊，算成 32×6×5＝960。32 是四個側面接起來的長，等於底面周長，另一邊是 32÷2−6＝10，體積 300。"
+    },
+    {
+     "key": "B",
+     "text": "160 立方公分",
+     "mis": "SP12",
+     "feedback": "你算的 32×5＝160 是側面積（底面周長×高），不是體積。底面的另一邊是 32÷2−6＝10，體積＝10×6×5＝300。"
+    },
+    {
+     "key": "C",
+     "text": "300 立方公分",
+     "mis": null,
+     "feedback": "正確！整排側面繞底面一圈，整排的長就是底面周長，32÷2−6＝10，底面的另一邊是 10。體積＝10×6×5＝300。"
+    },
+    {
+     "key": "D",
+     "text": "240 立方公分",
+     "mis": "SP27",
+     "feedback": "你把整排的長平分成四份，32÷4＝8，算成 8×6×5＝240。四個側面不一樣寬，相對的兩個才一樣寬，另一邊是 32÷2−6＝10，體積 300。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "value",
+    "expr": "(32÷2-6)×6×5"
+   },
+   "hint": "把展開圖摺起來想一想，整排側面會繞過底面的哪幾條邊？",
+   "seg": "九下3-1-S3",
+   "fig": "<svg viewBox=\"0 0 240 184\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"20.0,56.0 50.0,56.0 50.0,116.0 20.0,116.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"50.0,56.0 120.0,56.0 120.0,116.0 50.0,116.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"120.0,56.0 150.0,56.0 150.0,116.0 120.0,116.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"150.0,56.0 220.0,56.0 220.0,116.0 150.0,116.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"50.0,26.0 120.0,26.0 120.0,56.0 50.0,56.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"150.0,116.0 220.0,116.0 220.0,146.0 150.0,146.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"20.0\" y1=\"160.0\" x2=\"220.0\" y2=\"160.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"20.0\" y1=\"155.0\" x2=\"20.0\" y2=\"165.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"220.0\" y1=\"155.0\" x2=\"220.0\" y2=\"165.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"120.0\" y=\"177.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">32</text><text x=\"15.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">5</text><text x=\"85.0\" y=\"20.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">6</text></svg>"
+  },
+  {
+   "id": "P16B",
+   "set": "B",
+   "pair": "P16",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "如圖是一個長方體的展開圖，四個側面排成一排，整排長 20 公分、高 9 公分，底面的一邊長 8 公分。這個長方體的體積是多少立方公分？（圖形未依比例）",
+   "options": [
+    {
+     "key": "A",
+     "text": "180 立方公分",
+     "mis": "SP12",
+     "feedback": "你算的 20×9＝180 是側面積（底面周長×高），不是體積。底面的另一邊是 20÷2−8＝2，體積＝2×8×9＝144。"
+    },
+    {
+     "key": "B",
+     "text": "1440 立方公分",
+     "mis": "SP26",
+     "feedback": "你把整排的長 20 當成底面的另一邊，算成 20×8×9＝1440。20 是四個側面接起來的長，等於底面周長，另一邊是 20÷2−8＝2，體積 144。"
+    },
+    {
+     "key": "C",
+     "text": "360 立方公分",
+     "mis": "SP27",
+     "feedback": "你把整排的長平分成四份，20÷4＝5，算成 5×8×9＝360。四個側面不一樣寬，相對的兩個才一樣寬，另一邊是 20÷2−8＝2，體積 144。"
+    },
+    {
+     "key": "D",
+     "text": "144 立方公分",
+     "mis": null,
+     "feedback": "正確！整排側面繞底面一圈，整排的長就是底面周長，20÷2−8＝2，底面的另一邊是 2。體積＝2×8×9＝144。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(20÷2-8)×8×9"
+   },
+   "hint": "把展開圖摺起來想一想，整排側面會繞過底面的哪幾條邊？",
+   "seg": "九下3-1-S3",
+   "fig": "<svg viewBox=\"0 0 240 274\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"20.0,91.0 85.0,91.0 85.0,171.0 20.0,171.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"85.0,91.0 120.0,91.0 120.0,171.0 85.0,171.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"120.0,91.0 185.0,91.0 185.0,171.0 120.0,171.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"185.0,91.0 220.0,91.0 220.0,171.0 185.0,171.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"85.0,26.0 120.0,26.0 120.0,91.0 85.0,91.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polygon points=\"185.0,171.0 220.0,171.0 220.0,236.0 185.0,236.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"20.0\" y1=\"250.0\" x2=\"220.0\" y2=\"250.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"20.0\" y1=\"245.0\" x2=\"20.0\" y2=\"255.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"220.0\" y1=\"245.0\" x2=\"220.0\" y2=\"255.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"120.0\" y=\"267.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">20</text><text x=\"15.0\" y=\"136.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">9</text><text x=\"102.5\" y=\"20.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">8</text></svg>"
+  },
+  {
+   "id": "P17A",
+   "set": "A",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "如圖，把底面半徑 4 公分、高 3 公分的圓柱，疊在底面半徑 6 公分、高 5 公分的圓柱正上方（圓心對齊），黏成一個立體。這個立體的表面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "156π",
+     "mis": null,
+     "feedback": "正確！大圓柱上、下底 2×π×6^2＝72π，側面 2×π×6×5＝60π；小圓柱只多了側面 2×π×4×3＝24π（小圓柱的上底加上露出的圓環，剛好等於大圓柱的上底），合計 156π。"
+    },
+    {
+     "key": "B",
+     "text": "136π",
+     "mis": "SP25",
+     "feedback": "你算的是大圓柱的下底和側面、小圓柱的上底和側面，π×6^2＋2×π×6×5＋π×4^2＋2×π×4×3＝136π，漏了大圓柱上底露出來的圓環 π×6^2−π×4^2＝20π。加上去是 156π。"
+    },
+    {
+     "key": "C",
+     "text": "188π",
+     "mis": "SP24",
+     "feedback": "你把兩個圓柱的表面積直接相加，132π＋56π＝188π。黏在一起的地方（小圓柱的下底和大圓柱上被蓋住的部分，各 16π）看不到，不算，應該是 156π。"
+    },
+    {
+     "key": "D",
+     "text": "84π",
+     "mis": "SP34",
+     "feedback": "你只算了兩個圓柱的側面積，2×π×6×5＋2×π×4×3＝84π。表面積還要加上最下面的底面，和從上面看得到的部分（合起來剛好是一個大圓），共 2×π×6^2＝72π，應該是 156π。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "sameExpr",
+    "expr": "2×π×6^2+2×π×6×5+2×π×4×3"
+   },
+   "hint": "一面一面數：黏在一起看不到的地方不算，露出來的部分都要算。",
+   "seg": "九下3-1-S3",
+   "fig": "<svg viewBox=\"0 0 240 155\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"168.0,25.2 167.4,28.2 165.7,31.1 162.8,33.9 158.8,36.5 153.9,38.8 148.2,40.7 141.8,42.3 134.8,43.5 127.5,44.2 120.0,44.4 112.5,44.2 105.2,43.5 98.2,42.3 91.8,40.7 86.1,38.8 81.2,36.5 77.2,33.9 74.3,31.1 72.6,28.2 72.0,25.2 72.6,22.2 74.3,19.3 77.2,16.5 81.2,13.9 86.1,11.6 91.8,9.7 98.2,8.1 105.2,6.9 112.5,6.2 120.0,6.0 127.5,6.2 134.8,6.9 141.8,8.1 148.2,9.7 153.9,11.6 158.8,13.9 162.8,16.5 165.7,19.3 167.4,22.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"72.0\" y1=\"25.2\" x2=\"72.0\" y2=\"61.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"168.0\" y1=\"25.2\" x2=\"168.0\" y2=\"61.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"168.0,61.2 167.9,62.7 167.4,64.2 166.7,65.7 165.7,67.1 164.3,68.5 162.8,69.9 160.9,71.2 158.8,72.5 156.5,73.7 153.9,74.8 151.2,75.8 148.2,76.7 145.1,77.6 141.8,78.3 138.4,78.9 134.8,79.5 131.2,79.9 127.5,80.2 123.8,80.3 120.0,80.4 116.2,80.3 112.5,80.2 108.8,79.9 105.2,79.5 101.6,78.9 98.2,78.3 94.9,77.6 91.8,76.7 88.8,75.8 86.1,74.8 83.5,73.7 81.2,72.5 79.1,71.2 77.2,69.9 75.7,68.5 74.3,67.1 73.3,65.7 72.6,64.2 72.1,62.7 72.0,61.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"72.0,61.2 72.1,59.7 72.6,58.2 73.3,56.7 74.3,55.3 75.7,53.9 77.2,52.5 79.1,51.2 81.2,49.9 83.5,48.7 86.1,47.6 88.8,46.6 91.8,45.7 94.9,44.8 98.2,44.1 101.6,43.5 105.2,42.9 108.8,42.5 112.5,42.2 116.2,42.1 120.0,42.0 123.8,42.1 127.5,42.2 131.2,42.5 134.8,42.9 138.4,43.5 141.8,44.1 145.1,44.8 148.2,45.7 151.2,46.6 153.9,47.6 156.5,48.7 158.8,49.9 160.9,51.2 162.8,52.5 164.3,53.9 165.7,55.3 166.7,56.7 167.4,58.2 167.9,59.7 168.0,61.2\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"192.0,61.2 191.8,63.5 191.1,65.7 190.0,67.9 188.5,70.1 186.5,72.2 184.2,74.3 181.4,76.2 178.2,78.1 174.7,79.9 170.9,81.6 166.8,83.1 162.3,84.5 157.6,85.8 152.7,86.9 147.6,87.8 142.2,88.6 136.8,89.2 131.3,89.6 125.6,89.9 120.0,90.0 114.4,89.9 108.7,89.6 103.2,89.2 97.8,88.6 92.4,87.8 87.3,86.9 82.4,85.8 77.7,84.5 73.2,83.1 69.1,81.6 65.3,79.9 61.8,78.1 58.6,76.2 55.8,74.3 53.5,72.2 51.5,70.1 50.0,67.9 48.9,65.7 48.2,63.5 48.0,61.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"48.0,61.2 48.0,60.6 48.1,60.0 48.1,59.4 48.3,58.8 48.4,58.2 48.6,57.6 48.8,57.0 49.0,56.4 49.3,55.8 49.6,55.2 49.9,54.6 50.3,54.0 50.7,53.4 51.1,52.8 51.6,52.3 52.0,51.7 52.6,51.1 53.1,50.6 53.7,50.0 54.3,49.4 54.9,48.9 55.6,48.3 56.3,47.8 57.0,47.3 57.7,46.7 58.5,46.2 59.3,45.7 60.1,45.2 61.0,44.7 61.9,44.2 62.8,43.7 63.7,43.3 64.6,42.8 65.6,42.3 66.6,41.9 67.7,41.4 68.7,41.0 69.8,40.6 70.9,40.1 72.0,39.7\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"72.0,39.7 74.0,39.0 76.0,38.4 78.1,37.8 80.3,37.2 82.5,36.6 84.8,36.1 87.1,35.6 89.5,35.1 91.9,34.7 94.3,34.3 96.8,33.9 99.3,33.6 101.8,33.3 104.4,33.1 106.9,32.9 109.5,32.7 112.1,32.6 114.8,32.5 117.4,32.4 120.0,32.4 122.6,32.4 125.2,32.5 127.9,32.6 130.5,32.7 133.1,32.9 135.6,33.1 138.2,33.3 140.7,33.6 143.2,33.9 145.7,34.3 148.1,34.7 150.5,35.1 152.9,35.6 155.2,36.1 157.5,36.6 159.7,37.2 161.9,37.8 164.0,38.4 166.0,39.0 168.0,39.7\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"168.0,39.7 169.1,40.1 170.2,40.6 171.3,41.0 172.3,41.4 173.4,41.9 174.4,42.3 175.4,42.8 176.3,43.3 177.2,43.7 178.1,44.2 179.0,44.7 179.9,45.2 180.7,45.7 181.5,46.2 182.3,46.7 183.0,47.3 183.7,47.8 184.4,48.3 185.1,48.9 185.7,49.4 186.3,50.0 186.9,50.6 187.4,51.1 188.0,51.7 188.4,52.3 188.9,52.8 189.3,53.4 189.7,54.0 190.1,54.6 190.4,55.2 190.7,55.8 191.0,56.4 191.2,57.0 191.4,57.6 191.6,58.2 191.7,58.8 191.9,59.4 191.9,60.0 192.0,60.6 192.0,61.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"48.0\" y1=\"61.2\" x2=\"48.0\" y2=\"121.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"192.0\" y1=\"61.2\" x2=\"192.0\" y2=\"121.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"192.0,121.2 191.8,123.5 191.1,125.7 190.0,127.9 188.5,130.1 186.5,132.2 184.2,134.3 181.4,136.2 178.2,138.1 174.7,139.9 170.9,141.6 166.8,143.1 162.3,144.5 157.6,145.8 152.7,146.9 147.6,147.8 142.2,148.6 136.8,149.2 131.3,149.6 125.6,149.9 120.0,150.0 114.4,149.9 108.7,149.6 103.2,149.2 97.8,148.6 92.4,147.8 87.3,146.9 82.4,145.8 77.7,144.5 73.2,143.1 69.1,141.6 65.3,139.9 61.8,138.1 58.6,136.2 55.8,134.3 53.5,132.2 51.5,130.1 50.0,127.9 48.9,125.7 48.2,123.5 48.0,121.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"48.0,121.2 48.2,118.9 48.9,116.7 50.0,114.5 51.5,112.3 53.5,110.2 55.8,108.1 58.6,106.2 61.8,104.3 65.3,102.5 69.1,100.8 73.2,99.3 77.7,97.9 82.4,96.6 87.3,95.5 92.4,94.6 97.8,93.8 103.2,93.2 108.7,92.8 114.4,92.5 120.0,92.4 125.6,92.5 131.3,92.8 136.8,93.2 142.2,93.8 147.6,94.6 152.7,95.5 157.6,96.6 162.3,97.9 166.8,99.3 170.9,100.8 174.7,102.5 178.2,104.3 181.4,106.2 184.2,108.1 186.5,110.2 188.5,112.3 190.0,114.5 191.1,116.7 191.8,118.9 192.0,121.2\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"120.0\" y1=\"25.2\" x2=\"168.0\" y2=\"25.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"121.2\" x2=\"192.0\" y2=\"121.2\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"133.0\" y=\"22.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">4</text><text x=\"66.0\" y=\"37.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">3</text><text x=\"152.4\" y=\"116.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">6</text><text x=\"42.0\" y=\"96.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">5</text></svg>",
+   "optional": true
+  },
+  {
+   "id": "P17B",
+   "set": "B",
+   "pair": "P17",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "如圖，把底面半徑 3 公分、高 4 公分的圓柱，疊在底面半徑 5 公分、高 7 公分的圓柱正上方（圓心對齊），黏成一個立體。這個立體的表面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "162π",
+     "mis": "SP24",
+     "feedback": "你把兩個圓柱的表面積直接相加，120π＋42π＝162π。黏在一起的地方（小圓柱的下底和大圓柱上被蓋住的部分，各 9π）看不到，不算，應該是 144π。"
+    },
+    {
+     "key": "B",
+     "text": "94π",
+     "mis": "SP34",
+     "feedback": "你只算了兩個圓柱的側面積，2×π×5×7＋2×π×3×4＝94π。表面積還要加上最下面的底面，和從上面看得到的部分（合起來剛好是一個大圓），共 2×π×5^2＝50π，應該是 144π。"
+    },
+    {
+     "key": "C",
+     "text": "128π",
+     "mis": "SP25",
+     "feedback": "你算的是大圓柱的下底和側面、小圓柱的上底和側面，π×5^2＋2×π×5×7＋π×3^2＋2×π×3×4＝128π，漏了大圓柱上底露出來的圓環 π×5^2−π×3^2＝16π。加上去是 144π。"
+    },
+    {
+     "key": "D",
+     "text": "144π",
+     "mis": null,
+     "feedback": "正確！大圓柱上、下底 2×π×5^2＝50π，側面 2×π×5×7＝70π；小圓柱只多了側面 2×π×3×4＝24π（小圓柱的上底加上露出的圓環，剛好等於大圓柱的上底），合計 144π。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "sameExpr",
+    "expr": "2×π×5^2+2×π×5×7+2×π×3×4"
+   },
+   "hint": "一面一面數：黏在一起看不到的地方不算，露出來的部分都要算。",
+   "seg": "九下3-1-S3",
+   "fig": "<svg viewBox=\"0 0 240 210\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"162.0,22.8 161.5,25.4 159.9,28.0 157.4,30.4 154.0,32.7 149.7,34.7 144.7,36.4 139.1,37.8 133.0,38.8 126.6,39.4 120.0,39.6 113.4,39.4 107.0,38.8 100.9,37.8 95.3,36.4 90.3,34.7 86.0,32.7 82.6,30.4 80.1,28.0 78.5,25.4 78.0,22.8 78.5,20.2 80.1,17.6 82.6,15.2 86.0,12.9 90.3,10.9 95.3,9.2 100.9,7.8 107.0,6.8 113.4,6.2 120.0,6.0 126.6,6.2 133.0,6.8 139.1,7.8 144.7,9.2 149.7,10.9 154.0,12.9 157.4,15.2 159.9,17.6 161.5,20.2\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"78.0\" y1=\"22.8\" x2=\"78.0\" y2=\"78.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"162.0\" y1=\"22.8\" x2=\"162.0\" y2=\"78.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"162.0,78.8 161.9,80.1 161.5,81.4 160.8,82.7 159.9,84.0 158.8,85.2 157.4,86.4 155.8,87.6 154.0,88.7 151.9,89.7 149.7,90.7 147.3,91.6 144.7,92.4 141.9,93.1 139.1,93.8 136.1,94.3 133.0,94.8 129.8,95.1 126.6,95.4 123.3,95.5 120.0,95.6 116.7,95.5 113.4,95.4 110.2,95.1 107.0,94.8 103.9,94.3 100.9,93.8 98.1,93.1 95.3,92.4 92.7,91.6 90.3,90.7 88.1,89.7 86.0,88.7 84.2,87.6 82.6,86.4 81.2,85.2 80.1,84.0 79.2,82.7 78.5,81.4 78.1,80.1 78.0,78.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"78.0,78.8 78.1,77.5 78.5,76.2 79.2,74.9 80.1,73.6 81.2,72.4 82.6,71.2 84.2,70.0 86.0,68.9 88.1,67.9 90.3,66.9 92.7,66.0 95.3,65.2 98.1,64.5 100.9,63.8 103.9,63.3 107.0,62.8 110.2,62.5 113.4,62.2 116.7,62.1 120.0,62.0 123.3,62.1 126.6,62.2 129.8,62.5 133.0,62.8 136.1,63.3 139.1,63.8 141.9,64.5 144.7,65.2 147.3,66.0 149.7,66.9 151.9,67.9 154.0,68.9 155.8,70.0 157.4,71.2 158.8,72.4 159.9,73.6 160.8,74.9 161.5,76.2 161.9,77.5 162.0,78.8\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"190.0,78.8 189.8,81.0 189.1,83.2 188.1,85.3 186.6,87.5 184.7,89.5 182.4,91.5 179.7,93.4 176.6,95.3 173.2,97.0 169.5,98.6 165.5,100.1 161.1,101.5 156.6,102.7 151.8,103.7 146.8,104.7 141.6,105.4 136.3,106.0 131.0,106.5 125.5,106.7 120.0,106.8 114.5,106.7 109.0,106.5 103.7,106.0 98.4,105.4 93.2,104.7 88.2,103.7 83.4,102.7 78.9,101.5 74.5,100.1 70.5,98.6 66.8,97.0 63.4,95.3 60.3,93.4 57.6,91.5 55.3,89.5 53.4,87.5 51.9,85.3 50.9,83.2 50.2,81.0 50.0,78.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"50.0,78.8 50.0,78.2 50.1,77.5 50.2,76.9 50.3,76.2 50.5,75.6 50.7,74.9 50.9,74.3 51.2,73.6 51.5,73.0 51.9,72.4 52.3,71.7 52.7,71.1 53.2,70.5 53.7,69.9 54.2,69.3 54.8,68.7 55.4,68.0 56.0,67.5 56.7,66.9 57.4,66.3 58.1,65.7 58.9,65.1 59.7,64.6 60.6,64.0 61.4,63.5 62.3,62.9 63.3,62.4 64.2,61.9 65.2,61.4 66.3,60.9 67.3,60.4 68.4,59.9 69.5,59.4 70.6,58.9 71.8,58.5 73.0,58.1 74.2,57.6 75.4,57.2 76.7,56.8 78.0,56.4\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"78.0,56.4 79.8,55.9 81.7,55.4 83.6,54.9 85.5,54.4 87.5,54.0 89.5,53.6 91.6,53.2 93.6,52.9 95.7,52.5 97.9,52.2 100.0,52.0 102.2,51.7 104.4,51.5 106.6,51.3 108.8,51.2 111.0,51.0 113.3,50.9 115.5,50.9 117.7,50.8 120.0,50.8 122.3,50.8 124.5,50.9 126.7,50.9 129.0,51.0 131.2,51.2 133.4,51.3 135.6,51.5 137.8,51.7 140.0,52.0 142.1,52.2 144.3,52.5 146.4,52.9 148.4,53.2 150.5,53.6 152.5,54.0 154.5,54.4 156.4,54.9 158.3,55.4 160.2,55.9 162.0,56.4\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"162.0,56.4 163.3,56.8 164.6,57.2 165.8,57.6 167.0,58.1 168.2,58.5 169.4,58.9 170.5,59.4 171.6,59.9 172.7,60.4 173.7,60.9 174.8,61.4 175.8,61.9 176.7,62.4 177.7,62.9 178.6,63.5 179.4,64.0 180.3,64.6 181.1,65.1 181.9,65.7 182.6,66.3 183.3,66.9 184.0,67.5 184.6,68.0 185.2,68.7 185.8,69.3 186.3,69.9 186.8,70.5 187.3,71.1 187.7,71.7 188.1,72.4 188.5,73.0 188.8,73.6 189.1,74.3 189.3,74.9 189.5,75.6 189.7,76.2 189.8,76.9 189.9,77.5 190.0,78.2 190.0,78.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"50.0\" y1=\"78.8\" x2=\"50.0\" y2=\"176.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"190.0\" y1=\"78.8\" x2=\"190.0\" y2=\"176.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"190.0,176.8 189.8,179.0 189.1,181.2 188.1,183.3 186.6,185.5 184.7,187.5 182.4,189.5 179.7,191.4 176.6,193.3 173.2,195.0 169.5,196.6 165.5,198.1 161.1,199.5 156.6,200.7 151.8,201.7 146.8,202.7 141.6,203.4 136.3,204.0 131.0,204.5 125.5,204.7 120.0,204.8 114.5,204.7 109.0,204.5 103.7,204.0 98.4,203.4 93.2,202.7 88.2,201.7 83.4,200.7 78.9,199.5 74.5,198.1 70.5,196.6 66.8,195.0 63.4,193.3 60.3,191.4 57.6,189.5 55.3,187.5 53.4,185.5 51.9,183.3 50.9,181.2 50.2,179.0 50.0,176.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><polyline points=\"50.0,176.8 50.2,174.6 50.9,172.4 51.9,170.3 53.4,168.1 55.3,166.1 57.6,164.1 60.3,162.2 63.4,160.3 66.8,158.6 70.5,157.0 74.5,155.5 78.9,154.1 83.4,152.9 88.2,151.9 93.2,150.9 98.4,150.2 103.7,149.6 109.0,149.1 114.5,148.9 120.0,148.8 125.5,148.9 131.0,149.1 136.3,149.6 141.6,150.2 146.8,150.9 151.8,151.9 156.6,152.9 161.1,154.1 165.5,155.5 169.5,157.0 173.2,158.6 176.6,160.3 179.7,162.2 182.4,164.1 184.7,166.1 186.6,168.1 188.1,170.3 189.1,172.4 189.8,174.6 190.0,176.8\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"120.0\" y1=\"22.8\" x2=\"162.0\" y2=\"22.8\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"120.0\" y1=\"176.8\" x2=\"190.0\" y2=\"176.8\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"133.0\" y=\"20.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">3</text><text x=\"72.0\" y=\"48.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">4</text><text x=\"151.5\" y=\"171.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">5</text><text x=\"44.0\" y=\"132.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">7</text></svg>",
+   "optional": true
+  },
+  {
+   "id": "P18A",
+   "set": "A",
+   "pair": "P18",
+   "bloom": "理解",
+   "lc": "S-9-13",
+   "stem": "如圖，長方形 ABCD 以 AB 所在的直線為軸旋轉一圈。只看邊 AD，它掃過的區域是什麼形狀？",
+   "options": [
+    {
+     "key": "A",
+     "text": "一個圓柱",
+     "mis": "SP21",
+     "feedback": "整個長方形轉一圈才會掃出圓柱；只看 AD 這一條邊，它和軸垂直，掃出來的是一個平面上的圓形（半徑 AD）。"
+    },
+    {
+     "key": "B",
+     "text": "一個圓形（半徑等於 AD）",
+     "mis": null,
+     "feedback": "正確！AD 和軸垂直，AD 上每一點都繞著軸轉一圈，離軸越遠的點畫的圓越大，合起來是半徑 AD 的圓形。"
+    },
+    {
+     "key": "C",
+     "text": "一個圓形（半徑等於 AB）",
+     "mis": "SP22",
+     "feedback": "AB 是旋轉軸，不會動，不是半徑。AD 繞著軸轉，掃出的圓形半徑是 AD。"
+    },
+    {
+     "key": "D",
+     "text": "一個圓周（一條彎曲的線）",
+     "mis": "SP23",
+     "feedback": "只有一個點轉一圈才是一條圓周。AD 上每一點都畫出一個圓，從靠軸的點到最遠的點，這些圓合起來是整個圓形。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "想像邊上每一點轉一圈各畫出什麼，再把它們合起來。",
+   "seg": "九下3-1-S3",
+   "optional": true,
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"80.0,145.0 80.0,45.0 135.0,45.0 135.0,145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"20.0\" x2=\"80.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"68.0\" y=\"155.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"68.0\" y=\"47.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"147.0\" y=\"47.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"147.0\" y=\"155.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"80.0\" y=\"14.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">軸</text></svg>"
+  },
+  {
+   "id": "P18B",
+   "set": "B",
+   "pair": "P18",
+   "bloom": "理解",
+   "lc": "S-9-13",
+   "stem": "如圖，長方形 ABCD 以 BC 所在的直線為軸旋轉一圈。只看邊 CD，它掃過的區域是什麼形狀？",
+   "options": [
+    {
+     "key": "A",
+     "text": "一個圓周（一條彎曲的線）",
+     "mis": "SP23",
+     "feedback": "只有一個點轉一圈才是一條圓周。CD 上每一點都畫出一個圓，從靠軸的點到最遠的點，這些圓合起來是整個圓形。"
+    },
+    {
+     "key": "B",
+     "text": "一個圓形（半徑等於 BC）",
+     "mis": "SP22",
+     "feedback": "BC 是旋轉軸，不會動，不是半徑。CD 繞著軸轉，掃出的圓形半徑是 CD。"
+    },
+    {
+     "key": "C",
+     "text": "一個圓形（半徑等於 CD）",
+     "mis": null,
+     "feedback": "正確！CD 和軸垂直，CD 上每一點都繞著軸轉一圈，離軸越遠的點畫的圓越大，合起來是半徑 CD 的圓形。"
+    },
+    {
+     "key": "D",
+     "text": "一個圓柱",
+     "mis": "SP21",
+     "feedback": "整個長方形轉一圈才會掃出圓柱；只看 CD 這一條邊，它和軸垂直，掃出來的是一個平面上的圓形（半徑 CD）。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "manual"
+   },
+   "hint": "想像邊上每一點轉一圈各畫出什麼，再把它們合起來。",
+   "seg": "九下3-1-S3",
+   "optional": true,
+   "fig": "<svg viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"65.0,125.0 65.0,60.0 175.0,60.0 175.0,125.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"65.0\" y1=\"20.0\" x2=\"65.0\" y2=\"170.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"53.0\" y=\"135.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"53.0\" y=\"62.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"187.0\" y=\"62.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"187.0\" y=\"135.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"65.0\" y=\"14.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">軸</text></svg>"
+  },
+  {
+   "id": "P19A",
+   "set": "A",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊）。把 5 條邊編號如下，1 號 BC、2 號 CG、3 號 GH、4 號 CD、5 號 EH。哪幾條邊可以和 AB 放在同一個平面上？",
+   "options": [
+    {
+     "key": "A",
+     "text": "1、4",
+     "mis": "SP16",
+     "feedback": "你只在長方體的六個面上找，漏了 3 號 GH。GH 和 AB 平行，把長方體沿著 AB、GH 斜切開，就看得到它們在同一個平面 ABGH 上。"
+    },
+    {
+     "key": "B",
+     "text": "3、4",
+     "mis": "SP37",
+     "feedback": "你只選了和 AB 平行的 GH、CD，漏了 1 號 BC。BC 和 AB 相交於 B，相交的兩條直線也在同一個平面上（平面 ABCD）。"
+    },
+    {
+     "key": "C",
+     "text": "1、2、3、4、5",
+     "mis": "SP01",
+     "feedback": "你把不相交的 CG、EH 也當成和 AB 平行，所以全部都選了。CG、EH 和 AB 雖然不相交，但是找不到一個平面能同時放下它們，是歪斜。"
+    },
+    {
+     "key": "D",
+     "text": "1、3、4",
+     "mis": null,
+     "feedback": "正確！BC 和 AB 相交，CD、GH 和 AB 平行，相交或平行的兩條直線都在同一個平面上（GH 和 AB 在斜切面 ABGH 上）。CG、EH 和 AB 歪斜，不在同一個平面上。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "1",
+     "3",
+     "4"
+    ]
+   },
+   "hint": "兩條直線有哪幾種關係會在同一個平面上？這個平面不一定是長方體的面，想想看把長方體切開。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"35.0\" y1=\"65.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"65.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"145.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"145.0\" x2=\"35.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"65.0\" x2=\"80.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"200.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"115.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"80.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"25.0\" y=\"70.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"147.0\" y=\"61.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"161.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"25.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"70.0\" y=\"34.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"210.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"210.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"70.0\" y=\"114.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P19B",
+   "set": "B",
+   "pair": "P19",
+   "bloom": "分析",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊）。把 6 條邊編號如下，1 號 AD、2 號 CG、3 號 DH、4 號 GH、5 號 EF、6 號 BC。哪幾條邊可以和 BF 放在同一個平面上？",
+   "options": [
+    {
+     "key": "A",
+     "text": "1、2、3、4、5、6",
+     "mis": "SP01",
+     "feedback": "你把不相交的 AD、GH 也當成和 BF 平行，所以全部都選了。AD、GH 和 BF 雖然不相交，但是找不到一個平面能同時放下它們，是歪斜。"
+    },
+    {
+     "key": "B",
+     "text": "2、5、6",
+     "mis": "SP16",
+     "feedback": "你只在長方體的六個面上找，漏了 3 號 DH。DH 和 BF 平行，把長方體沿著 BF、DH 切開，就看得到它們在同一個平面 BFHD 上。"
+    },
+    {
+     "key": "C",
+     "text": "2、3、5、6",
+     "mis": null,
+     "feedback": "正確！EF、BC 和 BF 相交，CG、DH 和 BF 平行，相交或平行的兩條直線都在同一個平面上（DH 和 BF 在切面 BFHD 上）。AD、GH 和 BF 歪斜，不在同一個平面上。"
+    },
+    {
+     "key": "D",
+     "text": "2、3",
+     "mis": "SP37",
+     "feedback": "你只選了和 BF 平行的 CG、DH，漏了 5 號 EF、6 號 BC。EF、BC 都和 BF 相交，相交的兩條直線也在同一個平面上。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "2",
+     "3",
+     "5",
+     "6"
+    ]
+   },
+   "hint": "兩條直線有哪幾種關係會在同一個平面上？這個平面不一定是長方體的面，想想看把長方體切開。",
+   "seg": "九下3-1-S2",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"33.0\" y1=\"62.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"62.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"152.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"152.0\" x2=\"33.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"88.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"193.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"120.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"88.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><text x=\"23.0\" y=\"67.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"130.0\" y=\"58.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"144.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"23.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"78.0\" y=\"29.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"203.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"203.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"78.0\" y=\"119.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P20A",
+   "set": "A",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "如圖，直四角柱的底面是等腰梯形，上底 3 公分、下底 9 公分、腰 5 公分、梯形的高 4 公分，柱高 7 公分。這個四角柱的體積是多少立方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "168 立方公分",
+     "mis": null,
+     "feedback": "正確！底面積＝(3＋9)×4÷2＝24，體積＝24×7＝168。"
+    },
+    {
+     "key": "B",
+     "text": "294 立方公分",
+     "mis": "SP29",
+     "feedback": "你把柱高 7 也當成梯形的高，底面積算成 (3＋9)×7÷2，體積 294。梯形的高是 4（底面裡的高），柱高 7 只在最後乘一次，體積 168。"
+    },
+    {
+     "key": "C",
+     "text": "336 立方公分",
+     "mis": "SP28",
+     "feedback": "你算梯形面積時忘了除以 2，(3＋9)×4×7＝336。梯形面積＝(上底＋下底)×高÷2＝24，體積 168。"
+    },
+    {
+     "key": "D",
+     "text": "210 立方公分",
+     "mis": "SP30",
+     "feedback": "你把腰 5 當成梯形的高，底面積算成 (3＋9)×5÷2，體積 210。梯形的高要和底邊垂直，是 4，體積 168。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "value",
+    "expr": "(3+9)×4÷2×7"
+   },
+   "hint": "先找出底面是哪一個圖形，再分清楚圖上哪一條是底面裡的高、哪一條是柱高。",
+   "seg": "九下3-1-S3",
+   "fig": "<svg viewBox=\"0 48 240 130\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"20.0,150.0 155.0,150.0 110.0,90.0 65.0,90.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"65.0\" y1=\"90.0\" x2=\"125.0\" y2=\"60.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"110.0\" y1=\"90.0\" x2=\"170.0\" y2=\"60.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"150.0\" x2=\"215.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"125.0\" y1=\"60.0\" x2=\"170.0\" y2=\"60.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"170.0\" y1=\"60.0\" x2=\"215.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"120.0\" x2=\"215.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"120.0\" x2=\"125.0\" y2=\"60.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"20.0\" y1=\"150.0\" x2=\"80.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"65.0\" y1=\"90.0\" x2=\"65.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"65.0,142.0 73.0,142.0 73.0,150.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"80.0\" y=\"105.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">3</text><text x=\"87.0\" y=\"167.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">9</text><text x=\"36.0\" y=\"116.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">5</text><text x=\"76.0\" y=\"140.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#333\">4</text><text x=\"192.0\" y=\"150.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#333\">7</text></svg>"
+  },
+  {
+   "id": "P20B",
+   "set": "B",
+   "pair": "P20",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "如圖，直四角柱的底面是等腰梯形，上底 2 公分、下底 14 公分、腰 10 公分、梯形的高 8 公分，柱高 5 公分。這個四角柱的體積是多少立方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "400 立方公分",
+     "mis": "SP30",
+     "feedback": "你把腰 10 當成梯形的高，底面積算成 (2＋14)×10÷2，體積 400。梯形的高要和底邊垂直，是 8，體積 320。"
+    },
+    {
+     "key": "B",
+     "text": "320 立方公分",
+     "mis": null,
+     "feedback": "正確！底面積＝(2＋14)×8÷2＝64，體積＝64×5＝320。"
+    },
+    {
+     "key": "C",
+     "text": "640 立方公分",
+     "mis": "SP28",
+     "feedback": "你算梯形面積時忘了除以 2，(2＋14)×8×5＝640。梯形面積＝(上底＋下底)×高÷2＝64，體積 320。"
+    },
+    {
+     "key": "D",
+     "text": "200 立方公分",
+     "mis": "SP29",
+     "feedback": "你把柱高 5 也當成梯形的高，底面積算成 (2＋14)×5÷2，體積 200。梯形的高是 8（底面裡的高），柱高 5 只在最後乘一次，體積 320。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(2+14)×8÷2×5"
+   },
+   "hint": "先找出底面是哪一個圖形，再分清楚圖上哪一條是底面裡的高、哪一條是柱高。",
+   "seg": "九下3-1-S3",
+   "fig": "<svg viewBox=\"0 36 240 138\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"20.0,150.0 146.0,150.0 92.0,78.0 74.0,78.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"74.0\" y1=\"78.0\" x2=\"114.0\" y2=\"56.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"92.0\" y1=\"78.0\" x2=\"132.0\" y2=\"56.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"146.0\" y1=\"150.0\" x2=\"186.0\" y2=\"128.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"114.0\" y1=\"56.0\" x2=\"132.0\" y2=\"56.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"132.0\" y1=\"56.0\" x2=\"186.0\" y2=\"128.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"60.0\" y1=\"128.0\" x2=\"186.0\" y2=\"128.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"60.0\" y1=\"128.0\" x2=\"114.0\" y2=\"56.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"20.0\" y1=\"150.0\" x2=\"60.0\" y2=\"128.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"74.0\" y1=\"78.0\" x2=\"74.0\" y2=\"150.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><polyline points=\"74.0,142.0 82.0,142.0 82.0,150.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"123.0\" y=\"51.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">2</text><text x=\"83.0\" y=\"167.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">14</text><text x=\"38.0\" y=\"112.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#333\">10</text><text x=\"80.0\" y=\"120.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#333\">8</text><text x=\"173.0\" y=\"151.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#333\">5</text></svg>"
+  },
+  {
+   "id": "P21A",
+   "set": "A",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "直三角柱的底面是等腰三角形，底邊 12 公分、兩腰都是 10 公分，柱高 5 公分。這個三角柱的體積是多少立方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "150 立方公分",
+     "mis": "SP29",
+     "feedback": "你把柱高 5 也當成底面三角形的高，體積算成 12×5÷2×5＝150。三角形的高在底面裡，由畢氏定理得 8；柱高 5 只在最後乘一次，體積 240。"
+    },
+    {
+     "key": "B",
+     "text": "480 立方公分",
+     "mis": "SP28",
+     "feedback": "你算三角形面積時忘了除以 2，12×8×5＝480。三角形面積＝底×高÷2＝48，體積 240。"
+    },
+    {
+     "key": "C",
+     "text": "240 立方公分",
+     "mis": null,
+     "feedback": "正確！底面三角形的高＝√(10^2−6^2)＝8，底面積＝12×8÷2＝48，體積＝48×5＝240。"
+    },
+    {
+     "key": "D",
+     "text": "120 立方公分",
+     "mis": "SP19",
+     "feedback": "你用 10−6＝4 當三角形的高，體積 12×4÷2×5＝120。腰、半個底邊和高組成直角三角形，要用畢氏定理，高＝√(10^2−6^2)＝8。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "piRad",
+    "expr": "12×√(10^2-6^2)÷2×5"
+   },
+   "hint": "算底面積要用到三角形的高。從頂點畫一條和底邊垂直的線，會出現什麼三角形？",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P21B",
+   "set": "B",
+   "pair": "P21",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "直三角柱的底面是等腰三角形，底邊 16 公分、兩腰都是 17 公分，柱高 3 公分。這個三角柱的體積是多少立方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "360 立方公分",
+     "mis": null,
+     "feedback": "正確！底面三角形的高＝√(17^2−8^2)＝15，底面積＝16×15÷2＝120，體積＝120×3＝360。"
+    },
+    {
+     "key": "B",
+     "text": "216 立方公分",
+     "mis": "SP19",
+     "feedback": "你用 17−8＝9 當三角形的高，體積 16×9÷2×3＝216。腰、半個底邊和高組成直角三角形，要用畢氏定理，高＝√(17^2−8^2)＝15。"
+    },
+    {
+     "key": "C",
+     "text": "720 立方公分",
+     "mis": "SP28",
+     "feedback": "你算三角形面積時忘了除以 2，16×15×3＝720。三角形面積＝底×高÷2＝120，體積 360。"
+    },
+    {
+     "key": "D",
+     "text": "72 立方公分",
+     "mis": "SP29",
+     "feedback": "你把柱高 3 也當成底面三角形的高，體積算成 16×3÷2×3＝72。三角形的高在底面裡，由畢氏定理得 15；柱高 3 只在最後乘一次，體積 360。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "piRad",
+    "expr": "16×√(17^2-8^2)÷2×3"
+   },
+   "hint": "算底面積要用到三角形的高。從頂點畫一條和底邊垂直的線，會出現什麼三角形？",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P22A",
+   "set": "A",
+   "pair": "P22",
+   "bloom": "分析",
+   "lc": "S-9-13",
+   "stem": "圓柱甲：底半徑 4 公分、高 10 公分；圓柱乙：底半徑 1 公分、高 2 公分。甲的體積是乙的幾倍？",
+   "options": [
+    {
+     "key": "A",
+     "text": "16 倍",
+     "mis": "SP14",
+     "feedback": "你只比了底面積（16π÷π＝16），忘了高也不同：甲高 10、乙高 2。體積要算底面積×高，得 80 倍。"
+    },
+    {
+     "key": "B",
+     "text": "80 倍",
+     "mis": null,
+     "feedback": "正確！甲 π×4^2×10＝160π，乙 π×1^2×2＝2π，160π÷2π＝80。"
+    },
+    {
+     "key": "C",
+     "text": "5 倍",
+     "mis": "SP15",
+     "feedback": "你只比了高（10÷2＝5），忘了底面積也不同。體積＝底面積×高，甲 160π、乙 2π，是 80 倍。"
+    },
+    {
+     "key": "D",
+     "text": "20 倍",
+     "mis": "SP31",
+     "feedback": "你以為半徑是 4 倍，底面積也是 4 倍，算成 4×5＝20。底面積是半徑平方乘 π，要算 4^2÷1^2＝16 倍，體積 80 倍。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "(4^2×10)÷(1^2×2)"
+   },
+   "hint": "底半徑和高都不一樣，先分別算出兩個圓柱的體積，再比較。",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P22B",
+   "set": "B",
+   "pair": "P22",
+   "bloom": "分析",
+   "lc": "S-9-13",
+   "stem": "圓柱甲：底半徑 3 公分、高 14 公分；圓柱乙：底半徑 1 公分、高 2 公分。甲的體積是乙的幾倍？",
+   "options": [
+    {
+     "key": "A",
+     "text": "9 倍",
+     "mis": "SP14",
+     "feedback": "你只比了底面積（9π÷π＝9），忘了高也不同：甲高 14、乙高 2。體積要算底面積×高，得 63 倍。"
+    },
+    {
+     "key": "B",
+     "text": "7 倍",
+     "mis": "SP15",
+     "feedback": "你只比了高（14÷2＝7），忘了底面積也不同。體積＝底面積×高，甲 126π、乙 2π，是 63 倍。"
+    },
+    {
+     "key": "C",
+     "text": "21 倍",
+     "mis": "SP31",
+     "feedback": "你以為半徑是 3 倍，底面積也是 3 倍，算成 3×7＝21。底面積是半徑平方乘 π，要算 3^2÷1^2＝9 倍，體積 63 倍。"
+    },
+    {
+     "key": "D",
+     "text": "63 倍",
+     "mis": null,
+     "feedback": "正確！甲 π×3^2×14＝126π，乙 π×1^2×2＝2π，126π÷2π＝63。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "(3^2×14)÷(1^2×2)"
+   },
+   "hint": "底半徑和高都不一樣，先分別算出兩個圓柱的體積，再比較。",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P23A",
+   "set": "A",
+   "pair": "P23",
+   "bloom": "理解",
+   "lc": "S-9-13",
+   "stem": "一個圓柱的底面半徑變成原來的 3 倍，高變成原來的 2 倍。新的圓柱體積是原來的幾倍？",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 倍",
+     "mis": "SP31",
+     "feedback": "你以為半徑變 3 倍，底面積也變 3 倍，算成 3×2＝6。底面積和半徑的平方成正比，要變 3^2＝9 倍，體積 18 倍。"
+    },
+    {
+     "key": "B",
+     "text": "54 倍",
+     "mis": "SP32",
+     "feedback": "你把半徑變 3 倍想成體積變 3^3＝27 倍，再乘高的 2 倍得 54。圓柱的半徑只影響底面積，變 3^2 倍，體積 18 倍。"
+    },
+    {
+     "key": "C",
+     "text": "2 倍",
+     "mis": "SP15",
+     "feedback": "你只看高變成 2 倍，忘了半徑也變了。底面積變成 3^2＝9 倍，體積是 9×2＝18 倍。"
+    },
+    {
+     "key": "D",
+     "text": "18 倍",
+     "mis": null,
+     "feedback": "正確！體積＝π×半徑^2×高，新的體積是原來的 3^2×2＝18 倍。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "value",
+    "expr": "3^2×2"
+   },
+   "hint": "設原來半徑 r、高 h，寫出新、舊兩個體積再相除。",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P23B",
+   "set": "B",
+   "pair": "P23",
+   "bloom": "理解",
+   "lc": "S-9-13",
+   "stem": "一個圓柱的底面半徑變成原來的 2 倍，高變成原來的 5 倍。新的圓柱體積是原來的幾倍？",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 倍",
+     "mis": "SP31",
+     "feedback": "你以為半徑變 2 倍，底面積也變 2 倍，算成 2×5＝10。底面積和半徑的平方成正比，要變 2^2＝4 倍，體積 20 倍。"
+    },
+    {
+     "key": "B",
+     "text": "20 倍",
+     "mis": null,
+     "feedback": "正確！體積＝π×半徑^2×高，新的體積是原來的 2^2×5＝20 倍。"
+    },
+    {
+     "key": "C",
+     "text": "5 倍",
+     "mis": "SP15",
+     "feedback": "你只看高變成 5 倍，忘了半徑也變了。底面積變成 2^2＝4 倍，體積是 4×5＝20 倍。"
+    },
+    {
+     "key": "D",
+     "text": "40 倍",
+     "mis": "SP32",
+     "feedback": "你把半徑變 2 倍想成體積變 2^3＝8 倍，再乘高的 5 倍得 40。圓柱的半徑只影響底面積，變 2^2 倍，體積 20 倍。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "value",
+    "expr": "2^2×5"
+   },
+   "hint": "設原來半徑 r、高 h，寫出新、舊兩個體積再相除。",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P24A",
+   "set": "A",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "一個沒有蓋子的圓柱形鐵桶，底面直徑 10 公分、高 8 公分。做這個鐵桶要用多少平方公分的鐵皮？（接縫不計）",
+   "options": [
+    {
+     "key": "A",
+     "text": "105π",
+     "mis": null,
+     "feedback": "正確！半徑是 5，沒有蓋子只有一個底 π×5^2＝25π，側面 2×π×5×8＝80π，合計 105π。"
+    },
+    {
+     "key": "B",
+     "text": "225π",
+     "mis": "SP12",
+     "feedback": "你把側面積算成底面積×高（25π×8＝200π），加底得 225π。側面攤開是長方形，長＝底圓周長 10π，面積 10π×8＝80π，合計 105π。"
+    },
+    {
+     "key": "C",
+     "text": "260π",
+     "mis": "SP13",
+     "feedback": "你把直徑 10 當成半徑，算成 π×10^2＋2×π×10×8＝260π。半徑是 5，底 π×5^2＝25π、側面 2×π×5×8＝80π，合計 105π。"
+    },
+    {
+     "key": "D",
+     "text": "130π",
+     "mis": "SP33",
+     "feedback": "你算了上、下兩個底，2×25π＋80π＝130π。鐵桶沒有蓋子，只有下面一個底，應該是 105π。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "sameExpr",
+    "expr": "π×5^2+2×π×5×8"
+   },
+   "hint": "先畫出展開圖，數一數這個鐵桶有哪幾個面；再看清楚題目給的是直徑還是半徑。",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P24B",
+   "set": "B",
+   "pair": "P24",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "一個沒有蓋子的圓柱形鐵桶，底面直徑 12 公分、高 4 公分。做這個鐵桶要用多少平方公分的鐵皮？（接縫不計）",
+   "options": [
+    {
+     "key": "A",
+     "text": "120π",
+     "mis": "SP33",
+     "feedback": "你算了上、下兩個底，2×36π＋48π＝120π。鐵桶沒有蓋子，只有下面一個底，應該是 84π。"
+    },
+    {
+     "key": "B",
+     "text": "240π",
+     "mis": "SP13",
+     "feedback": "你把直徑 12 當成半徑，算成 π×12^2＋2×π×12×4＝240π。半徑是 6，底 π×6^2＝36π、側面 2×π×6×4＝48π，合計 84π。"
+    },
+    {
+     "key": "C",
+     "text": "84π",
+     "mis": null,
+     "feedback": "正確！半徑是 6，沒有蓋子只有一個底 π×6^2＝36π，側面 2×π×6×4＝48π，合計 84π。"
+    },
+    {
+     "key": "D",
+     "text": "180π",
+     "mis": "SP12",
+     "feedback": "你把側面積算成底面積×高（36π×4＝144π），加底得 180π。側面攤開是長方形，長＝底圓周長 12π，面積 12π×4＝48π，合計 84π。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "sameExpr",
+    "expr": "π×6^2+2×π×6×4"
+   },
+   "hint": "先畫出展開圖，數一數這個鐵桶有哪幾個面；再看清楚題目給的是直徑還是半徑。",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P25A",
+   "set": "A",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "直三角柱的底面是直角三角形，兩股 5 公分、12 公分，柱高 10 公分。這個三角柱的側面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "340 平方公分",
+     "mis": "SP19",
+     "feedback": "你把斜邊寫成 5＋12＝17，側面積算成 (5＋12＋17)×10＝340。斜邊要用畢氏定理，√(5^2＋12^2)＝13，側面積 300。"
+    },
+    {
+     "key": "B",
+     "text": "170 平方公分",
+     "mis": "SP04",
+     "feedback": "你只算了 (5＋12)×10＝170，漏了斜邊那一面。側面攤開的長要等於底面周長 5＋12＋13，側面積 300。"
+    },
+    {
+     "key": "C",
+     "text": "300 平方公分",
+     "mis": null,
+     "feedback": "正確！斜邊＝√(5^2＋12^2)＝13，側面積＝底面周長×柱高＝(5＋12＋13)×10＝300。"
+    },
+    {
+     "key": "D",
+     "text": "360 平方公分",
+     "mis": "SP34",
+     "feedback": "你把兩個底面 2×(5×12÷2)＝60 也加進去，得 360，這是表面積。題目問側面積，只算三個長方形，300。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "piRad",
+    "expr": "(5+12+√(5^2+12^2))×10"
+   },
+   "hint": "側面攤開是幾個長方形？每個長方形的長和寬，各是三角柱的哪一條邊？還缺哪一條邊的長？",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P25B",
+   "set": "B",
+   "pair": "P25",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "直三角柱的底面是直角三角形，兩股 8 公分、15 公分，柱高 7 公分。這個三角柱的側面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "322 平方公分",
+     "mis": "SP19",
+     "feedback": "你把斜邊寫成 8＋15＝23，側面積算成 (8＋15＋23)×7＝322。斜邊要用畢氏定理，√(8^2＋15^2)＝17，側面積 280。"
+    },
+    {
+     "key": "B",
+     "text": "280 平方公分",
+     "mis": null,
+     "feedback": "正確！斜邊＝√(8^2＋15^2)＝17，側面積＝底面周長×柱高＝(8＋15＋17)×7＝280。"
+    },
+    {
+     "key": "C",
+     "text": "400 平方公分",
+     "mis": "SP34",
+     "feedback": "你把兩個底面 2×(8×15÷2)＝120 也加進去，得 400，這是表面積。題目問側面積，只算三個長方形，280。"
+    },
+    {
+     "key": "D",
+     "text": "161 平方公分",
+     "mis": "SP04",
+     "feedback": "你只算了 (8＋15)×7＝161，漏了斜邊那一面。側面攤開的長要等於底面周長 8＋15＋17，側面積 280。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "piRad",
+    "expr": "(8+15+√(8^2+15^2))×7"
+   },
+   "hint": "側面攤開是幾個長方形？每個長方形的長和寬，各是三角柱的哪一條邊？還缺哪一條邊的長？",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P26A",
+   "set": "A",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "直三角柱的底面是直角三角形，兩股 6 公分、8 公分，柱高 5 公分。這個三角柱的表面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "144 平方公分",
+     "mis": "SP06",
+     "feedback": "你只算了一個底面，24＋120＝144。三角柱有上、下兩個底面，要算 2×24＝48，合計 168。"
+    },
+    {
+     "key": "B",
+     "text": "168 平方公分",
+     "mis": null,
+     "feedback": "正確！斜邊＝√(6^2＋8^2)＝10；兩個底面 2×(6×8÷2)＝48，側面 (6＋8＋10)×5＝120，合計 168。"
+    },
+    {
+     "key": "C",
+     "text": "120 平方公分",
+     "mis": "SP34",
+     "feedback": "你只算了側面積，(6＋8＋10)×5＝120。表面積還要加上、下兩個底面 2×(6×8÷2)＝48，合計 168。"
+    },
+    {
+     "key": "D",
+     "text": "118 平方公分",
+     "mis": "SP04",
+     "feedback": "你的側面只算了 (6＋8)×5＝70，加上兩個底面得 118，漏了斜邊那一面。側面攤開的長要等於底面周長 6＋8＋10＝24，合計 168。"
+    }
+   ],
+   "answer": "B",
+   "check": {
+    "type": "piRad",
+    "expr": "2×(6×8÷2)+(6+8+√(6^2+8^2))×5"
+   },
+   "hint": "把三角柱攤開，一面一面數，一共有幾個面？還缺哪一條邊的長？",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P26B",
+   "set": "B",
+   "pair": "P26",
+   "bloom": "應用",
+   "lc": "S-9-13",
+   "stem": "直三角柱的底面是直角三角形，兩股 7 公分、24 公分，柱高 4 公分。這個三角柱的表面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "224 平方公分",
+     "mis": "SP34",
+     "feedback": "你只算了側面積，(7＋24＋25)×4＝224。表面積還要加上、下兩個底面 2×(7×24÷2)＝168，合計 392。"
+    },
+    {
+     "key": "B",
+     "text": "292 平方公分",
+     "mis": "SP04",
+     "feedback": "你的側面只算了 (7＋24)×4＝124，加上兩個底面得 292，漏了斜邊那一面。側面攤開的長要等於底面周長 7＋24＋25＝56，合計 392。"
+    },
+    {
+     "key": "C",
+     "text": "392 平方公分",
+     "mis": null,
+     "feedback": "正確！斜邊＝√(7^2＋24^2)＝25；兩個底面 2×(7×24÷2)＝168，側面 (7＋24＋25)×4＝224，合計 392。"
+    },
+    {
+     "key": "D",
+     "text": "308 平方公分",
+     "mis": "SP06",
+     "feedback": "你只算了一個底面，84＋224＝308。三角柱有上、下兩個底面，要算 2×84＝168，合計 392。"
+    }
+   ],
+   "answer": "C",
+   "check": {
+    "type": "piRad",
+    "expr": "2×(7×24÷2)+(7+24+√(7^2+24^2))×4"
+   },
+   "hint": "把三角柱攤開，一面一面數，一共有幾個面？還缺哪一條邊的長？",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P27A",
+   "set": "A",
+   "pair": "P27",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊），AF、BG 分別是長方形 ABFE、BCGF 的對角線。把 5 條直線編號如下，1 號 AF、2 號 CG、3 號 EH、4 號 BC、5 號 BG。哪幾條直線和平面 ABFE 垂直？",
+   "options": [
+    {
+     "key": "A",
+     "text": "2、3、4、5",
+     "mis": "SP11",
+     "feedback": "你以為平面 BCGF、ADHE 垂直平面 ABFE，這兩個面上的 CG、EH、BC、BG 就都垂直平面 ABFE。BG 是斜的，CG 和平面 ABFE 平行，只有和交線垂直的 EH、BC 才垂直平面 ABFE。"
+    },
+    {
+     "key": "B",
+     "text": "3、4、5",
+     "mis": "SP02",
+     "feedback": "你看到 BG 和平面 ABFE 上的 AB 垂直，就把 5 號 BG 也算進去。只垂直一條直線不夠，BG 和 BF 不垂直，所以 BG 不垂直平面 ABFE。"
+    },
+    {
+     "key": "C",
+     "text": "只有 2",
+     "mis": "SP38",
+     "feedback": "你選了直立的 CG，把「垂直」想成「直立」。平面 ABFE 本身就是直立的，CG 和它平行；和平面 ABFE 垂直的是 EH、BC。"
+    },
+    {
+     "key": "D",
+     "text": "3、4",
+     "mis": null,
+     "feedback": "正確！EH 和 EA、EF 都垂直，BC 和 BA、BF 都垂直，所以 EH、BC 都和平面 ABFE 垂直。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "3",
+     "4"
+    ]
+   },
+   "hint": "直線垂直平面時，平面上通過交點的每一條直線都要和它垂直，一條一條檢查。平面不一定是水平的。",
+   "seg": "九下3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"35.0\" y1=\"65.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"65.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"145.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"145.0\" x2=\"35.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"35.0\" y1=\"65.0\" x2=\"80.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"200.0\" y2=\"35.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"155.0\" y2=\"65.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"35.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"200.0\" y1=\"115.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"80.0\" y1=\"35.0\" x2=\"80.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"35.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"80.0\" y1=\"115.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"35.0\" y1=\"65.0\" x2=\"155.0\" y2=\"145.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"155.0\" y1=\"65.0\" x2=\"200.0\" y2=\"115.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"25.0\" y=\"70.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"147.0\" y=\"61.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"161.0\" y=\"162.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"25.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"70.0\" y=\"34.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"210.0\" y=\"40.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"210.0\" y=\"126.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"70.0\" y=\"114.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P27B",
+   "set": "B",
+   "pair": "P27",
+   "bloom": "理解",
+   "lc": "S-9-12",
+   "stem": "如圖，長方體 ABCD−EFGH（虛線是看不見的邊），AC、BG 分別是長方形 ABCD、BCGF 的對角線。把 5 條直線編號如下，1 號 CD、2 號 AC、3 號 AE、4 號 BG、5 號 EF。哪幾條直線和平面 BCGF 垂直？",
+   "options": [
+    {
+     "key": "A",
+     "text": "1、5",
+     "mis": null,
+     "feedback": "正確！CD 和 CB、CG 都垂直，EF 和 FB、FG 都垂直，所以 CD、EF 都和平面 BCGF 垂直。"
+    },
+    {
+     "key": "B",
+     "text": "1、2、5",
+     "mis": "SP02",
+     "feedback": "你看到 AC 和平面 BCGF 上的 CG 垂直，就把 2 號 AC 也算進去。只垂直一條直線不夠，AC 和 BC 不垂直，所以 AC 不垂直平面 BCGF。"
+    },
+    {
+     "key": "C",
+     "text": "只有 3",
+     "mis": "SP38",
+     "feedback": "你選了直立的 AE，把「垂直」想成「直立」。平面 BCGF 本身就是直立的，AE 和它平行；和平面 BCGF 垂直的是 CD、EF。"
+    },
+    {
+     "key": "D",
+     "text": "1、2、3、5",
+     "mis": "SP11",
+     "feedback": "你以為平面 ABCD、ABFE 垂直平面 BCGF，這兩個面上的 CD、AC、AE、EF 就都垂直平面 BCGF。AC 是斜的，AE 和平面 BCGF 平行，只有和交線垂直的 CD、EF 才垂直平面 BCGF。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "valSet",
+    "exprs": [
+     "1",
+     "5"
+    ]
+   },
+   "hint": "直線垂直平面時，平面上通過交點的每一條直線都要和它垂直，一條一條檢查。平面不一定是水平的。",
+   "seg": "九下3-1-S1",
+   "fig": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"33.0\" y1=\"62.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"62.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"152.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"152.0\" x2=\"33.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"88.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"193.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"138.0\" y2=\"62.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"30.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"193.0\" y1=\"120.0\" x2=\"138.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"88.0\" y1=\"30.0\" x2=\"88.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"33.0\" y2=\"152.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"88.0\" y1=\"120.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" fill=\"none\"/><line x1=\"33.0\" y1=\"62.0\" x2=\"193.0\" y2=\"30.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><line x1=\"138.0\" y1=\"62.0\" x2=\"193.0\" y2=\"120.0\" stroke=\"#333\" stroke-width=\"1.6\" fill=\"none\"/><text x=\"23.0\" y=\"67.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"130.0\" y=\"58.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"144.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">F</text><text x=\"23.0\" y=\"165.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">E</text><text x=\"78.0\" y=\"29.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text><text x=\"203.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"203.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">G</text><text x=\"78.0\" y=\"119.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">H</text></svg>"
+  },
+  {
+   "id": "P28A",
+   "set": "A",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-9-13",
+   "stem": "一張平行四邊形紙片，底邊長 6π 公分、斜邊長 5 公分，兩條底邊的距離是 4 公分。把兩條斜邊剛好接合捲成側面（底邊剛好繞底圓一圈），再黏上兩個底面做成圓柱。這個圓柱的表面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "42π",
+     "mis": null,
+     "feedback": "正確！底圓周長 6π，半徑 3，兩個底面 2×π×3^2＝18π；側面就是這張紙，面積＝底×高＝6π×4＝24π，合計 42π。"
+    },
+    {
+     "key": "B",
+     "text": "不能捲成圓柱",
+     "mis": "SP03",
+     "feedback": "平行四邊形也可以：兩條斜邊接起來，底邊繞底圓一圈。底圓周長 6π，半徑 3，表面積 42π。"
+    },
+    {
+     "key": "C",
+     "text": "48π",
+     "mis": "SP30",
+     "feedback": "你把斜邊 5 當成高，側面算成 6π×5＝30π，合計 48π。平行四邊形面積是底×高，高是兩條底邊的距離 4，側面 24π，合計 42π。"
+    },
+    {
+     "key": "D",
+     "text": "24π",
+     "mis": "SP34",
+     "feedback": "你只算了紙片的面積 6π×4＝24π，這是側面積。表面積還要加兩個底面 2×π×3^2＝18π，合計 42π。"
+    }
+   ],
+   "answer": "A",
+   "check": {
+    "type": "sameExpr",
+    "expr": "2×π×3^2+6×π×4"
+   },
+   "hint": "做好的圓柱有哪幾個面？圓柱的高是紙片上的哪一段長？",
+   "seg": "九下3-1-S3"
+  },
+  {
+   "id": "P28B",
+   "set": "B",
+   "pair": "P28",
+   "bloom": "分析",
+   "lc": "S-9-13",
+   "stem": "一張平行四邊形紙片，底邊長 14π 公分、斜邊長 25 公分，兩條底邊的距離是 24 公分。把兩條斜邊剛好接合捲成側面（底邊剛好繞底圓一圈），再黏上兩個底面做成圓柱。這個圓柱的表面積是多少平方公分？",
+   "options": [
+    {
+     "key": "A",
+     "text": "336π",
+     "mis": "SP34",
+     "feedback": "你只算了紙片的面積 14π×24＝336π，這是側面積。表面積還要加兩個底面 2×π×7^2＝98π，合計 434π。"
+    },
+    {
+     "key": "B",
+     "text": "448π",
+     "mis": "SP30",
+     "feedback": "你把斜邊 25 當成高，側面算成 14π×25＝350π，合計 448π。平行四邊形面積是底×高，高是兩條底邊的距離 24，側面 336π，合計 434π。"
+    },
+    {
+     "key": "C",
+     "text": "不能捲成圓柱",
+     "mis": "SP03",
+     "feedback": "平行四邊形也可以：兩條斜邊接起來，底邊繞底圓一圈。底圓周長 14π，半徑 7，表面積 434π。"
+    },
+    {
+     "key": "D",
+     "text": "434π",
+     "mis": null,
+     "feedback": "正確！底圓周長 14π，半徑 7，兩個底面 2×π×7^2＝98π；側面就是這張紙，面積＝底×高＝14π×24＝336π，合計 434π。"
+    }
+   ],
+   "answer": "D",
+   "check": {
+    "type": "sameExpr",
+    "expr": "2×π×7^2+14×π×24"
+   },
+   "hint": "做好的圓柱有哪幾個面？圓柱的高是紙片上的哪一段長？",
+   "seg": "九下3-1-S3"
   }
  ],
- "note": "每組平行題（P01～P09）：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或圖形；P09 為進階（optional）"
+ "note": "每組平行題：A 卷第一場、B 卷第二場；同一組的誘答對應相同迷思，只換數字或圖形；P01～P09 原題，P10～P28 為擴充（2026-12-09 起草、2026-12-22 依審題修改）；P09、P17、P18 為進階（optional）"
 }
