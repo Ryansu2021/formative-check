@@ -1,5 +1,5 @@
 rules_version = '2';
-// 規則版本：fa-rules v3.43（2026-11-19；含 ownerUid、net、soc 分支、完整題庫 banks）。主控台「規則」頁第 3 行不是這一行＝還沒發布最新版。
+// 規則版本：fa-rules v3.43＋eq（2026-12-21；v3.43 全部保留，另加 ③ 單元入口進度監看 eq_classes）。主控台「規則」頁第 3 行不是這一行＝還沒發布最新版。
 
 // ============================================================
 //  Firebase 專案 prime-challenge 的完整安全規則
@@ -141,6 +141,48 @@ service cloud.firestore {
     //   放在 fa_usage（不放 fa_sessions 底下）：結束場次只刪作答資料，完整題庫和出題紀錄一樣保留；代碼日後被別的老師用到也讀不到
     match /fa_usage/{uid}/banks/{rest=**} {
       allow read, write: if faAdmin() || (faSignedTeacher() && request.auth.uid == uid);
+    }
+
+    // ---------------- ③ 單元入口進度監看（eq_classes；2026-12-21 新增，七上第三章單元入口＋老師進度看板） ----------------
+    //   班級：老師（Google 登入）建立，代碼 4～8 碼英數；學生（匿名登入）用「代碼＋座號」占一個座號，只能寫自己的進度
+    function eqClass(code) {
+      return get(/databases/$(database)/documents/eq_classes/$(code)).data;
+    }
+    function eqOwner(code) {
+      return faAdmin() || (request.auth != null && eqClass(code).ownerUid == request.auth.uid);
+    }
+    function eqStudentData(d) {
+      return d.keys().hasOnly(['uid', 'seat', 'where', 'done', 'doneN', 'total', 'ok', 'wrong', 'reveal', 'wrongBy', 'last', 'joined'])
+        && d.done is map && d.done.size() <= 80
+        && d.wrongBy is map && d.wrongBy.size() <= 80
+        && d.where is map;
+    }
+    match /eq_classes/{code} {
+      allow get: if request.auth != null;
+      allow list: if faAdmin() || (faSignedTeacher() && resource.data.ownerUid == request.auth.uid);
+      allow create: if faSignedTeacher() && code.matches('^[A-Z0-9]{4,8}$')
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if (faAdmin() || resource.data.ownerUid == request.auth.uid)
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if faAdmin() || resource.data.ownerUid == request.auth.uid;
+
+      match /students/{seat} {
+        allow get: if eqOwner(code)
+          || (request.auth != null && (resource == null || resource.data.uid == request.auth.uid));
+        allow list, delete: if eqOwner(code);
+        allow create: if request.auth != null
+          && seat.matches('^[1-9][0-9]?$')
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.seat == int(seat)
+          && eqClass(code).active == true
+          && eqStudentData(request.resource.data);
+        allow update: if request.auth != null
+          && resource.data.uid == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.seat == resource.data.seat
+          && eqClass(code).active == true
+          && eqStudentData(request.resource.data);
+      }
     }
   }
 }
