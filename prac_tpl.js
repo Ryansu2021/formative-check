@@ -3515,6 +3515,231 @@ var __PV = window.FAVerify;
     rayLen: '以為射線有長度', lineLen: '以為直線有長度', segLen: '線段的長算錯', offLine: '點不在這條線上' });
   G.FAGeoTerm20 = GTERM20;   // 測試用（tests/test_verify_b20_七下6-1.js）
   // @@B20-七下6-1-MOD-END
+  // @@B21-九下1-1-MOD-BEGIN
+  // v3.119（九下1-1 QU15）：怎樣畫 y＝ax^2 的圖形、圖形的樣子（paraDraw）
+  //   check：{ type:'paraDraw', f:'2x^2', diagMis:{ QU14:'halfOnly', QU07:'polyline', QU15:'vertEnd' } }；f 只收對稱於 y 軸、頂點在原點的 y＝ax^2（a≠0）
+  //   選項依「，」（括號外）拆成子句，每句自己判斷；全部成立才成立。看不懂的寫法一律丟錯：正解 → fail、誘答 → manual
+  //   描點：「x 取 −3～3 的整數描點」「x 取 −2、0、2 描點」「只取 x＝0、1、2 描點」「只描 x≧0 的點」「描出 (−2, 8)、(0, 0)、(2, 8)」「描好點（以後）」；只有一邊 → halfOnly、描的點不在圖形上 → offCurve
+  //   連線：「用平滑曲線連接」；「用直尺把相鄰兩點連成線段」「用直尺連成 V 字」→ polyline
+  //   兩端：「兩端再往外（、往上）延伸」；「兩端再改畫成往上的鉛垂線」→ vertEnd
+  //   圖形：「圖形兩端一直往外延伸」「圖形兩端會變成往上的鉛垂線」「圖形在 y 軸兩邊都有」「圖形只在 y 軸右邊」「(1, 2) 和 (2, 8) 之間的圖形是曲線／線段」「通過 (p, q)」「沒有 x 坐標是 20 的點」
+  const DRAW21 = (() => {
+    const zero = Q(0n);
+    const scene = ck => { const F = pbQuadOf(ck.f); if (F.a.n === 0n || F.b.n !== 0n || F.c.n !== 0n) throw new Error('paraDraw 的 f 要是 y＝ax^2（a≠0）'); return F; };
+    const on = (F, p) => qEq(F.f(p[0]), p[1]);
+    const split = t => { const out = []; let cur = '', d = 0; for (const ch of t) { if (ch === '(') d++; if (ch === ')') d--; if (!d && /[，；]/.test(ch)) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur);
+      return out.map(s => s.replace(/^(?:所以|因此|而且|再(?=用|把))/, '')).filter(Boolean); };
+    const ptText = p => `(${fmtQ(p[0])}, ${fmtQ(p[1])})`;
+    // 描點的 x：兩邊都有 → 成立；只有一邊 → halfOnly
+    const side = xs => { if (xs.length < 3) throw new Error('描的點不到 3 個，說不準'); if (new Set(xs.map(fmtQ)).size !== xs.length) throw new Error('描的點重複');
+      const L = xs.some(x => pbSg(x) < 0), Rr = xs.some(x => pbSg(x) > 0);
+      if (L && Rr) { if (!xs.every(x => xs.some(y => qEq(y, qNeg(x))))) throw new Error('兩邊描的點不對稱，說不準'); return ['', 'y 軸兩邊都有描點']; }
+      return ['halfOnly', `只描了 y 軸${Rr ? '右' : '左'}邊的點`]; };
+    function clause(c, F, st) {
+      let m;
+      const conn = s => /^用平滑曲線連接$/.test(s) ? ['', '用平滑曲線連接'] : /^用直尺(?:把相鄰兩點)?連成(?:線段|V字)$/.test(s) ? ['polyline', '把點連成折線'] : null;
+      if ((m = /^x取(−?\d+)～(−?\d+)的整數描點$/.exec(c))) { const a = parseInt(m[1].replace('−', '-'), 10), b = parseInt(m[2].replace('−', '-'), 10); if (!(b > a && b - a <= 40)) throw new Error('描點範圍不對'); st.pts = true;
+        return side(Array.from({ length: b - a + 1 }, (_, i) => Q(BigInt(a + i)))); }
+      if ((m = /^(?:只)?(?:x取|取x＝|描x＝)([−\d\/、]+)(?:描點|的點)$/.exec(c))) { st.pts = true; return side(m[1].split('、').map(pbNum)); }
+      if ((m = /^只描x(≧|≥|≦|≤)0的點$/.exec(c))) { st.pts = true; return ['halfOnly', `只描了 y 軸${/[≧≥]/.test(m[1]) ? '右' : '左'}邊的點`]; }
+      if ((m = /^描出(\(.+\))$/.exec(c))) { const ps = m[1].split(/、(?=\()/).map(pbPt), bad = ps.find(p => !on(F, p)); st.pts = true; if (bad) return ['offCurve', `${ptText(bad)} 不在圖形上`]; return side(ps.map(p => p[0])); }
+      if (/^描好點(?:以後)?$/.test(c)) { st.pts = true; return ['', '']; }
+      if ((m = /^描好點(用.+)$/.exec(c)) && conn(m[1])) { st.pts = st.con = true; return conn(m[1]); }
+      if (conn(c)) { st.con = true; return conn(c); }
+      if ((m = /^兩端(?:再|繼續)往外(?:、往(上|下))?延伸$/.exec(c))) return !m[1] || (m[1] === '上') === (pbSg(F.a) > 0) ? ['', '兩端一直往外'] : ['wrongDir', '開口方向弄反'];
+      if ((m = /^(?:把)?兩端(?:再)?(?:改畫成|接成)往(上|下)的鉛垂線$/.exec(c))) return ['vertEnd', 'x 往外多少，圖形上都還有點，不會變成鉛垂線'];
+      if (/^就畫完了$/.test(c)) return ['', ''];
+      if ((m = /^畫出(右|左)半邊就完成$/.exec(c))) return ['halfOnly', '只畫了一半'];
+      // 圖形的敘述
+      st.claim = st.claim || /^(圖形|\(|通過|沒有x坐標)/.test(c);
+      if (/^圖形兩端(?:會)?一直往外延伸$/.test(c)) return ['', 'x 可以是任何數'];
+      if ((m = /^圖形兩端會變成往(上|下)的鉛垂線$/.exec(c))) return ['vertEnd', '同一個 x 只有一個 y，圖形不會有鉛垂的部分'];
+      if (/^圖形在y軸兩邊都有$/.test(c)) return ['', '圖形對稱於 y 軸'];
+      if ((m = /^圖形只在y軸(右|左)邊$/.exec(c))) return ['halfOnly', '圖形對稱於 y 軸，兩邊都有'];
+      if ((m = /^(\([^()]+\))和(\([^()]+\))之間的圖形是(曲線|線段)$/.exec(c))) { const p = pbPt(m[1]), q = pbPt(m[2]); if (!on(F, p) || !on(F, q) || qEq(p[0], q[0])) throw new Error('兩點要在圖形上而且不同');
+        st.seg = m[3] === '線段' ? [p, q] : null; const mid = qDiv(qAdd(p[0], q[0]), Q(2n)), ch = qDiv(qAdd(p[1], q[1]), Q(2n)), flat = qEq(F.f(mid), ch);
+        return (m[3] === '線段') === flat ? ['', ''] : ['polyline', `x＝${fmtQ(mid)} 時 y＝${fmtQ(F.f(mid))}，連線上是 ${fmtQ(ch)}`]; }
+      if ((m = /^通過(\([^()]+\))$/.exec(c))) { const p = pbPt(m[1]); if (on(F, p)) return ['', `${ptText(p)} 在圖形上`];
+        if (st.seg) { const [a, b] = st.seg; if (qEq(qMul(qSub(p[1], a[1]), qSub(b[0], a[0])), qMul(qSub(b[1], a[1]), qSub(p[0], a[0])))) return ['polyline', `${ptText(p)} 在兩點的連線上，不在圖形上`]; }
+        return ['offCurve', `${ptText(p)} 不在圖形上`]; }
+      if ((m = /^沒有x坐標是(−?\d+)的點$/.exec(c))) { const x = pbNum(m[1]); if (qEq(x, zero)) throw new Error('x＝0 說不準'); return ['noPoint', `x＝${fmtQ(x)} 時 y＝${fmtQ(F.f(x))}，圖形上有這一點`]; }
+      throw new Error('看不懂的子句「' + c + '」');
+    }
+    function judge(text, ck, F) {
+      const st = {}, cs = split(pbNz(text).replace(/。$/, '')).map(c => clause(c, F, st));
+      if (!st.claim && !(st.con && st.pts)) throw new Error('要說清楚描哪些點、怎麼連');
+      let bad = cs.filter(r => r[0]); const kinds = new Set(bad.map(r => r[0]).filter(k => k !== 'noPoint'));   // 「沒有這個點」是前一句的結論，前一句有判讀就用前一句的
+      if (!bad.length) return { ok: true, diag: 'standard', msg: '每一句都成立' };
+      if (kinds.size > 1) return { ok: false, diag: 'drawMulti', msg: bad.map(r => r[1]).join('；') };
+      const b = bad.find(r => r[0] !== 'noPoint') || bad[0]; return { ok: false, diag: b[0], msg: b[1] };
+    }
+    return { scene, judge };
+  })();
+  Object.assign(DIAG_LABEL, { halfOnly: '只畫 y 軸的一邊', polyline: '把點連成折線', vertEnd: '以為兩端變成鉛垂線', offCurve: '點不在圖形上', wrongDir: '兩端延伸的方向和開口方向不合', noPoint: '以為圖形上沒有這個點', drawMulti: '不只一個地方不對' });
+  G.FADraw21 = DRAW21;   // 測試用（tests/test_verify_b21_九下1-1.js）
+  // @@B21-九下1-1-MOD-END
+  // @@B21-九下3-1-MOD-BEGIN
+  // ============================================================
+  // boxSel、boxStmt、rotSweep（v3.119，九下3-1 SP16、SP17、SP21～SP23、SP35～SP38）
+  //   長方體 ABCD−EFGH 用上面 BOX 的頂點坐標（2、5、3，不是正方體）；直線＝任兩個頂點、平面＝6 個面和 6 個沿對角線的切面，關係全部由坐標算
+  //   boxSel  ：{ type:'boxSel', rel, target, list, diagMis }：list 是依序編號的直線或平面（頓號隔開），選項是編號的集合「1、3、4」「只有 2」
+  //     rel＝perpLP（哪幾條直線垂直平面 target）｜parLP（哪幾條直線平行平面）｜perpPP（哪幾個平面垂直平面）｜coplanar（哪幾條直線可以和直線 target 在同一平面）
+  //     誘答判讀：驗算器自己算出每種錯法會選到的集合，選項剛好等於其中一個才給那個 diag；同時等於兩個 → bxAmbig（diagMis 會擋）
+  //   boxStmt ：{ type:'boxStmt', diagMis }：選項是「前提，所以結論」，唯一成立的是正解。
+  //     前提不成立 → 不成立；前提成立、結論不成立 → 不成立（diag 依推論的形式）；兩個都成立 → 把字母換成長方體中其他所有直線、平面，
+  //     找不到反例才算成立；找得到反例（理由不足以說明結論）→ 有爭議，丟錯
+  //     前提：XY 和 ZW 相交／平行／不平行／不相交／不平行也不相交／不在同一個平面上／不在長方體的同一個面上；XY 和 ZW 都垂直 UV；
+  //           XY 和 ZW 都在平面 P 上，又不相交；平面 P 和平面 Q 相交／平行；XY 和平面 P 垂直；XY 在平面 P 上
+  //     結論：（省略主詞＝前提的前兩個）在同一個平面上／不在同一個平面上／是歪斜／平行／互相垂直；XY 和 ZW 平行／垂直／在同一個平面上／是歪斜；XY 和平面 P 平行／垂直
+  //     直線的字母都在某個平面的字母裡時，「直線在平面上」當成已知（看名稱就知道）
+  //   rotSweep：{ type:'rotSweep', rect:'ABCD', axis:'AB', seg:'AD', len:'AB＝5，AD＝3', diagMis }：長方形繞 axis 轉一圈，seg 掃過的區域；在 seg 上取點算離軸距離與高度
+  //     選項：一個圓形／圓周／圓柱（…半徑 N 公分…高 M 公分、半徑等於 XY）
+  //   看不懂一律丟錯：正解 → fail、誘答 → manual。測試 tests/test_verify_b21_九下3-1.js
+  // ============================================================
+  const BOX21 = (() => {
+    const nz = s => String(s).replace(/[\s\u2060]+/g, '').replace(/,/g, '，').replace(/=/g, '＝').replace(/。$/, '');
+    const CUTS = ['BFHD', 'AEGC', 'ABGH', 'DCFE', 'ADGF', 'BCHE'], srt = s => [...s].sort().join('');
+    const PLS = BOX_FACES.concat(CUTS), LNS = []; [...'ABCDEFGH'].forEach((a, i, L) => L.slice(i + 1).forEach(b => LNS.push(a + b)));
+    const ln = s => { const t = srt(nz(s)); if (!LNS.includes(t)) throw new Error('不是長方體頂點連成的直線：' + s); return t; };
+    const pl = s => { const t = srt(nz(s)), p = t.length === 4 && PLS.find(x => srt(x) === t); if (!p) throw new Error('不是長方體的面或切面：' + s); return p; };
+    const dir = l => v3sub(BOX[l[1]], BOX[l[0]]), nor = p => v3cr(v3sub(BOX[p[1]], BOX[p[0]]), v3sub(BOX[p[2]], BOX[p[0]]));
+    const isIn = (l, p) => { const n = nor(p); return [...l].every(k => v3dot(n, v3sub(BOX[k], BOX[p[0]])) === 0); };
+    const par = (a, b) => v3zero(v3cr(dir(a), dir(b)));
+    const cop = (a, b) => v3dot(v3sub(BOX[b[0]], BOX[a[0]]), v3cr(dir(a), dir(b))) === 0;
+    const meet = (a, b) => !par(a, b) && cop(a, b), dot0 = (a, b) => v3dot(dir(a), dir(b)) === 0;
+    const same = (a, b) => BOX_FACES.some(f => isIn(a, f) && isIn(b, f));
+    const perpLP = (l, p) => v3zero(v3cr(dir(l), nor(p))), parLP = (l, p) => v3dot(dir(l), nor(p)) === 0 && !isIn(l, p);
+    const parPP = (p, q) => v3zero(v3cr(nor(p), nor(q))), perpPP = (p, q) => v3dot(nor(p), nor(q)) === 0;
+    const isEdge = l => BOX_EDGES.includes(l), isFace = p => BOX_FACES.includes(p);
+    const upL = l => { const d = dir(l); return d[0] === 0 && d[2] === 0; }, upP = p => nor(p)[1] === 0;       // 直立（A 在 E 正上方）
+    // ---------- boxSel ----------
+    const REL = {
+      perpLP: { it: ln, tg: pl, ok: perpLP, wrong: {
+        bxUpright: l => upL(l),
+        bxOneLine: (l, p) => perpLP(l, p) || (!isIn(l, p) && [...l].some(z => p.includes(z) && BOX_EDGES.some(e => e.includes(z) && isIn(e, p) && dot0(e, l)))),
+        bxFaceFace: (l, p) => !isIn(l, p) && BOX_FACES.some(f => perpPP(f, p) && isIn(l, f)) } },
+      parLP: { it: ln, tg: pl, ok: parLP, wrong: { bxInPlane: (l, p) => parLP(l, p) || isIn(l, p), bxOnlyBox: (l, p) => parLP(l, p) && isEdge(l) } },
+      perpPP: { it: pl, tg: pl, ok: perpPP, wrong: { bxUpright: p => upP(p), bxMeetPerp: (p, q) => !parPP(p, q), bxOnlyBox: (p, q) => perpPP(p, q) && isFace(p) } },
+      coplanar: { it: ln, tg: ln, ok: cop, wrong: { bxOnlyBox: same, bxOnlyPar: par, bxOnlyMeet: meet, bxAllPar: () => true } }
+    };
+    function sel(ck) {
+      const R = REL[ck.rel]; if (!R) throw new Error('boxSel 的 rel 要是 ' + Object.keys(REL).join('、'));
+      const T = R.tg(ck.target), L = String(ck.list).split(/[、,，]/).map(R.it);
+      if (L.length < 3 || new Set(L).size !== L.length || L.includes(T)) throw new Error('boxSel 的清單太短、重複，或有 target 自己');
+      const pick = f => L.map((x, i) => f(x, T) ? i + 1 : 0).filter(Boolean).join('、');
+      return { n: L.length, ans: pick(R.ok), wrong: Object.fromEntries(Object.entries(R.wrong).map(([k, f]) => [k, pick(f)])) };
+    }
+    function selJudge(text, S) {
+      const t = nz(text).replace(/^只有/, ''); if (!/^\d(?:、\d)*$/.test(t)) throw new Error('要寫編號，例如 1、3');
+      const a = t.split('、').map(Number); if (new Set(a).size !== a.length || a.some(x => x < 1 || x > S.n)) throw new Error('編號重複或超出範圍');
+      const s = a.sort((x, y) => x - y).join('、'); if (s === S.ans) return { ok: true, diag: 'standard', msg: '正確' };
+      const h = Object.keys(S.wrong).filter(k => S.wrong[k] === s);
+      return { ok: false, diag: h.length === 1 ? h[0] : h.length ? 'bxAmbig' : 'other', msg: '應該是 ' + S.ans };
+    }
+    // ---------- boxStmt ----------
+    // 事實＝[種類, 物件…]；物件以在句子裡出現的順序編號
+    const FACT = { meet, par, notPar: (a, b) => !par(a, b), notMeet: (a, b) => !meet(a, b), cop, notCop: (a, b) => !cop(a, b), notFace: (a, b) => !same(a, b), skew: (a, b) => !cop(a, b), perp: dot0,
+      in: isIn, perpLP, parLP, parPP, meetPP: (p, q) => !parPP(p, q), perpPP };
+    const l2 = '([A-H]{2})', p4 = '平面([A-H]{4})', re = s => new RegExp('^' + s.replace(/L/g, l2).replace(/P/g, p4) + '$');
+    const PRE = [['L和L相交', [['meet', 0, 1]]], ['L和L平行', [['par', 0, 1]]], ['L和L不平行', [['notPar', 0, 1]]], ['L和L不相交', [['notMeet', 0, 1]]], ['L和L不平行也不相交', [['notPar', 0, 1], ['notMeet', 0, 1]]],
+      ['L和L不在同一個平面上', [['notCop', 0, 1]]], ['L和L不在長方體的同一個面上', [['notFace', 0, 1]]], ['L和L都垂直L', [['perp', 0, 2], ['perp', 1, 2]]], ['L和L都在P上，又不相交', [['in', 0, 2], ['in', 1, 2], ['notMeet', 0, 1]]],
+      ['P和P相交', [['meetPP', 0, 1]]], ['P和P平行', [['parPP', 0, 1]]], ['L和P垂直', [['perpLP', 0, 1]]], ['L在P上', [['in', 0, 1]]]].map(([s, f]) => [re(s), f]);
+    const CON = [['L和L平行', 'par'], ['L和L垂直', 'perp'], ['L和L在同一個平面上', 'cop'], ['L和L是歪斜', 'skew'], ['L和P平行', 'parLP'], ['L和P垂直', 'perpLP']].map(([s, f]) => [re(s), f]);
+    const SHORT = { LL: { 在同一個平面上: 'cop', 不在同一個平面上: 'notCop', 是歪斜: 'skew', 平行: 'par' }, PP: { 互相垂直: 'perpPP', 平行: 'parPP' } };
+    const WRONG = { 'in>parLP': 'bxInPlane', 'meetPP>perpPP': 'bxMeetPerp', 'notPar>notCop': 'bxOnlyPar', 'notFace>skew': 'bxOnlyBox', 'perp,perp>par': 'bxPerpBoth', 'notMeet>par': 'bxNoMeetPar', 'notMeet>skew': 'bxNoMeetSkew' };
+    const obj = s => s.length === 2 ? ln(s) : pl(s);
+    function parse(text) {
+      const t = nz(text).split('，所以'); if (t.length !== 2) throw new Error('要寫成「…，所以…」：' + text);
+      const O = [], id = s => { const o = obj(s), i = O.indexOf(o); return i >= 0 ? i : O.push(o) - 1; };
+      const p = PRE.map(([r, f]) => [r.exec(t[0]), f]).find(x => x[0]); if (!p) throw new Error('看不懂的前提：' + t[0]);
+      const ix = p[0].slice(1).map(id); if (new Set(ix).size !== ix.length) throw new Error('前提的直線、平面重複');
+      const pre = p[1].map(([k, ...a]) => [k, ...a.map(i => ix[i])]);
+      const c = CON.map(([r, k]) => [r.exec(t[1]), k]).find(x => x[0]); let con;
+      if (c) con = [c[1], ...c[0].slice(1).map(id)];
+      else { const kd = O[0].length === 2 && O[1].length === 2 ? 'LL' : O[0].length === 4 && O[1].length === 4 ? 'PP' : '', k = (SHORT[kd] || {})[t[1]]; if (!k) throw new Error('看不懂的結論：' + t[1]); con = [k, 0, 1]; }
+      if (con[1] === con[2]) throw new Error('結論的直線、平面重複');
+      const imp = []; O.forEach((l, i) => { if (l.length === 2) O.forEach((q, j) => { if (q.length === 4 && [...l].every(x => q.includes(x)) && !pre.some(f => f[0] === 'in' && f[1] === i && f[2] === j)) imp.push(['in', i, j]); }); });
+      return { O, pre, con, imp };
+    }
+    const hold = (f, O) => FACT[f[0]](...f.slice(1).map(i => O[i]));
+    const memo = {};
+    function valid(S) {                                    // 換成長方體中其他直線、平面，前提都成立時結論是不是一定成立
+      const kinds = S.O.map(o => o.length), fs = S.pre.concat(S.imp), key = JSON.stringify([kinds, fs, S.con]); if (key in memo) return memo[key];
+      const go = O => { if (O.length === kinds.length) return !fs.every(f => hold(f, O)) || hold(S.con, O);
+        return (kinds[O.length] === 2 ? LNS : PLS).every(x => O.includes(x) || go(O.concat(x))); };
+      return memo[key] = go([]);
+    }
+    function stmt(text) {
+      const S = parse(text), bad = S.pre.find(f => !hold(f, S.O)); if (bad) return { ok: false, diag: 'bxPremise', msg: '前提在長方體中不成立' };
+      S.pre.concat([S.con]).forEach(f => { if (f[0] === 'perp' && hold(f, S.O) && !meet(S.O[f[1]], S.O[f[2]])) throw new Error('兩直線不相交時不談垂直（有爭議）'); });
+      if (!hold(S.con, S.O)) return { ok: false, diag: WRONG[S.pre.map(f => f[0]).join() + '>' + S.con[0]] || 'bxFalse', msg: '前提成立，但結論不成立' };
+      if (!valid(S)) throw new Error('結論在這裡剛好成立，但理由不足以說明結論（有反例），有爭議');
+      return { ok: true, diag: 'standard', msg: '前提成立，而且一定推得出結論' };
+    }
+    // ---------- rotSweep ----------
+    function sweep(ck) {
+      const R = nz(ck.rect), side = s => { const t = nz(s), i = R.indexOf(t[0]), j = R.indexOf(t[1]); if (t.length !== 2 || i < 0 || j < 0 || ![1, 3].includes(Math.abs(i - j))) throw new Error('不是長方形的邊：' + s); return [i, j]; };
+      if (!/^[A-Z]{4}$/.test(R) || new Set(R).size !== 4) throw new Error('rect 要是四個不同的字母');
+      const W = {}; nz(ck.len).split('，').forEach(x => { const m = /^([A-Z]{2})＝(\d+(?:\.\d+)?)$/.exec(x); if (!m) throw new Error('len 看不懂：' + x); const [i, j] = side(m[1]), k = Math.min(i, j) === 0 && Math.max(i, j) === 3 ? 1 : Math.min(i, j) % 2; if (W[k] !== undefined && W[k] !== +m[2]) throw new Error('長方形對邊不相等'); W[k] = +m[2]; });
+      if (!(W[0] > 0 && W[1] > 0)) throw new Error('長方形的長寬要都知道');
+      const P = [[0, 0], [W[0], 0], [W[0], W[1]], [0, W[1]]], [a, b] = side(ck.axis).map(i => P[i]), [c, d] = side(ck.seg).map(i => P[i]);
+      const u = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...u), pts = []; for (let i = 0; i <= 20; i++) { const x = c[0] + (d[0] - c[0]) * i / 20 - a[0], y = c[1] + (d[1] - c[1]) * i / 20 - a[1]; pts.push([Math.abs(u[0] * y - u[1] * x) / L, (u[0] * x + u[1] * y) / L]); }
+      const rs = pts.map(p => p[0]), hs = pts.map(p => p[1]), E = 1e-9, lo = Math.min(...rs), hi = Math.max(...rs);
+      if (Math.max(...hs) - Math.min(...hs) > E || lo > E || hi < E) throw new Error('只支援和軸垂直、一端在軸上的邊（掃出圓形）');
+      return { R: hi, axis: L, lenOf: s => W[(i => Math.min(...i) === 0 && Math.max(...i) === 3 ? 1 : Math.min(...i) % 2)(side(s))] };
+    }
+    function sweepJudge(text, S) {
+      const t = nz(text), m = /^(?:一個)?(圓形|圓周|圓柱)(?:[（(](.+)[)）])?$/.exec(t); if (!m) throw new Error('看不懂的形狀：' + text);
+      if (m[1] === '圓柱') return { ok: false, diag: 'bxSolid', msg: '一條邊和軸垂直，掃出的是平面上的圓形，不是圓柱' };
+      if (m[1] === '圓周') return { ok: false, diag: 'bxRim', msg: '邊上每一點都掃出一個圓，合起來是整個圓形' };
+      const r = /^半徑(?:等於([A-Z]{2})|(\d+(?:\.\d+)?)公分)$/.exec(m[2] || ''); if (!r) throw new Error('圓形要寫半徑：' + text);
+      const v = r[1] ? S.lenOf(r[1]) : +r[2];
+      return Math.abs(v - S.R) < 1e-9 ? { ok: true, diag: 'standard', msg: '正確' } : { ok: false, diag: Math.abs(v - S.axis) < 1e-9 ? 'bxAxisR' : 'other', msg: `半徑是 ${S.R}` };
+    }
+    return { sel, selJudge, stmt, sweep, sweepJudge };
+  })();
+  Object.assign(DIAG_LABEL, { bxUpright: '把垂直當成直立', bxOneLine: '只垂直平面上的一條直線', bxFaceFace: '面面垂直就當成線面垂直', bxInPlane: '在平面上也算平行', bxOnlyBox: '只看長方體的面和邊', bxMeetPerp: '兩平面相交就當成垂直',
+    bxOnlyPar: '同一平面只想到平行', bxOnlyMeet: '不相交就當成歪斜（漏掉平行）', bxAllPar: '不相交就當成平行', bxPerpBoth: '同垂直一線就當成平行', bxNoMeetPar: '不相交就當成平行', bxNoMeetSkew: '不相交就當成歪斜',
+    bxPremise: '前提不成立', bxFalse: '結論不成立', bxAmbig: '同時符合兩種錯法', bxSolid: '一條邊也掃出圓柱', bxRim: '只看端點走過的圓周', bxAxisR: '把旋轉軸當成半徑' });
+  G.FABox21 = BOX21;   // 測試用（tests/test_verify_b21_九下3-1.js）
+  // @@B21-九下3-1-MOD-END
+  // @@B21-九下3-2-MOD-BEGIN
+  // ============================================================
+  // tetStmt（v3.119，九下3-2 CN19）：正四面體的邊、面、頂點敘述，唯一成立的是正解
+  //   check：{ type:'tetStmt', name:'ABCD', diagMis }；用坐標 (1,1,1)、(1,−1,−1)、(−1,1,−1)、(−1,−1,1) 自己算關係與個數，不看出題規則
+  //   句型：XY 與 ZW 歪斜／相交／平行；和 XY 歪斜（相交、平行）的邊〔只〕有 N 條；〔正四面體 [ABCD]〕〔共〕有 N 條邊／個面／個頂點；
+  //         …的邊數和面數（頂點數）一樣多；XY 垂直（平行）於平面 ZWU
+  //   兩邊歪斜又互相垂直（對邊）不在這一節談，「XY 與 ZW 垂直」一律看不懂；看不懂 → 丟錯（正解 fail、誘答 manual）。測試 tests/test_verify_b21_九下3-2.js
+  // ============================================================
+  const TET21 = (() => {
+    const PT = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], sb = (a, b) => a.map((x, i) => x - b[i]);
+    const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dt = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0), z0 = v => v.every(x => x === 0);
+    function judge(text, ck) {
+      const N = String(ck.name || ''); if (!/^[A-Z]{4}$/.test(N) || new Set(N).size !== 4) throw new Error('name 要是四個不同的字母');
+      const t = String(text).replace(/[\s\u2060]+/g, '').replace(/。$/, ''), P = Object.fromEntries([...N].map((c, i) => [c, PT[i]]));
+      const E = []; [...N].forEach((a, i) => [...N].slice(i + 1).forEach(b => E.push(a + b)));
+      const edge = s => { if (!P[s[0]] || !P[s[1]] || s[0] === s[1]) throw new Error('不是正四面體 ' + N + ' 的邊：' + s); return E.find(e => e.includes(s[0]) && e.includes(s[1])); };
+      const rel = (a, b) => { const u = sb(P[a[1]], P[a[0]]), v = sb(P[b[1]], P[b[0]]), n = cr(u, v); return z0(n) ? '平行' : dt(n, sb(P[b[0]], P[a[0]])) === 0 ? '相交' : '歪斜'; };
+      const R = (ok, diag, msg) => ({ ok, diag: ok ? 'standard' : diag, msg }); let m;
+      if ((m = /^([A-Z]{2})[與和]([A-Z]{2})(歪斜|相交|平行)$/.exec(t))) { const a = edge(m[1]), b = edge(m[2]); if (a === b) throw new Error('兩條邊相同'); const r = rel(a, b);
+        return R(r === m[3], m[3] === '歪斜' ? 'tetSkewMeet' : m[3] === '平行' ? 'tetPar' : 'tetRel', `${m[1]} 與 ${m[2]} 是${r}`); }
+      if ((m = /^和([A-Z]{2})(歪斜|相交|平行)的邊只?有(\d+)條$/.exec(t))) { const a = edge(m[1]), L = E.filter(e => e !== a), c = r => L.filter(e => rel(a, e) === r).length, n = +m[3], k = c(m[2]);
+        return R(n === k, m[2] === '歪斜' && n === L.length - c('平行') ? 'tetSkewMeet' : 'tetCnt', `和 ${m[1]} ${m[2]}的邊有 ${k} 條`); }
+      const cnt = { 邊: E.length, 面: 4, 頂點: 4 }, PRISM = { 邊: 9, 面: 5, 頂點: 6 }, NOB = { 邊: 3, 面: 3 };
+      const head = s => { if (s && s !== N) throw new Error('題目沒有正四面體 ' + s); };
+      if ((m = /^(?:正四面體([A-Z]{4})?)?共?有(\d+)[條個](邊|面|頂點)$/.exec(t))) { head(m[1]); const n = +m[2], k = cnt[m[3]];
+        return R(n === k, n === PRISM[m[3]] ? 'tetPrism' : n === NOB[m[3]] ? 'tetNoBase' : m[3] === '邊' && n === 4 ? 'tetVertEdge' : 'tetCnt', `${m[3]}有 ${k} ${m[3] === '邊' ? '條' : '個'}`); }
+      if ((m = /^(?:正四面體([A-Z]{4})?)?的?(邊|面|頂點)數和(邊|面|頂點)數一樣多$/.exec(t)) && m[2] !== m[3]) { head(m[1]); return R(cnt[m[2]] === cnt[m[3]], 'tetVertEdge', `${m[2]}有 ${cnt[m[2]]}、${m[3]}有 ${cnt[m[3]]}`); }
+      if ((m = /^([A-Z]{2})(垂直|平行)於?平面([A-Z]{3})$/.exec(t))) { const a = edge(m[1]), q = [...m[3]]; if (new Set(q).size !== 3 || q.some(c => !P[c])) throw new Error('不是正四面體 ' + N + ' 的面：' + m[3]);
+        const u = sb(P[a[1]], P[a[0]]), n = cr(sb(P[q[1]], P[q[0]]), sb(P[q[2]], P[q[0]])); if (dt(u, n) === 0) throw new Error(m[1] + ' 在平面 ' + m[3] + ' 上');
+        return R(m[2] === '垂直' && z0(cr(u, n)), m[2] === '垂直' ? 'tetPerp' : 'tetPar', `${m[1]} 和平面 ${m[3]} 不${m[2]}`); }
+      throw new Error('看不懂的敘述：' + text);
+    }
+    return { judge };
+  })();
+  Object.assign(DIAG_LABEL, { tetSkewMeet: '有共同頂點的邊當成歪斜', tetPar: '以為正四面體有平行', tetPerp: '以為正四面體有線面垂直', tetRel: '兩條邊的關係判斷錯', tetCnt: '個數數錯', tetPrism: '用了三角柱的個數', tetNoBase: '漏掉底面', tetVertEdge: '把頂點數（面數）當成邊數' });
+  G.FATet21 = TET21;   // 測試用
+  // @@B21-九下3-2-MOD-END
   // ---------- 單題驗算 ----------
   // 回傳 { status: 'pass'|'fail'|'manual', msgs:[...], perOption:{A:{diag,msg,ok}}, computedAnswer }
   function verifyItem(item, misMap) {
@@ -4271,6 +4496,38 @@ var __PV = window.FAVerify;
           break;
         }
         // @@B20-七下6-1-CASE-END
+        // @@B21-九下1-1-CASE-BEGIN
+        case 'paraDraw': {                    // v3.119（九下1-1 QU15）：怎樣畫 y＝ax^2 的圖形、圖形的樣子（見 DRAW21）；選項拆成描點、連線、兩端逐句判斷；唯一全部成立的是正解；看不懂：正解 → fail、誘答 → manual；diagMis：誘答判讀要和標的迷思一致
+          const S = DRAW21.scene(ck); out.computedAnswer = '唯一每一句都成立的說法';
+          opts.forEach(o => { let r; try { r = DRAW21.judge(o.text, ck, S); } catch (e) { out.perOption[o.key] = { diag: 'unparsable', msg: e.message }; return; }
+            out.perOption[o.key] = { diag: r.diag, msg: r.msg }; if (r.ok) correctKeys.push(o.key); });
+          critUnparsable(out, opts, item.answer, fail);
+          if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
+          break;
+        }
+        // @@B21-九下1-1-CASE-END
+        // @@B21-九下3-1-CASE-BEGIN
+        case 'boxSel':                        // v3.119（九下3-1）：長方體中，編號的直線／平面有哪幾個和 target 垂直、平行、在同一平面（BOX21，坐標自己算）
+        case 'boxStmt':                       // v3.119：長方體中「前提，所以結論」的敘述，唯一成立的是正解
+        case 'rotSweep': {                    // v3.119：長方形繞一邊旋轉，和軸垂直的邊掃過的區域
+          let jd; if (ck.type === 'boxSel') { const S = BOX21.sel(ck); if (!S.ans) throw new Error('沒有任何一個符合'); out.computedAnswer = S.ans; jd = t => BOX21.selJudge(t, S); }
+          else if (ck.type === 'boxStmt') { out.computedAnswer = '唯一成立的敘述'; jd = BOX21.stmt; }
+          else { const S = BOX21.sweep(ck); out.computedAnswer = `半徑 ${S.R} 的圓形`; jd = t => BOX21.sweepJudge(t, S); }
+          opts.forEach(o => { let r; try { r = jd(o.text); } catch (e) { out.perOption[o.key] = { diag: 'unparsable', msg: e.message }; return; } out.perOption[o.key] = { diag: r.diag, msg: r.msg }; if (r.ok) correctKeys.push(o.key); });
+          critUnparsable(out, opts, item.answer, fail);
+          if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
+          break;
+        }
+        // @@B21-九下3-1-CASE-END
+        // @@B21-九下3-2-CASE-BEGIN
+        case 'tetStmt': {                     // v3.119（九下3-2）：正四面體的邊、面敘述（TET21，坐標自己算），唯一成立的是正解；看不懂：正解 → fail、誘答 → manual
+          out.computedAnswer = '唯一成立的敘述';
+          opts.forEach(o => { let r; try { r = TET21.judge(o.text, ck); } catch (e) { out.perOption[o.key] = { diag: 'unparsable', msg: e.message }; return; } out.perOption[o.key] = { diag: r.diag, msg: r.msg }; if (r.ok) correctKeys.push(o.key); });
+          critUnparsable(out, opts, item.answer, fail);
+          if (ck.diagMis) opts.forEach(o => { const want = o.mis && ck.diagMis[o.mis], d = out.perOption[o.key]; if (want && d && d.diag !== 'unparsable' && !String(want).split('|').includes(d.diag)) fail(`選項 ${o.key} 標 ${o.mis}，但驗算器判讀是「${DIAG_LABEL[d.diag] || d.diag}」（${d.msg}）`); });
+          break;
+        }
+        // @@B21-九下3-2-CASE-END
         case 'radValue': {                    // 根式（v3.2）：選項是含 √ 的數，唯一和 expr 精確相等；form:true 時還要是最簡根式（分母有理化）
           const target = evalR(ck.expr); const form = !!ck.form;
           out.computedAnswer = fmtR(target) + (form ? '（最簡根式）' : '');
@@ -4578,8 +4835,11 @@ sup .mf{font-size:.9em}
       let last = e - 1; while (last > k && isOp(T[last])) last--;
       let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && opdL(T[j - 1]) && (isOpd(T[j + 1]) || isPre(j + 1) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
       for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') ops++;   // v3.93（看圖驗收：(76＋44)(76−44) 被拆兩行）：括號直接相乘也算運算
-      if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
-      else for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') { let m = j + 1; while (m < last && T[m + 1].t === 'grp') m++; runs.set(j, m); j = m; }   // v3.93 看圖驗收第 2 輪：長式子 a^2−b^2＝(a＋b)(a−b)＝(76＋44)(76−44) 整串太長不包時，括號相乘那一段自己不拆行
+      const ask = T[last + 1] && /^[＝=]$/.test(T[last + 1].raw) && T[last + 2] && /^？/.test(T[last + 2].raw || '');   // v3.120（看圖驗收：題幹最後「y＝？」拆成「y／＝？」）
+      if (ask && L <= 22) runs.set(k, last + 2);
+      else if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
+      else for (let j = k; j < last; j++) if (T[j].t === 'grp' && T[j + 1].t === 'let') { runs.set(j, j + 1); j++; }   // v3.120（看圖驗收：長式子裡 (8/5)x 的係數和 x 拆成兩行）
+      else if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') { let m = j + 1; while (m < last && T[m + 1].t === 'grp') m++; runs.set(j, m); j = m; }   // v3.93 看圖驗收第 2 輪：長式子 a^2−b^2＝(a＋b)(a−b)＝(76＋44)(76−44) 整串太長不包時，括號相乘那一段自己不拆行
       k = e;
     }
     return runs;
@@ -13185,6 +13445,134 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
         : { text: `y＝${S} 的頂點是 (${sgn(s)}, 0)`, trace: `把 a＝${sgn(s)} 當成頂點的 x 坐標，說 y＝${S} 的頂點是 (${sgn(s)}, 0)`, fix: `代 x＝0 得 y＝0，頂點是 (0, 0)；對稱軸是 y 軸，和 a 無關` }; } },
     QU10: { mis: 'QU10', name: 'x 軸、y 軸對稱搞混', fn: P => { if (P.ci === 5) return null; const { P: Pt } = P3(P); return { text: `y＝${Pt} 的圖形和 y＝${axT(P.p0)} 的圖形對稱於 y 軸`, trace: `y＝${Pt} 和 y＝${axT(P.p0)} 一個開口向下、一個向上，卻說它們對稱於 y 軸`, fix: `同一個 x，兩個 y 值正負相反，是對 x 軸對稱；y＝ax² 自己才對稱於 y 軸` }; } }
   });
+
+  /* ============================================================
+     v3.119（2026-12-22）：現成題庫擴充新增的迷思 QU13～QU19（函式與題型名稱都用 qf9n 開頭；次方寫 ^2）
+     - QA-isq（QU16，配 QU01、QU02；題庫 P09）、QA-area（QU17、QU13、QU19；題庫 P10）、QA-scale（QU18、QU17、QU06；題庫 P27）、
+       QA-finda（QU13、QU18、QU04、QU06；題庫 P20）、QA-xof（QU14、QU13、QU06、QU05、QU03；題庫 P15、P25）、
+       QA-fval（QU18、QU04、QU05、QU13、QU06；題庫 P14）、QA-hfrac（QU19、QU18、QU04、QU06；題庫 P16）、QA-draw（QU15、QU14、QU07；題庫 P18）
+     - QA-draw 的選項由驗算器新題型 paraDraw 逐句判斷（verify.js 的 @@B21-九下1-1）
+     - qf9nO(kind, id, 'a,n', …)：回傳規則算出的選項文字，給模板 let 的 O1、O2… 放進 distinctAB（A、B 卷選項不交叉）；出不來時回傳不會重複的字串
+     ============================================================ */
+  const frS = (n, d = 1) => { const [p, q] = frRed(n, d); return q === 1 ? sgn(p) : sgn(p) + '/' + q; };
+  const frP = (n, d = 1) => { const s = frS(n, d); return /^−|\//.test(s) ? `(${s})` : s; };       // 平方、相乘時的底數
+  const frN = (n, d = 1) => { const s = frS(n, d); return /^−/.test(s) ? `(${s})` : s; };          // 只有負數加括號
+  const x2 = a => coefT(a) + 'x^2';
+  const cf1 = (n, d, s) => { const [p, q] = frRed(n, d); return (q === 1 ? (p === 1 ? '' : p === -1 ? '−' : sgn(p)) : (p < 0 ? '−' : '') + `(${ab(p)}/${q})`) + s; };
+  const pm = (n, d = 1) => `${frS(ab(n), d)}、${frS(-ab(n), d)}`;
+  F.registerFn('qf9nO', (kind, id, names, ...vals) => { const P = {}; names.split(',').forEach((k, i) => { P[k] = vals[i]; }); const o = F.runRule(kind, id, P); return o ? o.text : `無-${id}-${vals.join(',')}`; });
+  // 這個題型的每一條規則算出的值（出不來的不算）和正解都不同才回 1：同一個選項不會有兩種迷思都算得出來
+  F.registerFn('qf9nUq', (kind, ans, names, ...vals) => { const P = {}; names.split(',').forEach((k, i) => { P[k] = vals[i]; }); const key = F.KINDS[kind].key,
+    ks = Object.keys(F.R[kind]).map(id => F.runRule(kind, id, P)).filter(Boolean).map(o => key(o.text)).concat(key(String(ans))); return new Set(ks).size === ks.length ? 1 : 0; });
+  F.registerFn('qf9nFr', (n, d) => frS(n, d));
+  F.registerFn('qf9nFrP', (n, d) => frP(n, d));
+  F.registerFn('qf9nFrN', (n, d) => frN(n, d));
+  F.registerFn('qf9nX2', a => x2(a));
+  F.registerFn('qf9nPm', (n, d) => pm(n, d));
+  F.registerFn('qf9nK', k => kT(k));
+
+  // ---------- QA-isq：哪一個是二次函數（isQuadFn；題庫 P09） ----------
+  const cx = (c, s) => (c === 1 ? '' : c) + s;
+  F.registerFn('qf9nIsqOk', (cf, p, q, r) => [`y＝${2 + r % 3}(x＋${p})(x−${p})`, `y＝(x＋${p})(x−${q})`, `y＝${r}^2−x^2`, `y＝(x−${p})^2＋${r}^2`, `y＝x(${p}−x)＋${q}`, `y＝(x＋${p})^2−${cx(q, 'x')}`][cf]);
+  F.registerFn('qf9nIsqFb', (cf, p, q, r) => { const m = 2 + r % 3, L = b => (b === 0 ? '' : (b > 0 ? '＋' : '−') + cx(ab(b), 'x'));
+    return [`${m}x^2−${m * p * p}`, `x^2${L(p - q)}−${p * q}`, `−x^2＋${r * r}`, `x^2−${2 * p}x＋${p * p + r * r}`, `−x^2＋${cx(p, 'x')}＋${q}`, `x^2${L(2 * p - q)}＋${p * p}`][cf]; });
+  add('qf9nIsq', K.text, {
+    QU16: { mis: 'QU16', name: '把常數的平方當二次項', fn: ({ s, b, g }) => { const L = g ? `y＝${b}x−${s}^2` : `y＝${s}^2${b % 2 ? '＋' : '−'}${b}x`, sg = b % 2 ? '＋' : '−';
+      return { text: L, trace: `看到 ${s}^2 有平方，就把它當成二次項`, fix: `${s}^2＝${s * s} 是常數，化簡後 y＝${g ? `${b}x−${s * s}` : `${s * s}${sg}${b}x`} 是一次函數；要看的是 x 的次數，不是數字的次方` }; } },
+    QU01: { mis: 'QU01', name: '看到 x^2 就判二次（化簡後 x^2 消掉）', fn: ({ u, v, w }) => w ? { text: `y＝(x＋${u})^2−x^2`, trace: `看到 (x＋${u})^2 就判斷是二次函數，沒有先展開`, fix: `(x＋${u})^2−x^2＝x^2＋${2 * u}x＋${u * u}−x^2，x^2 消掉了，化簡後 y＝${2 * u}x＋${u * u} 是一次函數` }
+      : { text: `y＝x(x＋${u})−x(x−${v})`, trace: `看到 x 乘 x 會有 x^2 就判斷是二次函數，沒有先展開`, fix: `x(x＋${u})−x(x−${v})＝x^2＋${cx(u, 'x')}−x^2＋${cx(v, 'x')}，x^2 消掉了，化簡後 y＝${u + v}x 是一次函數` } },
+    QU02: { mis: 'QU02', name: '忘了 x^2 的係數不能是 0', fn: ({ e, b2, g2 }) => { const L = g2 ? 'k' : 'm', t = `${L}${e > 0 ? '−' : '＋'}${ab(e)}`;
+      return { text: `y＝(${t})x^2＋${b2}x（${L}＝${sgn(e)}）`, trace: `只看外形像 y＝ax^2＋bx＋c，沒注意 ${L}＝${sgn(e)} 時 ${t}＝0`, fix: `x^2 項不見了，剩下 y＝${b2}x，是一次函數；二次函數規定 x^2 的係數不是 0` }; } }
+  });
+
+  // ---------- QA-area：正方形每邊加長（縮短）p，面積的式子（sameExpr；題庫 P10） ----------
+  const S1 = (sg, p) => `x${sg > 0 ? '＋' : '−'}${p}`, X2P = (sg, p) => `x^2${sg > 0 ? '＋' : '−'}${2 * p}x＋${p * p}`;
+  const UN = ['公分', '公尺'];
+  F.registerFn('qf9nU', i => UN[i]);
+  F.registerFn('qf9nAreaOk', (sg, p, fo) => fo ? X2P(sg, p) : `(${S1(sg, p)})^2`);
+  F.registerFn('qf9nAreaEx', (sg, p) => X2P(sg, p));
+  add('qf9nArea', K.expr, {
+    QU17: { mis: 'QU17', name: '面積寫成周長', fn: ({ sg, p }) => ({ text: `4(${S1(sg, p)})`, trace: `把面積和周長弄混，寫成 4×邊長，得 4(${S1(sg, p)})`, fix: `4(${S1(sg, p)}) 是周長；面積是邊長×邊長，y＝(${S1(sg, p)})^2` }) },
+    QU13: { mis: 'QU13', name: '以為邊長加多少、面積就加多少', fn: ({ sg, p }) => ({ text: `x^2${sg > 0 ? '＋' : '−'}${p}`, trace: `以為每邊${sg > 0 ? '加長' : '縮短'} ${p}，面積也只${sg > 0 ? '多' : '少'} ${p}，寫成 x^2${sg > 0 ? '＋' : '−'}${p}`, fix: `新的面積是 (${S1(sg, p)})×(${S1(sg, p)})＝${X2P(sg, p)}，不是原來的面積再${sg > 0 ? '加' : '減'} ${p}` }) },
+    QU19: { mis: 'QU19', name: '完全平方漏了中間項', fn: ({ sg, p }) => ({ text: `x^2＋${p * p}`, trace: `把 (${S1(sg, p)})^2 展開成 x^2＋${p}^2，漏了中間項`, fix: `(${S1(sg, p)})^2＝(${S1(sg, p)})(${S1(sg, p)})＝${X2P(sg, p)}，中間還有${sg > 0 ? '' : '減去的'}兩塊 ${p}x` }) }
+  });
+
+  // ---------- QA-scale：正方形邊長放大成 n/d 倍，新面積的式子（sameExpr；題庫 P27） ----------
+  F.registerFn('qf9nSc', (n, d, k) => k === 1 ? cf1(n, d, 'x') : cf1(n * n, d * d, 'x^2'));
+  add('qf9nScale', K.expr, {
+    QU18: { mis: 'QU18', name: '分數平方只平方分子', fn: ({ n, d }) => ({ text: cf1(n * n, d, 'x^2'), trace: `算 (${n}/${d})^2 時只平方分子，得 ${n * n}/${d}，寫成 ${cf1(n * n, d, 'x^2')}`, fix: `(${n}/${d})^2＝${n}/${d}×${n}/${d}＝${n * n}/${d * d}，分母也要平方，面積是 ${cf1(n * n, d * d, 'x^2')}` }) },
+    QU17: { mis: 'QU17', name: '面積寫成周長', fn: ({ n, d }) => ({ text: cf1(4 * n, d, 'x'), trace: `把面積和周長弄混，用 4×邊長算成 4×(${n}/${d})x＝${cf1(4 * n, d, 'x')}`, fix: `那是周長；面積是邊長×邊長，(${n}/${d})x×(${n}/${d})x＝${cf1(n * n, d * d, 'x^2')}` }) },
+    QU06: { mis: 'QU06', name: '平方當成乘 2', fn: ({ n, d }) => ({ text: cf1(2 * n, d, 'x'), trace: `把平方當成乘 2，算成 2×(${n}/${d})x＝${cf1(2 * n, d, 'x')}`, fix: `平方是自己乘自己，(${n}/${d})x×(${n}/${d})x＝${cf1(n * n, d * d, 'x^2')}` }) }
+  });
+
+  // ---------- QA-finda：y＝ax^2 的圖形通過 (x0, Y)，求 a（value；題庫 P20）；x0＝sx·n/d、a＝m·d^2、Y＝m·n^2 ----------
+  const okA = ({ m, sx, n, d }) => { const x = sx * n, Y = m * n * n; return `代入得 ${sgn(Y)}＝a×${frP(x, d)}^2＝${d === 1 ? `${n * n}a` : n === 1 ? `a/${d * d}` : `(${n * n}/${d * d})a`}，a＝${sgn(m * d * d)}`; };
+  F.registerFn('qf9nFaOk', (m, sx, n, d) => okA({ m, sx, n, d }));
+  add('qf9nFindA', K.num, {
+    QU13: { mis: 'QU13', name: '把 y＝ax^2 當成 y＝ax', fn: P => { const { m, sx, n, d } = P, Y = m * n * n, v = sx * m * n * d; return { value: v, trace: `把 y＝ax^2 當成 y＝ax，算成 a＝${sgn(Y)}÷${frP(sx * n, d)}＝${sgn(v)}`, fix: `式子裡是 x^2，不是 x，${okA(P)}` }; } },
+    QU18: { mis: 'QU18', name: '分數平方只平方分子', fn: P => { const { m, sx, n, d } = P; if (d === 1) return null; const Y = m * n * n; return { value: m * d, trace: `只平方分子，把 ${frP(sx * n, d)}^2 算成 ${n * n}/${d}，得 a＝${sgn(Y)}÷(${n * n}/${d})＝${sgn(m * d)}`, fix: `分母也要平方，${frP(sx * n, d)}^2＝${n * n}/${d * d}，a＝${sgn(Y)}÷(${n * n}/${d * d})＝${sgn(m * d * d)}` }; } },
+    QU04: { mis: 'QU04', name: '代負數沒加括號', fn: P => { const { m, sx, n, d } = P; if (sx > 0) return null; const Y = m * n * n, q = d === 1 ? `${n * n}` : `${n * n}/${d * d}`; return { value: -m * d * d, trace: `代入時沒加括號，把 x^2 算成 −${q}，得 a＝${sgn(Y)}÷(−${q})＝${sgn(-m * d * d)}`, fix: `負數代入要加括號，${frP(-n, d)}^2＝${q}，a＝${sgn(Y)}÷${d === 1 ? q : `(${q})`}＝${sgn(m * d * d)}` }; } },
+    QU06: { mis: 'QU06', name: '平方當成乘 2', fn: P => { const { m, sx, n, d } = P, Y = m * n * n, t = frS(sx * m * n * d, 2); return { text: t, trace: `把 x^2 算成 2x，${frN(sx * n, d)}×2＝${frS(2 * sx * n, d)}，得 a＝${sgn(Y)}÷${frP(2 * sx * n, d)}＝${t}`, fix: `x^2 是 x×x，${okA(P)}` }; } }
+  });
+
+  // ---------- QA-xof：y＝ax^2 的圖形上 y 坐標是 Y 的點，x 坐標（solveSet；題庫 P15、P25） ----------
+  add('qf9nXof', K.set, {
+    QU14: { mis: 'QU14', name: '忘了對稱的另一側', fn: ({ a, r }) => ({ text: `${r}`, trace: `只找到 x＝${r}，忘了 y 軸左邊還有一點`, fix: `(−${r})^2 也是 ${r * r}，${sgn(a)}×(−${r})^2＝${sgn(a * r * r)}；圖形對稱於 y 軸，x 坐標是 ${pm(r)}` }) },
+    QU13: { mis: 'QU13', name: '把 y＝ax^2 當成 y＝ax', fn: ({ a, r }) => ({ text: `${r * r}`, trace: `把 y＝${x2(a)} 當成 y＝${lin(a, 'x')}，算成 x＝${sgn(a * r * r)}÷${negP(a)}＝${r * r}`, fix: `${sgn(a * r * r)}÷${negP(a)}＝${r * r} 是 x^2 的值，x^2＝${r * r}，x 坐標是 ${pm(r)}` }) },
+    QU06: { mis: 'QU06', name: '平方當成乘 2', fn: ({ r }) => ({ text: pm(r * r, 2), trace: `x^2＝${r * r} 時把 x^2 當成 2x，由 2x＝${r * r} 得 x＝${frS(r * r, 2)}，再補上 −${frS(r * r, 2)}`, fix: `x^2 是 x×x，x^2＝${r * r} 時 x 坐標是 ${pm(r)}` }) },
+    QU05: { mis: 'QU05', name: '先乘 a 再平方', fn: ({ a, r }) => { const s = a > 1 ? Math.round(Math.sqrt(a)) : 0; if (!s || s * s !== a) return null;
+      return { text: pm(r, s), trace: `先乘 ${a} 再平方，寫成 (${a}x)^2＝${a * r * r}，得 ${a}x＝${s * r} 或 −${s * r}，x＝${frS(r, s)} 或 −${frS(r, s)}`, fix: `${x2(a)} 只有 x 平方，x^2＝${a * r * r}÷${a}＝${r * r}，x 坐標是 ${pm(r)}` }; } },
+    QU03: { mis: 'QU03', name: '以為有平方 y 就一定是正的', fn: ({ a, r }) => a > 0 ? null : ({ text: '沒有這樣的數', trace: `以為有平方 y 就一定是正的，y 不可能是 ${sgn(a * r * r)}`, fix: `${x2(a)} 是先平方再乘 ${sgn(a)}，y 可以是負的；由 ${x2(a)}＝${sgn(a * r * r)} 得 x^2＝${r * r}，x 坐標是 ${pm(r)}` }) }
+  });
+
+  // ---------- QA-fval：y＝ax^2＋c 在 x＝±n/d 的函數值（value；題庫 P14）；a＝m·d ----------
+  const fv = (v, w, c) => `${v}${kT(c)}＝${w}`;
+  add('qf9nFval', K.num, (() => {
+    const T = P => { const { m, sx, n, d, c } = P, a = m * d, x = sx * n; return { a, x, xt: frS(x, d), xp: frP(x, d), sq: `${n * n}/${d * d}`, end: (num, den) => frS(num + c * den, den), ok: `${frP(x, d)}^2＝${n * n}/${d * d}，${sgn(a)}×${n * n}/${d * d}${kT(c)}＝${frS(m * n * n + c * d, d)}` }; };
+    return {
+      QU18: { mis: 'QU18', name: '分數平方只平方分子', fn: P => { const t = T(P), { m, n, d, c } = P, v = m * n * n; return { text: frS(v + c), trace: `只平方分子，把 ${t.xp}^2 算成 ${n * n}/${d}，得 ${sgn(t.a)}×${n * n}/${d}${kT(c)}＝${sgn(v + c)}`, fix: `分母也要平方，${t.ok}` }; } },
+      QU04: { mis: 'QU04', name: '代負數沒加括號', fn: P => { const t = T(P), { m, sx, n, d, c } = P; if (sx > 0) return null; const r = t.end(-m * n * n, d); return { text: r, trace: `代入時沒加括號，把 x^2 算成 −${t.sq}，得 ${sgn(t.a)}×(−${t.sq})${kT(c)}＝${r}`, fix: `負數代入要加括號，${t.ok}` }; } },
+      QU05: { mis: 'QU05', name: '先乘 a 再平方', fn: P => { const t = T(P), { m, sx, n, c } = P, q = m * sx * n; return { text: sgn(q * q + c), trace: `先算 ${sgn(t.a)}×${frN(t.x, P.d)}＝${sgn(q)} 再平方，得 ${q * q}${kT(c)}＝${sgn(q * q + c)}`, fix: `${x2(t.a)} 只有 x 平方，${t.ok}` }; } },
+      QU13: { mis: 'QU13', name: '把 y＝ax^2＋c 當成 y＝ax＋c', fn: P => { const t = T(P), { m, sx, n, c } = P, q = m * sx * n; return { text: sgn(q + c), trace: `x 沒有平方，算成 ${sgn(t.a)}×${frN(t.x, P.d)}${kT(c)}＝${sgn(q + c)}`, fix: `x 要先平方，${t.ok}` }; } },
+      QU06: { mis: 'QU06', name: '平方當成乘 2', fn: P => { const t = T(P), { m, sx, n, d, c } = P, q = 2 * m * sx * n; return { text: sgn(q + c), trace: `把 ${t.xp}^2 算成 ${frN(t.x, d)}×2＝${frS(2 * t.x, d)}，得 ${sgn(t.a)}×${frN(2 * t.x, d)}${kT(c)}＝${sgn(q + c)}`, fix: `x^2 是 x×x，${t.ok}` }; } }
+    };
+  })());
+
+  // ---------- QA-hfrac：y＝(x＋h)^2＋k 代分數（value；題庫 P16）；x＋h＝un/d，x＝(un−hd)/d ----------
+  const hT = h => `x${h > 0 ? '＋' : '−'}${ab(h)}`;
+  F.registerFn('qf9nHf', (h, k) => `(${hT(h)})^2${kT(k)}`);
+  F.registerFn('qf9nHfOk', (h, k, un, d) => `${frS(un - h * d, d)}${kT(h)}＝${frS(un, d)}，${frP(un, d)}^2＝${un * un}/${d * d}，${un * un}/${d * d}${kT(k)}＝${frS(un * un + k * d * d, d * d)}`);
+  add('qf9nHfrac', K.num, (() => {
+    const ok = ({ h, k, un, d }) => `先算括號，${frS(un - h * d, d)}${kT(h)}＝${frS(un, d)}，${frP(un, d)}^2＝${un * un}/${d * d}，再${k > 0 ? '加' : '減'} ${ab(k)} 得 ${frS(un * un + k * d * d, d * d)}`;
+    return {
+      QU19: { mis: 'QU19', name: '完全平方漏了中間項', fn: P => { const { h, k, un, d } = P, xn = un - h * d, t = frS(xn * xn + (h * h + k) * d * d, d * d); return { text: t, trace: `把 (${hT(h)})^2 拆成 x^2＋${ab(h)}^2，算成 ${xn * xn}/${d * d}＋${h * h}${kT(k)}＝${t}`, fix: `(${hT(h)})^2 還有中間項，不能拆開平方；${ok(P)}` }; } },
+      QU18: { mis: 'QU18', name: '分數平方只平方分子', fn: P => { const { k, un, d } = P, t = frS(un * un + k * d, d); return { text: t, trace: `只平方分子，把 ${frP(un, d)}^2 算成 ${un * un}/${d}，得 ${un * un}/${d}${kT(k)}＝${t}`, fix: `分母也要平方；${ok(P)}` }; } },
+      QU04: { mis: 'QU04', name: '負數平方沒加括號', fn: P => { const { h, k, un, d } = P; if (un > 0) return null; const t = frS(-un * un + k * d * d, d * d); return { text: t, trace: `算出 ${hT(h)}＝${frS(un, d)} 後沒加括號，平方寫成 −${un * un}/${d * d}，得 −${un * un}/${d * d}${kT(k)}＝${t}`, fix: `負數平方要加括號；${ok(P)}` }; } },
+      QU06: { mis: 'QU06', name: '平方當成乘 2', fn: P => { const { h, k, un, d } = P, t = frS(2 * un + k * d, d); return { text: t, trace: `算出 ${hT(h)}＝${frS(un, d)} 後把平方當成乘 2，得 ${frS(2 * un, d)}${kT(k)}＝${t}`, fix: `平方是自己乘自己；${ok(P)}` }; } }
+    };
+  })());
+
+  // ---------- QA-draw：怎樣畫 y＝ax^2 的圖形（v＝0）／圖形的樣子（v＝1）（paraDraw；題庫 P18） ----------
+  const aDr = a => a === 1 ? '' : sgn(a) + '×';   // a＝−1 寫「−1×2^2」，不寫容易讀成 (−2)^2 的「−2^2」（看圖驗收）
+  const NBS = '\u00a0', rg = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => sgn(a + i)).join('、'), UPD = a => a > 0 ? '上' : '下';
+  const ptsT = (N, st) => st ? `x 取 ${rg(-N, N)} 描點` : `x 取 −${N}～${N} 的整數描點`;
+  const midP = (a, m, w) => pt2(2 * m + 1, 2, w ? a * (2 * m * m + 2 * m + 1) : a * (2 * m + 1) * (2 * m + 1), w ? 2 : 4);       // w＝1 連線中點、0 圖形上的點
+  function pt2(n1, d1, n2, d2) { return `(${frS(n1, d1)}, ${frS(n2, d2)})`; }
+  F.registerFn('qf9nDrOk', (v, oi, a, N, st, m, B, s) => v === 0 ? `${ptsT(N, st)}，用平滑曲線連接，兩端再往外、往${UPD(a)}延伸`
+    : [`圖形兩端一直往外延伸，通過 ${pt(B, a * B * B)}`, `${pt(m, a * m * m)} 和 ${pt(m + 1, a * (m + 1) * (m + 1))} 之間的圖形是曲線，通過 ${midP(a, m, 0)}`, `圖形在 y 軸兩邊都有，通過 ${pt(s * N, a * N * N)}`][oi]);
+  F.registerFn('qf9nDrFb', (v, oi, a, N, m, B, s) => v === 0 ? `圖形對稱於 y 軸，兩邊都要描點；點和點之間是平滑曲線；x 可以一直往外，兩端要再延伸`
+    : [`x 可以是任何數，x＝${B} 時 y＝${aDr(a)}${B}^2＝${sgn(a * B * B)}，圖形一直往外延伸`, `x＝${frS(2 * m + 1, 2)} 時 y＝${aDr(a)}(${frS(2 * m + 1, 2)})^2＝${frS(a * (2 * m + 1) * (2 * m + 1), 4)}，圖形是平滑的曲線`, `x＝${sgn(s * N)} 時 y＝${aDr(a)}${negP(s * N)}^2＝${sgn(a * N * N)}，圖形對稱於 y 軸，兩邊都有`][oi]);
+  add('qf9nDraw', K.text, {
+    QU15: { mis: 'QU15', name: '以為兩端變成鉛垂線', fn: ({ v, a, N, st, B }) => v === 0
+      ? { text: `${ptsT(N, st)}，用平滑曲線連接，兩端再改畫成往${UPD(a)}的鉛垂線`, trace: `看到兩端很陡，就以為圖形會變成鉛垂線`, fix: `x 再往外圖形上還有點，例如 x＝${N + 1} 時 y＝${sgn(a * (N + 1) * (N + 1))}、x＝${N + 2} 時 y＝${sgn(a * (N + 2) * (N + 2))}，圖形只是愈來愈陡，不會變成鉛垂線` }
+      : { text: `圖形兩端會變成往${UPD(a)}的鉛垂線，沒有 x 坐標是 ${B} 的點`, trace: `看到兩端很陡，就以為圖形會變成鉛垂線，x 不再往外`, fix: `x 可以是任何數，x＝${B} 時 y＝${aDr(a)}${B}^2＝${sgn(a * B * B)}，圖形通過 ${pt(B, a * B * B)}，只是愈來愈陡` } },
+    QU14: { mis: 'QU14', name: '只畫 y 軸的一側', fn: ({ v, a, N, s }) => { const L = s > 0 ? '左' : '右', R = s > 0 ? '右' : '左', y = sgn(a * N * N); return v === 0
+      ? { text: `只取 x＝${s > 0 ? rg(0, N) : rg(-N, 0)} 描點，用平滑曲線連接，就畫完了`, trace: `只描了 y 軸${R}邊的點，忘了${L}邊還有一半`, fix: `x＝${sgn(N)} 和 x＝−${N} 時 y 都是 ${y}，圖形對稱於 y 軸，兩邊都要畫` }
+      : { text: `圖形只在 y 軸${L}邊，沒有 x 坐標是 ${sgn(s * N)} 的點`, trace: `只想到 y 軸${L}邊的圖形，忘了${R}邊還有一半`, fix: `x＝${sgn(s * N)} 時 y＝${aDr(a)}${negP(s * N)}^2＝${y}，圖形對稱於 y 軸，兩邊都有` }; } },
+    QU07: { mis: 'QU07', name: '描點連成折線', fn: ({ v, a, N, st, m }) => { const h = frS(2 * m + 1, 2), c = frS(a * (2 * m + 1) * (2 * m + 1), 4), e = frS(a * (2 * m * m + 2 * m + 1), 2); return v === 0
+      ? { text: `${ptsT(N, st)}，用直尺把相鄰兩點連成線段，兩端再往外、往${UPD(a)}延伸`, trace: `用直尺把點連成折線`, fix: `兩點中間再算一點，x＝${h} 時 y＝${c}，但在 ${pt(m, a * m * m)}、${pt(m + 1, a * (m + 1) * (m + 1))} 的連線上是 ${e}，所以要用平滑曲線連接` }
+      : { text: `${pt(m, a * m * m)} 和 ${pt(m + 1, a * (m + 1) * (m + 1))} 之間的圖形是線段，通過 ${midP(a, m, 1)}`, trace: `把兩點用直線連起來，在線段上讀出 x＝${h} 時 y＝${e}`, fix: `x＝${h} 時 y＝${aDr(a)}(${h})^2＝${c}，不在連線上，圖形是平滑的曲線` }; } }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -13347,6 +13735,123 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     QV10: { mis: 'QV10', name: '頂點 y 坐標的正負讀反', fn: ({ a, h, k }) => ({ text: `${Vt(h, -k)}、${Ot(a)}，所以${Xt(cnt(a, -k))}；${Y1}`, trace: `把 ${kT(k)} 讀反，頂點寫成 (${sgn(h)}, ${sgn(-k)})`, fix: `頂點是 (${sgn(h)}, ${sgn(k)})，在 x 軸${k > 0 ? '上方' : '下方'}，${Xt(cnt(a, k))}` }) },
     QV07: { mis: 'QV07', name: '以為和 y 軸不相交', fn: ({ a, h, k }) => ({ text: `${Vt(h, k)}、${Ot(a)}，所以${Xt(cnt(a, k))}；頂點離 y 軸 ${ab(h)} 單位，所以和 y 軸沒有交點`, trace: `頂點離 y 軸 ${ab(h)} 單位，只看頂點附近，就以為和 y 軸沒有交點`, fix: `y 軸上的點 x 坐標都是 0，代 x＝0 一定算得出一個 y：和 y 軸有 1 個交點` }) },
     QV03: { mis: 'QV03', name: '左右方向弄反（頂點 x 坐標寫成 −h）', fn: ({ a, h, k }) => ({ text: `${Vt(-h, k)}、${Ot(a)}，所以${Xt(cnt(a, k))}；${Y1}`, trace: `看到 ${sqT(h)} 就以為頂點的 x 坐標是 ${sgn(-h)}`, fix: `讓括號等於 0 的 x 才是頂點的 x 坐標，頂點是 (${sgn(h)}, ${sgn(k)})` }) }
+  });
+
+  /* ============================================================
+     v3.119（2026-12-22）：現成題庫擴充新增的迷思 QV16～QV22（函式與題型名稱都用 qf9m 開頭；次方寫 ^2、不等號寫 ≧≦）
+     - QB-val（QV17、QV19，配 QV13、QV10；題庫 P15、P19）、QB-yint（QV22、QV17、QV19，配 QV13；題庫 P26，進階）、
+       QB-ineq（QV21，配 QV12、QV09、QV10；題庫 P17）、QB-open（QV20、QV21，配 QV06、QV09、QV12；題庫 P18、P21）、
+       QB-mv2（QV18，配 QV03、QV14、QV10、QV02；題庫 P10、P11）、QB-orig（QV18，配 QV14、QV05、QV10；題庫 P13）、
+       QB-touch（QV16，配 QV08、QV07、QV03；題庫 P25）、QB-down（QV16、QV08，配 QV02、QV03、QV10；題庫 P27）
+     - 驗算都用現有題型 value、pointOn、ineq、paraStmt、shiftStmt、sameExpr，沒有新增驗算器題型
+     - qf9mO：規則算出的選項文字（給 distinctAB，A、B 卷選項不交叉）；qf9mUq：同題型每條規則算出的選項和正解都不同才回 1
+     ============================================================ */
+  const sq2 = h => h === 0 ? 'x^2' : `(x${h > 0 ? '−' : '＋'}${ab(h)})^2`, vf2 = (n, d, h, k) => coefT(n, d) + sq2(h) + kT(k);
+  const cM = (n, d = 1) => { const [p, q] = frRed(n, d); return q === 1 ? `${sgn(p)}×` : `${p < 0 ? '−' : ''}(${ab(p)}/${q})×`; };      // 係數當乘數：2×、−5×、(1/2)×
+  const neg = x => x < 0 ? `(${sgn(x)})` : sgn(x);
+  const pack = (names, vals) => { const P = {}; names.split(',').forEach((k, i) => { P[k] = vals[i]; }); return P; };
+  F.registerFn('qf9mO', (kind, id, names, ...vals) => { const o = F.runRule(kind, id, pack(names, vals)); return o ? o.text : `無-${id}-${vals.join(',')}`; });
+  F.registerFn('qf9mUq', (kind, ans, names, ...vals) => { const P = pack(names, vals), key = F.KINDS[kind].key, ks = Object.keys(F.R[kind]).map(id => F.runRule(kind, id, P)).filter(Boolean).map(o => key(o.text)).concat(key(String(ans))); return new Set(ks).size === ks.length ? 1 : 0; });
+  F.registerFn('qf9mVf', (n, d, h, k) => vf2(n, d, h, k));
+  F.registerFn('qf9mSq', h => sq2(h));
+  F.registerFn('qf9mCo', (n, d) => coefT(n, d));
+
+  // ---------- QB-val：代入求值（題庫 P15、P19）；a＝an/ad，u＝x−h ----------
+  const bT = (h, x) => `${sgn(x)}${h > 0 ? '−' : '＋'}${ab(h)}`;                                  // 括號裡代入 x
+  const okV = ({ an, ad, h, k, x }) => { const u = x - h, S = u * u, v = an * S / ad + k; return `括號 ${bT(h, x)}＝${sgn(u)}，${neg(u)}^2＝${S}，${cM(an, ad)}${S}${kT(k)}＝${sgn(v)}`; };
+  F.registerFn('qf9mValFb', (an, ad, h, k, x, c) => okV({ an, ad, h, k, x }) + (c ? '，高度是 ' + sgn(an * (x - h) * (x - h) / ad + k) + '\u00a0公尺' : ''));
+  const UM = c => c ? '\u00a0公尺' : '';
+  add('qf9mVal', K.unitNum, {
+    QV17: { mis: 'QV17', name: '負數平方算成負數', fn: P => { const { an, ad, h, k, x, c } = P, u = x - h, S = u * u; if (u > 0) return null; const v = -an * S / ad + k;
+      return { text: sgn(v) + UM(c), trace: `把 (${sgn(u)})^2 算成 −${S}，得 ${cM(an, ad)}(−${S})${kT(k)}＝${sgn(v)}`, fix: `(${sgn(u)})^2＝(${sgn(u)})×(${sgn(u)})＝${S}，負負得正；${okV(P)}` }; } },
+    QV19: { mis: 'QV19', name: '計算時漏掉係數 a', fn: P => { const { an, ad, h, k, x, c } = P, u = x - h, S = u * u, v = S + k;
+      return { text: sgn(v) + UM(c), trace: `平方後忘了乘前面的係數，算成 ${neg(u)}^2${kT(k)}＝${sgn(v)}`, fix: `平方後要先乘 ${frS(an, ad)}，再${k > 0 ? '加' : '減'} ${ab(k)}；${okV(P)}` }; } },
+    QV13: { mis: 'QV13', name: '代入時漏了平方', fn: P => { const { an, ad, h, k, x, c } = P, u = x - h, v = an * u / ad + k;
+      return { text: sgn(v) + UM(c), trace: `算完括號 ${bT(h, x)}＝${sgn(u)} 就忘了平方，得 ${cM(an, ad)}${neg(u)}${kT(k)}＝${sgn(v)}`, fix: `括號算完要先平方；${okV(P)}` }; } },
+    QV10: { mis: 'QV10', name: '常數項的正負讀反', fn: P => { const { an, ad, h, k, x, c } = P, u = x - h, S = u * u, v = an * S / ad - k; if (c) return null;
+      return { text: sgn(v), trace: `把後面的 ${kT(k)} 讀成 ${kT(-k)}，得 ${cM(an, ad)}${S}${kT(-k)}＝${sgn(v)}`, fix: `後面的常數照寫就好；${okV(P)}` }; } }
+  });
+
+  // ---------- QB-yint：和 y 軸的交點（pointOn；題庫 P26） ----------
+  const okY = ({ a, h, k }) => { const S = h * h; return `代 x＝0，${sgn(a)}×(${bT(h, 0)})^2${kT(k)}＝${sgn(a)}×${S}${kT(k)}＝${sgn(a * S + k)}`; };
+  F.registerFn('qf9mYFb', (a, h, k) => okY({ a, h, k }));
+  add('qf9mYint', K.pt, {
+    QV22: { mis: 'QV22', name: '把 k 當成 y 軸交點', fn: P => ({ text: pt(0, P.k), trace: `以為和 y 軸的交點就是 (0, k)，直接寫成 ${pt(0, P.k)}`, fix: `頂點 ${pt(P.h, P.k)} 不在 y 軸上，y 軸上的點 x 坐標是 0，要${okY(P)}` }) },
+    QV17: { mis: 'QV17', name: '負數平方算成負數', fn: P => { const { a, h, k } = P; if (h < 0) return null; const v = -a * h * h + k; return { text: pt(0, v), trace: `代 x＝0 後把 (−${h})^2 算成 −${h * h}，得 ${sgn(a)}×(−${h * h})${kT(k)}＝${sgn(v)}`, fix: `(−${h})^2＝${h * h}，負負得正；${okY(P)}` }; } },
+    QV19: { mis: 'QV19', name: '計算時漏掉係數 a', fn: P => { const { a, h, k } = P, v = h * h + k; return { text: pt(0, v), trace: `代 x＝0 後忘了乘前面的係數，算成 ${neg(-h)}^2${kT(k)}＝${sgn(v)}`, fix: `平方後要先乘 ${sgn(a)}；${okY(P)}` }; } },
+    QV13: { mis: 'QV13', name: '代入時漏了平方', fn: P => { const { a, h, k } = P, v = -a * h + k; return { text: pt(0, v), trace: `代 x＝0 後忘了平方，得 ${sgn(a)}×${neg(-h)}${kT(k)}＝${sgn(v)}`, fix: `括號算完要先平方；${okY(P)}` }; } }
+  });
+
+  // ---------- QB-ineq：由 (x−h)^2≧0 推 y 的範圍（ineq；題庫 P17）；a＝an/ad ----------
+  const OP2 = a => a > 0 ? '≧' : '≦', EX2 = a => a > 0 ? '小' : '大';
+  const okI = ({ an, ad, h, k }) => `${vf2(an, ad, h, 0)}${OP2(an)}0，兩邊再${k > 0 ? '加' : '減'} ${ab(k)}，得 y${OP2(an)}${sgn(k)}`;
+  F.registerFn('qf9mIqFb', (an, ad, h, k) => `${sq2(h)}≧0，兩邊乘 ${frS(an, ad)}${an < 0 ? '（負數，不等號要變號）' : ''}，得 ${okI({ an, ad, h, k })}`);
+  add('qf9mIneq', K.ineq, {
+    QV21: { mis: 'QV21', name: '推最大最小值漏加 k', fn: P => ({ text: `y${OP2(P.an)}0`, trace: `推到 ${vf2(P.an, P.ad, P.h, 0)}${OP2(P.an)}0 就停了，寫成 y${OP2(P.an)}0`, fix: `那是 ${vf2(P.an, P.ad, P.h, 0)} 的範圍，還不是 y 的範圍；${okI(P)}` }) },
+    QV12: { mis: 'QV12', name: '把係數 a 當極值', fn: P => ({ text: `y${OP2(P.an)}${frS(P.an, P.ad)}`, trace: `把係數 ${frS(P.an, P.ad)} 當成最${EX2(P.an)}值，寫成 y${OP2(P.an)}${frS(P.an, P.ad)}`, fix: `係數只管開口方向和大小；${okI(P)}` }) },
+    QV09: { mis: 'QV09', name: '把 h 當成最大最小值', fn: P => ({ text: `y${OP2(P.an)}${sgn(P.h)}`, trace: `把頂點的 x 坐標 ${sgn(P.h)} 當成最${EX2(P.an)}值，寫成 y${OP2(P.an)}${sgn(P.h)}`, fix: `x＝${sgn(P.h)} 是最${EX2(P.an)}值發生的位置；${okI(P)}` }) },
+    QV10: { mis: 'QV10', name: '常數項的正負讀反', fn: P => ({ text: `y${OP2(P.an)}${sgn(-P.k)}`, trace: `把後面的 ${kT(P.k)} 讀成 ${kT(-P.k)}，寫成 y${OP2(P.an)}${sgn(-P.k)}`, fix: `後面的常數照寫就好；${okI(P)}` }) }
+  });
+
+  // ---------- QB-open：開口方向與最大（小）值（paraStmt；題庫 P18、P21） ----------
+  const oT = (up, v) => `開口向${up ? '上' : '下'}，有最${up ? '小' : '大'}值 ${v}`;
+  const okO = ({ an, ad, h, k }) => `a＝${frS(an, ad)}${an > 0 ? '＞' : '＜'}0，開口向${an > 0 ? '上' : '下'}，頂點 ${pt(h, k)} 是最${an > 0 ? '低' : '高'}點，最${EX2(an)}值是 ${sgn(k)}`;
+  F.registerFn('qf9mOpOk', (an, k) => oT(an > 0, sgn(k)));
+  F.registerFn('qf9mOpFb', (an, ad, h, k) => okO({ an, ad, h, k }));
+  add('qf9mOpen', K.text, {
+    QV20: { mis: 'QV20', name: '看常數項判斷開口方向', fn: P => (P.k > 0) === (P.an > 0) ? null : ({ text: oT(P.k > 0, sgn(P.k)), trace: `看後面的常數 ${sgn(P.k)} 是${P.k > 0 ? '正' : '負'}的，就說開口向${P.k > 0 ? '上' : '下'}、有最${P.k > 0 ? '小' : '大'}值 ${sgn(P.k)}`, fix: `開口方向只看 a；${okO(P)}` }) },
+    QV21: { mis: 'QV21', name: '推最大最小值漏加 k', fn: P => ({ text: oT(P.an > 0, '0'), trace: `由 ${sq2(P.h)}≧0 推到 ${vf2(P.an, P.ad, P.h, 0)}${OP2(P.an)}0，就說最${EX2(P.an)}值是 0`, fix: `y 還要再${P.k > 0 ? '加' : '減'} ${ab(P.k)}，y${OP2(P.an)}${sgn(P.k)}；${okO(P)}` }) },
+    QV06: { mis: 'QV06', name: '看係數正負定最大最小', fn: P => ({ text: `開口向${P.an > 0 ? '上' : '下'}，有最${P.an > 0 ? '大' : '小'}值 ${sgn(P.k)}`, trace: `看係數 ${frS(P.an, P.ad)} 是${P.an > 0 ? '正' : '負'}的，就說有最${P.an > 0 ? '大' : '小'}值`, fix: `開口向${P.an > 0 ? '上' : '下'}時，往兩邊 y 愈來愈${P.an > 0 ? '大' : '小'}，沒有最${P.an > 0 ? '大' : '小'}值；${okO(P)}` }) },
+    QV09: { mis: 'QV09', name: '把 h 當成最大最小值', fn: P => ({ text: oT(P.an > 0, sgn(P.h)), trace: `把頂點的 x 坐標 ${sgn(P.h)} 當成最${EX2(P.an)}值`, fix: `x＝${sgn(P.h)} 是最${EX2(P.an)}值發生的位置；${okO(P)}` }) },
+    QV12: { mis: 'QV12', name: '把係數 a 當極值', fn: P => ({ text: oT(P.an > 0, frS(P.an, P.ad)), trace: `把係數 ${frS(P.an, P.ad)} 當成最${EX2(P.an)}值`, fix: `係數只管開口方向和大小；${okO(P)}` }) }
+  });
+
+  // ---------- QB-mv2：把甲（頂點 (h1, k1)）平移成乙（頂點 (h2, k2)）（shiftStmt；題庫 P10、P11） ----------
+  const mvT = (dx, dy) => `向${LR(dx)}平移 ${ab(dx)}\u00a0單位，再向${UD(dy)}平移 ${ab(dy)}\u00a0單位`, sub = (p, q) => `${sgn(p)}−${neg(q)}`;
+  const okM = ({ h1, k1, h2, k2 }) => `頂點從 ${pt(h1, k1)} 移到 ${pt(h2, k2)}，x 坐標 ${sub(h2, h1)}＝${sgn(h2 - h1)}（向${LR(h2 - h1)} ${ab(h2 - h1)}），y 坐標 ${sub(k2, k1)}＝${sgn(k2 - k1)}（向${UD(k2 - k1)} ${ab(k2 - k1)}）`;
+  F.registerFn('qf9mMvOk', (h1, k1, h2, k2) => mvT(h2 - h1, k2 - k1));
+  F.registerFn('qf9mMvFb', (h1, k1, h2, k2) => okM({ h1, k1, h2, k2 }));
+  add('qf9mMv', K.text, {
+    QV18: { mis: 'QV18', name: '平移的起點終點弄反', fn: P => { const { h1, k1, h2, k2 } = P; return { text: mvT(h1 - h2, k1 - k2), trace: `算成從乙移到甲，x 坐標 ${sub(h1, h2)}＝${sgn(h1 - h2)}、y 坐標 ${sub(k1, k2)}＝${sgn(k1 - k2)}，說成向${LR(h1 - h2)} ${ab(h1 - h2)}、向${UD(k1 - k2)} ${ab(k1 - k2)}`, fix: `要用終點減起點；${okM(P)}` }; } },
+    QV03: { mis: 'QV03', name: '左右方向弄反（頂點 x 坐標讀反）', fn: P => { const { h1, k1, h2, k2 } = P; return { text: mvT(h1 - h2, k2 - k1), trace: `把頂點的 x 坐標讀反，當成從 ${pt(-h1, k1)} 移到 ${pt(h2 ? -h2 : 0, k2)}，說成向${LR(h1 - h2)} ${ab(h1 - h2)}`, fix: `讓括號等於 0 的 x 才是頂點的 x 坐標；${okM(P)}` }; } },
+    QV14: { mis: 'QV14', name: '上下左右量放錯位置', fn: P => { const { h1, k1, h2, k2 } = P, dx = h2 - h1, dy = k2 - k1; return { text: mvT(Math.sign(dx) * ab(dy), Math.sign(dy) * ab(dx)), trace: `把上下的移動量 ${ab(dy)} 當成左右、左右的 ${ab(dx)} 當成上下`, fix: `括號管左右，後面的常數管上下；${okM(P)}` }; } },
+    QV10: { mis: 'QV10', name: '常數項上下方向讀反', fn: P => { const { h1, k1, h2, k2 } = P; return { text: mvT(h2 - h1, k1 - k2), trace: `把常數項的正負讀反，當成 y 坐標從 ${sgn(k1 ? -k1 : 0)} 變成 ${sgn(k2 ? -k2 : 0)}，說成向${UD(k1 - k2)} ${ab(k1 - k2)}`, fix: `後面的常數就是頂點的 y 坐標；${okM(P)}` }; } },
+    QV02: { mis: 'QV02', name: '平移後開口改變', fn: P => { const { a, k1, k2 } = P, hi = k2 > k1, big = (a > 0) !== hi; return { text: `乙的圖形位置比較${hi ? '高' : '低'}，開口比較${big ? '大' : '小'}，平移後不會重合`, trace: `看乙的位置比較${hi ? '高' : '低'}，就以為開口也變${big ? '大' : '小'}了`, fix: `兩個式子的 a 都是 ${sgn(a)}，開口一樣大；${okM(P)}，就會完全重合` }; } }
+  });
+
+  // ---------- QB-orig：由平移後的式子求原來的式子（sameExpr；題庫 P13）；平移後頂點 (h, k)，向 lr 移 p、向 ud 移 q ----------
+  const okR = ({ h, k, lr, ud, p, q }) => `平移後的頂點是 ${pt(h, k)}，往回推要向${LR(-lr)} ${p}、向${UD(-ud)} ${q}，原來的頂點是 ${pt(h - lr * p, k - ud * q)}`;
+  F.registerFn('qf9mOrFb', (h, k, lr, ud, p, q) => okR({ h, k, lr, ud, p, q }));
+  add('qf9mOrig', K.expr, {
+    QV18: { mis: 'QV18', name: '照原來方向再移一次', fn: P => { const { a, h, k, lr, ud, p, q } = P, H = h + lr * p, Y = k + ud * q; return { text: vf2(a, 1, H, Y), trace: `照題目的方向再移一次，頂點移到 ${pt(H, Y)}，寫成 ${vf2(a, 1, H, Y)}`, fix: `${pt(h, k)} 是平移後的終點，不是起點；${okR(P)}` }; } },
+    QV14: { mis: 'QV14', name: '上下左右量放錯位置', fn: P => { const { a, h, k, lr, ud, p, q } = P, H = h - lr * q, Y = k - ud * p; return { text: vf2(a, 1, H, Y), trace: `把上下的 ${q} 拿去推左右、左右的 ${p} 拿去推上下，頂點推成 ${pt(H, Y)}`, fix: `左右平移改頂點的 x 坐標，上下平移改 y 坐標；${okR(P)}` }; } },
+    QV05: { mis: 'QV05', name: '由頂點設式 h 的符號錯', fn: P => { const { a, h, k, lr, ud, p, q } = P, H = h - lr * p, Y = k - ud * q; if (H === 0) return null; return { text: vf2(a, 1, -H, Y), trace: `推出原來的頂點是 ${pt(H, Y)}，括號卻寫成 ${sq2(-H)}`, fix: `頂點的 x 坐標是 ${sgn(H)}，代 x＝${sgn(H)} 時括號要等於 0，所以寫 ${sq2(H)}` }; } },
+    QV10: { mis: 'QV10', name: '常數項上下方向讀反', fn: P => { const { a, h, k, lr, ud, p, q } = P, H = h - lr * p, Y = k - ud * q; if (Y === 0) return null; return { text: vf2(a, 1, H, -Y), trace: `推出原來的頂點是 ${pt(H, Y)}，後面的常數卻寫成 ${kT(-Y)}`, fix: `後面的常數就是頂點的 y 坐標 ${sgn(Y)}，要寫 ${kT(Y)}` }; } }
+  });
+
+  // ---------- QB-touch：頂點在 x 軸上時和兩軸的交點（paraStmt；題庫 P25） ----------
+  const onX = h => `頂點 ${pt(h, 0)} 在 x 軸上`;
+  F.registerFn('qf9mToOk', h => `${onX(h)}，所以${Xt(1)}；${Y1}`);
+  add('qf9mTouch', K.text, {
+    QV16: { mis: 'QV16', name: '頂點在 x 軸上當成沒交點', fn: ({ h }) => ({ text: `${onX(h)}，所以${Xt(0)}；${Y1}`, trace: `${onX(h)}，卻以為只是碰到、不算交點`, fix: `頂點 ${pt(h, 0)} 的 y 坐標是 0，它本身就是圖形和 x 軸的 1 個交點` }) },
+    QV08: { mis: 'QV08', name: '交點只看開口或頂點', fn: ({ a, h }) => { const n = a > 0 ? 2 : 0; return { text: `頂點 ${pt(h, 0)}、${Ot(a)}，所以${Xt(n)}；${Y1}`, trace: `只看${Ot(a)}，就說${Xt(n)}`, fix: `還要看頂點的位置，頂點 ${pt(h, 0)} 就在 x 軸上，從頂點往${a > 0 ? '上' : '下'}開，只有頂點這 1 個交點` }; } },
+    QV07: { mis: 'QV07', name: '以為和 y 軸不相交', fn: ({ a, h }) => ({ text: `${onX(h)}，所以${Xt(1)}；頂點離 y 軸 ${ab(h)} 單位，所以和 y 軸沒有交點`, trace: `頂點離 y 軸 ${ab(h)} 單位，就以為圖形碰不到 y 軸`, fix: `代 x＝0，得 y＝${aMul(a)}(${bT(h, 0)})^2＝${sgn(a * h * h)}，圖形和 y 軸交於 ${pt(0, a * h * h)}` }) },
+    QV03: { mis: 'QV03', name: '左右方向弄反（頂點 x 坐標寫成 −h）', fn: ({ h }) => ({ text: `${onX(-h)}，所以${Xt(1)}；${Y1}`, trace: `看到 ${sq2(h)}，就以為頂點的 x 坐標是 ${sgn(-h)}`, fix: `讓括號等於 0 的 x 才是頂點的 x 坐標，頂點是 ${pt(h, 0)}` }) }
+  });
+
+  // ---------- QB-down：上下平移後的頂點和 x 軸交點（paraStmt；題庫 P27）；平移前頂點 (h, k)，平移後 (h, t)，t 可以是 0、正、負（v3.121） ----------
+  //   每題一定有一個誘答的交點個數不對：t＝0 → QV16；開口向下且 t＜0 → QV10（when 限定）；其他 → QV08。做法：參數 w（1、2、3）讓 QV02、QV03、QV10 其中一條這次不出，剩下剛好 3 條
+  const ctX = (a, y) => y === 0 ? 1 : cnt(a, y), dnT = (h, y, n) => `頂點是 ${pt(h, y)}，${Xt(n)}`;
+  const sideX = y => y === 0 ? '在 x 軸上' : `在 x 軸${y > 0 ? '上方' : '下方'}`;
+  F.registerFn('qf9mDnOk', (a, h, t) => dnT(h, t, ctX(a, t)));
+  F.registerFn('qf9mDnFb', (a, h, k, t) => `頂點從 ${pt(h, k)} 向${k > t ? '下' : '上'}移 ${ab(k - t)} 到 ${pt(h, t)}，` + (t === 0 ? `就在 x 軸上，${Xt(1)}` : `${sideX(t)}；${Ot(a)}，${Xt(ctX(a, t))}`));
+  add('qf9mDown', K.text, {
+    QV16: { mis: 'QV16', name: '頂點在 x 軸上當成沒交點', fn: ({ h, t = 0 }) => t !== 0 ? null : ({ text: dnT(h, 0, 0), trace: `新頂點 ${pt(h, 0)} 在 x 軸上，卻以為只是碰到、不算交點`, fix: `頂點 ${pt(h, 0)} 的 y 坐標是 0，它本身就是圖形和 x 軸的 1 個交點` }) },
+    QV08: { mis: 'QV08', name: '交點只看開口或頂點', fn: ({ a, h, t = 0 }) => { if (t === 0 || (a < 0 && t < 0)) return null; const c = ctX(a, t), n = 2 - c, open = (a > 0) === (n === 2);
+      return { text: dnT(h, t, n), trace: open ? `只看${Ot(a)}，就說${Xt(n)}` : `只看頂點 ${pt(h, t)} ${sideX(t)}，就說${Xt(n)}`, fix: `${open ? `還要看頂點的位置，頂點 ${pt(h, t)} ${sideX(t)}` : `還要看開口方向，${Ot(a)}`}，從頂點往${a > 0 ? '上' : '下'}開，${c ? '會穿過 x 軸，' : '碰不到 x 軸，'}${Xt(c)}` }; } },
+    QV03: { mis: 'QV03', name: '左右方向弄反（頂點 x 坐標寫成 −h）', fn: ({ a, h, t = 0, w }) => w === 2 ? null : ({ text: dnT(-h, t, ctX(a, t)), trace: `看到 ${sq2(h)}，就以為頂點的 x 坐標是 ${sgn(-h)}`, fix: `讓括號等於 0 的 x 才是頂點的 x 坐標，上下平移不改變它，新頂點是 ${pt(h, t)}` }) },
+    QV02: { mis: 'QV02', name: '平移後開口改變', fn: ({ a, h, k, t = 0, w }) => { if (w === 1) return null; const hi = t > k, big = (a > 0) !== hi; return { text: `開口比 y＝${vf2(a, 1, h, k)} 的圖形${big ? '大' : '小'}，${Xt(ctX(a, t))}`, trace: `看到圖形往${hi ? '上' : '下'}移，就以為開口變${big ? '大' : '小'}了`, fix: `平移不改變 a，兩個圖形的 a 都是 ${sgn(a)}，開口一樣大` }; } },
+    QV10: { mis: 'QV10', name: '常數項上下方向讀反', fn: ({ a, h, k, t = 0, w }) => { if (w === 3) return null; const dn = k > t, q = ab(k - t), y = 2 * k - t; return { text: dnT(h, y, ctX(a, y)), trace: `把向${dn ? '下' : '上'}平移 ${q} 單位寫成常數${dn ? '加' : '減'} ${q}，頂點變成 ${pt(h, y)}`, fix: `向${dn ? '下' : '上'}平移，頂點的 y 坐標要${dn ? '減' : '加'}\u00a0${q}，得 ${sgn(k)}${dn ? '−' : '＋'}${q}＝${sgn(t)}，新頂點是 ${pt(h, t)}` }; } }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -13557,6 +14062,82 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   // DA-cmp 的 when：三條規則（QT09、QT05、位置錯 QT03／QT04）都出得來、彼此不同、也不等於正解（只有這 3 個代碼，不能少一個）
   F.registerFn('da9CmpOk', (A, B, v) => { const P = { A, B, v }, c = cmpD(P), ids = ['QT09', 'QT05', isI(A.length, 1) ? 'QT04' : 'QT03'];
     const vs = ids.map(id => { const d = F.runRule('da9Cmp', id, P); return d ? d.value : null; }); return vs.every(x => x !== null && x !== c.ans) && new Set(vs).size === 3; });
+
+  // ============================================================
+  // v3.119（2026-12-22，老師「補九下新迷思的模板規則」）：現成題庫擴充新增的迷思 QT13～QT17
+  //   dawQ（求 Q1／Q3：盒子的一端、次數分配表、有重複的資料）、dawIqr（四分位距）、dawFive（給五個數求四分位距）、dawLen（盒狀圖橫線的長）
+  //   QT14 在 dawFive 是「四段一樣長，Q1 到 Q3 占兩段」＝全距÷2，在 dawLen 是全距÷4；QT16 只用在求四分位距（全距÷4）
+  // ============================================================
+  const qSay = (S, k) => { const n = S.length, a = pos(n, k); return isI(n, k) ? `${n}×${k}/4＝${a} 是整數，取第 ${a}、${a + 1} 筆的平均，得到 ${N2(qAt(S, k))}` : `${n}×${k}/4＝${N2(a)} 不是整數，取第 ${Math.floor(a) + 1} 筆，得到 ${N2(qAt(S, k))}`; };
+  const rgS = S => S[S.length - 1] - S[0], uniq = S => S.filter((v, i) => !i || S[i - 1] !== v);
+  const srtHead = P => P.X ? `先由小到大排成 ${L(P.D)}；` : '';
+  F.registerFn('dawSay', (S, k) => qSay(S, k));
+  F.registerFn('dawUq', (S, k) => qAt(uniq(S), k));
+  F.registerFn('dawLow', (S, k) => isI(S.length, k) ? qOne(S, k).v : (qFloor(S, k) || { v: -1 }).v);   // QT03／QT04 會取到的那一筆
+  F.registerFn('dawRep', (t, n, c) => {                                       // 有重複的未排序資料：5～7 個不同的數，每個至少一次，其餘隨機重複
+    const { lo, hi } = REP[c], r = mrng(t * 613 + n * 29 + c * 5 + 7), pool = []; for (let v = lo; v <= hi; v++) pool.push(v);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const m = 5 + Math.floor(r() * 3), V0 = pool.slice(0, m), D = V0.slice(); while (D.length < n) D.push(V0[Math.floor(r() * m)]);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [D[i], D[j]] = [D[j], D[i]]; } return D; });
+  const REP = [{ w: n => `${n} 位同學寒假讀完的書（本）`, lo: 1, hi: 24 }, { w: n => `${n} 位同學家裡到學校的距離（公里）`, lo: 1, hi: 20 }, { w: n => `${n} 位同學一週的運動時數（小時）`, lo: 1, hi: 20 }, { w: n => `某店 ${n} 天賣出的蛋糕（個）`, lo: 5, hi: 40 }, { w: n => `${n} 位同學投籃 50 次投進的球數`, lo: 10, hi: 45 }];
+  // 四分位距題的資料：sh＝1 時中間集中、兩端各有一個離得遠的數（四分位距會比全距的 1/4 小），sh＝0 用原來的 gen
+  F.registerFn('dawGen', (t, n, c, sh) => { if (!sh) return gen(t, n, c); const { lo, hi } = CTX[c], r = mrng(t * 701 + n * 37 + c * 3 + 19), w = Math.min(n + 1 + Math.floor(r() * 5), hi - lo - 8);
+    const a = lo + 4 + Math.floor(r() * (hi - lo - 7 - w)), pool = []; for (let v = a; v < a + w; v++) pool.push(v);
+    const D = farPick(pool, n - 2, r); D.splice(Math.floor(r() * n), 0, lo + Math.floor(r() * 3)); D.splice(Math.floor(r() * n), 0, hi - Math.floor(r() * 3)); return D; });
+  F.registerFn('dawRepW', (c, n) => REP[c].w(n));
+
+  // P.D＝排序後的資料、P.X＝題目寫的順序（已排序或表格就是 0）、P.box＝1 問盒子的一端
+  add('dawQ', K.num, {
+    QT15: { mis: 'QT15', name: 'Q1、Q3 弄反', fn: P => { const { D, k } = P, j = 4 - k, v = qAt(D, j), end = x => P.box ? `，是盒子的${x === 3 ? '右' : '左'}端` : '';
+      return far({ value: v, text: N2(v), trace: `算的是 ${D.length}×${j}/4＝${N2(pos(D.length, j))}，${isI(D.length, j) ? `取第 ${pos(D.length, j)}、${pos(D.length, j) + 1} 筆的平均` : `取第 ${Math.floor(pos(D.length, j)) + 1} 筆`}，得到 ${N2(v)}，這是 Q${j}${end(j)}`, fix: `要求的是 Q${k}${end(k)}，${qSay(D, k)}` }, qAt(D, k)); } },
+    QT14: { mis: 'QT14', name: '以為四分位數平分全距', fn: ({ D, k }) => { const r = rgS(D), v = D[0] + r * k / 4;
+      return far({ value: v, text: N2(v), trace: `以為四分位數把最小值到最大值平分成四段，用最小值 ${D[0]} 加上全距 ${r} 的 ${k}/4，算出 ${N2(v)}`, fix: `四分位數是把資料的筆數分成四等分，不是把全距分成四段；${qSay(D, k)}` }, qAt(D, k)); } },
+    QT17: { mis: 'QT17', name: '重複的數只算一筆', fn: P => { const { D, k } = P, U = uniq(D); if (U.length === D.length) return null; const v = qAt(U, k);
+      return far({ value: v, text: N2(v), trace: `把每個不同的數值只算一次，用 ${L(U)} 這 ${U.length} 個數找位置，${qSay(U, k)}`, fix: `重複的數每一個都是一筆，共有 ${D.length} 筆；${srtHead(P)}${qSay(D, k)}` }, qAt(D, k)); } },
+    QT02: { mis: 'QT02', name: '把位置當成數值', fn: P => { const { D, k } = P, a = pos(D.length, k);
+      return far({ value: a, text: N2(a), trace: `算出 ${D.length}×${k}/4＝${N2(a)}，就把 ${N2(a)} 當成 Q${k}`, fix: `${N2(a)} 是「第幾筆」的編號，要到排好的資料裡找那一筆；${qSay(D, k)}` }, qAt(D, k)); } },
+    QT03: { mis: 'QT03', name: '非整數位置直接捨去', fn: ({ D, k }) => { if (isI(D.length, k)) return null; const w = qFloor(D, k); if (!w) return null;
+      return far({ value: w.v, trace: `算出 ${D.length}×${k}/4＝${N2(pos(D.length, k))}，只取整數部分，用了第 ${w.i} 筆 ${w.v}`, fix: `不是整數時，要取整數部分加 1 的第 ${w.i + 1} 筆，Q${k} 是 ${D[w.i]}` }, qAt(D, k)); } },
+    QT04: { mis: 'QT04', name: '整數位置只取一筆', fn: ({ D, k }) => { if (!isI(D.length, k)) return null; const w = qOne(D, k);
+      return far({ value: w.v, trace: `算出 ${D.length}×${k}/4＝${w.i} 是整數，就只取第 ${w.i} 筆 ${w.v}`, fix: `位置是整數時，要取第 ${w.i}、${w.i + 1} 筆的平均，Q${k} 是 (${w.v}＋${D[w.i]})÷2＝${N2(qAt(D, k))}` }, qAt(D, k)); } },
+    QT01: { mis: 'QT01', name: '沒排序就找位置', fn: P => { const { D, k, X } = P; if (!X) return null; const v = qAt(X, k);
+      return far({ value: v, text: N2(v), trace: `資料還沒排序，就照題目寫的順序數，${qSay(X, k)}`, fix: `要${srtHead(P)}${qSay(D, k)}` }, qAt(D, k)); } }
+  });
+
+  // 四分位距：dawIqr（給資料，題庫 P18、P26）、dawFive（給最小值、Q1、Q2、Q3、最大值，題庫 P19）；hf＝0 把 Q2−Q1、1 把 Q3−Q2 當成四分位距
+  const five = P => P.D ? [P.D[0], qAt(P.D, 1), qAt(P.D, 2), qAt(P.D, 3), P.D[P.D.length - 1]] : [P.mn, P.q1, P.q2, P.q3, P.mx];
+  const iSay = P => { const f = five(P); return `四分位距是 Q3−Q1，也就是 ${N2(f[3])}−${N2(f[1])}＝${N2(f[3] - f[1])}`; };
+  const uT = P => P.uT ? ' ' + P.uT : '', iR = f => (P => { const v5 = five(P), o = f(P, v5); return o && far(Object.assign({ text: N2(o.value) + uT(P) }, o), v5[3] - v5[1]); });
+  const iqrNew = () => ({
+    QT13: { mis: 'QT13', name: '四分位距算成半個盒子', fn: iR((P, f) => { const a = P.hf ? 2 : 1, v = f[a + 1] - f[a]; return v <= 0 ? null : { value: v, trace: `算的是 Q${a + 1}−Q${a}，${N2(f[a + 1])}−${N2(f[a])}＝${N2(v)}，只算到盒子的一半`, fix: `${iSay(P)}，是整個盒子的長度` }; }) },
+    QT16: { mis: 'QT16', name: '四分位距當成全距÷4', fn: iR((P, f) => { const r = f[4] - f[0]; return { value: r / 4, trace: `把「四分位距」當成全距的四分之一，算 (${f[4]}−${f[0]})÷4＝${N2(r / 4)}`, fix: `四分位距不是把全距分成四份；${iSay(P)}` }; }) },
+    QT05: { mis: 'QT05', name: '全距當成四分位距', fn: iR((P, f) => ({ value: f[4] - f[0], trace: `算的是最大值−最小值，${f[4]}−${f[0]}＝${f[4] - f[0]}，這是全距`, fix: iSay(P) })) }
+  });
+  add('dawIqr', K.num, Object.assign(iqrNew(), {
+    QT01: { mis: 'QT01', name: '沒排序就找位置', fn: iR((P, f) => { if (!P.X) return null; const a = qAt(P.X, 1), b = qAt(P.X, 3); return b - a <= 0 ? null : { value: b - a, trace: `資料還沒排序，就照題目寫的順序找位置，用 ${N2(a)} 當 Q1、${N2(b)} 當 Q3，算出 ${N2(b)}−${N2(a)}＝${N2(b - a)}`, fix: `要先由小到大排成 ${L(P.D)}，再找出 Q1 是 ${N2(f[1])}、Q3 是 ${N2(f[3])}；${iSay(P)}` }; }) },
+    QT02: { mis: 'QT02', name: '位置相減', fn: iR((P, f) => { const n = P.D.length, v = n / 2; return v >= f[4] - f[0] ? null : { value: v, trace: `用位置相減，算出 ${N2(n * 3 / 4)}−${N2(n / 4)}＝${N2(v)}`, fix: `${N2(n * 3 / 4)}、${N2(n / 4)} 是「第幾筆」的編號，要找出那幾筆的數值再相減；Q1 是 ${N2(f[1])}、Q3 是 ${N2(f[3])}，${iSay(P)}` }; }) }
+  }));
+  add('dawFive', K.unitNum, Object.assign(iqrNew(), {
+    QT14: { mis: 'QT14', name: '以為四分位數平分全距', fn: iR((P, f) => { const r = f[4] - f[0]; return { value: r / 2, trace: `以為四分位數把全距平分成一樣長的四段，Q1 到 Q3 占其中兩段，算 (${f[4]}−${f[0]})÷2＝${N2(r / 2)}`, fix: `四分位數是把人數分成四等分，四段的長度不一定一樣；${iSay(P)}` }; }) }
+  }));
+  const FC = [{ st: '某班身高統計', u: '公分', b: 138, k: 1, s: 1, lo: '最矮', hi: '最高' }, { st: '某班數學成績統計', u: '分', b: 24, k: 2, s: 2, lo: '最低', hi: '最高' }, { st: '某班同學的通勤時間統計', u: '分鐘', b: 5, k: 1, s: 1, lo: '最短', hi: '最長' }, { st: '某班一分鐘跳繩次數統計', u: '次', b: 40, k: 2, s: 3, lo: '最少', hi: '最多' }];
+  F.registerFn('dawF0', (cx, b) => FC[cx].b + FC[cx].k * b);
+  F.registerFn('dawFs', cx => FC[cx].s);
+  F.registerFn('dawFu', cx => FC[cx].u);
+  F.registerFn('dawFst', (cx, a, b, c, d, e) => { const f = FC[cx]; return `${f.st}，${f.lo} ${a} ${f.u}，Q1＝${b}、Q2＝${c}、Q3＝${d} ${f.u}，${f.hi} ${e} ${f.u}。四分位距是幾${f.u}？`; });
+
+  // 盒狀圖橫線的長（題庫 P17）；sd＝0 左邊（最小值到 Q1）、1 右邊（Q3 到最大值）
+  const lenOf = (P, q) => P.sd ? P.D[P.D.length - 1] - q : q - P.D[0], lenT = (P, q) => P.sd ? `${P.D[P.D.length - 1]}−${N2(q)}＝${N2(lenOf(P, q))}` : `${N2(q)}−${P.D[0]}＝${N2(lenOf(P, q))}`;
+  const lenK = P => P.sd ? 3 : 1, lenFix = P => { const k = lenK(P); return `${P.sd ? '右邊那條橫線從 Q3 畫到最大值' : '左邊那條橫線從最小值畫到 Q1'}；${qSay(P.D, k)}，相差 ${lenT(P, qAt(P.D, k))}`; };
+  F.registerFn('dawLen', (D, sd, q) => lenOf({ D, sd }, q));
+  F.registerFn('dawLenOk', (D, sd) => lenFix({ D, sd }));
+  const lenR = f => (P => { const o = f(P, lenK(P)); return o && far(Object.assign({ text: N2(o.value) }, o), lenOf(P, qAt(P.D, lenK(P)))); });
+  add('dawLen', K.num, {
+    QT15: { mis: 'QT15', name: 'Q1、Q3 弄反', fn: lenR((P, k) => { const q = qAt(P.D, 4 - k); return { value: lenOf(P, q), trace: `把盒子的左、右兩端弄反，用 Q${4 - k} 去算，得到 ${lenT(P, q)}`, fix: lenFix(P) }; }) },
+    QT14: { mis: 'QT14', name: '以為四分位數平分全距', fn: lenR(P => { const r = rgS(P.D); return { value: r / 4, trace: `以為盒狀圖的四段一樣長，用全距 ${r} 除以 4，得到 ${N2(r / 4)}`, fix: `四分位數是把資料的筆數分成四等分，每一段的長度不一定一樣；${lenFix(P)}` }; }) },
+    QT03: { mis: 'QT03', name: '非整數位置直接捨去', fn: lenR((P, k) => { if (isI(P.D.length, k)) return null; const w = qFloor(P.D, k); return w && { value: lenOf(P, w.v), trace: `算出 ${P.D.length}×${k}/4＝${N2(pos(P.D.length, k))}，把 Q${k} 取成第 ${w.i} 筆 ${w.v}，相差算成 ${lenT(P, w.v)}`, fix: `不是整數時，要取整數部分加 1 那一筆；${lenFix(P)}` }; }) },
+    QT04: { mis: 'QT04', name: '整數位置只取一筆', fn: lenR((P, k) => { if (!isI(P.D.length, k)) return null; const w = qOne(P.D, k); return { value: lenOf(P, w.v), trace: `算出 ${P.D.length}×${k}/4＝${w.i} 是整數，就把 Q${k} 只取第 ${w.i} 筆 ${w.v}，相差算成 ${lenT(P, w.v)}`, fix: `位置是整數時，要取兩筆的平均；${lenFix(P)}` }; }) }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -13658,6 +14239,106 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
   // 2026-11-11 審核後：有 PO01（1/2）的題型，其他誘答剛好等於 1/2 時不用這條（例：PB-game 的 PO05、PB-stage 的 PO10）
   ['pbTwo', 'pbThree', 'pbCoin', 'pbStage', 'pbGame'].forEach(k => Object.entries(F.R[k]).forEach(([id, r]) => { if (r.mis === 'PO01') return; const f0 = r.fn;
     r.fn = P => { const o = f0(P); if (!o) return o; const t = o.text !== undefined ? String(o.text) : null; return t && /^\d+\/\d+$/.test(t) && (() => { const [n, d] = t.split('/').map(Number); return 2 * n === d; })() ? null : o; }; }));
+
+  // ============================================================
+  // v3.119（2026-12-22，老師「補九下新迷思的模板規則」）：現成題庫擴充新增的迷思 PO12、PO14～PO17（PO13 也在這裡補到 10 種以上題目）
+  //   pbvLeft（先取走幾顆，再取一顆）、pbvSeq（不放回取兩次都同色）、pbvSec（甲先抽、乙後抽）、
+  //   pbvPair（可重複的兩次：和、差、一次 a 一次 b）、pbvPairN（同一組卡片不放回抽兩張）、pbvBoth（兩步都要符合）
+  //   - PO16（兩步的機率相加）只在和小於 1 時出，等於或大於 1 就不用
+  //   - pbvSec 不用 PO01（1/2 固定，A、B 卷會有一樣的選項）；PO14 照題庫 P19 的寫法（甲抽中那一枝，乙還用原來的支數）
+  //   - pbvPairN 不用 PO05：不分順序時，所有結果和符合的都減半，機率剛好還是正解
+  // ============================================================
+  const spE = t => /\d$/.test(t) ? t + ' ' : t;
+  const FE = (n, d) => `${n}/${d}${eqR(n, d)}`;
+  const vRaw = (n, d, say) => red(n, d) ? { text: frRaw(n, d), trace: `${say}都數對了，但 ${n}/${d} 沒有約分`, fix: `分子、分母還能同除以 ${igcd(n, d)}，寫成 ${frT(n, d)}` } : null;
+  F.registerFn('pbvT', (n, d) => frT(n, d));
+
+  // ---------- 先取走 c 顆指定色（和 o 顆別色），再取一顆：P.N、P.k＝原來的總數與指定色，P.q＝顏色種類（兩種時不用 PO02） ----------
+  const lfM = P => P.N - P.c - P.o, lfFix = P => `袋中剩 ${P.N}−${P.c + P.o}＝${lfM(P)} 顆，${P.Ct}球剩 ${P.k}−${P.c}＝${P.k - P.c} 顆，機率是 ${FE(P.k - P.c, lfM(P))}`;
+  F.registerFn('pbvLeftOk', (N, k, c, o, Ct) => lfFix({ N, k, c, o, Ct }));
+  F.registerFn('pbvLeftSt', (a, col, c, o) => {                               // a＝各色球數，取走的是第 1 色 c 顆、第 2 色 o 顆
+    const nm = [...C3[col % 4], ['黑', '紫', '紅', '黑'][col % 4]], g = (n, i) => `${n} 顆${nm[i]}球`;
+    return `袋中有 ${a.map(g).join('、')}，每顆球被取到的機會相等。${['小明', '小英'][col % 2]}先取出 ${g(c, 0)}${o ? '和 ' + g(o, 1) : ''}（不放回），${['小華', '小強'][col % 2]}再從袋中任取一顆，取到${nm[0]}球的機率是多少？（以最簡分數表示）`; });
+  F.registerFn('pbvArr', (q, a, b, c, d) => [a, b, c, d].slice(0, q));
+  add('pbvLeft', K.frac, {
+    PO14: { mis: 'PO14', name: '不放回只扣掉總數', fn: P => P.k >= lfM(P) ? null : ({ text: frT(P.k, lfM(P)), trace: `總數改成 ${lfM(P)}，${P.Ct}球卻還用原來的 ${P.k} 顆，算成 ${FE(P.k, lfM(P))}`, fix: `被取走的球裡有 ${P.c} 顆${P.Ct}球，${P.Ct}球也要扣掉；${lfFix(P)}` }) },
+    PO13: { mis: 'PO13', name: '不放回當成放回', fn: P => ({ text: frT(P.k, P.N), trace: `用原來的球數算成 ${FE(P.k, P.N)}，好像取走的球又放回去`, fix: `取走的球沒有放回；${lfFix(P)}` }) },
+    PO08: { mis: 'PO08', name: '用有利÷不利', fn: P => { const e = P.k - P.c, r = lfM(P) - e; return { text: frT(e, r), trace: `用剩下的${P.Ct}球 ${e} 顆除以剩下的其他球 ${r} 顆，寫成 ${FE(e, r)}`, fix: `分母要用袋中剩下的全部球數${e > r ? '，機率也不會大於 1' : ''}；${lfFix(P)}` }; } },
+    PO02: { mis: 'PO02', name: '只看種類不看個數', fn: P => P.q < 3 ? null : ({ text: '1/' + P.q, trace: `用「${P.q} 種顏色中的 1 種」算成 1/${P.q}`, fix: `機會相等的是每一顆球，不是每一種顏色；${lfFix(P)}` }) },
+    PO07: { mis: 'PO07', name: '沒有約成最簡分數', fn: P => vRaw(P.k - P.c, lfM(P), `剩下的球數和${P.Ct}球數`) }
+  });
+
+  // ---------- 不放回取兩次，兩次都是指定色 ----------
+  const sqFix = P => `所有結果有 ${P.N}×${P.N - 1}＝${P.N * (P.N - 1)} 種，兩次都是${P.Ct}球有 ${P.k}×${P.k - 1}＝${P.k * (P.k - 1)} 種，機率是 ${FE(P.k * (P.k - 1), P.N * (P.N - 1))}`;
+  F.registerFn('pbvSeqOk', (N, k, Ct) => sqFix({ N, k, Ct }));
+  add('pbvSeq', K.frac, {
+    PO14: { mis: 'PO14', name: '不放回只扣掉總數', fn: P => ({ text: frT(P.k * P.k, P.N * (P.N - 1)), trace: `第二次的總數改成 ${P.N - 1}，${P.Ct}球卻還用 ${P.k} 顆，算成 (${P.k}×${P.k})/(${P.N}×${P.N - 1})＝${FE(P.k * P.k, P.N * (P.N - 1))}`, fix: `第一次取走的是${P.Ct}球，第二次${P.Ct}球只剩 ${P.k - 1} 顆；${sqFix(P)}` }) },
+    PO13: { mis: 'PO13', name: '不放回當成放回', fn: P => ({ text: frT(P.k * P.k, P.N * P.N), trace: `算成 (${P.k}×${P.k})/(${P.N}×${P.N})＝${FE(P.k * P.k, P.N * P.N)}，好像第一顆又放回去`, fix: `不放回時，第二次只剩 ${P.N - 1} 顆、其中${P.Ct}球 ${P.k - 1} 顆；${sqFix(P)}` }) },
+    PO16: { mis: 'PO16', name: '兩步的機率直接相加', fn: P => { const n = P.k * (P.N - 1) + (P.k - 1) * P.N, d = P.N * (P.N - 1); return n >= d ? null : { text: frT(n, d), trace: `把兩次取到${P.Ct}球的機率相加，算成 ${P.k}/${P.N}＋${P.k - 1}/${P.N - 1}＝${frT(n, d)}`, fix: `兩次都要是${P.Ct}球，要從所有結果來數；${sqFix(P)}` }; } },
+    PO17: { mis: 'PO17', name: '兩步只算其中一步', fn: P => ({ text: frT(P.k, P.N), trace: `只算了第一次取到${P.Ct}球的機率 ${FE(P.k, P.N)}`, fix: `第二次也要是${P.Ct}球；${sqFix(P)}` }) },
+    PO15: { mis: 'PO15', name: '分母有順序、分子沒順序', fn: P => { const u = P.k * (P.k - 1) / 2, d = P.N * (P.N - 1); return { text: frT(u, d), trace: `所有結果用有先後的 ${d} 種，兩次都是${P.Ct}球卻只數不分先後的 ${u} 種，算成 ${FE(u, d)}`, fix: `先取哪一顆不同就是不同的結果，分子也要分先後；${sqFix(P)}` }; } },
+    PO07: { mis: 'PO07', name: '沒有約成最簡分數', fn: P => vRaw(P.k * (P.k - 1), P.N * (P.N - 1), '所有結果和符合的個數') }
+  });
+
+  // ---------- 甲先抽（不放回）、乙再抽，乙抽到有獎：P.N 支中 P.k 支有獎 ----------
+  const scFix = P => { const { N, k } = P, t = k * (N - 1); return `所有結果有 ${N}×${N - 1}＝${N * (N - 1)} 種；甲抽中時乙有 ${k}×${k - 1}＝${k * (k - 1)} 種抽中，甲沒抽中時乙有 ${N - k}×${k}＝${(N - k) * k} 種抽中，共 ${t} 種，機率是 ${t}/${N * (N - 1)}＝${frT(k, N)}`; };
+  F.registerFn('pbvSecOk', (N, k) => scFix({ N, k }));
+  add('pbvSec', K.frac, {
+    PO12: { mis: 'PO12', name: '以為先抽後抽機會不同', fn: P => ({ text: frT(P.k - 1, P.N - 1), trace: `以為甲一定先拿走一支有獎的，乙只剩 ${P.N - 1} 支裡的 ${P.k - 1} 支有獎，算成 ${FE(P.k - 1, P.N - 1)}`, fix: `甲也可能沒抽中，兩種情形都要數；${scFix(P)}` }) },
+    PO08: { mis: 'PO08', name: '用有利÷不利', fn: P => { const a = P.k * (P.N - 1), b = (P.N - P.k) * (P.N - 1); return { text: frT(a, b), trace: `用乙抽中的 ${a} 種除以乙沒抽中的 ${b} 種，寫成 ${FE(a, b)}`, fix: `分母要用所有結果的個數；${scFix(P)}` }; } },
+    PO14: { mis: 'PO14', name: '不放回只扣掉總數', fn: P => { const { N, k } = P, a = k * k + (N - k) * k, d = N * (N - 1); return { text: frT(a, d), trace: `甲抽中時，乙還用原來的 ${k} 支有獎來算，數成 ${k}×${k}＋${N - k}×${k}＝${a} 種，寫成 ${FE(a, d)}`, fix: `甲抽走一支有獎的，乙只剩 ${k - 1} 支有獎；${scFix(P)}` }; } },
+    PO07: { mis: 'PO07', name: '沒有約成最簡分數', fn: P => vRaw(P.k * (P.N - 1), P.N * (P.N - 1), '所有結果和乙抽中的個數') }
+  });
+
+  // ---------- 兩次的數對：rp＝1 可以重複（骰子、轉盤）、0 不放回的卡片；ty 0＝和是 x、1＝相差 x、2＝一次 x 一次 y ----------
+  const prT = (P, i, j) => P.ty === 0 ? i + j === P.x : P.ty === 1 ? Math.abs(i - j) === P.x : (i === P.x && j === P.y) || (i === P.y && j === P.x);
+  const prs = P => { const o = []; for (let i = 1; i <= P.N && i <= 12; i++) for (let j = 1; j <= P.N && j <= 12; j++) if ((P.rp || i !== j) && prT(P, i, j)) o.push([i, j]); return o; };
+  const prU = P => prs(P).filter(([i, j]) => i <= j), prL = (a, m) => a.slice(0, m).map(([i, j]) => `(${i}, ${j})`).join('、');
+  const prTot = P => P.rp ? P.N * P.N : P.N * (P.N - 1), prDie = P => P.rp && P.N === 6, prNo = P => prDie(P) ? '點數' : '號碼';
+  const prE = P => P.ty === 0 ? `和是 ${P.x}` : P.ty === 1 ? `相差 ${P.x}` : `一次 ${P.x}、一次 ${P.y}`;
+  const prFix = P => { const a = prs(P), t = prTot(P); return `所有結果有 ${P.N}×${P.rp ? P.N : P.N - 1}＝${t} 種，符合的有 ${a.length <= 6 ? prL(a, 6) : prL(prU(P).flatMap(([i, j]) => i === j ? [[i, j]] : [[i, j], [j, i]]), 4) + ' 等'}，共 ${a.length} 種，機率是 ${FE(a.length, t)}`; };
+  const sw = P => prs(P).find(([i, j]) => i > j) || [2, 1];
+  F.registerFn('pbvCnt', (rp, N, ty, x, y) => prs({ rp, N, ty, x, y }).length);
+  F.registerFn('pbvUn', (rp, N, ty, x, y) => prU({ rp, N, ty, x, y }).length);
+  F.registerFn('pbvPairOk', (rp, N, ty, x, y) => prFix({ rp, N, ty, x, y }));
+  const spin = N => N === 6 ? '擲一顆公正的骰子兩次，' : `一個轉盤分成 ${N} 個大小相同的扇形，標 1～${N} 號，停在每一格的機會相等（不考慮停在線上）。轉兩次，`;
+  F.registerFn('pbvPairSt', (rp, N, ty, x, y) => { const u = N === 6 && rp ? '點數' : '號碼', w = rp ? '兩次' + u : '兩張號碼', e = ty === 0 ? `${w}的和是 ${x} ` : ty === 1 ? `${w}相差 ${x}（大減小等於 ${x}）` : `${w}一次是 ${x}、一次是 ${y}（不論先後）`;
+    return (rp ? spin(N) : `從 1～${N} 號的 ${N} 張卡片中任抽一張，不放回，再抽一張（每張卡片被抽到的機會相等）。`) + `${e}的機率是多少？（以最簡分數表示）`; });
+  const pair = rp => { const o = {
+    PO15: { mis: 'PO15', name: '分母有順序、分子沒順序', fn: P0 => { const P = { ...P0, rp }, u = prU(P), c = prs(P).length, t = prTot(P); if (u.length === c) return null; const [a, b] = sw(P);
+      return { text: frT(u.length, t), trace: `所有結果用有先後的 ${t} 種，${spE(prE(P))}卻只數 ${prL(u, 6)} 這 ${u.length} 種，算成 ${FE(u.length, t)}`, fix: `(${a}, ${b}) 和 (${b}, ${a}) 是不同的結果，要各算一次；${prFix(P)}` }; } },
+    PO02: { mis: 'PO02', name: '只看種類不看個數', fn: P0 => { const P = { ...P0, rp }, N = P.N; if (P.ty === 2) return null; const lo = P.ty === 0 ? (rp ? 2 : 3) : (rp ? 0 : 1), hi = P.ty === 0 ? (rp ? 2 * N : 2 * N - 1) : N - 1, k = hi - lo + 1;
+      return { text: '1/' + k, trace: `把${P.ty === 0 ? '和' : '差'} ${lo}～${hi} 共 ${k} 種當成機會相等的結果，算成 1/${k}`, fix: `這 ${k} 種的機會不相等，要用數對來算；${prFix(P)}` }; } },
+    PO10: { mis: 'PO10', name: '結果個數用加法', fn: P0 => { const P = { ...P0, rp }, c = prs(P).length, m = rp ? P.N : P.N - 1, t = P.N + m; return c >= t ? null : { text: frT(c, t), trace: `把所有結果算成 ${P.N}＋${m}＝${t} 種，寫成 ${FE(c, t)}`, fix: `第一次的每一種後面，第二次都有 ${m} 種；${prFix(P)}` }; } },
+    PO08: { mis: 'PO08', name: '用有利÷不利', fn: P0 => { const P = { ...P0, rp }, c = prs(P).length, r = prTot(P) - c; return { text: frT(c, r), trace: `用符合的 ${c} 種除以不符合的 ${r} 種，寫成 ${FE(c, r)}`, fix: `分母要用所有結果的個數；${prFix(P)}` }; } },
+    PO07: { mis: 'PO07', name: '沒有約成最簡分數', fn: P0 => { const P = { ...P0, rp }; return vRaw(prs(P).length, prTot(P), '所有結果和符合的個數'); } } };
+    if (rp) o.PO05 = { mis: 'PO05', name: '列舉時忽略順序', fn: P0 => { const P = { ...P0, rp }, u = prU(P).length, T = P.N * (P.N + 1) / 2; if (u === prs(P).length) return null; const [a, b] = sw(P);
+      return { text: frT(u, T), trace: `把 (${b}, ${a}) 和 (${a}, ${b}) 當成同一種，所有結果只算 ${T} 種、符合的只算 ${u} 種，寫成 ${FE(u, T)}`, fix: `先後不同就是不同的結果；${prFix(P)}` }; } };
+    else o.PO13 = { mis: 'PO13', name: '不放回當成放回', fn: P0 => { const P = { ...P0, rp }, c = prs(P).length; return { text: frT(c, P.N * P.N), trace: `用 ${P.N}×${P.N}＝${P.N * P.N} 當所有結果，好像第一張又放回去，寫成 ${FE(c, P.N * P.N)}`, fix: `不放回時，第二次只剩 ${P.N - 1} 張；${prFix(P)}` }; } };
+    return o; };
+  add('pbvPair', K.frac, pair(1));
+  add('pbvPairN', K.frac, pair(0));
+
+  // ---------- 兩步都要符合：v 0＝骰子、轉盤兩次都是某事件（ev、x），v 1＝甲、乙兩袋都取到指定色；P.a/P.m、P.b/P.n 是兩步各自的機率 ----------
+  const EVB = { 0: x => i => i === x, 1: x => i => i % x === 0, 2: x => i => i > x, 3: x => i => i < x };
+  const evL = (N, ev, x) => { const o = []; for (let i = 1; i <= N && i <= 12; i++) if (EVB[ev](x)(i)) o.push(i); return o; };
+  const evS = (N, ev, x) => ev === 0 ? `${x} ${N === 6 ? '點' : '號'}` : ev === 1 ? `${x} 的倍數` : ev === 2 ? `大於 ${x}` : `小於 ${x}`;
+  const btW = P => P.v ? [`甲袋取到${P.Ct}球`, `乙袋也要取到${P.Ct}球`, `兩顆都是${P.Ct}球`] : [`第一次${P.ev < 2 ? '是 ' : ''}${evS(P.m, P.ev, P.x)}${P.ev > 1 ? ' ' : P.ev ? '' : ' '}`.trimEnd(), `第二次也要${P.ev < 2 ? '是 ' : ''}${evS(P.m, P.ev, P.x)}`, `兩次都${P.ev < 2 ? '是 ' : ''}${evS(P.m, P.ev, P.x)}`];
+  const btFix = P => `所有結果有 ${P.m}×${P.n}＝${P.m * P.n} 種，${spE(btW(P)[2])}的有 ${P.a}×${P.b}＝${P.a * P.b} 種，機率是 ${FE(P.a * P.b, P.m * P.n)}`;
+  const CX = col => [...C3[col % 4], ['黑', '紫', '紅', '黑'][col % 4]];
+  F.registerFn('pbvBagSt', (col, A, B) => { const nm = CX(col), g = a => a.map((n, i) => `${n} 顆${nm[i]}球`).join('、'); return `甲袋有 ${g(A)}，乙袋有 ${g(B)}，每顆球被取到的機會相等。從兩袋各取一顆，兩顆都是${nm[0]}球的機率是多少？（以最簡分數表示）`; });
+  F.registerFn('pbvEn', (N, ev, x) => evL(N, ev, x).length);
+  F.registerFn('pbvBothOk', (v, m, a, n, b, ev, x, Ct) => btFix({ v, m, a, n, b, ev, x, Ct }));
+  F.registerFn('pbvBothSt', (N, ev, x) => `${spin(N)}兩次${N === 6 ? '點數' : '號碼'}都${ev < 2 ? '是 ' : ''}${ev === 0 ? x : evS(N, ev, x)}${ev !== 1 ? ' ' : ''}的機率是多少？（以最簡分數表示）`);
+  add('pbvBoth', K.frac, {
+    PO16: { mis: 'PO16', name: '兩步的機率直接相加', fn: P => { const n = P.a * P.n + P.b * P.m, d = P.m * P.n; return n >= d ? null : { text: frT(n, d), trace: `把兩步的機率相加，算成 ${P.a}/${P.m}＋${P.b}/${P.n}＝${frT(n, d)}`, fix: `${spE(btW(P)[2])}才算符合，要從所有結果來數；${btFix(P)}` }; } },
+    PO17: { mis: 'PO17', name: '兩步只算其中一步', fn: P => ({ text: frT(P.a, P.m), trace: `只算了${spE(btW(P)[0])}的機率 ${FE(P.a, P.m)}`, fix: `${btW(P)[1]}；${btFix(P)}` }) },
+    PO15: { mis: 'PO15', name: '分母有順序、分子沒順序', fn: P => { if (P.v || P.a < 2) return null; const L = evL(P.m, P.ev, P.x), u = P.a * (P.a + 1) / 2; return { text: frT(u, P.m * P.n), trace: `所有結果用有先後的 ${P.m * P.n} 種，符合的卻把 (${L[0]}, ${L[1]}) 和 (${L[1]}, ${L[0]}) 這樣的兩種只算一次，數成 ${u} 種，寫成 ${FE(u, P.m * P.n)}`, fix: `先後不同就是不同的結果，要各算一次；${btFix(P)}` }; } },
+    PO10: { mis: 'PO10', name: '結果個數用加法', fn: P => P.a * P.b >= P.m + P.n ? null : ({ text: frT(P.a * P.b, P.m + P.n), trace: `把所有結果算成 ${P.m}＋${P.n}＝${P.m + P.n} 種，寫成 ${FE(P.a * P.b, P.m + P.n)}`, fix: `第一步的每一種後面，第二步都有 ${P.n} 種；${btFix(P)}` }) },
+    PO08: { mis: 'PO08', name: '用有利÷不利', fn: P => { const c = P.a * P.b, r = P.m * P.n - c; return { text: frT(c, r), trace: `用符合的 ${c} 種除以不符合的 ${r} 種，寫成 ${FE(c, r)}`, fix: `分母要用所有結果的個數；${btFix(P)}` }; } },
+    PO02: { mis: 'PO02', name: '只看種類不看個數', fn: P => !P.v || !P.q ? null : ({ text: `1/${P.q * P.q}`, trace: `把兩袋各 ${P.q} 種顏色的搭配共 ${P.q * P.q} 種當成機會相等的結果，算成 1/${P.q * P.q}`, fix: `機會相等的是每一顆球，不是每一種顏色；${btFix(P)}` }) },
+    PO07: { mis: 'PO07', name: '沒有約成最簡分數', fn: P => vRaw(P.a * P.b, P.m * P.n, '所有結果和符合的個數') }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -13778,6 +14459,241 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
     SP04b: { mis: 'SP04', name: '側面長與底周長不符', fn: ({ d, h }) => ({ text: `${d / 2}|${h}|${pT(d)}|2`, trace: `圓接在長 ${h} 的那一邊，搞錯哪一邊繞底圓`, fix: `繞底圓一圈的是長 ${pT(d)} 的那一邊，兩個圓要接在這一邊` }) },
     SP06: { mis: 'SP06', name: '表面積只算一個底', fn: ({ d, h }) => ({ text: `${d / 2}|${pT(d)}|${h}|1`, trace: '展開圖只畫了一個圓，只想到一個底面', fix: `圓柱有上、下兩個底面，展開圖要有 2 個半徑 ${d / 2} 的圓，分別接在側面長方形長 ${pT(d)} 的兩條邊上` }) }
   });
+
+  // ============================================================
+  // v3.119（2026-12-22）：現成題庫擴充新增的迷思 SP16～SP38
+  //   敘述題 SP-stmt（boxStmt）、選編號 SP-perpSel／SP-planeSel／SP-coSel（boxSel）、旋轉 SP-sweep（rotSweep）；其他是算式題
+  // ============================================================
+  const NB = '\u00a0', rs = F.util.radS;
+  const CUT = ['BFHD', 'AEGC', 'ABGH', 'DCFE', 'ADGF', 'BCHE'], PL12 = FACE.concat(CUT), on = (l, p) => [...l].every(k => p.includes(k));
+  const sameFace = (a, b) => FACE.some(f => on(a, f) && on(b, f)), planeOf = (a, b) => PL12.find(p => on(a, p) && on(b, p));
+  // 面、切面的法向量方向（哪幾個軸不是 0）；C3：軸 0＝AB 方向、1＝AE（直立）、2＝AD 方向
+  const cx = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+  const nrm = p => cx(dv(p[0] + p[1]), dv(p[0] + p[3])), dt = (p, q) => p.reduce((s, x, i) => s + x * q[i], 0);
+  const axOf = p => nrm(p).map((x, i) => x ? i : -1).filter(i => i >= 0), eAx = e => dv(e).findIndex(x => x);
+  const lPerpF = (l, f) => { const d = dv(l), k = axOf(f)[0]; return d.every((x, i) => (i === k) === !!x); };       // 直線和「面」垂直
+  const pPerpF = (p, f) => !axOf(p).includes(axOf(f)[0]), pParF = (p, f) => axOf(p).join() === axOf(f).join();     // 平面和「面」垂直、平行
+  const DIA = FACE.flatMap(f => [srt(f[0] + f[2]), srt(f[1] + f[3])]), faceOf = d => FACE.find(f => on(d, f));
+  const mul = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const shuf = (L, r) => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+  const idxT = (L, f) => { const s = L.map((x, i) => f(x) ? i + 1 : 0).filter(Boolean); return s.length === 1 ? `只有${NB}${s[0]}` : s.join('、'); };
+  const nmT = (L, f) => L.map((x, i) => f(x) ? `${i + 1}${NB}號${NB}${x}` : 0).filter(Boolean).join('、');       // 「2 號 CG、3 號 EH」
+  const js = L => L.filter(Boolean).join('、');
+
+  // ---------- SP-stmt：長方體中的敘述「前提，所以結論」（題庫 P15、P10、P12、P19 的錯法） ----------
+  const E2 = []; EDG.forEach(a => EDG.forEach(b => { if (a !== b) E2.push([a, b, rel(a, b)]); }));
+  const MEET = E2.filter(x => x[2] === 'meet'), SKEW = E2.filter(x => x[2] === 'skew'), PARX = E2.filter(x => x[2] === 'parallel' && !sameFace(x[0], x[1]));
+  const LINF = FACE.flatMap(f => EDG.concat(DIA).filter(l => on(l, f)).map(l => [l, f]));
+  const SLNT = CUT.flatMap(c => FACE.filter(f => !pPerpF(c, f)).map(f => [c, f]));
+  const PPF = LINF.map(([l, f]) => [l, f, FACE.find(g => g !== f && pParF(g, f))]);
+  const VPD = FACE.flatMap(f => EDG.filter(e => lPerpF(e, f)).flatMap(e => EDG.concat(DIA).filter(l => on(l, f) && [...l].some(k => e.includes(k))).map(l => [e, f, l])));
+  const at = (L, i) => L[((i % L.length) + L.length) % L.length], pk = x => [x[0], x[1]].sort().join();
+  const TRU = [
+    i => { const x = at(MEET, i * 5 + 1); return { p: pk(x), t: `${x[0]} 和 ${x[1]} 相交，所以 ${x[0]} 和 ${x[1]} 在同一個平面上`, f: `相交的兩條直線一定在同一個平面上，${x[0]} 和 ${x[1]} 都在平面 ${planeOf(x[0], x[1])} 上` }; },
+    i => { const x = at(PARX, i); return { p: pk(x), t: `${x[0]} 和 ${x[1]} 平行，所以 ${x[0]} 和 ${x[1]} 在同一個平面上`, f: `平行的兩條直線一定在同一個平面上，把長方體切開就看得到平面 ${planeOf(x[0], x[1])}` }; },
+    i => { const x = at(SKEW, i * 5 + 2); return { p: pk(x), t: `${x[0]} 和 ${x[1]} 不在同一個平面上，所以是歪斜`, f: '相交或平行的兩條直線都在同一個平面上；找不到同一個平面放下它們，就是歪斜' }; },
+    i => { const x = at(SKEW, i * 7 + 3); return { p: pk(x), t: `${x[0]} 和 ${x[1]} 不平行也不相交，所以 ${x[0]} 和 ${x[1]} 是歪斜`, f: '空間中的兩條直線不平行也不相交，就是歪斜' }; },
+    i => { const x = at(VPD, i * 7); return { p: '', t: `${x[0]} 和平面 ${x[1]} 垂直，所以 ${x[0]} 和 ${x[2]} 垂直`, f: `直線和平面垂直，就和平面上通過交點的每一條直線都垂直；${x[2]} 在平面 ${x[1]} 上，也通過交點` }; },
+    i => { const x = at(PPF, i * 5 + 2); return { p: '', t: `平面 ${x[1]} 和平面 ${x[2]} 平行，所以 ${x[0]} 和平面 ${x[2]} 平行`, f: `${x[0]} 在平面 ${x[1]} 上，兩個平面不相交，${x[0]} 就不會碰到平面 ${x[2]}` }; },
+    i => { const x = at(PARX, i + 5); return { p: pk(x), t: `${x[0]} 和 ${x[1]} 都在平面 ${planeOf(x[0], x[1])} 上，又不相交，所以平行`, f: '在同一個平面上又不相交的兩條直線，就是平行' }; }
+  ];
+  const tru = P => TRU[P.tk](P.i);
+  const avd = (L, u, P) => { const s = tru(P).p; for (let k = 0; k < L.length; k++) { const x = at(L, u + k); if (pk(x) !== s) return x; } return null; };   // 誘答不用正解那一對直線
+  F.registerFn('sqTru', (tk, i, k) => TRU[tk](i)[k]);
+  F.registerFn('sqStW', (id, tk, i, u) => F.R.sqStmt[id].fn({ tk, i, u }).text);   // distinctAB 用：A、B 卷的誘答敘述也不同
+  add('sqStmt', K.text, {
+    SP16: { mis: 'SP16', name: '只看長方體的面和邊，漏掉斜的', fn: P => { const [a, b] = avd(PARX, P.u, P); return { text: `${a} 和 ${b} 不在長方體的同一個面上，所以是歪斜`, trace: `只在長方體的六個面上找，把 ${b} 算成和 ${a} 歪斜`, fix: `把長方體切開，看得到 ${a} 和 ${b} 都在平面 ${planeOf(a, b)} 上，又不相交，所以是平行` }; } },
+    SP17: { mis: 'SP17', name: '同垂直一線就平行', fn: P => { const [a, b] = avd(SKEW, P.u * 5 + 1, P), c = EDG.find(e => rel(e, a) === 'meet' && rel(e, b) === 'meet');
+      return { text: `${a} 和 ${b} 都垂直 ${c}，所以 ${a} 和 ${b} 平行`, trace: `看到 ${a}⊥${c}、${b}⊥${c}，就說 ${a}∥${b}`, fix: `同時垂直一條直線的兩條直線，要在同一個平面上才會平行；${a} 和 ${b} 找不到同一個平面放下它們，是歪斜` }; } },
+    SP35: { mis: 'SP35', name: '在平面上也算平行', fn: P => { const [l, f] = at(LINF, P.u * 5 + 3); return { text: `${l} 在平面 ${f} 上，所以 ${l} 和平面 ${f} 平行`, trace: `${l} 在平面 ${f} 上，就說 ${l}∥平面 ${f}`, fix: `和平面平行的直線不會碰到這個平面；${l} 整條都在平面 ${f} 上，不是平行` }; } },
+    SP36: { mis: 'SP36', name: '兩平面相交就當成垂直', fn: P => { const [c, f] = at(SLNT, P.u * 5 + 2); return { text: `平面 ${c} 和平面 ${f} 相交，所以互相垂直`, trace: `看到平面 ${c} 和平面 ${f} 相交，就說互相垂直`, fix: `相交的兩個平面也可能是斜的；拿長方體相鄰的兩面去貼合，平面 ${c} 和平面 ${f} 貼不緊，不垂直` }; } },
+    SP37: { mis: 'SP37', name: '同一平面只想到平行', fn: P => { const x = avd(MEET, P.u * 5 + 2, P), [a, b] = x, z = [...a].find(k => b.includes(k)); return { text: `${a} 和 ${b} 不平行，所以不在同一個平面上`, trace: `以為只有平行的兩條直線才在同一個平面上，說 ${a}、${b} 不在同一平面上`, fix: `${a}、${b} 相交於 ${z}，相交的兩條直線也在同一個平面上，就是平面 ${planeOf(a, b)}` }; } },
+    SP01: { mis: 'SP01', name: '不相交就當成平行', fn: P => { const [a, b] = avd(SKEW, P.u * 7 + 4, P); return { text: `${a} 和 ${b} 不相交，所以平行`, trace: `看到 ${a} 與 ${b} 不相交，就說 ${a}∥${b}`, fix: `不相交的兩條直線要在同一個平面上才是平行；${a} 和 ${b} 找不到同一個平面放下它們，是歪斜` }; } },
+    SP10: { mis: 'SP10', name: '以為不相交就是歪斜', fn: P => { const [a, b] = avd(PARX, P.u + 7, P); return { text: `${a} 和 ${b} 不相交，所以是歪斜`, trace: `以為不相交就是歪斜，忘了平行的 ${a}、${b} 也不相交`, fix: `${a} 和 ${b} 都在平面 ${planeOf(a, b)} 上，又不相交，是平行` }; } }
+  });
+
+  // ---------- 編號選擇題共用：附圖的對角線（看不見的面上畫虛線） ----------
+  const dseg = ds => ds.map(d => ({ p: BOXK[d[0]], q: BOXK[d[1]], dash: FACE.some(f => on(d, f) && VISF.includes(f)) ? 0 : 1, dot: 0 }));
+  const vface = [2, 3, 4, 5];   // 直立的面 ABFE、DCGH、ADHE、BCGF（SP38 只在直立的平面上才會出現）
+  const T = (k, f) => nmT(k, f);
+  // ---------- SP-perpSel：哪幾條直線和（直立的）平面垂直（題庫 P27） ----------
+  const psL = (g, s) => { const f = FACE[vface[g]], r = mul(7001 + g * 1009 + s * 37), nd = r() < 0.5 ? 1 : 2;
+    const D = shuf(DIA.filter(d => pPerpF(faceOf(d), f) || faceOf(d) === f), r).slice(0, nd); const N1 = shuf(EDG.filter(e => lPerpF(e, f)), r).slice(0, 1 + Math.floor(r() * 3));   // 和平面垂直的邊先放 1～3 條
+    return shuf(D.concat(N1, shuf(EDG.filter(e => !lPerpF(e, f)), r)).slice(0, 5), r); };
+  const psF = g => FACE[vface[g]], up = l => dv(l).every((x, i) => (i === 1) === !!x);
+  const ps2 = (l, f) => lPerpF(l, f) || (!on(l, f) && [...l].some(z => f.includes(z) && EDG.some(e => e.includes(z) && on(e, f) && dt(dv(e), dv(l)) === 0)));
+  const ps11 = (l, f) => !on(l, f) && FACE.some(q => pPerpF(q, f) && on(l, q));
+  F.registerFn('sqPs', (g, s, k) => { const L = psL(g, s), f = psF(g), D = L.filter(d => DIA.includes(d));
+    if (k === 'f') return f; if (k === 'list') return L.join('、'); if (k === 'num') return L.map((x, i) => `${i + 1}${NB}號${NB}${x}`).join('、');
+    if (k === 'dia') return D.length === 1 ? `${D[0]} 是長方形 ${faceOf(D[0])} 的對角線` : `${D.join('、')} 分別是長方形 ${D.map(faceOf).join('、')} 的對角線`;
+    if (k === 'seg') return dseg(D);
+    if (k === 'ok') return idxT(L, l => lPerpF(l, f)); if (k === 'okn') return T(L, l => lPerpF(l, f));
+    if (k === 'w38') return idxT(L, up); if (k === 'w02') return idxT(L, l => ps2(l, f)); if (k === 'w11') return idxT(L, l => ps11(l, f)); });
+  F.registerFn('sqPsOk', (g, s) => { const L = psL(g, s), f = psF(g), n = q => L.filter(q).length, S = [l => lPerpF(l, f), up, l => ps2(l, f), l => ps11(l, f)];
+    const D = L.filter(d => DIA.includes(d)), fc = D.map(faceOf);
+    return n(S[0]) >= (s % 3 ? 2 : 1) && S.every(q => n(q) >= 1 && n(q) <= 4) && new Set(S.map(q => idxT(L, q))).size === 4 && new Set(fc).size === fc.length ? 1 : 0; });
+  add('sqPerpSel', K.text, {
+    SP38: { mis: 'SP38', name: '把垂直當成直立', fn: ({ g, s }) => { const L = psL(g, s), f = psF(g), U = L.filter(up), a = U.filter(l => !on(l, f)), b = U.filter(l => on(l, f));
+      return { text: idxT(L, up), trace: `平面 ${f} 是直立的，卻把「垂直」想成「直立」，選了直立的 ${T(L, up)}`, fix: `${[a.length ? `${js(a)} 和平面 ${f} 平行` : '', b.length ? `${js(b)} 就在平面 ${f} 上` : ''].filter(Boolean).join('，')}；和平面 ${f} 垂直的是 ${T(L, l => lPerpF(l, f))}` }; } },
+    SP02: { mis: 'SP02', name: '垂直一線就垂直平面', fn: ({ g, s }) => { const L = psL(g, s), f = psF(g), X = L.filter(l => ps2(l, f) && !lPerpF(l, f)); if (!X.length) return null;
+      const z = [...X[0]].find(k => f.includes(k)), e1 = EDG.find(e => e.includes(z) && on(e, f) && dt(dv(e), dv(X[0])) === 0), e2 = EDG.find(e => e.includes(z) && on(e, f) && e !== e1);
+      return { text: idxT(L, l => ps2(l, f)), trace: `看到 ${X[0]} 和平面 ${f} 上的 ${e1} 垂直，就把 ${T(L, l => X.includes(l))} 也算進去`, fix: `只垂直平面上的一條直線不夠，${X[0]} 和 ${e2} 不垂直，所以 ${X[0]} 不垂直平面 ${f}` + (X[1] ? `，${X[1]} 也一樣` : '') }; } },
+    SP11: { mis: 'SP11', name: '面面垂直就線面垂直', fn: ({ g, s }) => { const L = psL(g, s), f = psF(g), X = L.filter(l => ps11(l, f) && !lPerpF(l, f)); if (!X.length) return null; const q = FACE.find(h => pPerpF(h, f) && on(X[0], h));
+      return { text: idxT(L, l => ps11(l, f)), trace: `以為和平面 ${f} 垂直的面，上面的直線都垂直平面 ${f}，例如平面 ${q} 上的 ${X[0]}`, fix: `只有和兩平面的交線垂直的直線才垂直平面 ${f}；${js(X)} ${X.length > 1 ? '都' : ''}不是，和平面 ${f} 垂直的只有 ${T(L, l => lPerpF(l, f))}` }; } }
+  });
+
+  // ---------- SP-planeSel：哪幾個平面和（直立的）平面垂直（題庫 P12） ----------
+  const plL = (g, s) => { const f = FACE[vface[g]], r = mul(3001 + g * 1013 + s * 41), C = shuf(CUT, r), c1 = C.find(c => pPerpF(c, f)), c2 = C.find(c => !pPerpF(c, f) && [c, c1].sort().join() !== 'AEGC,BCHE');   // AEGC 和 BCHE 一起畫時 B、H 的字母離頂點太遠（看圖驗收）
+    return shuf([FACE.find(h => h !== f && pParF(h, f)), c1, c2].concat(shuf(FACE.filter(h => pPerpF(h, f)), r).slice(0, 2 + Math.floor(r() * 2))), r); };
+  const upP = p => !axOf(p).includes(1);
+  F.registerFn('sqPl', (g, s, k) => { const L = plL(g, s), f = psF(g), C = L.filter(p => CUT.includes(p));
+    if (k === 'list') return L.join('、'); if (k === 'n') return L.length; if (k === 'num') return L.map((x, i) => `${i + 1}${NB}號${NB}${x}`).join('、');
+    if (k === 'cut') return `平面 ${C[0]} 和平面 ${C[1]}`;
+    if (k === 'seg') return dseg([...new Set(C.flatMap(c => DIA.filter(d => on(d, c))))]);
+    if (k === 'ok') return idxT(L, p => pPerpF(p, f)); if (k === 'okn') return T(L, p => pPerpF(p, f)); if (k === 'cp') return C.find(c => pPerpF(c, f)); if (k === 'cx') return C.find(c => !pPerpF(c, f)); if (k === 'op') return L.find(p => pParF(p, f));
+    if (k === 'w38') return idxT(L, upP); if (k === 'w36') return idxT(L, p => !pParF(p, f)); if (k === 'w16') return idxT(L, p => FACE.includes(p) && pPerpF(p, f)); });
+  const plK = (g, s) => { const L = plL(g, s), f = psF(g); return { L, f, cp: L.find(c => CUT.includes(c) && pPerpF(c, f)), cx: L.find(c => CUT.includes(c) && !pPerpF(c, f)), op: L.find(p => pParF(p, f)) }; };
+  add('sqPlaneSel', K.text, {
+    SP16: { mis: 'SP16', name: '只看長方體的面和邊，漏掉斜的', fn: ({ g, s }) => { const { L, f, cp } = plK(g, s), q = p => FACE.includes(p) && pPerpF(p, f);
+      return { text: idxT(L, q), trace: `找和平面 ${f} 垂直的平面時，只選了長方體的面 ${L.filter(q).join('、')}，漏掉切面 ${cp}`, fix: `把長方體轉個方向放，讓平面 ${f} 當底面，切面 ${cp} 就是直直切下去的，也和平面 ${f} 垂直` }; } },
+    SP36: { mis: 'SP36', name: '兩平面相交就當成垂直', fn: ({ g, s }) => { const { L, f, cx, op } = plK(g, s);
+      return { text: idxT(L, p => !pParF(p, f)), trace: `把和平面 ${f} 相交的平面都當成垂直，連切面 ${cx} 也算進去`, fix: `相交不一定垂直；切面 ${cx} 和平面 ${f} 是斜的，拿長方體相鄰的兩面去貼合，貼不緊` }; } },
+    SP38: { mis: 'SP38', name: '把垂直當成直立', fn: ({ g, s }) => { const { L, f, op, cp } = plK(g, s);
+      return { text: idxT(L, upP), trace: `平面 ${f} 是直立的，卻把「垂直」想成「直立」，選了直立的 ${T(L, upP)}`, fix: `兩個平面垂直要看它們之間的關係，和是不是直立無關；${op} 是直立的，卻和平面 ${f} 平行。正確的是 ${T(L, p => pPerpF(p, f))}` }; } }
+  });
+
+  // ---------- SP-coSel：哪幾條邊可以和某邊放在同一個平面上（題庫 P19） ----------
+  const coL = (tg, s) => shuf(EDG.filter((_, i) => i !== tg), mul(5003 + tg * 1019 + s * 43)).slice(0, 5 + s % 2);
+  F.registerFn('sqCo', (tg, s, k) => { const L = coL(tg, s), e = EDG[tg], pr = l => rel(l, e) === 'parallel', mt = l => rel(l, e) === 'meet';
+    if (k === 'list') return L.join('、'); if (k === 'n') return L.length; if (k === 'num') return L.map((x, i) => `${i + 1}${NB}號${NB}${x}`).join('、');
+    if (k === 'ok') return idxT(L, l => pr(l) || mt(l)); if (k === 'w16') return idxT(L, l => sameFace(l, e)); if (k === 'w37') return idxT(L, pr); if (k === 'w10') return idxT(L, mt); if (k === 'w01') return idxT(L, () => true);
+    if (k === 'mt') return L.filter(mt).join('、'); if (k === 'pr') return L.filter(pr).join('、'); if (k === 'sk') return L.filter(l => rel(l, e) === 'skew').join('、');
+    if (k === 'can') return L.some(mt) && L.some(l => pr(l) && !sameFace(l, e)) && L.some(l => pr(l) && sameFace(l, e)) && L.some(l => rel(l, e) === 'skew') ? 1 : 0; });
+  add('sqCoSel', K.text, {
+    SP16: { mis: 'SP16', name: '只看長方體的面和邊，漏掉斜的', fn: ({ tg, s }) => { const L = coL(tg, s), e = EDG[tg], X = L.find(l => rel(l, e) === 'parallel' && !sameFace(l, e)); if (!X) return null;
+      return { text: idxT(L, l => sameFace(l, e)), trace: `只在長方體的六個面上找，漏了 ${T(L, l => l === X)}`, fix: `${X} 和 ${e} 平行，把長方體沿著 ${e}、${X} 切開，就看得到它們都在平面 ${planeOf(e, X)} 上` }; } },
+    SP37: { mis: 'SP37', name: '同一平面只想到平行', fn: ({ tg, s }) => { const L = coL(tg, s), e = EDG[tg], X = L.filter(l => rel(l, e) === 'meet'); if (!X.length) return null;
+      return { text: idxT(L, l => rel(l, e) === 'parallel'), trace: `以為只有平行的兩條直線才在同一個平面上，說 ${e}、${X[0]} 不在同一平面上`, fix: `漏了和 ${e} 相交的 ${T(L, l => X.includes(l))}；相交的兩條直線也在同一個平面上` }; } },
+    SP10: { mis: 'SP10', name: '以為不相交就是歪斜', fn: ({ tg, s }) => { const L = coL(tg, s), e = EDG[tg], X = L.filter(l => rel(l, e) === 'parallel'); if (!X.length) return null;
+      return { text: idxT(L, l => rel(l, e) === 'meet'), trace: `以為不相交就是歪斜，把和 ${e} 平行的 ${T(L, l => X.includes(l))} 當成不在同一個平面上`, fix: `平行的兩條直線也不相交，但是在同一個平面上，${X.join('、')} ${X.length > 1 ? '都' : ''}可以和 ${e} 放在同一個平面上` }; } }
+  });
+
+  F.R.sqCoSel.SP01 = { mis: 'SP01', name: '不相交就當成平行', excl: 'SP01', fn: ({ tg, s }) => { const L = coL(tg, s), e = EDG[tg], X = L.filter(l => rel(l, e) === 'skew'); if (!X.length) return null;
+    return { text: idxT(L, () => true), trace: `把和 ${e} 不相交的 ${X.join('、')} 也當成和 ${e} 平行，所以全部都選了`, fix: `不相交不一定平行；找不到一個平面能同時放下 ${X[0]} 和 ${e}，它們是歪斜` + (X[1] ? `，${X.slice(1).join('、')} 也一樣` : '') }; } };
+
+  // ---------- SP-diag：長方體（正方體）最遠兩頂點的距離（題庫 P11） ----------
+  F.registerFn('sqDgStem', (sc, a, b, c) => sc === 2 ? `一個正方體盒子的邊長是 ${a}${NB}公分。蜜蜂在盒子裡，從一個頂點直線飛到離它最遠的頂點，飛了多少公分？`
+    : sc === 1 ? `一個長方體玻璃箱的長是 ${a}${NB}公分、寬是 ${b}${NB}公分、高是 ${c}${NB}公分。蒼蠅在箱子裡，從一個頂點直線飛到離它最遠的頂點，飛了多少公分？`
+    : `長方體 ABCD−EFGH 中，AB＝${a}${NB}公分、AD＝${b}${NB}公分、AE＝${c}${NB}公分，A 和 G 是距離最遠的兩個頂點。線段 AG 的長是多少公分？`);
+  const S3 = (a, b, c) => a * a + b * b + c * c;
+  const eqR = n => { const t = rs(n); return t === `√${n}` ? t : `√${n}＝${t}`; };
+  F.registerFn('sqDgOk', (a, b, c) => `先算底面的對角線，得 ${eqR(a * a + b * b)}，它和垂直底面的邊 ${c} 組成直角三角形。再用一次畢氏定理，距離是 √(${a}^2＋${b}^2＋${c}^2)＝${eqR(S3(a, b, c))}`);
+  add('sqDiag', K.rad, {
+    SP18: { mis: 'SP18', name: '面對角線當空間對角線', fn: ({ sc, a, b, c }) => ({ value: Math.sqrt(a * a + b * b), text: rs(a * a + b * b), trace: `只用一次畢氏定理，√(${a}^2＋${b}^2)＝${eqR(a * a + b * b)}，這是一個面的對角線`, fix: `終點不在這個面上；再和垂直的邊 ${c} 用一次畢氏定理，得 ${eqR(S3(a, b, c))}` }) },
+    SP19: { mis: 'SP19', name: '用加減代替畢氏定理', fn: ({ sc, a, b, c }) => ({ value: a + b + c, text: `${a + b + c}`, trace: `${sc === 2 ? '把三條邊的長相加' : '長方體對角線寫成長＋寬＋高'}，算成 ${a}＋${b}＋${c}＝${a + b + c}，這是沿著三條邊走的長度`, fix: `直線距離要用畢氏定理，√(${a}^2＋${b}^2＋${c}^2)＝${eqR(S3(a, b, c))}` }) },
+    SP20: { mis: 'SP20', name: '平方和忘了開根號', fn: ({ sc, a, b, c }) => ({ value: S3(a, b, c), text: `${S3(a, b, c)}`, trace: `算出 ${a}^2＋${b}^2＋${c}^2＝${S3(a, b, c)} 就停了，這是距離的平方`, fix: `再開根號，得 ${eqR(S3(a, b, c))}` }) }
+  });
+
+  // ---------- SP-sweep：長方形繞一邊旋轉，只看和軸垂直的邊（題庫 P18，進階） ----------
+  const RNM = ['ABCD', 'EFGH', 'PQRS', 'JKLM', 'STUV'];
+  const swp = (nm, ax, e) => { const R = RNM[nm], p = R[ax], q = R[(ax + 1) % 4], o = e ? R[(ax + 2) % 4] : R[(ax + 3) % 4]; return { R, axis: srt(p + q), seg: srt((e ? q : p) + o) }; };
+  F.registerFn('sqSw', (nm, ax, e, k) => swp(nm, ax, e)[k]);
+  const dsk = n => `一個圓形（半徑 ${n}${NB}公分）`;
+  F.registerFn('sqDisk', dsk);
+  add('sqSweep', K.text, {
+    SP21: { mis: 'SP21', name: '旋轉時邊也掃出圓柱', fn: ({ nm, ax, e, m, n }) => { const { R, axis, seg } = swp(nm, ax, e); return { text: `一個圓柱（底面半徑 ${n}${NB}公分、高 ${m}${NB}公分）`, trace: `以為 ${seg} 掃過的是圓柱，那是整個長方形 ${R} 掃過的`, fix: `只看 ${seg} 這一條邊，它和軸 ${axis} 垂直，轉一圈掃出的是平面上的圓形，半徑 ${n}${NB}公分` }; } },
+    SP22: { mis: 'SP22', name: '旋轉軸當成半徑', fn: ({ nm, ax, e, m, n }) => { const { axis, seg } = swp(nm, ax, e); return { text: dsk(m), trace: `以為 ${seg} 掃出的圓半徑是 ${axis}，寫成 ${m}${NB}公分`, fix: `${axis} 是旋轉軸，不會動；繞著軸轉的是 ${seg}，半徑是 ${seg} 的長 ${n}${NB}公分` }; } },
+    SP23: { mis: 'SP23', name: '線段掃過當成圓周', fn: ({ nm, ax, e, n }) => { const { seg } = swp(nm, ax, e); return { text: `一個圓周（一條彎曲的線，半徑 ${n}${NB}公分）`, trace: `以為 ${seg} 掃過的是一個圓周，只看了離軸最遠的那個端點`, fix: `${seg} 上每一點都畫出一個圓，從靠軸的點到最遠的點，合起來是整個圓形` }; } }
+  });
+
+  // ---------- SP-stack：兩個圓柱疊合的表面積（題庫 P17，進階） ----------
+  const stk = (R, H, r, h) => 2 * R * R + 2 * R * H + 2 * r * h;
+  const stFix = ({ R, H, r, h }) => `正確是大圓柱兩個底面 ${piT(2 * R * R)}、大圓柱側面 ${piT(2 * R * H)}、小圓柱側面 ${piT(2 * r * h)}，合計 ${piT(stk(R, H, r, h))}`;
+  add('sqStack', K.pi, {
+    SP24: { mis: 'SP24', name: '重疊的面也算表面積', fn: P => { const { R, H, r, h } = P, a = 2 * R * R + 2 * R * H, b = 2 * r * r + 2 * r * h; return { ...pi(a + b), trace: `把兩個圓柱表面積相加，${piT(a)}＋${piT(b)}＝${piT(a + b)}`, fix: `黏在一起的兩個圓看不到，各是 ${piT(r * r)}，不能算進去。${stFix(P)}` }; } },
+    SP25: { mis: 'SP25', name: '漏算露出的圓環', fn: P => { const { R, H, r, h } = P, v = R * R + 2 * R * H + r * r + 2 * r * h; return { ...pi(v), trace: `只算大圓柱下底、側面和小圓柱上底、側面，${piT(R * R)}＋${piT(2 * R * H)}＋${piT(r * r)}＋${piT(2 * r * h)}＝${piT(v)}`, fix: `漏了大圓柱上底露出來的圓環，面積是 ${piT(R * R)}−${piT(r * r)}＝${piT(R * R - r * r)}，加上去是 ${piT(stk(R, H, r, h))}` }; } },
+    SP34: { mis: 'SP34', name: '側面積和表面積搞混', fn: P => { const { R, H, r, h } = P, v = 2 * R * H + 2 * r * h; return { ...pi(v), trace: `只算了兩個圓柱的側面積，${piT(2 * R * H)}＋${piT(2 * r * h)}＝${piT(v)}`, fix: `表面積還要加上最下面的底面，和從上面看得到的部分（合起來剛好是一個大圓），共 ${piT(2 * R * R)}，合計 ${piT(stk(R, H, r, h))}` }; } },
+    SP12: { mis: 'SP12', name: '側面積與體積公式混用', fn: P => { const { R, H, r, h } = P, v = 2 * R * R + R * R * H + r * r * h; return { ...pi(v), trace: `把側面積算成底面積×高，${piT(R * R)}×${H}＋${piT(r * r)}×${h}＝${piT(R * R * H + r * r * h)}，再加大圓柱兩個底面得 ${piT(v)}`, fix: `側面攤開是長方形，面積是底面周長×高。${stFix(P)}` }; } }
+  });
+
+  // ---------- SP-boxnet：長方體展開圖，整排長求體積（題庫 P16） ----------
+  const cm3 = v => ({ value: v, text: `${v} 立方公分` });
+  const bnFix = ({ L, a, h }) => `整排的長是底面周長，底面的另一邊是 ${L}÷2−${a}＝${L / 2 - a}，體積是 ${a}×${L / 2 - a}×${h}＝${a * (L / 2 - a) * h}`;
+  add('sqBoxnet', K.unitNum, {
+    SP26: { mis: 'SP26', name: '展開圖整排長當一邊', fn: P => { const { L, a, h } = P; return { ...cm3(L * a * h), trace: `把整排的長 ${L} 當成底面的另一邊，體積寫成 ${L}×${a}×${h}＝${L * a * h}`, fix: `${L} 是四個側面接起來的長。${bnFix(P)}` }; } },
+    SP27: { mis: 'SP27', name: '以為四個側面一樣寬', fn: P => { const { L, a, h } = P; if (L % 4) return null; return { ...cm3(L / 4 * a * h), trace: `把整排的長平分成四份，另一邊算成 ${L}÷4＝${L / 4}，體積是 ${L / 4}×${a}×${h}＝${L / 4 * a * h}`, fix: `四個側面不一樣寬，相對的兩個才一樣寬。${bnFix(P)}` }; } },
+    SP12: { mis: 'SP12', name: '側面積與體積公式混用', fn: P => { const { L, a, h } = P; return { ...cm3(L * h), trace: `算成 ${L}×${h}＝${L * h}，這是側面積（底面周長×高），不是體積`, fix: bnFix(P) }; } }
+  });
+
+  // ---------- SP-pvol：梯形柱（題庫 P20）、等腰三角柱（題庫 P21）的體積 ----------
+  //   x＝半個底邊（三角形）或下底比上底每邊多出的長（梯形），y＝底面的高，z＝腰；p＝上底；H＝柱高
+  const pv = P => { const { sh, x, y, z, p, H } = P, S2 = sh ? 2 * x : 2 * p + 2 * x, w = sh ? `${2 * x}` : `(${p}＋${p + 2 * x})`; return { ...P, S2, w, nm: sh ? '三角形' : '梯形', V: S2 * y / 2 * H }; };
+  F.registerFn('sqPvStem', (sh, x, y, z, p, H) => sh ? `直三角柱的底面是等腰三角形，底邊 ${2 * x}${NB}公分、兩腰都是 ${z}${NB}公分，柱高 ${H}${NB}公分。這個三角柱的體積是多少立方公分？`
+    : `直四角柱的底面是等腰梯形，上底 ${p}${NB}公分、下底 ${p + 2 * x}${NB}公分、腰 ${z}${NB}公分、梯形的高 ${y}${NB}公分，柱高 ${H}${NB}公分。這個四角柱的體積是多少立方公分？`);
+  F.registerFn('sqPvOk', (sh, x, y, z, p, H) => { const o = pv({ sh, x, y, z, p, H }); return `${sh ? `底面三角形的高是 √(${z}^2−${x}^2)＝${y}，` : ''}底面積是 ${o.w}×${y}÷2＝${o.S2 * y / 2}，體積是 ${o.S2 * y / 2}×${H}＝${o.V}`; });
+  const pvR = f => P => { const o = pv(P), d = f(o); return d && { ...cm3(d.v), trace: d.t, fix: d.x }; };
+  add('sqPvol', K.unitNum, {
+    SP28: { mis: 'SP28', name: '面積公式忘了除以 2', fn: pvR(o => ({ v: o.S2 * o.y * o.H, t: `忘了除以 2，${o.sh ? `底 ${2 * o.x}、高 ${o.y} 的三角形面積寫成 ${o.S2 * o.y}` : `梯形面積寫成 ${o.w}×${o.y}＝${o.S2 * o.y}`}，體積得 ${o.S2 * o.y * o.H}`, x: `兩個一樣的${o.nm}才拼成一個平行四邊形，所以要除以 2，底面積是 ${o.S2 * o.y / 2}，體積 ${o.V}` })) },
+    SP29: { mis: 'SP29', name: '底面的高和柱高搞混', fn: pvR(o => ({ v: o.S2 * o.H * o.H / 2, t: `${o.nm}底面積用柱高代入，${o.w}×${o.H}÷2＝${o.S2 * o.H / 2}，再乘柱高得 ${o.S2 * o.H * o.H / 2}`, x: `${o.nm}的高在底面裡，是 ${o.y}；柱高 ${o.H} 只在最後乘一次，體積 ${o.V}` })) },
+    SP30: { mis: 'SP30', name: '把斜邊（腰）當成高', fn: pvR(o => ({ v: o.S2 * o.z * o.H / 2, t: `${o.nm}的腰 ${o.z} 當成高，面積用 ${o.z} 當高，${o.w}×${o.z}÷2＝${o.S2 * o.z / 2}，體積得 ${o.S2 * o.z * o.H / 2}`, x: `高要和底邊垂直，${o.sh ? `由畢氏定理得 √(${o.z}^2−${o.x}^2)＝${o.y}` : `是 ${o.y}，不是腰 ${o.z}`}，體積 ${o.V}` })) },
+    SP19: { mis: 'SP19', name: '用加減代替畢氏定理', fn: pvR(o => o.sh ? { v: o.x * (o.z - o.x) * o.H, t: `三角形的高用減的，${o.z}−${o.x}＝${o.z - o.x}，體積算成 ${2 * o.x}×${o.z - o.x}÷2×${o.H}＝${o.x * (o.z - o.x) * o.H}`, x: `腰、半個底邊和高組成直角三角形，要用畢氏定理，高是 √(${o.z}^2−${o.x}^2)＝${o.y}，體積 ${o.V}` } : null) },
+    SP12: { mis: 'SP12', name: '側面積與體積公式混用', fn: pvR(o => { const c = (o.sh ? 2 * o.x : 2 * o.p + 2 * o.x) + 2 * o.z; return { v: c * o.H, t: `算成底面周長×柱高，${c}×${o.H}＝${c * o.H}，這是側面積`, x: `體積是底面積×柱高，底面積 ${o.S2 * o.y / 2}，體積 ${o.V}` }; }) }
+  });
+
+  // ---------- SP-rollS：平行四邊形紙片捲成圓柱，做好的圓柱表面積（題庫 P28） ----------
+  const rlFix = ({ r, h }) => `側面就是這張紙，面積 ${piT(2 * r)}×${h}＝${piT(2 * r * h)}；底圓半徑 ${r}，兩個底面 ${piT(2 * r * r)}，合計 ${piT(2 * r * r + 2 * r * h)}`;
+  add('sqRollS', K.pi, {
+    SP30: { mis: 'SP30', name: '把斜邊（腰）當成高', fn: P => { const { r, s, h } = P; return { ...pi(2 * r * r + 2 * r * s), trace: `把紙片的斜邊當成高，圓柱高寫成 ${s}，側面算成 ${piT(2 * r)}×${s}＝${piT(2 * r * s)}，合計 ${piT(2 * r * r + 2 * r * s)}`, fix: `圓柱的高是兩條底邊的距離 ${h}。${rlFix(P)}` }; } },
+    SP34: { mis: 'SP34', name: '側面積和表面積搞混', fn: P => { const { r, h } = P; return { ...pi(2 * r * h), trace: `只算了紙片的面積 ${piT(2 * r)}×${h}＝${piT(2 * r * h)}，這是側面積`, fix: `表面積還要加兩個底面。${rlFix(P)}` }; } },
+    SP06: { mis: 'SP06', name: '表面積只算一個底', fn: P => { const { r, h } = P; return { ...pi(r * r + 2 * r * h), trace: `只算了一個底面，${piT(r * r)}＋${piT(2 * r * h)}＝${piT(r * r + 2 * r * h)}`, fix: `圓柱有上、下兩個底面。${rlFix(P)}` }; } },
+    SP13: { mis: 'SP13', name: '把直徑當成半徑', fn: P => { const { r, h } = P, d = 2 * r; return { ...pi(2 * d * d + 2 * r * h), trace: `底圓周長 ${piT(d)} 除以 π 得 ${d}，把這個直徑當成半徑，兩個底面算成 2×π×${d}^2＝${piT(2 * d * d)}，合計 ${piT(2 * d * d + 2 * r * h)}`, fix: `${d} 是直徑，半徑是 ${r}。${rlFix(P)}` }; } }
+  });
+
+  // ---------- SP-mult：半徑、高變幾倍，體積變幾倍（題庫 P23） ----------
+  //   半徑變 kn/kd 倍、高變 mn/md 倍（分母是 1 就是整數倍）
+  const fT = (n, d) => frT(n, d), pwT = (n, d, e) => d === 1 ? `${n}^${e}` : `(${fT(n, d)})^${e}`;
+  F.registerFn('sqMu', (n, d) => n === 1 && d === 1 ? '高不變' : `高變成原來的 ${fT(n, d)}${NB}倍`);
+  F.registerFn('sqMuOk', (kn, kd, mn, md) => `底面積變成 ${pwT(kn, kd, 2)}＝${fT(kn * kn, kd * kd)} 倍，${mn === md ? '高不變' : `高變成 ${fT(mn, md)} 倍`}，體積是原來的 ${fT(kn * kn * mn, kd * kd * md)} 倍`);
+  const muFix = ({ kn, kd, mn, md }) => `半徑只影響底面積，變成 ${pwT(kn, kd, 2)}＝${fT(kn * kn, kd * kd)} 倍；${mn === md ? '高不變' : `高是 ${fT(mn, md)} 倍`}，體積是 ${fT(kn * kn * mn, kd * kd * md)} 倍`;
+  const muX = ({ mn, md }) => mn === md ? '' : `，再乘高的 ${fT(mn, md)} 倍`;
+  add('sqMult', K.unitNum, {
+    SP31: { mis: 'SP31', name: '以為底面積和半徑同倍數', fn: P => { const { kn, kd, mn, md } = P, k = fT(kn, kd); return { ...bei(kn * mn, kd * md), trace: `半徑變 ${k} 倍，就說底面積變 ${k} 倍${muX(P)}，得 ${fT(kn * mn, kd * md)} 倍`, fix: `底面積和半徑的平方成正比。${muFix(P)}` }; } },
+    SP32: { mis: 'SP32', name: '半徑倍數立方當體積倍數', fn: P => { const { kn, kd, mn, md } = P; return { ...bei(kn ** 3 * mn, kd ** 3 * md), trace: `半徑變 ${fT(kn, kd)} 倍，就說體積變 ${pwT(kn, kd, 3)}＝${fT(kn ** 3, kd ** 3)} 倍${mn === md ? '' : `${muX(P)}，得 ${fT(kn ** 3 * mn, kd ** 3 * md)} 倍`}`, fix: `正方體才是三個方向都變。${muFix(P)}` }; } },
+    SP15: { mis: 'SP15', name: '比體積只看高', fn: P => { const { mn, md } = P; return { ...bei(mn, md), trace: mn === md ? '看到高不變，就以為體積也不變' : `只看高變成 ${fT(mn, md)} 倍，忘了半徑也變了`, fix: muFix(P) }; } },
+    SP14: { mis: 'SP14', name: '比體積只看底面積', fn: P => { const { kn, kd, mn, md } = P; return mn === md ? null : { ...bei(kn * kn, kd * kd), trace: `只算底面積變成 ${pwT(kn, kd, 2)}＝${fT(kn * kn, kd * kd)} 倍，忘了高也變了`, fix: `還要乘高的 ${fT(mn, md)} 倍，體積是 ${fT(kn * kn * mn, kd * kd * md)} 倍` }; } }
+  });
+
+  // ---------- SP-open：沒有蓋子的圓柱桶（題庫 P24）、長方體盒 ----------
+  //   sh＝0 圓柱（直徑 d、高 h）；sh＝1 長方體（底面 a、b，高 h）
+  const opn = P => { const { sh, d, a, b, h } = P, r = d / 2; return sh ? { B: a * b, S: 2 * (a + b) * h, t: n => `${n}` } : { B: r * r, S: 2 * r * h, t: piT }; };
+  F.registerFn('sqOpV', (sh, d, a, b, h, i, j) => { const o = opn({ sh, d, a, b, h }); return i * o.B + j * o.S; });
+  F.registerFn('sqOpT', (sh, v) => sh ? `${v}` : piT(v));
+  F.registerFn('sqOpStem', (sh, d, a, b, h) => sh ? `一個沒有蓋子的長方體紙盒，底面是長 ${a}${NB}公分、寬 ${b}${NB}公分的長方形，高 ${h}${NB}公分。做這個紙盒要用多少平方公分的紙板？（接縫不計）`
+    : `一個沒有蓋子的圓柱形鐵桶，底面直徑 ${d}${NB}公分、高 ${h}${NB}公分。做這個鐵桶要用多少平方公分的鐵皮？（接縫不計）`);
+  F.registerFn('sqOpOk', (sh, d, a, b, h) => { const o = opn({ sh, d, a, b, h }); return `${sh ? '' : `半徑是 ${d / 2}，`}沒有蓋子只有一個底，面積 ${o.t(o.B)}；側面攤開是長方形，面積 ${sh ? `(${a}＋${b})×2×${h}` : `2×π×${d / 2}×${h}`}＝${o.t(o.S)}，合計 ${o.t(o.B + o.S)}`; });
+  const opR = f => P => { const o = opn(P), x = f(o, P); return x && { value: P.sh ? x.v : x.v * Math.PI, text: o.t(x.v), trace: x.t, fix: x.x }; };
+  const opF = o => `底面 ${o.t(o.B)}、側面 ${o.t(o.S)}，合計 ${o.t(o.B + o.S)}`;
+  add('sqOpen', K.piRad, {
+    SP33: { mis: 'SP33', name: '無蓋容器也算兩個底', fn: opR((o, P) => ({ v: 2 * o.B + o.S, t: P.sh ? `上、下兩個底都算，2×${o.B}＋${o.S}＝${2 * o.B + o.S}` : `鐵皮面積算成 2πr^2＋2πrh，得 ${o.t(2 * o.B)}＋${o.t(o.S)}＝${o.t(2 * o.B + o.S)}，上、下兩個底都算了`, x: `沒有蓋子，只有下面一個底。${opF(o)}` })) },
+    SP34: { mis: 'SP34', name: '側面積和表面積搞混', fn: opR((o, P) => ({ v: o.S, t: `只算了側面積，得 ${o.t(o.S)}`, x: `下面還有一個底，也要用材料。${opF(o)}` })) },
+    SP12: { mis: 'SP12', name: '側面積與體積公式混用', fn: opR((o, P) => ({ v: o.B + o.B * P.h, t: `把側面積算成底面積×高，${o.t(o.B)}×${P.h}＝${o.t(o.B * P.h)}，加底面得 ${o.t(o.B + o.B * P.h)}`, x: `側面攤開是長方形，面積是底面周長×高。${opF(o)}` })) },
+    SP13: { mis: 'SP13', name: '把直徑當成半徑', fn: opR((o, P) => P.sh ? null : { v: P.d * P.d + 2 * P.d * P.h, t: `把直徑 ${P.d} 當成半徑，算成 π×${P.d}^2＋2×π×${P.d}×${P.h}＝${piT(P.d * P.d + 2 * P.d * P.h)}`, x: `半徑是 ${P.d / 2}。${opF(o)}` }) },
+    SP04: { mis: 'SP04', name: '側面長與底周長不符', fn: opR((o, P) => P.sh ? { v: o.B + o.S / 2, t: `側面只算了 (${P.a}＋${P.b})×${P.h}＝${o.S / 2}，漏了兩個側面，加底面得 ${o.B + o.S / 2}`, x: `側面攤開的長要等於底面周長，四個側面都要算。${opF(o)}` } : null) }
+  });
+
+  // ---------- SP-side：直角三角柱的側面積（題庫 P25）、表面積（題庫 P26），斜邊要自己算 ----------
+  //   q＝0 問側面積；q＝1 問表面積。兩股 a、b，斜邊 c，柱高 h
+  const sdV = (q, a, b, c, h) => (a + b + c) * h + (q ? a * b : 0);
+  F.registerFn('sqSdOk', (q, a, b, c, h) => `斜邊是 √(${a}^2＋${b}^2)＝${c}，側面積是 (${a}＋${b}＋${c})×${h}＝${(a + b + c) * h}` + (q ? `，兩個底面 2×(${a}×${b}÷2)＝${a * b}，合計 ${sdV(1, a, b, c, h)}` : ''));
+  const sdF = ({ q, a, b, c, h }) => `側面積 (${a}＋${b}＋${c})×${h}＝${(a + b + c) * h}` + (q ? `，加兩個底面 ${a * b}，表面積 ${sdV(1, a, b, c, h)}` : '');
+  const sdB = ({ q, a, b }, v) => q ? `，加兩個底面 ${a * b} 得 ${v}` : '';
+  add('sqSide', K.unitNum, {
+    SP19: { mis: 'SP19', name: '用加減代替畢氏定理', fn: P => { const { q, a, b, c, h } = P, v = sdV(q, a, b, a + b, h); return { ...cm2(v), trace: `兩股 ${a}、${b} 的斜邊寫成 ${a + b}，側面積算成 (${a}＋${b}＋${a + b})×${h}＝${2 * (a + b) * h}${sdB(P, v)}`, fix: `斜邊要用畢氏定理，√(${a}^2＋${b}^2)＝${c}。${sdF(P)}` }; } },
+    SP20: { mis: 'SP20', name: '平方和忘了開根號', fn: P => { const { q, a, b, c, h } = P, v = sdV(q, a, b, c * c, h); return { ...cm2(v), trace: `斜邊算出 ${a}^2＋${b}^2＝${c * c} 就停了，側面積算成 (${a}＋${b}＋${c * c})×${h}＝${(a + b + c * c) * h}${sdB(P, v)}`, fix: `${c * c} 是斜邊的平方，要再開根號得 ${c}。${sdF(P)}` }; } },
+    SP04: { mis: 'SP04', name: '側面長與底周長不符', fn: P => { const { q, a, b, c, h } = P, v = sdV(q, a, b, 0, h); return { ...cm2(v), trace: `側面只算了 (${a}＋${b})×${h}＝${(a + b) * h}，漏了斜邊那一面${sdB(P, v)}`, fix: `側面攤開的長要等於底面周長，斜邊是 ${c}。${sdF(P)}` }; } },
+    SP34: { mis: 'SP34', name: '側面積和表面積搞混', fn: P => { const { q, a, b, c, h } = P, v = sdV(1 - q, a, b, c, h); return { ...cm2(v), trace: q ? `三角柱表面積只算三個長方形，得 ${v}，這是側面積` : `把兩個底面 2×(${a}×${b}÷2)＝${a * b} 也加進去，得 ${v}，這是表面積`, fix: q ? `表面積還要加上、下兩個底面。${sdF(P)}` : `題目問側面積，只算三個長方形。${sdF(P)}` }; } },
+    SP12: { mis: 'SP12', name: '側面積與體積公式混用', fn: P => { const { q, a, b, c, h } = P, B = a * b / 2, v = B * h + (q ? 2 * B : 0); return { ...cm2(v), trace: `把側面積算成底面積×柱高，${B}×${h}＝${B * h}${sdB(P, v)}`, fix: `側面攤開是長方形，面積是底面周長×柱高。${sdF(P)}` }; } }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================
@@ -13867,6 +14783,145 @@ window.FAVerify = Object.assign({}, __PV || {}, window.FAVerify);
       : { ...pi(2 * R * r), trace: `用面積比求底圓半徑：r²/${R}²＝${th}/360，r²＝${N2(R * r)}，底面積 π×r²＝${piT(R * r)}，加扇形 ${piT(R * r)}，得 ${piT(2 * R * r)}`, fix: `弧長比才等於圓心角的比：r/${R}＝${th}/360，r＝${r}，表面積＝π×${r}²＋π×${R}²×${th}/360＝${piT(r * r + R * r)}` } },
     CN02: { mis: 'CN02', name: '底圓周長漏乘 2', excl: 'cnS', fn: ({ v, r, R, th }) => v === 0 ? { ...pi(2 * r * r + R * r, 2), trace: `底圓周長寫成 π×${r}，扇形占整圓 ${piT(r)}/(2π×${R})，扇形面積＝${piT(R * r, 2)}，加底面 ${piT(r * r)}，得 ${piT(2 * r * r + R * r, 2)}`, fix: `底圓周長是 2π×${r}，扇形占整圓的 ${r}/${R}，扇形面積＝${piT(R * r)}，表面積＝${piT(R * r + r * r)}` }
       : { ...pi(4 * r * r + R * r), trace: `底圓周長寫成 π×r：π×r＝2π×${R}×${th}/360，r＝${2 * r}，底面積 π×${2 * r}²＝${piT(4 * r * r)}，加扇形 ${piT(R * r)}，得 ${piT(4 * r * r + R * r)}`, fix: `底圓周長是 2π×r：2πr＝2π×${R}×${th}/360，r＝${r}，表面積＝${piT(r * r + R * r)}` } }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ============================================================
+   v3.119（2026-12-22，老師「補九下新迷思的模板規則」）：現成題庫擴充新增的迷思 CN15～CN19
+   - cnvCount（CN16）、cnvOne／cnvOneR（CN15）、cnvSlant／cnvTet（CN18）、cnvDAng／cnvDOut／cnvDSurf（CN17）、cnvTetS（CN19，驗算器 tetStmt）
+   - cnvDAng 只用 CN17、CN02、CN05（CN03 固定是 360°，A、B 卷會有一樣的選項）
+   - CN17「求出半徑就當成直徑」和「扇形弧長漏乘 2」算出同一個數，所以 cnvDOut 的 CN02 只用定義寫的那一種（底圓周長寫成 π×半徑），而且和 CN17 互斥
+   ============================================================ */
+(function (G) {
+  'use strict';
+  const F = G.FARules, K = F.keys, { decT, radS, radS2, piT } = F.util;
+  const add = (kind, key, rules) => { Object.values(rules).forEach(r => { if (!r.excl) r.excl = r.mis; }); F.registerKind(kind, { key }, rules); };
+  const N2 = x => decT(+(+x).toFixed(10)), fin2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-7;
+  const CN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'], cnN = n => n <= 10 ? CN[n] : n < 20 ? '十' + CN[n - 10] : '二十';
+
+  // ---------- CN-vert：角錐的頂點數（q＝0 給邊數問頂點數，題庫 P09；q＝1 給頂點數問邊數；q＝2 三個數的和，題庫 P16） ----------
+  const cv = (q, n) => q === 0 ? { a: n + 1, CN16: n, CN14: 2 * n, CN11: 2 * n + 1, CN10: n % 3 === 0 && n >= 6 ? 2 * n / 3 + 1 : -n }
+    : q === 1 ? { a: 2 * n, CN16: 2 * n + 2, CN14: n + 1, CN11: n, CN10: 3 * n } : { a: 4 * n + 2, CN16: 4 * n + 1, CN14: 3 * n + 3, CN11: 3 * n + 1, CN10: 6 * n + 2 };
+  F.registerFn('cnvC', (q, n, k) => cv(q, n)[k]);
+  F.registerFn('cnvCStem', (q, n) => q === 0 ? `一個角錐共有 ${2 * n} 條邊。它有幾個頂點？` : q === 1 ? `一個角錐共有 ${n + 1} 個頂點。它有幾條邊？` : `${cnN(n)}角錐的頂點數、邊數和面數，三個數加起來是多少？`);
+  F.registerFn('cnvCOk', (q, n) => q === 0 ? `角錐的邊有底面 n 條和側邊 n 條，2n＝${2 * n}，n＝${n}；頂點有底面 ${n} 個加上錐頂 1 個，共 ${n + 1} 個`
+    : q === 1 ? `頂點有底面 n 個和錐頂 1 個，n＋1＝${n + 1}，n＝${n}；邊有底面 ${n} 條和側邊 ${n} 條，共 ${2 * n} 條` : `頂點有 ${n}＋1＝${n + 1} 個，邊有 ${n}＋${n}＝${2 * n} 條，面有 ${n}＋1＝${n + 1} 個，加起來是 ${4 * n + 2}`);
+  add('cnvCount', K.num, {
+    CN16: { mis: 'CN16', name: '漏數錐頂', fn: ({ q, n }) => ({ value: cv(q, n).CN16, ...(q === 0 ? { trace: `算出這是${cnN(n)}角錐後，只數了底面的 ${n} 個頂點，漏了錐頂`, fix: `側面共用的尖端也是頂點，要再加 1，共 ${n}＋1＝${n + 1} 個` }
+      : q === 1 ? { trace: `以為 ${n + 1} 個頂點都在底面上，漏了錐頂，就把底面當成 ${n + 1} 邊形，邊數算成 2×${n + 1}＝${2 * n + 2}`, fix: `${n + 1} 個頂點中有 1 個是錐頂，底面只有 ${n} 個頂點，邊數是 2×${n}＝${2 * n}` }
+        : { trace: `頂點只數了底面的 ${n} 個，漏了錐頂，算成 ${n}＋${2 * n}＋${n + 1}＝${4 * n + 1}`, fix: `頂點有 ${n}＋1＝${n + 1} 個，總和是 ${n + 1}＋${2 * n}＋${n + 1}＝${4 * n + 2}` }) }) },
+    CN14: { mis: 'CN14', name: '頂點面邊的數法對錯', fn: ({ q, n }) => ({ value: cv(q, n).CN14, ...(q === 0 ? { trace: `以為邊數和頂點數一樣多，直接寫 ${2 * n} 個`, fix: `邊數是 2n，n＝${2 * n}÷2＝${n}；頂點數是 n＋1＝${n + 1}` }
+      : q === 1 ? { trace: `以為邊數和頂點數一樣多，直接寫 ${n + 1} 條`, fix: `底面有 ${n} 個頂點，邊要分開數，底面 ${n} 條、側邊 ${n} 條，共 ${2 * n} 條` }
+        : { trace: `把邊數也當成 ${n}＋1＝${n + 1}，算成 ${n + 1}＋${n + 1}＋${n + 1}＝${3 * n + 3}`, fix: `邊要分開數，底面 ${n} 條、側邊 ${n} 條，共 ${2 * n} 條，總和是 ${4 * n + 2}` }) }) },
+    CN11: { mis: 'CN11', name: '漏掉底面', fn: ({ q, n }) => ({ value: cv(q, n).CN11, ...(q === 0 ? { trace: `以為 ${2 * n} 條都是側邊，漏掉底面的邊，把底面當成 ${2 * n} 邊形，頂點算成 ${2 * n}＋1＝${2 * n + 1}`, fix: `${2 * n} 條裡有一半是底面的邊，底面是 ${n} 邊形，頂點有 ${n}＋1＝${n + 1} 個` }
+      : q === 1 ? { trace: `知道底面有 ${n} 個頂點，但只數了側邊 ${n} 條，漏掉底面的邊`, fix: `底面還有 ${n} 條邊，共 ${n}＋${n}＝${2 * n} 條` }
+        : { trace: `數邊、數面時都漏了底面，只算 ${n} 條側邊和 ${n} 個側面，得到 ${n + 1}＋${n}＋${n}＝${3 * n + 1}`, fix: `邊有 ${2 * n} 條、面有 ${n + 1} 個，總和是 ${4 * n + 2}` }) }) },
+    CN10: { mis: 'CN10', name: '套用角柱的構造', fn: ({ q, n }) => { const v = cv(q, n).CN10; if (v < 0) return null; return { value: v, ...(q === 0 ? { trace: `用了角柱的邊數 3n＝${2 * n}，得到 n＝${2 * n / 3}，再加錐頂算成 ${2 * n / 3}＋1＝${v}`, fix: `角錐沒有上底，邊數是 2n，n＝${2 * n}÷2＝${n}，頂點有 ${n}＋1＝${n + 1} 個` }
+      : q === 1 ? { trace: `底面是 ${n} 邊形沒錯，但用了${cnN(n)}角柱的邊數 3×${n}＝${3 * n}`, fix: `角錐只有一個底面，沒有上底的 ${n} 條邊，邊數是 ${n}＋${n}＝${2 * n}` }
+        : { trace: `用了${cnN(n)}角柱的個數，頂點 ${2 * n}、邊 ${3 * n}、面 ${n + 2}，加起來是 ${v}`, fix: `角錐只有一個底面，頂點 ${n + 1} 個、邊 ${2 * n} 條、面 ${n + 1} 個，總和是 ${4 * n + 2}` }) }; } }
+  });
+
+  // ---------- CN-one：正四角錐，給底邊 a、側面高 h，求表面積（題庫 P15） ----------
+  const oneFix = (a, h) => `4 個側面共 4×(${a}×${h}÷2)＝${2 * a * h}，底面 ${a}^2＝${a * a}，表面積是 ${2 * a * h + a * a}`;
+  add('cnvOne', K.num, {
+    CN15: { mis: 'CN15', name: '側面只算一個', fn: ({ a, h }) => ({ value: a * h / 2 + a * a, trace: `只算了 1 個側面，寫成 ${a}×${h}÷2＋${a * a}＝${a * h / 2 + a * a}`, fix: `正四角錐有 4 個全等的側面，${oneFix(a, h)}` }) },
+    CN11: { mis: 'CN11', name: '漏掉底面', fn: ({ a, h }) => ({ value: 2 * a * h, trace: `只算了 4 個側面，寫成 4×(${a}×${h}÷2)＝${2 * a * h}，漏了底面`, fix: `還要加上正方形底面 ${a}^2＝${a * a}，表面積是 ${2 * a * h + a * a}` }) },
+    CN10: { mis: 'CN10', name: '套用角柱的構造', fn: ({ a, h }) => ({ value: 2 * a * h + 2 * a * a, trace: `像角柱一樣算了 2 個底面，寫成 ${2 * a * h}＋2×${a * a}＝${2 * a * h + 2 * a * a}`, fix: `角錐只有 1 個底面，表面積是 ${2 * a * h}＋${a * a}＝${2 * a * h + a * a}` }) },
+    CN12: { mis: 'CN12', name: '三角形面積忘了除以 2', fn: ({ a, h }) => ({ value: 4 * a * h + a * a, trace: `每個側面算成 ${a}×${h}，忘了除以 2，寫成 4×${a}×${h}＋${a * a}＝${4 * a * h + a * a}`, fix: `三角形面積要除以 2，${oneFix(a, h)}` }) }
+  });
+  // ---------- CN-oneR（進階）：給表面積反求側面高（題庫 P18） ----------
+  const oneRFix = (a, h, S) => `4 個側面共 ${S}−${a * a}＝${2 * a * h}，一個側面是 ${2 * a * h}÷4＝${N2(a * h / 2)}，由 ${a}×高÷2＝${N2(a * h / 2)} 得到高是 ${h}`;
+  add('cnvOneR', K.num, {
+    CN15: { mis: 'CN15', name: '側面只算一個', fn: ({ a, h, S }) => ({ value: 4 * h, trace: `把 ${S}−${a * a}＝${2 * a * h} 當成 1 個側面的面積，高算成 ${2 * a * h}×2÷${a}＝${4 * h}`, fix: oneRFix(a, h, S) }) },
+    CN12: { mis: 'CN12', name: '三角形面積忘了除以 2', fn: ({ a, h, S }) => ({ value: h / 2, text: N2(h / 2), trace: `列成 4×${a}×高＝${2 * a * h}，忘了三角形面積要除以 2，高算成 ${N2(h / 2)}`, fix: oneRFix(a, h, S) }) },
+    CN10: { mis: 'CN10', name: '套用角柱的構造', fn: ({ a, h, S }) => h - a / 2 <= 0 ? null : ({ value: h - a / 2, trace: `像角柱一樣扣掉 2 個底面，${S}−2×${a * a}＝${2 * a * h - a * a}，再算高得到 ${h - a / 2}`, fix: `角錐只有 1 個底面，${oneRFix(a, h, S)}` }) },
+    CN11: { mis: 'CN11', name: '漏掉底面', fn: ({ a, h, S }) => ({ value: h + a / 2, trace: `忘了表面積裡有底面，把 ${S} 全部當成 4 個側面，高算成 ${S}÷4×2÷${a}＝${h + a / 2}`, fix: `要先扣掉底面，${oneRFix(a, h, S)}` }) }
+  });
+
+  // ---------- CN-slant：正 n 角錐的側面三角形；q＝0 由側邊 s 求底邊上的高（題庫 P20）、q＝1 由高 s 求側邊 ----------
+  F.registerFn('cnvStand', (n, x, h2) => h2 > (x / Math.tan(Math.PI / n)) ** 2 + 1e-9 ? 1 : 0);      // 側面高要比底面中心到底邊的距離長，角錐才立得起來
+  F.registerFn('cnvPoly', n => ({ 3: '正三角形', 4: '正方形', 5: '正五邊形', 6: '正六邊形' })[n]);
+  const sq = m => { const r = Math.round(Math.sqrt(m)); return r * r === m; }, eqv = (raw, m) => (sq(m) || radS(m) !== raw) ? `${raw}＝${radS(m)}` : raw;
+  const sFix = ({ q, s, x }) => q === 0 ? `側邊 ${s} 是斜邊，底邊的一半 ${x} 是股，高是 ${eqv(`√(${s}^2−${x}^2)`, s * s - x * x)}` : `高 ${s} 和底邊的一半 ${x} 是兩股，側邊是斜邊，側邊是 ${eqv(`√(${s}^2＋${x}^2)`, s * s + x * x)}`;
+  add('cnvSlant', K.rad, {
+    CN18: { mis: 'CN18', name: '畢氏定理加減用反', fn: P => { const { q, s, x } = P, m = q === 0 ? s * s + x * x : s * s - x * x; if (m <= 0) return null;
+      return { text: radS(m), trace: q === 0 ? `把側邊 ${s} 當成股，該相減卻相加，高寫成 ${eqv(`√(${s}^2＋${x}^2)`, m)}` : `把高 ${s} 當成斜邊，該相加卻相減，側邊寫成 ${eqv(`√(${s}^2−${x}^2)`, m)}`, fix: sFix(P) }; } },
+    CN01: { mis: 'CN01', name: '把側邊當側面的高', fn: P => ({ text: String(P.s), trace: P.q === 0 ? `把側邊 ${P.s} 當成側面三角形的高` : `以為側邊就是側面三角形的高 ${P.s}`, fix: `高要和底邊垂直，側邊是斜的，比高還長；${sFix(P)}` }) },
+    CN04: { mis: 'CN04', name: '求側面高沒把底邊平分', fn: P => { const { q, s, x } = P, a = 2 * x, m = q === 0 ? s * s - a * a : s * s + a * a; if (m <= 0) return null;
+      return { text: radS(m), trace: `用整條底邊 ${a} 當直角三角形的一股，算成 ${eqv(`√(${s}^2${q === 0 ? '−' : '＋'}${a}^2)`, m)}`, fix: `底邊上的高會平分底邊，股是 ${x}；${sFix(P)}` }; } },
+    CN07: { mis: 'CN07', name: '正角錐的條件弄錯', fn: P => { const { q, x, n } = P, a = 2 * x;
+      return { text: q === 0 ? radS2(x, 3) : String(a), trace: `以為正${cnN(n)}角錐的側面都是邊長 ${a} 的正三角形，${q === 0 ? `高寫成 √(${a}^2−${x}^2)＝${radS2(x, 3)}` : `側邊就寫 ${a}`}`, fix: `正角錐的側面是全等的等腰三角形，不一定是正三角形；${sFix(P)}` }; } }
+  });
+
+  // ---------- CN-tetA：正四面體的表面積，邊長 a＝2x（題庫 P17） ----------
+  const tFix = (a, x) => `每個面是邊長 ${a} 的正三角形，高是 √(${a}^2−${x}^2)＝${radS2(x, 3)}，一個面是 ${a}×${radS2(x, 3)}÷2＝${radS2(x * x, 3)}，4 個面共 ${radS2(4 * x * x, 3)}`;
+  F.registerFn('cnvTFix', tFix);
+  add('cnvTet', K.rad, {
+    CN18: { mis: 'CN18', name: '畢氏定理加減用反', fn: ({ a, x }) => ({ text: radS2(4 * x * x, 5), trace: `該相減卻相加，把高算成 √(${a}^2＋${x}^2)＝${radS2(x, 5)}，4 個面共 4×${a}×${radS2(x, 5)}÷2＝${radS2(4 * x * x, 5)}`, fix: `邊長 ${a} 是斜邊，求股要相減；${tFix(a, x)}` }) },
+    CN12: { mis: 'CN12', name: '三角形面積忘了除以 2', fn: ({ a, x }) => ({ text: radS2(8 * x * x, 3), trace: `高 ${radS2(x, 3)} 算對了，但每個面算成 ${a}×${radS2(x, 3)}＝${radS2(2 * x * x, 3)}，4 個面共 ${radS2(8 * x * x, 3)}`, fix: `三角形面積要除以 2；${tFix(a, x)}` }) },
+    CN01: { mis: 'CN01', name: '把側邊當側面的高', fn: ({ a, x }) => ({ text: String(8 * x * x), trace: `把邊長 ${a} 當成三角形的高，一個面算成 ${a}×${a}÷2＝${2 * x * x}，4 個面共 ${8 * x * x}`, fix: `高要和底邊垂直；${tFix(a, x)}` }) },
+    CN15: { mis: 'CN15', name: '側面只算一個', fn: ({ a, x }) => ({ text: radS2(x * x, 3), trace: `只算了 1 個面，寫成 ${a}×${radS2(x, 3)}÷2＝${radS2(x * x, 3)}`, fix: `正四面體有 4 個全等的面，表面積是 4×${radS2(x * x, 3)}＝${radS2(4 * x * x, 3)}` }) },
+    CN11: { mis: 'CN11', name: '漏掉底面', fn: ({ x }) => ({ text: radS2(3 * x * x, 3), trace: `只算了 3 個側面，寫成 3×${radS2(x * x, 3)}＝${radS2(3 * x * x, 3)}，漏了底面`, fix: `底面也是全等的正三角形，4 個面共 4×${radS2(x * x, 3)}＝${radS2(4 * x * x, 3)}` }) }
+  });
+
+  // ---------- CN-dAng：給底圓直徑 d＝2r、扇形半徑 R，求圓心角（題庫 P22） ----------
+  const deg = v => ({ value: v, text: `${N2(v)}°` }), aFix = (r, R) => `底圓半徑是 ${2 * r}÷2＝${r}，弧長占整個圓周的 ${r}/${R}，圓心角是 360°×${r}/${R}＝${N2(360 * r / R)}°`;
+  F.registerFn('cnvAFix', aFix);
+  F.registerFn('cnvF2', x => fin2(x) ? 1 : 0);
+  add('cnvDAng', K.unitNum, {
+    CN17: { mis: 'CN17', name: '直徑與半徑混用', fn: ({ r, R }) => 2 * r >= R ? null : ({ ...deg(720 * r / R), trace: `把直徑 ${2 * r} 當成半徑，算成 360°×${2 * r}/${R}＝${N2(720 * r / R)}°`, fix: aFix(r, R) }) },
+    CN02: { mis: 'CN02', name: '底圓周長漏乘 2', fn: ({ r, R }) => ({ ...deg(180 * r / R), trace: `半徑 ${r} 求對了，但底圓周長寫成 π×${r}，算成 ${piT(r)}/(2π×${R})×360°＝${N2(180 * r / R)}°`, fix: `底圓周長是 2π×${r}，占整個圓周 2π×${R} 的 ${r}/${R}，圓心角是 ${N2(360 * r / R)}°` }) },
+    CN05: { mis: 'CN05', name: '面積比當成弧長比', fn: ({ r, R }) => ({ ...deg(360 * r * r / (R * R)), trace: `用面積比 (π×${r}^2)/(π×${R}^2)，算成 360°×${r * r}/${R * R}＝${N2(360 * r * r / (R * R))}°`, fix: `圓心角占 360° 的比等於弧長的比，不是面積的比；${aFix(r, R)}` }) }
+  });
+
+  // ---------- CN-dOut：v＝0 給扇形 R、θ 求底圓直徑（題庫 P23）；v＝1 給底圓直徑 d、θ 求扇形半徑 ----------
+  const oFix = ({ v, r, R, th }) => v === 0 ? `扇形弧長是 2π×${R}×${th}/360＝${2 * r}π，它就是底圓周長，所以 r＝${r}，直徑是 2×${r}＝${2 * r}` : `底圓半徑是 ${2 * r}÷2＝${r}，2π×R×${th}/360＝2π×${r}，扇形半徑 R＝${R}`;
+  F.registerFn('cnvOFix', (v, r, R, th) => oFix({ v, r, R, th }));
+  add('cnvDOut', K.rad, {
+    CN17: { mis: 'CN17', name: '直徑與半徑混用', excl: 'cnvDO', fn: P => { const { v, r, R, th } = P; return v === 0 ? { value: r, text: String(r), trace: `由底圓周長 2π×r＝${2 * r}π 得到 r＝${r}，就把半徑 ${r} 當成答案`, fix: `題目問的是直徑，要再乘 2，直徑是 2×${r}＝${2 * r}` }
+      : { value: 2 * R, text: String(2 * R), trace: `把直徑 ${2 * r} 當成半徑，列成 2π×R×${th}/360＝2π×${2 * r}，R＝${2 * R}`, fix: oFix(P) }; } },
+    CN02: { mis: 'CN02', name: '底圓周長漏乘 2', excl: 'cnvDO', fn: P => { const { v, r, R, th } = P; return v === 0 ? { value: 4 * r, text: String(4 * r), trace: `底圓周長寫成 π×r，列成 π×r＝2π×${R}×${th}/360，r＝${2 * r}，直徑寫成 ${4 * r}`, fix: `底圓周長是 2π×r；${oFix(P)}` }
+      : { value: R / 2, text: N2(R / 2), trace: `底圓周長寫成 π×${r}，列成 2π×R×${th}/360＝π×${r}，R＝${N2(R / 2)}`, fix: `底圓周長是 2π×${r}；${oFix(P)}` }; } },
+    CN03: { mis: 'CN03', name: '扇形半徑與底圓半徑混用', fn: P => { const { v, r, R } = P; return v === 0 ? { value: 2 * R, text: String(2 * R), trace: `以為底圓半徑就是扇形半徑 ${R}，直徑寫成 2×${R}＝${2 * R}`, fix: oFix(P) } : { value: r, text: String(r), trace: `以為扇形半徑就是底圓半徑 ${r}`, fix: oFix(P) }; } },
+    CN05: { mis: 'CN05', name: '面積比當成弧長比', fn: P => { const { v, r, R, th } = P, m = v === 0 ? R * R * th / 360 : r * r * 360 / th; if (!Number.isInteger(m)) return null;
+      return v === 0 ? { text: radS2(2, m), trace: `用面積比列成 r^2/${R}^2＝${th}/360，r＝${radS(m)}，直徑寫成 ${radS2(2, m)}`, fix: `圓心角的比等於弧長的比，不是面積的比；${oFix(P)}` }
+        : { text: radS(m), trace: `用面積比列成 ${r}^2/R^2＝${th}/360，R＝${radS(m)}`, fix: `圓心角的比等於弧長的比，不是面積的比；${oFix(P)}` }; } },
+    CN13: { mis: 'CN13', name: '扇形占整圓的比倒過來', fn: P => { const { v, r, R, th } = P, x = v === 0 ? 2 * R * 360 / th : r * th / 360; if (!Number.isInteger(x) || (v === 0 && th < 90)) return null;
+      return v === 0 ? { value: x, text: String(x), trace: `把扇形占整圓的比倒過來，半徑算成 ${R}×360/${th}＝${N2(x / 2)}，直徑寫成 ${x}`, fix: `扇形的弧只是圓周的一部分，底圓半徑要比 ${R} 小；${oFix(P)}` }
+        : { value: x, text: String(x), trace: `底圓半徑 ${r} 求對了，但把比倒過來，算成 ${r}×${th}/360＝${x}`, fix: `扇形半徑一定比底圓半徑大；${oFix(P)}` }; } }
+  });
+
+  // ---------- CN-dSurf：給底圓直徑 d＝2r、扇形半徑 R，求圓錐表面積（題庫 P24） ----------
+  const pi = (n, d = 1) => ({ value: n / d * Math.PI, text: piT(n, d) });
+  const suFix = (r, R) => `底圓半徑是 ${2 * r}÷2＝${r}，底面積 π×${r}^2＝${piT(r * r)}，扇形面積 π×${R}^2×${r}/${R}＝${piT(r * R)}，表面積是 ${piT(r * r + r * R)}`;
+  F.registerFn('cnvSuFix', suFix);
+  add('cnvDSurf', K.pi, {
+    CN17: { mis: 'CN17', name: '直徑與半徑混用', fn: ({ r, R }) => ({ ...pi(4 * r * r + 2 * r * R), trace: `把直徑 ${2 * r} 當成半徑，底面積算成 π×${2 * r}^2＝${piT(4 * r * r)}，扇形面積算成 π×${R}^2×${2 * r}/${R}＝${piT(2 * r * R)}，共 ${piT(4 * r * r + 2 * r * R)}`, fix: suFix(r, R) }) },
+    CN11: { mis: 'CN11', name: '漏掉底面', fn: ({ r, R }) => ({ ...pi(r * R), trace: `只算了扇形面積 π×${R}^2×${r}/${R}＝${piT(r * R)}，漏了底面`, fix: `還要加上底圓面積 π×${r}^2＝${piT(r * r)}，表面積是 ${piT(r * r + r * R)}` }) },
+    CN02: { mis: 'CN02', name: '底圓周長漏乘 2', fn: ({ r, R }) => ({ ...pi(2 * r * r + r * R, 2), trace: `底圓周長寫成 π×${r}，少乘了 2，扇形面積只算到一半，是 ${piT(r * R, 2)}，加底面 ${piT(r * r)} 得到 ${piT(2 * r * r + r * R, 2)}`, fix: `底圓周長是 2π×${r}；${suFix(r, R)}` }) },
+    CN03: { mis: 'CN03', name: '扇形半徑與底圓半徑混用', fn: ({ r, R }) => ({ ...pi(R * R + r * R), trace: `底圓面積用了扇形半徑，算成 π×${R}^2＝${piT(R * R)}，加扇形 ${piT(r * R)} 得到 ${piT(R * R + r * R)}`, fix: suFix(r, R) }) },
+    CN05: { mis: 'CN05', name: '面積比當成弧長比', fn: ({ r, R }) => ({ ...pi(2 * r * r), trace: `把扇形占整圓的比寫成面積比 ${r}^2/${R}^2，扇形面積算成 ${piT(r * r)}，加底面 ${piT(r * r)} 得到 ${piT(2 * r * r)}`, fix: `扇形占整圓的比是弧長比 ${r}/${R}；${suFix(r, R)}` }) }
+  });
+
+  // ---------- CN-tetS：正四面體的邊、面敘述（題庫 P13；驗算器 tetStmt） ----------
+  // nm＝名稱、ed＝哪一條邊 XY（其餘兩點 ZW）、v＝正解句型、j／m＝誘答用的相交邊、w19／w14／wq＝誘答句型
+  const TN = ['ABCD', 'EFGH', 'KLMN', 'PQRS', 'WXYZ'], ED = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+  const eN = (N, i) => N[ED[i][0]] + N[ED[i][1]], opp = i => 5 - i;
+  const touch = i => [0, 1, 2, 3, 4, 5].filter(k => k !== i && k !== opp(i));                     // 和第 i 條邊有共同頂點的 4 條邊
+  const common = (a, b) => [...a].find(c => b.includes(c));
+  F.registerFn('cnvTN', nm => TN[nm]);
+  F.registerFn('cnvTNames', nm => ({ apex: TN[nm][0], B0: TN[nm][1], B1: TN[nm][2], B2: TN[nm][3] }));
+  F.registerFn('cnvTAns', (nm, ed, v, j) => { const N = TN[nm], a = eN(N, ed); return v === 0 ? `${a} 與 ${eN(N, opp(ed))} 歪斜` : v === 1 ? `${a} 與 ${eN(N, touch(ed)[j])} 相交` : v === 2 ? `和 ${a} 相交的邊有 4 條` : v === 3 ? `和 ${a} 歪斜的邊只有 1 條` : `正四面體 ${N} 共有 6 條邊`; });
+  F.registerFn('cnvTOk', (nm, ed, v, j) => { const N = TN[nm], a = eN(N, ed), b = eN(N, touch(ed)[j]); return v === 0 ? `${a} 與 ${eN(N, opp(ed))} 沒有共同的頂點，也不平行，是歪斜` : v === 1 ? `${a} 與 ${b} 有共同的頂點 ${common(a, b)}，是相交`
+    : v === 4 ? `底面有 3 條邊、側邊有 3 條，共 6 條邊` : `${touch(ed).map(k => eN(N, k)).join('、')} 這 4 條邊都和 ${a} 有共同的頂點，是相交；剩下的 ${eN(N, opp(ed))} 和 ${a} 歪斜`; });
+  add('cnvTetS', K.text, {
+    CN19: { mis: 'CN19', name: '相交的邊也當成歪斜', fn: P => { const N = TN[P.nm], e2 = P.v === 0 || P.v === 1 ? (P.ed + 1 + P.m) % 6 : P.ed, a = eN(N, e2), t = touch(e2);
+      if (P.w19 && P.v !== 2 && P.v !== 3) return { text: `和 ${a} 歪斜的邊有 5 條`, trace: `看到正四面體沒有互相平行的邊，就把 ${a} 以外的 5 條邊都當成和它歪斜`, fix: `其中 ${t.map(k => eN(N, k)).join('、')} 都和 ${a} 有共同的頂點，是相交；只有 ${eN(N, opp(e2))} 和 ${a} 歪斜` };
+      const b = eN(N, t[(P.j + 1 + P.m) % 4]); if (P.v === 1 && [a, b].sort().join() === [eN(N, P.ed), eN(N, touch(P.ed)[P.j])].sort().join()) return null;
+      return { text: `${a} 與 ${b} 歪斜`, trace: `只看到 ${a} 與 ${b} 不平行，就說它們歪斜`, fix: `${a} 與 ${b} 有共同的頂點 ${common(a, b)}，是相交；不相交又不平行才是歪斜` }; } },
+    CN14: { mis: 'CN14', name: '頂點面邊的數法對錯', fn: P => { const N = TN[P.nm]; return P.w14 ? { text: `正四面體 ${N} 的邊數和面數一樣多`, trace: `把面數（也是頂點數）4 當成邊數`, fix: `邊要分開數，底面 3 條、側邊 3 條，共 6 條；面只有 4 個` } : { text: `正四面體 ${N} 共有 4 條邊`, trace: `把頂點數（也是面數）4 當成邊數`, fix: `邊要分開數，底面 3 條、側邊 3 條，共 6 條` }; } },
+    CN10: { mis: 'CN10', name: '套用角柱的構造', excl: 'cnvTQ', fn: P => { const N = TN[P.nm]; return P.wq ? { text: `正四面體 ${N} 共有 5 個面`, trace: `像三角柱一樣算了上、下 2 個底面，3＋2＝5`, fix: `正四面體只有 1 個底面，加上 3 個側面，共 4 個面` } : { text: `正四面體 ${N} 共有 9 條邊`, trace: `用了三角柱的邊數 3×3＝9`, fix: `正四面體沒有上底的 3 條邊，底面 3 條、側邊 3 條，共 6 條` }; } },
+    CN11: { mis: 'CN11', name: '漏掉底面', excl: 'cnvTQ', fn: P => { const N = TN[P.nm]; return P.wq ? { text: `正四面體 ${N} 共有 3 個面`, trace: `只數了 3 個側面，漏掉底面`, fix: `底面也是一個面，共 3＋1＝4 個面` } : { text: `正四面體 ${N} 共有 3 條邊`, trace: `只數了從頂端連下來的 3 條側邊，漏掉底面的邊`, fix: `底面還有 3 條邊，共 3＋3＝6 條` }; } }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 

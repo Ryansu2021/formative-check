@@ -1843,9 +1843,7 @@
     }
    ],
    "answer": "B",
-   "check": {
-    "type": "manual"
-   },
+   "check": {"type": "rotSweep", "rect": "ABCD", "axis": "AB", "seg": "AD", "len": "AB＝5，AD＝3", "diagMis": {"SP21": "bxSolid", "SP22": "bxAxisR", "SP23": "bxRim"}},
    "hint": "想像邊上每一點轉一圈各畫出什麼，再把它們合起來。",
    "seg": "九下3-1-S3",
    "optional": true,
@@ -1885,9 +1883,7 @@
     }
    ],
    "answer": "C",
-   "check": {
-    "type": "manual"
-   },
+   "check": {"type": "rotSweep", "rect": "ABCD", "axis": "BC", "seg": "CD", "len": "BC＝3，CD＝5", "diagMis": {"SP21": "bxSolid", "SP22": "bxAxisR", "SP23": "bxRim"}},
    "hint": "想像邊上每一點轉一圈各畫出什麼，再把它們合起來。",
    "seg": "九下3-1-S3",
    "optional": true,

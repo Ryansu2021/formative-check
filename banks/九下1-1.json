@@ -1644,9 +1644,7 @@
     }
    ],
    "answer": "B",
-   "check": {
-    "type": "manual"
-   },
+   "check": {"type": "paraDraw", "f": "x^2", "diagMis": {"QU15": "vertEnd", "QU14": "halfOnly", "QU07": "polyline"}},
    "hint": "想想 y＝x^2 的圖形對稱於哪一條線？描好的點要怎麼連？",
    "seg": "九下1-1-S2"
   },
@@ -1684,9 +1682,7 @@
     }
    ],
    "answer": "A",
-   "check": {
-    "type": "manual"
-   },
+   "check": {"type": "paraDraw", "f": "2x^2", "diagMis": {"QU15": "vertEnd", "QU14": "halfOnly", "QU07": "polyline"}},
    "hint": "想想 y＝2x^2 的圖形對稱於哪一條線？描好的點要怎麼連？",
    "seg": "九下1-1-S2"
   },

@@ -1235,9 +1235,7 @@
     }
    ],
    "answer": "A",
-   "check": {
-    "type": "manual"
-   },
+   "check": {"type": "tetStmt", "name": "ABCD", "diagMis": {"CN19": "tetSkewMeet", "CN14": "tetVertEdge", "CN10": "tetPrism", "CN11": "tetNoBase", "CN08": "tetPerp|tetPar"}},
    "hint": "先看兩條邊有沒有共同的頂點；數邊時想想每個頂點連出幾條。",
    "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"32\" y1=\"112\" x2=\"212\" y2=\"92\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"5,4\"/><line x1=\"118\" y1=\"28\" x2=\"32\" y2=\"112\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"32\" y1=\"112\" x2=\"140\" y2=\"142\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"140\" y1=\"142\" x2=\"212\" y2=\"92\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"212\" y1=\"92\" x2=\"118\" y2=\"28\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"118\" y1=\"28\" x2=\"140\" y2=\"142\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"116.3\" y=\"18.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"17.3\" y=\"119.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"144.3\" y=\"161.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"227.0\" y=\"96.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>",
    "seg": "九下3-2-S1"
@@ -1276,9 +1274,7 @@
     }
    ],
    "answer": "B",
-   "check": {
-    "type": "manual"
-   },
+   "check": {"type": "tetStmt", "name": "ABCD", "diagMis": {"CN19": "tetSkewMeet", "CN14": "tetVertEdge", "CN10": "tetPrism", "CN11": "tetNoBase", "CN08": "tetPerp|tetPar"}},
    "hint": "先看兩條邊有沒有共同的頂點；數邊時想想每個頂點連出幾條。",
    "fig": "<svg viewBox=\"0 0 240 165\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"212\" y1=\"116\" x2=\"30\" y2=\"84\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"5,4\"/><line x1=\"146\" y1=\"26\" x2=\"212\" y2=\"116\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"212\" y1=\"116\" x2=\"96\" y2=\"142\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"96\" y1=\"142\" x2=\"30\" y2=\"84\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"30\" y1=\"84\" x2=\"146\" y2=\"26\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><line x1=\"146\" y1=\"26\" x2=\"96\" y2=\"142\" stroke=\"#333\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"151.3\" y=\"17.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">A</text><text x=\"226.5\" y=\"124.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">B</text><text x=\"89.3\" y=\"160.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">C</text><text x=\"15.1\" y=\"87.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\">D</text></svg>",
    "seg": "九下3-2-S1"
