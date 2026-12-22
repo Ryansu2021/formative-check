@@ -67,14 +67,39 @@ h2{font-size:22px;margin:0 0 6px}
 .pc-in{border-radius:0}@media (min-width:981px){.pc-in{border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px}}
 #p-pc{font:inherit;font-size:20px;letter-spacing:2px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;width:180px;text-transform:uppercase}
 .p-opt:disabled{cursor:default}.p-opt.right{border-color:var(--qing);background:var(--qing-l)}.p-opt.wrong{border-color:var(--zhu);background:var(--zhu-l)}
-.ch-bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.ch-bar .btn{margin-left:auto}
-.ch-bar{position:sticky;top:78px;z-index:4;padding:10px 16px}.ch-go{position:sticky;bottom:0;z-index:3;padding:8px 0;background:var(--bg)}#ch-fb{scroll-margin:170px 0 8px}#ch-fb .ch-go{background:inherit}
 .ch-tag{margin-left:auto;flex:none;font-size:17px;white-space:nowrap}.ch-tag.ok{color:var(--qing)}.ch-tag.no{color:var(--zhu)}.ch-gold{color:#e0a21a}
 .ch-stars{display:inline-flex;gap:4px;font-size:32px;line-height:1}.ch-stars i{font-style:normal;color:#d5dee8}.ch-stars i.on{color:#e0a21a}
 .ch-run{display:inline-flex;gap:6px;align-items:center;font-weight:700}.ch-run i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}.ch-run i.on{background:var(--qing);border-color:var(--qing)}
-@media (max-width:520px){.ch-bar{gap:4px 14px;padding:8px 12px}.ch-bar .ch-stars{font-size:24px;gap:3px}.ch-run i{width:15px;height:15px}.ch-run{gap:4px}.ch-bar .btn{min-height:44px;padding:6px 14px;font-size:16px}}
 .ch-t{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ch-end{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}.ch-end .ch-stars{font-size:52px}.ch-end.win{background:var(--huang-l);border-color:#e0a21a}.ch-end h2{font-size:30px;margin:0}.ch-big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.ch-end .row{justify-content:center;margin-top:8px}
+/* v3.125 作答畫面（body.pl）：一個畫面看完。--s 字級倍率、--fh 圖高、--c 左欄寬，由 fitPlay 決定 */
+#p-bar:empty,#p-act:empty{display:none}
+.ch-bar{display:flex;align-items:center;gap:6px 18px}
+body.pl{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.pl .p-top{position:static;flex:none;gap:8px 18px;padding:6px 16px}.pl .p-top .seal,.pl footer{display:none}.pl .p-top .btn{min-height:44px;padding:6px 14px;font-size:17px;white-space:nowrap}
+.pl .qno{font-size:20px;font-weight:800;white-space:nowrap}.pl .ch-stars{font-size:30px}
+.pl main{flex:1;min-height:0;width:100%;max-width:1500px;padding:10px 16px 12px;gap:10px}
+.pl .p-head{flex:none;flex-wrap:nowrap}.pl .dots{flex:1;flex-wrap:nowrap;gap:4px;min-width:0}.pl .dot{flex:0 1 38px;min-width:0;width:auto;height:34px;padding:0;border-radius:17px}.pl .p-head .hint{white-space:nowrap}
+.pl-m{flex:1;min-height:0;display:flex;gap:16px;--s:1;--fh:40vh;--c:50%}
+.pl-l{flex:0 0 calc(var(--c) - 8px);min-width:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.pl-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pl-q{flex:none;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.pl .p-stem{font-size:max(18px,calc(22px*var(--s)));line-height:1.5}.pl .p-fig{margin-top:6px;text-align:center;overflow:visible}.pl .p-fig svg{max-height:var(--fh);vertical-align:top}
+.pl .opts{flex:1 1 0;min-height:0;overflow-y:auto;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(min-content,110px);gap:8px;align-content:start}
+.pl .p-opt{font-size:max(16px,calc(20px*var(--s)));line-height:1.4;min-height:50px;padding:6px 14px}.pl .p-opt>span:nth-child(2){min-width:0}.pl .p-opt .k{width:34px;height:34px}
+.pl .res{flex:none;padding:10px 16px;gap:4px;font-size:max(16px,calc(18px*var(--s)));line-height:1.5}.pl .res h2{font-size:calc(22px*var(--s));margin:0}.pl .res .fb{padding:6px 10px}
+.pl .conf{flex:none;flex-wrap:nowrap;font-size:17px;white-space:nowrap}.pl .conf button{flex:1;font-size:17px;padding:6px 8px}
+.pl-go{flex:none;display:flex;align-items:center;gap:12px}.pl-go .btn{flex:1;min-height:52px;font-size:20px}.pl-go .hint{flex:none}.pl-go #p-prev{flex:0 0 auto;font-size:18px}
+@media (max-width:900px) and (orientation:landscape){.pl .p-top{gap:6px 12px;padding:6px 12px}.pl .p-top h1{font-size:17px}.pl .ch-stars{font-size:25px;gap:2px}.pl .ch-run i{width:16px;height:16px}.pl .ch-run{gap:4px}.pl .conf{flex-wrap:wrap}.pl .conf>span{flex:0 0 100%}.pl main{padding:8px 12px 10px}}
+@media (max-width:680px),(orientation:portrait){
+  .pl-m{flex-direction:column;gap:10px;overflow-y:auto}.pl-l,.pl-r{display:contents}.pl-q{order:1}.pl .opts{order:2;flex:1 0 auto;overflow:visible;grid-auto-rows:auto;align-content:stretch}.pl .p-opt{max-height:none}.pl .res{order:3}.pl .conf{order:4}
+  .pl-go{order:5;margin-top:auto;position:sticky;bottom:0;background:var(--bg);padding-top:4px}.pl .p-opt{min-height:56px}}
+@media (min-width:681px) and (max-width:900px){.pl .ch-run span{display:none}.pl .p-top{gap:6px 12px}.pl .p-top h1{white-space:normal;font-size:16px;line-height:1.25;max-height:2.5em}.pl .ch-bar{gap:12px}}
+@media (max-width:680px){.pl .p-top{flex-wrap:wrap;padding:6px 12px;gap:4px 10px}.pl .p-top h1{font-size:16px}#p-bar{flex:1 0 100%}.ch-bar{gap:4px 14px}.pl .ch-stars{font-size:24px;gap:2px}.pl .ch-run i{width:15px;height:15px}.pl .ch-run{gap:4px}.pl .ch-t{margin-left:auto}
+  .pl .p-top .btn{min-height:40px;padding:4px 10px;font-size:15px}.pl main{padding:8px 12px 10px;gap:8px}.pl .dots{flex-wrap:wrap}.pl .dot{flex:0 0 30px;height:30px;font-size:14px}.pl-m{gap:8px}.pl-q{padding:10px 12px}.pl .p-opt{min-height:48px;padding:5px 12px}.pl .conf{flex-wrap:wrap;gap:6px}.pl .conf>span{flex:0 0 100%}.pl-go .hint{font-size:15px}}
+.pl .two .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.pl .two .p-opt{gap:8px;padding:6px 10px}.pl .two .ch-tag{font-size:15px}
+@media (max-width:900px){.pl .two .ch-tag{font-size:20px}.pl .two .ch-tag span{display:none}}
+@media (max-width:680px){.pl .res{padding:8px 12px;gap:2px}.pl .res .r-h{gap:0 10px}.pl .res .r-h span{font-size:15px}}
 footer{text-align:center;color:var(--ink3);font-size:14px;padding:10px}
 /* v3.119 設定畫面（body.sx）：左邊概念連進右邊題目區。--f 題目區、--k 墨色、--p 底 */
 body.sx{--f:#9fdcc6;--k:#10292b;--p:#f1f5f4;--g:#dfe7e5;--num:ui-rounded,"SF Pro Rounded",-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--p);color:var(--k);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -161,7 +186,7 @@ button.sx-band{border:0;text-align:left;color:var(--k)}
 </style>
 </head>
 <body>
-<div class="p-top"><span class="seal">練</span><h1 id="p-title">自主練習</h1><button class="btn" id="p-home" hidden>選單元</button></div>
+<div class="p-top"><span class="seal">練</span><div id="p-bar"></div><h1 id="p-title">自主練習</h1><span id="p-act"></span><button class="btn" id="p-home" hidden>選單元</button></div>
 <main id="p-main"></main>
 <div class="toast" id="p-toast" hidden></div>
 <footer>自主練習的紀錄只存在這台裝置，不會傳給老師・蘇恭弘。數學王子。臺南市忠孝國中製作　<span id="p-ver" style="white-space:nowrap"></span></footer>
@@ -511,7 +536,7 @@ sup .mf{font-size:.9em}
 })(window);
 </script>
 <script>
-const APP_VERSION = 'v3.124（2026-12-22）';
+const APP_VERSION = 'v3.125（2026-12-22）';
 // 由 tools/mksegnames.py 從 115-教科書 prep_core.json 產生，不要手改
 const SEG_NAMES = {"七上1-1-S1": "正負數、數線與比大小", "七上1-1-S2": "相反數與絕對值", "七上1-1-S3": "基準與正負數", "七上1-2-S1": "整數的加法", "七上1-2-S2": "減法與去括號", "七上1-2-S3": "數線上兩點的距離", "七上1-3-S1": "整數的乘法與符號", "七上1-3-S2": "四則運算的順序", "七上1-3-S3": "分配律與簡算", "七上1-4-S1": "乘方", "七上1-4-S2": "10 的次方與科學記號", "七上1-4-S3": "科學記號比大小", "七上2-1-S1": "倍數判別", "七上2-1-S2": "質數與質因數分解", "七上2-1-S3": "因數與倍數：成對出現", "七上2-2-S1": "最大公因數與互質", "七上2-2-S2": "最小公倍數", "七上2-2-S3": "應用問題", "七上2-3-S1": "負分數、比大小與加減", "七上2-3-S2": "乘除與倒數", "七上2-3-S3": "四則混合與分配律", "七上2-4-S1": "分數的乘方與比大小", "七上2-4-S2": "同底數的乘除與零次方", "七上2-4-S3": "乘方的乘方與積的乘方", "七上3-1-S1": "用字母表示數、簡記與代入", "七上3-1-S2": "同類項合併", "七上3-1-S3": "去括號、分配律與分式化簡", "七上3-2-S1": "方程式與解", "七上3-2-S2": "等量公理與移項", "七上3-2-S3": "含括號與分數的方程式", "七上3-3-S1": "找出相等關係", "七上3-3-S2": "年齡、折扣與盈虧", "七上3-3-S3": "速率與解的合理性", "七下1-1-S1": "二元一次式與它的值", "七下1-1-S2": "同類項與去括號", "七下1-1-S3": "二元一次方程式的解", "七下1-2-S1": "聯立方程式的解與代入消去法", "七下1-2-S2": "加減消去法", "七下1-2-S3": "先整理再消去", "七下1-3-S1": "找等量關係、列式", "七下1-3-S2": "前後變化問題", "七下1-3-S3": "檢驗答案與合理性", "七下2-1-S1": "數對與坐標平面", "七下2-1-S2": "點到兩軸的距離與點的移動", "七下2-1-S3": "象限與性質符號", "七下2-2-S1": "二元一次方程式的圖形是直線", "七下2-2-S2": "水平線與鉛垂線", "七下2-2-S3": "聯立方程式的圖形", "七下3-1-S1": "比、比值與相等的比", "七下3-1-S2": "比例式與它的性質", "七下3-1-S3": "設 r 與比例式的應用", "七下3-2-S1": "正比", "七下3-2-S2": "反比", "七下3-2-S3": "正比、反比的判斷與應用", "七下4-1-S1": "生活用語與列式", "七下4-1-S2": "不等式的解", "七下4-1-S3": "在數線上圖示解", "七下4-2-S1": "不等式的運算性質", "七下4-2-S2": "解不等式與移項", "七下4-2-S3": "應用問題與取整數", "七下5-1-S1": "統計圖表的選用", "七下5-1-S2": "次數分配表、直方圖與折線圖", "七下5-1-S3": "平均數、中位數與眾數", "七下6-1-S1": "記號、垂直與中垂線", "七下6-1-S2": "線對稱圖形", "七下6-1-S3": "視圖與三視圖", "九上1-1-S1": "連比的意義與相等的連比", "九上1-1-S2": "由兩個比或關係式求連比", "九上1-1-S3": "連比例式與設 r", "九上1-2-S1": "等高三角形與平行線截比例線段", "九上1-2-S2": "平行線段的比與判別平行", "九上1-2-S3": "中點連線與拆成三角形", "九上1-3-S1": "縮放：線段、角與多邊形", "九上1-3-S2": "相似多邊形的意義與判別", "九上1-3-S3": "三角形的相似性質", "九上1-4-S1": "對應高與面積比", "九上1-4-S2": "簡易測量", "九上1-4-S3": "直角三角形的邊長比", "九上2-1-S1": "弧長、扇形與弓形", "九上2-1-S2": "直線與圓、切線與切線段", "九上2-1-S3": "弦與弦心距", "九上2-2-S1": "弧的度數、等弧與等弦", "九上2-2-S2": "圓周角", "九上2-2-S3": "半圓的圓周角與圓內接四邊形", "九上3-1-S1": "證明的意義與格式", "九上3-1-S2": "幾何證明與輔助線", "九上3-1-S3": "代數證明", "九上3-2-S1": "外心", "九上3-2-S2": "內心", "九上3-2-S3": "重心", "九下1-1-S1": "二次函數的意義", "九下1-1-S2": "y＝x² 的圖形：描點與對稱", "九下1-1-S3": "y＝ax²：開口方向與大小", "九下1-2-S1": "平移：追蹤頂點", "九下1-2-S2": "最大值與最小值", "九下1-2-S3": "與 x 軸、y 軸的交點", "九下2-1-S1": "四分位數：找位置", "九下2-1-S2": "盒狀圖：五個數看分布", "九下2-1-S3": "全距與四分位距：比較兩組資料", "九下2-2-S1": "試驗與機會均等", "九下2-2-S2": "事件的機率與 0、1", "九下2-2-S3": "樹狀圖與數對表", "九下3-1-S1": "線與平面的垂直", "九下3-1-S2": "平行與歪斜", "九下3-1-S3": "柱體的展開圖、表面積與體積", "九下3-2-S1": "角錐的構造與展開圖", "九下3-2-S2": "角錐的表面積", "九下3-2-S3": "圓錐的展開圖與表面積", "八上1-1-S1": "分配律與兩項×兩項", "八上1-1-S2": "和的平方與差的平方", "八上1-1-S3": "平方差與公式反用", "八上1-2-S1": "認識多項式：項、係數、次數", "八上1-2-S2": "同類項與多項式的加法", "八上1-2-S3": "多項式的減法", "八上1-3-S1": "多項式的乘法", "八上1-3-S2": "多項式的除法", "八上1-3-S3": "被除式＝除式×商式＋餘式", "八上2-1-S1": "根號的意義與大小比較", "八上2-1-S2": "√a 的值：完全平方數與近似值", "八上2-1-S3": "平方根的意義", "八上2-2-S1": "根式的乘除與最簡根式", "八上2-2-S2": "同類方根與根式的加減", "八上2-2-S3": "四則運算與乘法公式", "八上2-3-S1": "發現畢氏定理", "八上2-3-S2": "用畢氏定理求長度", "八上2-3-S3": "坐標平面上兩點的距離", "八上3-1-S1": "因式、倍式與因式分解", "八上3-1-S2": "提公因式", "八上3-1-S3": "利用乘法公式分解", "八上3-2-S1": "二次項係數為 1", "八上3-2-S2": "二次項係數不為 1", "八上3-2-S3": "先提公因數或負號，與乘法公式比較", "八上4-1-S1": "一元二次方程式與它的解", "八上4-1-S2": "零積性質與因式分解法", "八上4-1-S3": "先讓一邊為 0，不能同除", "八上4-2-S1": "用平方根解方程式", "八上4-2-S2": "配方法", "八上4-2-S3": "公式解與判別式", "八上4-3-S1": "把題意列成方程式", "八上4-3-S2": "檢查解合不合理", "八上4-3-S3": "每增減一單位型問題", "八上5-1-S1": "相對次數", "八上5-1-S2": "累積次數與累積折線圖", "八上5-1-S3": "讀累積折線圖", "八下1-1-S1": "數列與等差數列", "八下1-1-S2": "第 n 項公式", "八下1-1-S3": "圖形規律與等差中項", "八下1-2-S1": "級數與倒序相加", "八下1-2-S2": "兩個公式與項數", "八下1-2-S3": "情境應用", "八下1-3-S1": "等比數列與公比", "八下1-3-S2": "第 n 項公式", "八下1-3-S3": "倍增情境與等比中項", "八下2-1-S1": "函數的意義與判斷", "八下2-1-S2": "函數值、一次函數與常數函數", "八下2-1-S3": "函數圖形與由兩點求式", "八下3-1-S1": "餘角、補角與對頂角", "八下3-1-S2": "三角形的內角與外角", "八下3-1-S3": "多邊形的內角和與正多邊形", "八下3-2-S1": "作圖規範、等線段與等角", "八下3-2-S2": "中垂線與角平分線", "八下3-2-S3": "過一點作垂線", "八下3-3-S1": "全等的意義與 SSS", "八下3-3-S2": "兩邊一角：SAS、SSA 與 RHS", "八下3-3-S3": "兩角一邊：ASA、AAS 與 AAA", "八下3-4-S1": "中垂線的性質與判別", "八下3-4-S2": "角平分線的性質與判別", "八下3-4-S3": "等腰三角形的性質與判別", "八下3-5-S1": "三邊關係與第三邊的範圍", "八下3-5-S2": "大邊對大角、大角對大邊", "八下3-5-S3": "只能在同一個三角形裡比較", "八下4-1-S1": "平行的意義與截角名稱", "八下4-1-S2": "平行線的截角性質", "八下4-1-S3": "平行的判別與作平行線", "八下4-2-S1": "對邊、對角與鄰角", "八下4-2-S2": "對角線與面積", "八下4-2-S3": "平行四邊形的判別", "八下4-3-S1": "長方形、菱形、正方形的對角線", "八下4-3-S2": "箏形與對角線互相垂直的四邊形面積", "八下4-3-S3": "梯形的中點連線段與等腰梯形"};
 
@@ -632,6 +657,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
 
   // ---------- 首頁：年級 → 單元 ----------
   function renderHome() {
+    playOff();
     $('p-home').hidden = true; $('p-title').textContent = '自主練習';
     const h = hist(), cb = chBest();
     // v3.119 選單元畫面同一套設計（老師 2026-12-22：「這個畫面沒有調整呀」）：左邊年級連進右邊單元區；記得上次的年級
@@ -676,6 +702,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
 
   // ---------- 選概念、題數 ----------
   function renderSetup() {
+    playOff();
     document.body.classList.remove('sx', 'sxc');
     const U = unitOf(P.unit) || { code: P.unit, name: '' };
     $('p-home').hidden = false; $('p-title').textContent = `${U.grade || ''} ${U.code}　${U.name}`;
@@ -727,6 +754,34 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
     };
   }
 
+  // ---------- v3.125 作答畫面（老師 2026-12-22：「把★那一排放到「七上 3-2 一元一次方程式」的左邊，節省空間」「讓題目不要上下滑動」） ----------
+  //   進度放進標題列（#p-bar）；橫的螢幕左邊題目＋回饋、右邊選項＋按鈕，直的由上往下；fitPlay 依題目長短挑字級、圖高與左右比例，放得下最大的那一組。
+  //   最小字級也放不下時，只有題目或選項那一塊可以捲，按鈕一直看得到。
+  const figHTML = it => it.fig ? `<div class="p-fig">${V.safeSVG(it.fig)}</div>` : '';
+  function playOff() { document.body.classList.remove('pl'); $('p-bar').innerHTML = $('p-act').innerHTML = ''; }
+  function play({ bar, act, strip, q, fb, opts, conf, go }) {
+    document.body.classList.remove('sx', 'sxc'); document.body.classList.add('pl');
+    $('p-bar').innerHTML = bar; $('p-act').innerHTML = act || '';
+    $('p-main').innerHTML = `${strip || ''}<div class="pl-m"><div class="pl-l"><div class="pl-q">${q}</div>${fb || ''}</div><div class="pl-r"><div class="opts">${opts}</div>${conf || ''}<div class="pl-go">${go}</div></div></div>`;
+    fitPlay();
+  }
+  function fitPlay() {
+    const m = document.querySelector('.pl-m'); if (!m || !document.body.classList.contains('pl')) return null;
+    const land = innerWidth > innerHeight && innerWidth > 680, big = innerHeight >= 700 && innerWidth >= 760, el = s => [...m.querySelectorAll(s)];
+    const box = land ? el('.pl-l,.opts') : [m], wide = el('.pl-q,.p-stem,.p-opt,.p-opt>span,.res,.res .fb');
+    const fits = () => box.every(e => e.scrollHeight <= e.clientHeight + 1) && wide.every(e => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === 'inline');
+    const S = (big ? [1.25, 1.12] : []).concat(1, .93, .86, .8), F = m.querySelector('.p-fig') ? (land ? [.52, .42, .34] : [.34, .27, .22, .17]) : [.4], C = land ? [50, 58, 42, 34] : [50];
+    const fb = m.querySelector('.res'), side = land && fb ? [0, 1, 2] : [0, 2];   // 橫的：回饋先放題目下面，放不下改放選項下面；2＝選項再改成兩欄
+    for (const s of S) for (const f of F) for (const r of side) for (const c of C) {
+      m.classList.toggle('two', r === 2);
+      if (land && fb) { if (r) m.querySelector('.pl-go').before(fb); else m.querySelector('.pl-l').append(fb); }
+      m.style.setProperty('--s', s); m.style.setProperty('--fh', Math.max(130, Math.round(innerHeight * f)) + 'px'); m.style.setProperty('--c', c + '%');
+      if (fits()) return { s, f, c };
+    }
+    m.classList.remove('two'); m.style.setProperty('--c', '42%'); return null;   // 放不下：選項一欄，過長的那一塊可捲
+  }
+  addEventListener('resize', fitPlay);
+
   // ---------- v3.118 挑戰模式 ----------
   // 老師 2026-12-22：「加入挑戰模式，例如連對5題挑戰模式，每過一關加1顆星，看推先累積5顆星。」
   // 連對 CH_RUN 題＝1 顆星；答錯連對歸零、星星不少；CH_STAR 顆星＝完成。時間從開始一直算（重新整理也不停），完成時記用時與完成時刻，方便全班比誰先
@@ -752,14 +807,16 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
     const pick = C.pick, right = pick && pick === it.answer, o = pick && it.options.find(x => x.key === pick), all = C.stars >= CH_STAR;
     const shown = C.got ? CH_RUN : C.streak;
     const mark = x => !pick ? (chSel === x.key ? 'sel' : '') : x.key === it.answer ? 'right' : x.key === pick ? 'wrong' : '';
-    $('p-main').innerHTML = `<div class="card ch-bar">${starHTML(C.stars)}<div class="ch-run" role="img" aria-label="連對 ${shown} 題（共 ${CH_RUN} 題）"><span>連對</span>${Array.from({ length: CH_RUN }, (_, i) => `<i class="${i < shown ? 'on' : ''}"></i>`).join('')}</div><span class="ch-t">⏱ <b id="ch-time">${fmtT((C.t1 || Date.now()) - C.t0)}</b></span><button class="btn" id="ch-quit">結束挑戰</button></div>
-      <div class="card"><div class="hint">第 ${C.total + (pick ? 0 : 1)} 題</div><div class="p-stem">${M(it.stem)}</div>${it.fig ? `<div class="p-fig">${V.safeSVG(it.fig)}</div>` : ''}</div>
-      <div class="opts">${it.options.map(x => `<button class="p-opt ${mark(x)}" data-k="${esc(x.key)}" ${pick ? 'disabled' : ''}><span class="k" style="background:var(--o${'ABCD'.includes(x.key) ? x.key : 'E'})">${esc(x.key)}</span><span>${M(x.text)}</span>${mark(x) === 'right' ? '<b class="ch-tag ok">✓ 正解</b>' : mark(x) === 'wrong' ? '<b class="ch-tag no">✗ 你選的</b>' : ''}</button>`).join('')}</div>
-      ${!pick ? `<div class="row ch-go"><button class="btn go" id="ch-ok" ${chSel ? '' : 'disabled'}>確定</button><span class="hint">選好答案再按「確定」，按了就不能改。</span></div>`
-        : `<div class="card advice res ${right ? 'pass' : 'review'}" id="ch-fb" role="status">${right
-          ? (C.got ? `<h2><span class="ch-gold">★</span> 過關！得到第 ${C.stars} 顆星</h2><div>${all ? `${CH_STAR} 顆星都集滿了！` : `再連對 ${CH_RUN} 題，拿第 ${C.stars + 1} 顆星。`}</div>` : `<h2>○ 答對了</h2><div>再連對 ${CH_RUN - C.streak} 題就過關。</div>`)
-          : `<h2>✗ 答錯了</h2><div>正解：${esc(it.answer)}　${M((it.options.find(x => x.key === it.answer) || {}).text)}</div>${o && o.feedback ? `<div class="fb">${M(o.feedback)}</div>` : ''}<div>連對重新開始算${C.stars ? '，已拿到的星星不會少' : ''}。</div>`}
-          <div class="row ch-go"><button class="btn pri" id="ch-next">${all ? '看成績' : '下一題 ▶'}</button></div></div>`}`;
+    play({
+      bar: `<div class="ch-bar">${starHTML(C.stars)}<div class="ch-run" role="img" aria-label="連對 ${shown} 題（共 ${CH_RUN} 題）"><span>連對</span>${Array.from({ length: CH_RUN }, (_, i) => `<i class="${i < shown ? 'on' : ''}"></i>`).join('')}</div><span class="ch-t">⏱ <b id="ch-time">${fmtT((C.t1 || Date.now()) - C.t0)}</b></span></div>`,
+      act: '<button class="btn" id="ch-quit">結束挑戰</button>',
+      q: `<div class="hint">第 ${C.total + (pick ? 0 : 1)} 題</div><div class="p-stem">${M(it.stem)}</div>${figHTML(it)}`,
+      opts: it.options.map(x => `<button class="p-opt ${mark(x)}" data-k="${esc(x.key)}" ${pick ? 'disabled' : ''}><span class="k" style="background:var(--o${'ABCD'.includes(x.key) ? x.key : 'E'})">${esc(x.key)}</span><span>${M(x.text)}</span>${mark(x) === 'right' ? '<b class="ch-tag ok">✓<span> 正解</span></b>' : mark(x) === 'wrong' ? '<b class="ch-tag no">✗<span> 你選的</span></b>' : ''}</button>`).join(''),
+      fb: !pick ? '' : `<div class="card advice res ${right ? 'pass' : 'review'}" id="ch-fb" role="status">${right
+        ? (C.got ? `<h2><span class="ch-gold">★</span> 過關！得到第 ${C.stars} 顆星</h2><div>${all ? `${CH_STAR} 顆星都集滿了！` : `再連對 ${CH_RUN} 題，拿第 ${C.stars + 1} 顆星。`}</div>` : `<div class="r-h"><h2>○ 答對了</h2><span>再連對 ${CH_RUN - C.streak} 題就過關。</span></div>`)
+        : `<div class="r-h"><h2>✗ 答錯了</h2><span>連對重新開始算${C.stars ? '，已拿到的星星不會少' : ''}。</span></div><div>正解：${esc(it.answer)}　${M((it.options.find(x => x.key === it.answer) || {}).text)}</div>${o && o.feedback ? `<div class="fb">${M(o.feedback)}</div>` : ''}`}</div>`,
+      go: !pick ? `<span class="hint">按了「確定」就不能改。</span><button class="btn go" id="ch-ok" ${chSel ? '' : 'disabled'}>確定</button>` : `<button class="btn pri" id="ch-next">${all ? '看成績' : '下一題 ▶'}</button>`
+    });
     document.querySelectorAll('.p-opt').forEach(b => b.onclick = () => { chSel = b.dataset.k; document.querySelectorAll('.p-opt').forEach(x => x.classList.toggle('sel', x === b)); $('ch-ok').disabled = false; });
     $('ch-quit').onclick = () => { if (all || confirm('要結束這次挑戰嗎？')) endCh(); };
     if ($('ch-ok')) $('ch-ok').onclick = () => { if (!chSel || C.pick) return;
@@ -769,7 +826,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
         C.wrong = C.wrong.concat({ no: C.total, stem: it.stem, fig: it.fig || '', my: `${w.key}　${w.text}`, ans: `${r.key}　${r.text}`, fb: w.feedback || '' }).slice(-10); }
       if (!it.tpl) { const k = pcKey('fa-prac-seen'), sa = lsGet(k, {}) || {}; sa[cur.unit] = [...new Set((sa[cur.unit] || []).concat(iid(it)))]; lsSet(k, sa); }
       if (C.stars >= CH_STAR) { C.t1 = Date.now(); const k = pcKey('fa-prac-ch'), b = chBest(), x = b[cur.unit] || { n: 0, best: Infinity }; b[cur.unit] = { n: x.n + 1, best: Math.min(x.best, C.t1 - C.t0) }; lsSet(k, b); }
-      save(); renderCh(); $('ch-fb').scrollIntoView({ block: 'nearest' }); };
+      save(); renderCh(); };
     if ($('ch-next')) $('ch-next').onclick = () => { if (all) return endCh(); nextCh(); };
   }
   async function nextCh() {
@@ -782,6 +839,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
     cur.ch.pick = null; cur.ch.got = false; chSel = null; save(); renderCh(); scrollTo(0, 0);
   }
   function renderChEnd() {
+    playOff();
     const C = cur.ch, win = C.stars >= CH_STAR, d = new Date(C.t1), z = x => String(x).padStart(2, '0'), b = chBest()[cur.unit];
     $('p-main').innerHTML = `<div class="card ch-end ${win ? 'win' : ''}">${starHTML(C.stars)}<h2>${win ? '挑戰成功！' : `這次得到 ${C.stars} 顆星`}</h2>
         <div class="ch-big">用時 <b id="ch-time">${fmtT(C.t1 - C.t0)}</b></div>
@@ -801,13 +859,14 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
     const list = cur.ids.map(byId).filter(Boolean); const N = list.length;
     cur.idx = Math.max(0, Math.min(N - 1, cur.idx)); const it = list[cur.idx]; const a = cur.ans[iid(it)] || {};
     const nAns = list.filter(x => (cur.ans[iid(x)] || {}).choice).length;
-    $('p-main').innerHTML = `<div class="card p-head"><span class="qno">${cur.try > 1 ? '再練・' : ''}第 ${cur.idx + 1} 題（共 ${N} 題）</span>${cur.try > 1 ? `<span class="hint">${it.tpl && cur.from && cur.from[iid(it)] && !String(cur.from[iid(it)]).startsWith('T') ? '換一題：同一個容易想錯的地方' : '平行題：數字換了，想法一樣'}</span>` : ''}
-        <div class="dots">${list.map((x, i) => `<button class="dot ${i === cur.idx ? 'cur' : ''} ${(cur.ans[iid(x)] || {}).choice ? 'ok' : ''}" data-i="${i}">${i + 1}</button>`).join('')}</div><span class="hint">已答 ${nAns} 題</span></div>
-      <div class="card"><div class="p-stem">${M(it.stem)}</div>${it.fig ? `<div class="p-fig">${V.safeSVG(it.fig)}</div>` : ''}</div>
-      <div class="opts">${it.options.map(o => `<button class="p-opt ${a.choice === o.key ? 'sel' : ''}" data-k="${esc(o.key)}"><span class="k" style="background:var(--o${'ABCD'.includes(o.key) ? o.key : 'E'})">${esc(o.key)}</span><span>${M(o.text)}</span></button>`).join('')}</div>
-      <div class="card conf ${a.choice && !a.conf ? 'need' : ''}" id="p-conf">你有多確定？${Object.entries(CONF).map(([k, t]) => `<button data-c="${k}" class="${a.conf === k ? 'sel' : ''}">${t}</button>`).join('')}</div>
-      <div class="row" style="justify-content:space-between"><button class="btn" id="p-prev" ${cur.idx === 0 ? 'disabled' : ''}>◀ 上一題</button>
-        ${cur.idx < N - 1 ? '<button class="btn pri" id="p-next">下一題 ▶</button>' : '<button class="btn warn" id="p-submit">交卷看結果</button>'}</div>`;
+    play({
+      bar: `<span class="qno">${cur.try > 1 ? '再練・' : ''}第 ${cur.idx + 1} 題（共 ${N} 題）</span>`,
+      strip: `<div class="p-head"><div class="dots">${list.map((x, i) => `<button class="dot ${i === cur.idx ? 'cur' : ''} ${(cur.ans[iid(x)] || {}).choice ? 'ok' : ''}" data-i="${i}">${i + 1}</button>`).join('')}</div><span class="hint">已答 ${nAns} 題</span></div>`,
+      q: `${cur.try > 1 ? `<div class="hint">${it.tpl && cur.from && cur.from[iid(it)] && !String(cur.from[iid(it)]).startsWith('T') ? '換一題：同一個容易想錯的地方' : '平行題：數字換了，想法一樣'}</div>` : ''}<div class="p-stem">${M(it.stem)}</div>${figHTML(it)}`,
+      opts: it.options.map(o => `<button class="p-opt ${a.choice === o.key ? 'sel' : ''}" data-k="${esc(o.key)}"><span class="k" style="background:var(--o${'ABCD'.includes(o.key) ? o.key : 'E'})">${esc(o.key)}</span><span>${M(o.text)}</span></button>`).join(''),
+      conf: `<div class="conf ${a.choice && !a.conf ? 'need' : ''}" id="p-conf"><span>你有多確定？</span>${Object.entries(CONF).map(([k, t]) => `<button data-c="${k}" class="${a.conf === k ? 'sel' : ''}">${t}</button>`).join('')}</div>`,
+      go: `<button class="btn" id="p-prev" ${cur.idx === 0 ? 'disabled' : ''}>◀ 上一題</button>${cur.idx < N - 1 ? '<button class="btn pri" id="p-next">下一題 ▶</button>' : '<button class="btn warn" id="p-submit">交卷看結果</button>'}`
+    });
     const set = (k, v) => { cur.ans[iid(it)] = { ...(cur.ans[iid(it)] || {}), [k]: v }; save(); renderQuiz(); };
     document.querySelectorAll('.p-opt').forEach(b => b.onclick = () => set('choice', b.dataset.k));
     document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => set('conf', b.dataset.c));
@@ -841,6 +900,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
     return { rows, ok, N, again, wrong, kind };
   }
   function renderResult() {
+    playOff();
     const U = unitOf(cur.unit) || { code: cur.unit, name: '' };
     $('p-home').hidden = false; $('p-title').textContent = `${U.grade || ''} ${U.code}　${U.name}`;
     const R = grade();
