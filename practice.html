@@ -97,9 +97,6 @@ body.sx.sxc{--f:#ffc145}
 .sx-opt{flex:0 0 56px;min-height:56px}.sx-opt .sx-t{font-size:19px}
 .sx button:focus-visible{outline:3px solid var(--k);outline-offset:-5px}
 .sx-r{background:var(--f);display:flex;flex-direction:column;gap:clamp(8px,1.8vh,20px);padding:clamp(10px,2vh,24px) clamp(16px,3vw,44px) clamp(14px,3vh,36px);min-width:0;transition:background .3s}
-.sx-mode{display:flex;gap:clamp(18px,2.6vw,40px)}
-.sx-mode button{border:0;background:none;padding:6px 0;min-height:48px;font-size:clamp(20px,1.9vw,27px);font-weight:600;cursor:pointer;color:var(--k);opacity:.72}
-.sx-mode [aria-pressed=true]{opacity:1;box-shadow:inset 0 -4px var(--k)}
 .sx-h{font-size:20px;margin:0}
 .sx-n{flex:1;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;min-height:120px}
 .sx-n button,.sx-c{display:flex;align-items:baseline;align-content:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;border:0;border-radius:20px;background:rgba(255,255,255,.38);color:var(--k);font-size:24px;font-weight:600;cursor:pointer;padding:8px;min-width:0;transition:background .18s,color .18s}
@@ -137,6 +134,28 @@ button.sx-band{border:0;text-align:left;color:var(--k)}
   .sx-wrap:not(.sh) .sx-l{gap:5px;padding-bottom:5px}}
 @media (max-width:560px){.sx .p-top h1{font-size:17px}.sx-wrap .sx-band{padding:6px 14px 6px 20px;min-height:52px!important}.sh{grid-template-columns:104px minmax(0,1fr)}.sh .sx-r{padding-left:12px}.sh .sx-l h2{white-space:nowrap}.sh .sx-band{flex:0 0 72px;padding:6px 8px 6px 16px}.sh .sx-band:not(.on){margin-right:10px}.units{grid-auto-rows:minmax(58px,auto);flex:none;grid-template-columns:1fr;gap:6px}.unit{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:8px;align-content:center;align-items:center;padding:6px 14px;border-radius:16px}.unit b{font-size:24px;grid-row:1/span 3}.u-nm{font-size:18px;line-height:1.3}.unit.long .u-nm{font-size:15px}.u-last{grid-column:2;font-size:14px}.sx-code{width:100%}.sx #p-pc{flex:1;width:0}.sx-band .sx-t{font-size:19px}.sx-n{flex:0 0 150px}.sx-n b{flex:0 0 100%;text-align:center;font-size:60px}.sx-c input{font-size:42px}.sx-n button,.sx-c{font-size:20px}
   .sx-ch{grid-template-columns:1fr;gap:16px}.sx-stars{max-width:300px;width:100%}.sx-stars i{min-height:30px}.sx-stars b{font-size:26px}.sx-go{position:sticky;bottom:10px;min-height:60px;z-index:2;box-shadow:0 0 0 10px var(--f)}}
+/* v3.124 練法頁籤（.st＝設定畫面）：兩張同大的色塊，選到的連進下面 */
+.st .sx-r{background:none;padding:0;gap:0}
+.sx-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sx-tabs button{display:flex;flex-direction:column;justify-content:center;gap:2px;height:84px;margin-bottom:8px;padding:8px 22px;border:0;border-radius:24px;text-align:left;color:var(--k);background:#9fdcc6;cursor:pointer;min-width:0}
+.sx-tabs [data-mode=ch]{background:#ffc145;margin-right:clamp(16px,3vw,44px)}
+.sx-tabs [aria-pressed=true]{height:92px;margin-bottom:0;border-radius:24px 24px 0 0}
+.sx-tabs b{font-size:clamp(22px,2.1vw,30px);font-weight:600;line-height:1.25}
+.sx-tabs span{font-size:16px;line-height:1.3;text-wrap:balance}
+.sx-body{flex:1;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,20px);background:var(--f);padding:clamp(12px,2vh,24px) clamp(16px,3vw,44px) clamp(14px,3vh,36px)}
+.st .sx-l{padding-top:0}
+.st .sx-l h2{height:86px;display:flex;align-items:flex-end;margin:0;padding-bottom:8px}
+@media (max-width:900px) and (orientation:landscape){.sx-tabs button{padding:8px 14px}.sx-tabs span{font-size:14px}}
+@media (max-width:680px),(orientation:portrait){.st .sx-l h2{height:auto;padding:0 0 8px}.st .sx-l{border-right:0!important;padding-right:clamp(16px,3vw,44px)!important;padding-bottom:12px!important}.st .sx-band.on{border-radius:26px;margin-right:0}.sx-tabs{padding-left:clamp(16px,3vw,44px)}}
+@media (max-width:560px){.sx-tabs button{height:80px;padding:8px 14px}.sx-tabs [aria-pressed=true]{height:88px}.sx-tabs span{font-size:14px}}
+@media (max-height:520px) and (min-width:681px){.st .sx-ch{gap:8px 28px}.st .sx-stars i{min-height:24px}.st .ch-rule{font-size:16px;gap:4px;line-height:1.35}.st .ch-rule li{margin:4px 0}}
+@media (max-width:560px){.st .sx-ch{gap:8px}.st .sx-stars i{min-height:18px}.st .sx-stars b{font-size:20px}.st .ch-rule{font-size:16px;gap:4px;line-height:1.35}.st .ch-rule li{margin:3px 0}}
+@media (max-height:520px) and (min-width:681px){.sx-wrap:not(.sh) .sx-band{min-height:52px;padding-top:4px;padding-bottom:4px}.sx-wrap:not(.sh) .sx-l{gap:5px}.sx-wrap .sx-opt.sx-band{flex-basis:50px;min-height:50px}}
+@media (max-width:560px){.st .sx-stars i{min-height:14px}.sx-wrap:not(.sh) .sx-band{min-height:46px!important}.st .sx-n{min-height:96px}.st .sx-body{gap:8px;padding-top:10px}}
+@media (min-width:681px) and (orientation:portrait){.st .sx-band{min-height:104px!important}.st .sx-opt{min-height:54px!important}}
+@media (max-height:520px) and (min-width:681px){.st .sx-stars b{font-size:22px}}
+@media (max-width:560px){.st .sx-stars b{font-size:15px}}
+@media (max-height:520px) and (min-width:681px){.st .sx-l h2{height:78px}}
 @media (prefers-reduced-motion:reduce){.sx *{animation:none!important;transition:none!important}}
 
 </style>
@@ -492,7 +511,7 @@ sup .mf{font-size:.9em}
 })(window);
 </script>
 <script>
-const APP_VERSION = 'v3.123（2026-12-22）';
+const APP_VERSION = 'v3.124（2026-12-22）';
 // 由 tools/mksegnames.py 從 115-教科書 prep_core.json 產生，不要手改
 const SEG_NAMES = {"七上1-1-S1": "正負數、數線與比大小", "七上1-1-S2": "相反數與絕對值", "七上1-1-S3": "基準與正負數", "七上1-2-S1": "整數的加法", "七上1-2-S2": "減法與去括號", "七上1-2-S3": "數線上兩點的距離", "七上1-3-S1": "整數的乘法與符號", "七上1-3-S2": "四則運算的順序", "七上1-3-S3": "分配律與簡算", "七上1-4-S1": "乘方", "七上1-4-S2": "10 的次方與科學記號", "七上1-4-S3": "科學記號比大小", "七上2-1-S1": "倍數判別", "七上2-1-S2": "質數與質因數分解", "七上2-1-S3": "因數與倍數：成對出現", "七上2-2-S1": "最大公因數與互質", "七上2-2-S2": "最小公倍數", "七上2-2-S3": "應用問題", "七上2-3-S1": "負分數、比大小與加減", "七上2-3-S2": "乘除與倒數", "七上2-3-S3": "四則混合與分配律", "七上2-4-S1": "分數的乘方與比大小", "七上2-4-S2": "同底數的乘除與零次方", "七上2-4-S3": "乘方的乘方與積的乘方", "七上3-1-S1": "用字母表示數、簡記與代入", "七上3-1-S2": "同類項合併", "七上3-1-S3": "去括號、分配律與分式化簡", "七上3-2-S1": "方程式與解", "七上3-2-S2": "等量公理與移項", "七上3-2-S3": "含括號與分數的方程式", "七上3-3-S1": "找出相等關係", "七上3-3-S2": "年齡、折扣與盈虧", "七上3-3-S3": "速率與解的合理性", "七下1-1-S1": "二元一次式與它的值", "七下1-1-S2": "同類項與去括號", "七下1-1-S3": "二元一次方程式的解", "七下1-2-S1": "聯立方程式的解與代入消去法", "七下1-2-S2": "加減消去法", "七下1-2-S3": "先整理再消去", "七下1-3-S1": "找等量關係、列式", "七下1-3-S2": "前後變化問題", "七下1-3-S3": "檢驗答案與合理性", "七下2-1-S1": "數對與坐標平面", "七下2-1-S2": "點到兩軸的距離與點的移動", "七下2-1-S3": "象限與性質符號", "七下2-2-S1": "二元一次方程式的圖形是直線", "七下2-2-S2": "水平線與鉛垂線", "七下2-2-S3": "聯立方程式的圖形", "七下3-1-S1": "比、比值與相等的比", "七下3-1-S2": "比例式與它的性質", "七下3-1-S3": "設 r 與比例式的應用", "七下3-2-S1": "正比", "七下3-2-S2": "反比", "七下3-2-S3": "正比、反比的判斷與應用", "七下4-1-S1": "生活用語與列式", "七下4-1-S2": "不等式的解", "七下4-1-S3": "在數線上圖示解", "七下4-2-S1": "不等式的運算性質", "七下4-2-S2": "解不等式與移項", "七下4-2-S3": "應用問題與取整數", "七下5-1-S1": "統計圖表的選用", "七下5-1-S2": "次數分配表、直方圖與折線圖", "七下5-1-S3": "平均數、中位數與眾數", "七下6-1-S1": "記號、垂直與中垂線", "七下6-1-S2": "線對稱圖形", "七下6-1-S3": "視圖與三視圖", "九上1-1-S1": "連比的意義與相等的連比", "九上1-1-S2": "由兩個比或關係式求連比", "九上1-1-S3": "連比例式與設 r", "九上1-2-S1": "等高三角形與平行線截比例線段", "九上1-2-S2": "平行線段的比與判別平行", "九上1-2-S3": "中點連線與拆成三角形", "九上1-3-S1": "縮放：線段、角與多邊形", "九上1-3-S2": "相似多邊形的意義與判別", "九上1-3-S3": "三角形的相似性質", "九上1-4-S1": "對應高與面積比", "九上1-4-S2": "簡易測量", "九上1-4-S3": "直角三角形的邊長比", "九上2-1-S1": "弧長、扇形與弓形", "九上2-1-S2": "直線與圓、切線與切線段", "九上2-1-S3": "弦與弦心距", "九上2-2-S1": "弧的度數、等弧與等弦", "九上2-2-S2": "圓周角", "九上2-2-S3": "半圓的圓周角與圓內接四邊形", "九上3-1-S1": "證明的意義與格式", "九上3-1-S2": "幾何證明與輔助線", "九上3-1-S3": "代數證明", "九上3-2-S1": "外心", "九上3-2-S2": "內心", "九上3-2-S3": "重心", "九下1-1-S1": "二次函數的意義", "九下1-1-S2": "y＝x² 的圖形：描點與對稱", "九下1-1-S3": "y＝ax²：開口方向與大小", "九下1-2-S1": "平移：追蹤頂點", "九下1-2-S2": "最大值與最小值", "九下1-2-S3": "與 x 軸、y 軸的交點", "九下2-1-S1": "四分位數：找位置", "九下2-1-S2": "盒狀圖：五個數看分布", "九下2-1-S3": "全距與四分位距：比較兩組資料", "九下2-2-S1": "試驗與機會均等", "九下2-2-S2": "事件的機率與 0、1", "九下2-2-S3": "樹狀圖與數對表", "九下3-1-S1": "線與平面的垂直", "九下3-1-S2": "平行與歪斜", "九下3-1-S3": "柱體的展開圖、表面積與體積", "九下3-2-S1": "角錐的構造與展開圖", "九下3-2-S2": "角錐的表面積", "九下3-2-S3": "圓錐的展開圖與表面積", "八上1-1-S1": "分配律與兩項×兩項", "八上1-1-S2": "和的平方與差的平方", "八上1-1-S3": "平方差與公式反用", "八上1-2-S1": "認識多項式：項、係數、次數", "八上1-2-S2": "同類項與多項式的加法", "八上1-2-S3": "多項式的減法", "八上1-3-S1": "多項式的乘法", "八上1-3-S2": "多項式的除法", "八上1-3-S3": "被除式＝除式×商式＋餘式", "八上2-1-S1": "根號的意義與大小比較", "八上2-1-S2": "√a 的值：完全平方數與近似值", "八上2-1-S3": "平方根的意義", "八上2-2-S1": "根式的乘除與最簡根式", "八上2-2-S2": "同類方根與根式的加減", "八上2-2-S3": "四則運算與乘法公式", "八上2-3-S1": "發現畢氏定理", "八上2-3-S2": "用畢氏定理求長度", "八上2-3-S3": "坐標平面上兩點的距離", "八上3-1-S1": "因式、倍式與因式分解", "八上3-1-S2": "提公因式", "八上3-1-S3": "利用乘法公式分解", "八上3-2-S1": "二次項係數為 1", "八上3-2-S2": "二次項係數不為 1", "八上3-2-S3": "先提公因數或負號，與乘法公式比較", "八上4-1-S1": "一元二次方程式與它的解", "八上4-1-S2": "零積性質與因式分解法", "八上4-1-S3": "先讓一邊為 0，不能同除", "八上4-2-S1": "用平方根解方程式", "八上4-2-S2": "配方法", "八上4-2-S3": "公式解與判別式", "八上4-3-S1": "把題意列成方程式", "八上4-3-S2": "檢查解合不合理", "八上4-3-S3": "每增減一單位型問題", "八上5-1-S1": "相對次數", "八上5-1-S2": "累積次數與累積折線圖", "八上5-1-S3": "讀累積折線圖", "八下1-1-S1": "數列與等差數列", "八下1-1-S2": "第 n 項公式", "八下1-1-S3": "圖形規律與等差中項", "八下1-2-S1": "級數與倒序相加", "八下1-2-S2": "兩個公式與項數", "八下1-2-S3": "情境應用", "八下1-3-S1": "等比數列與公比", "八下1-3-S2": "第 n 項公式", "八下1-3-S3": "倍增情境與等比中項", "八下2-1-S1": "函數的意義與判斷", "八下2-1-S2": "函數值、一次函數與常數函數", "八下2-1-S3": "函數圖形與由兩點求式", "八下3-1-S1": "餘角、補角與對頂角", "八下3-1-S2": "三角形的內角與外角", "八下3-1-S3": "多邊形的內角和與正多邊形", "八下3-2-S1": "作圖規範、等線段與等角", "八下3-2-S2": "中垂線與角平分線", "八下3-2-S3": "過一點作垂線", "八下3-3-S1": "全等的意義與 SSS", "八下3-3-S2": "兩邊一角：SAS、SSA 與 RHS", "八下3-3-S3": "兩角一邊：ASA、AAS 與 AAA", "八下3-4-S1": "中垂線的性質與判別", "八下3-4-S2": "角平分線的性質與判別", "八下3-4-S3": "等腰三角形的性質與判別", "八下3-5-S1": "三邊關係與第三邊的範圍", "八下3-5-S2": "大邊對大角、大角對大邊", "八下3-5-S3": "只能在同一個三角形裡比較", "八下4-1-S1": "平行的意義與截角名稱", "八下4-1-S2": "平行線的截角性質", "八下4-1-S3": "平行的判別與作平行線", "八下4-2-S1": "對邊、對角與鄰角", "八下4-2-S2": "對角線與面積", "八下4-2-S3": "平行四邊形的判別", "八下4-3-S1": "長方形、菱形、正方形的對角線", "八下4-3-S2": "箏形與對角線互相垂直的四邊形面積", "八下4-3-S3": "梯形的中點連線段與等腰梯形"};
 
@@ -670,14 +689,15 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
     const ch = P.mode === 'ch';
     document.body.classList.add('sx'); document.body.classList.toggle('sxc', ch);
     const band = (attr, on, html) => `<label class="sx-band ${on ? 'on' : ''}"><input type="checkbox" ${attr} ${on ? 'checked' : ''}><span class="sx-t">${html}</span><i class="sx-m" aria-hidden="true"></i></label>`;
-    $('p-main').innerHTML = `<div class="sx-wrap ${ch ? 'ch' : ''}">
+    const NUM = `<div class="sx-n">${[5, 10].map(n => `<button data-n="${n}" aria-pressed="${P.n === n}"><b>${n}</b>題</button>`).join('')}
+          <label class="sx-c ${[5, 10].includes(P.n) ? '' : 'on'}"><span>自訂</span><input type="number" id="p-nc" min="1" max="${NMAX}" inputmode="numeric" value="${[5, 10].includes(P.n) ? '' : P.n}" placeholder="1～${NMAX}"><span>題</span></label></div>`;
+    const STARS = `<div class="sx-stars" aria-hidden="true">${Array.from({ length: CH_STAR }, (_, r) => Array.from({ length: CH_RUN }, (_, c) => `<i style="--d:${c}"${r ? '' : ' class="on"'}></i>`).join('') + `<b${r ? '' : ' class="on"'}>★</b>`).join('')}</div>`;
+    $('p-main').innerHTML = `<div class="sx-wrap st">
       <section class="sx-l" aria-label="想練哪些概念？"><h2>想練哪些概念？</h2>${segs.map(s => band(`data-seg="${esc(s)}"`, P.segs.includes(s), M(segName(s)))).join('')}${hasOpt ? band('id="p-opt"', P.opt, '也要進階題').replace('sx-band', 'sx-opt sx-band') : ''}</section>
-      <section class="sx-r"><div class="sx-mode" role="group" aria-label="怎麼練？">${[['n', '一般練習'], ['ch', '★ 挑戰模式']].map(([m, t]) => `<button data-mode="${m}" aria-pressed="${(m === 'ch') === ch}">${t}</button>`).join('')}</div>
-        ${ch ? `<div class="sx-ch"><div class="sx-stars" aria-hidden="true">${Array.from({ length: CH_STAR }, (_, r) => Array.from({ length: CH_RUN }, (_, c) => `<i style="--d:${c}"${r ? '' : ' class="on"'}></i>`).join('') + `<b${r ? '' : ' class="on"'}>★</b>`).join('')}</div>
-          <ul class="ch-rule"><li>連對 ${CH_RUN} 題，得到 1 顆星。</li><li>答錯了，連對從 0 重新算，星星不會少。</li><li>集滿 ${CH_STAR} 顆星就挑戰成功，看誰最快！</li></ul></div>`
-        : `<h2 class="sx-h">做幾題？</h2><div class="sx-n">${[5, 10].map(n => `<button data-n="${n}" aria-pressed="${P.n === n}"><b>${n}</b>題</button>`).join('')}
-          <label class="sx-c ${[5, 10].includes(P.n) ? '' : 'on'}"><span>自訂</span><input type="number" id="p-nc" min="1" max="${NMAX}" inputmode="numeric" value="${[5, 10].includes(P.n) ? '' : P.n}" placeholder="1～${NMAX}"><span>題</span></label></div>`}
-        <button class="sx-go" id="p-start">${ch ? '開始挑戰' : '開始練習'}</button><span class="sx-tip" id="p-avail" role="status"></span></section></div>`;
+      <section class="sx-r"><div class="sx-tabs" role="group" aria-label="怎麼練？">${[['n', '一般練習', '自己選題數，做完再看對錯'], ['ch', '★ 挑戰模式', '連對得星星，比誰最快']].map(([m, t, d]) => `<button data-mode="${m}" aria-pressed="${(m === 'ch') === ch}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+        <div class="sx-body">${ch ? `<div class="sx-ch">${STARS}
+          <ul class="ch-rule"><li>連對 ${CH_RUN} 題，得到 1 顆星。</li><li>答錯了，連對從 0 重新算，星星不會少。</li><li>集滿 ${CH_STAR} 顆星就挑戰成功，看誰最快！</li></ul></div>` : `<h2 class="sx-h">做幾題？</h2>${NUM}`}
+        <button class="sx-go" id="p-start">${ch ? '開始挑戰' : '開始練習'}</button></div></section></div>`;
     document.querySelectorAll('.sx-band input').forEach(c => c.addEventListener('change', () => c.parentNode.classList.toggle('on', c.checked)));
     document.querySelectorAll('[data-seg]').forEach(c => c.onchange = () => { P.segs = [...document.querySelectorAll('[data-seg]:checked')].map(x => x.dataset.seg); });
     // v3.60 自訂題數（老師：「要加入自定義練習題數的功能」）：1～NMAX 題，記在這台裝置
@@ -691,14 +711,16 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
       nc.onblur = () => { if (!nc.value) { if (![5, 10].includes(P.n)) nc.value = P.n; mark(P.n); } };
       nc.onkeydown = e => { if (e.key === 'Enter') nc.blur(); };
     }
-    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { if (P.mode === b.dataset.mode) return; P.mode = b.dataset.mode; renderSetup(); document.querySelector(`[data-mode="${P.mode}"]`).focus({ preventScroll: true }); });
+    // 滑鼠、手指切換時不搬焦點（有的瀏覽器會在按鈕上畫出黑色焦點框）；用鍵盤切換才把焦點放回去
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = e => { if (P.mode === b.dataset.mode) return; P.mode = b.dataset.mode; renderSetup(); if (!e.detail) document.querySelector(`[data-mode="${P.mode}"]`).focus({ preventScroll: true }); });
     if ($('p-opt')) $('p-opt').onchange = e => { P.opt = e.target.checked; };
-    $('p-start').onclick = async () => {
+    $('p-start').onclick = async e => {
+      const b = e.currentTarget;
       if (!P.segs.length) { toast('請至少勾一個概念'); return; }
-      if ($('p-nc') && $('p-nc').value && !(Number.isInteger(+$('p-nc').value) && +$('p-nc').value >= 1 && +$('p-nc').value <= NMAX)) { toast(`題數請填 1～${NMAX}`); return; }
-      $('p-start').disabled = true; $('p-avail').textContent = '出題中…';
+      if (!ch && $('p-nc').value && !(Number.isInteger(+$('p-nc').value) && +$('p-nc').value >= 1 && +$('p-nc').value <= NMAX)) { toast(`題數請填 1～${NMAX}`); return; }
+      b.disabled = true; b.textContent = '出題中…';
       const d = await drawRound(ch ? CH_BATCH : P.n, P.segs, P.opt);
-      if (!d) { $('p-start').disabled = false; $('p-avail').textContent = ''; toast('題目下載失敗，請檢查網路再試一次'); return; }
+      if (!d) { b.disabled = false; b.textContent = ch ? '開始挑戰' : '開始練習'; toast('題目下載失敗，請檢查網路再試一次'); return; }
       if (ch) { startCh(d, P.segs, P.opt); return; }
       const { ids, gen } = d;
       cur = { pc: lsGet('fa-prac-class', '') || '', unit: P.unit, try: 1, ids, ans: {}, idx: 0, done: false, prev: null, gen, from: {} }; save(); P.view = 'quiz'; render();
