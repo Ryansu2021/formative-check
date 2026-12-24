@@ -703,9 +703,10 @@ table.t th,table.t td{border-bottom:1px solid var(--line)}
     <section class="view" id="v-tlogin" hidden style="align-items:center;justify-content:center">
       <div class="card col" style="width:640px;gap:18px;padding:30px">
         <h2 style="font-size:30px">教師登入</h2>
-        <p class="muted" style="margin:0;line-height:1.7">雲端模式：用教師 Google 帳號登入，學生用平板即時作答。<br>示範模式：不連網路，在這台電腦開另一個分頁當學生，或用「模擬全班」看儀表板效果。</p>
+        <p class="muted" style="margin:0;line-height:1.7">雲端模式：用教師 Google 帳號登入，學生用平板即時作答。<br>示範模式（要密碼）：不連網路，只能在這台電腦另開分頁當學生，或用「模擬全班」看儀表板；學生的平板加不進來效果。</p>
         <button class="btn dai big" id="t-google">以 Google 帳號登入（雲端）</button>
-        <button class="btn big" id="t-demo">進入示範模式（本機）</button>
+        <button class="btn big" id="t-demo">示範模式（本機，要輸入密碼）</button>
+        <div class="row" id="t-demo-box" hidden style="gap:10px;align-items:center"><input type="password" id="t-demo-pw" placeholder="輸入示範模式密碼" autocomplete="off" style="flex:1;font-size:18px;padding:10px 12px;border:1.5px solid var(--line,#cbd5e1);border-radius:10px"><button class="btn dai" id="t-demo-ok">開啟示範模式</button></div>
         <div class="err" id="t-err" hidden></div>
         <div class="fb-line small" id="t-fbline"></div>
       </div>
@@ -19878,7 +19879,7 @@ const FIREBASE_CONFIG = {
 const ADMIN_EMAILS = ["ghsghs1@gmail.com"];          // v3.3：任何 Google 帳號都能當教師；管理者可清理所有場次（firestore.rules 的 faAdmin）
 const FB_V = '10.12.2';
 const COL = 'fa_sessions';
-const APP_VERSION = 'v3.126（2026-12-24）';
+const APP_VERSION = 'v3.129（2026-12-24）';
 // ---------- 使用自己的 Firebase（v3.3）----------
 // 預設專案（蘇老師的 prime-challenge-9dafb）是展示用；老師可貼上自己專案的 firebaseConfig，存在這台電腦的瀏覽器。
 // 學生端不用設定：QR Code／網址帶 fb＝公開欄位的編碼，學生打開就連到老師的專案。
@@ -20673,7 +20674,32 @@ const googleLogin = async () => {
   catch (e) { $('t-err').textContent = '登入失敗：' + (e.message || e.code); $('t-err').hidden = false; }
 };
 if (location.protocol !== 'file:') $('t-google').onclick = googleLogin;
-$('t-demo').onclick = () => { store = new LocalStore(); enterTeacher('示範模式'); };
+// v3.129（2026-12-24 蘇老師）：示範模式要輸入密碼才開啟（只存 PBKDF2 雜湊；DEMO_PW_HASH 空白＝尚未設定，不能開啟）
+const DEMO_PW_HASH = '612c9e2452d9794145626e8dea5b4bc62e9eeca2c04bf7251e92f6c9dfd6a828';
+const DEMO_SS = 'fa-demo-unlock';
+async function demoHash(pw) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode('formative-check-demo-v1'), iterations: 200000, hash: 'SHA-256' }, k, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const enterDemo = () => { store = new LocalStore(); enterTeacher('示範模式'); };
+$('t-demo').onclick = () => {
+  $('t-err').hidden = true;
+  if (sessionStorage.getItem(DEMO_SS) === DEMO_PW_HASH && DEMO_PW_HASH) return enterDemo();
+  if (!DEMO_PW_HASH) { $('t-err').textContent = '示範模式的密碼還沒設定，暫時不能開啟。'; $('t-err').hidden = false; return; }
+  $('t-demo-box').hidden = false; $('t-demo-pw').value = ''; $('t-demo-pw').focus();
+};
+const demoTry = async () => {
+  const pw = $('t-demo-pw').value; if (!pw) return;
+  $('t-demo-ok').disabled = true;
+  try {
+    const h = await demoHash(pw);
+    if (h === DEMO_PW_HASH) { try { sessionStorage.setItem(DEMO_SS, h); } catch (e) { } $('t-demo-box').hidden = true; enterDemo(); }
+    else { $('t-err').textContent = '密碼不對，示範模式沒有開啟。'; $('t-err').hidden = false; $('t-demo-pw').select(); }
+  } finally { $('t-demo-ok').disabled = false; }
+};
+$('t-demo-ok').onclick = demoTry;
+$('t-demo-pw').onkeydown = e => { if (e.key === 'Enter') demoTry(); };
 function enterTeacher(who) {
   setMode(store.mode === 'demo' ? '示範模式（本機）' : `雲端・${who}`, store.mode === 'demo' ? 'warn' : 'on');
   renderFbLine('tb-fbline', store.mode !== 'demo');
