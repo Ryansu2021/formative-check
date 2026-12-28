@@ -1,5 +1,5 @@
 rules_version = '2';
-// 規則版本：fa-rules v3.43＋eq（2026-12-21；v3.43 全部保留，另加 ③ 單元入口進度監看 eq_classes）。主控台「規則」頁第 3 行不是這一行＝還沒發布最新版。
+// 規則版本：fa-rules v3.43＋eq2（2026-12-28；v3.43 與 ③ eq_classes 全部保留，③ 裡另加自主練習作答過程 prac）。主控台「規則」頁第 3 行不是這一行＝還沒發布最新版。
 
 // ============================================================
 //  Firebase 專案 prime-challenge 的完整安全規則
@@ -182,6 +182,30 @@ service cloud.firestore {
           && request.resource.data.seat == resource.data.seat
           && eqClass(code).active == true
           && eqStudentData(request.resource.data);
+      }
+
+      // 自主練習的作答過程（2026-12-28 v3.130）：一回練習一份（挑戰模式每 20 題一份），文件 ID＝座號_回代號
+      //   學生只能寫自己座號的、只讀得到自己的；全班的只有建立班級的老師（與管理者）讀得到、刪得掉
+      function eqPracData(d) {
+        return d.keys().hasOnly(['v', 'uid', 'seat', 'nick', 'rd', 'part', 'unit', 'mode', 'try', 'n', 'ans', 'ok', 'sec', 'stars', 'done', 't0', 't1', 'app', 'q', 'last'])
+          && d.uid == request.auth.uid
+          && d.seat is int
+          && d.nick is string && d.nick.size() <= 12
+          && d.unit is string && d.unit.size() <= 20
+          && d.q is map && d.q.size() <= 40
+          && d.last == request.time;
+      }
+      match /prac/{rid} {
+        allow get: if eqOwner(code)
+          || (request.auth != null && (resource == null || resource.data.uid == request.auth.uid));
+        allow list, delete: if eqOwner(code);
+        allow create, update: if request.auth != null
+          && (resource == null || resource.data.uid == request.auth.uid)
+          && eqPracData(request.resource.data)
+          && rid.matches('^[1-9][0-9]?_[a-z0-9]{8,24}$')
+          && rid.split('_')[0] == string(request.resource.data.seat)
+          && eqClass(code).active == true
+          && get(/databases/$(database)/documents/eq_classes/$(code)/students/$(string(request.resource.data.seat))).data.uid == request.auth.uid;
       }
     }
   }
