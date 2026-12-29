@@ -1,5 +1,5 @@
 rules_version = '2';
-// 規則版本：fa-rules v3.43＋eq2（2026-12-28；v3.43 與 ③ eq_classes 全部保留，③ 裡另加自主練習作答過程 prac）。主控台「規則」頁第 3 行不是這一行＝還沒發布最新版。
+// 規則版本：fa-rules v3.43＋eq3（2026-12-29；和 eq2 只差 ③ students 的讀取與更新：換裝置輸入班級座號就能接續）。主控台「規則」頁第 3 行不是這一行＝還沒發布最新版。
 
 // ============================================================
 //  Firebase 專案 prime-challenge 的完整安全規則
@@ -167,8 +167,8 @@ service cloud.firestore {
       allow delete: if faAdmin() || resource.data.ownerUid == request.auth.uid;
 
       match /students/{seat} {
-        allow get: if eqOwner(code)
-          || (request.auth != null && (resource == null || resource.data.uid == request.auth.uid));
+        // 2026-12-29（老師：「換裝置之後再輸入班級座號即可」）：座號不綁裝置，知道班級代碼就讀得到、接得上這個座號；全班清單仍只有老師看得到
+        allow get: if request.auth != null;
         allow list, delete: if eqOwner(code);
         allow create: if request.auth != null
           && seat.matches('^[1-9][0-9]?$')
@@ -177,7 +177,6 @@ service cloud.firestore {
           && eqClass(code).active == true
           && eqStudentData(request.resource.data);
         allow update: if request.auth != null
-          && resource.data.uid == request.auth.uid
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.seat == resource.data.seat
           && eqClass(code).active == true
