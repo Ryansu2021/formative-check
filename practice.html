@@ -215,6 +215,7 @@ html.fk-on body{padding-bottom:var(--fkh,0)}
 .hc:not(.tk) .pk.p1{box-shadow:inset 0 0 0 4px #10292B}.hcl{display:flex;flex-wrap:wrap;gap:12px}
 @media(min-width:681px) and (orientation:portrait){.hc .pkg{flex:none;grid-auto-rows:190px;max-height:none}.hc .pk svg{flex:0 0 30%;max-height:150px}.hc .pk b{font-size:32px}.hcb div>b{font-size:34px}}@media(max-width:680px){.hcb{flex-direction:column;align-items:stretch}.hc .pkg{min-height:0;grid-auto-rows:minmax(112px,auto);flex:none}.hc .pk{padding:12px 16px}.hc .pk svg{flex:0 0 26%}}
 @media(max-height:520px) and (min-width:681px){.hc .pkg{min-height:96px}.hcb{padding:10px 20px}.hcb a{min-height:48px}}
+.sx-re{display:block;width:100%;min-height:56px;margin:0;flex:none;border:2.5px solid #10292B;border-radius:16px;background:#fff;color:#10292B;font:inherit;font-size:20px;font-weight:700;cursor:pointer}.sx-re:hover{background:#EEF4F2}
 </style>
 </head>
 <body>
@@ -568,7 +569,7 @@ sup .mf{font-size:.9em}
 })(window);
 </script>
 <script>
-const APP_VERSION = 'v3.153（2026-12-30）';
+const APP_VERSION = 'v3.157（2026-12-30）';
 // 由 tools/mksegnames.py 從 115-教科書 prep_core.json 產生，不要手改
 const SEG_NAMES = {"七上1-1-S1": "正負數、數線與比大小", "七上1-1-S2": "相反數與絕對值", "七上1-1-S3": "基準與正負數", "七上1-2-S1": "整數的加法", "七上1-2-S2": "減法與去括號", "七上1-2-S3": "數線上兩點的距離", "七上1-3-S1": "整數的乘法與符號", "七上1-3-S2": "四則運算的順序", "七上1-3-S3": "分配律與簡算", "七上1-4-S1": "乘方", "七上1-4-S2": "10 的次方與科學記號", "七上1-4-S3": "科學記號比大小", "七上2-1-S1": "倍數判別", "七上2-1-S2": "質數與質因數分解", "七上2-1-S3": "因數與倍數：成對出現", "七上2-2-S1": "最大公因數與互質", "七上2-2-S2": "最小公倍數", "七上2-2-S3": "應用問題", "七上2-3-S1": "負分數、比大小與加減", "七上2-3-S2": "乘除與倒數", "七上2-3-S3": "四則混合與分配律", "七上2-4-S1": "分數的乘方與比大小", "七上2-4-S2": "同底數的乘除與零次方", "七上2-4-S3": "乘方的乘方與積的乘方", "七上3-1-S1": "用字母表示數、簡記與代入", "七上3-1-S2": "同類項合併", "七上3-1-S3": "去括號、分配律與分式化簡", "七上3-2-S1": "方程式與解", "七上3-2-S2": "等量公理與移項", "七上3-2-S3": "含括號與分數的方程式", "七上3-3-S1": "找出相等關係", "七上3-3-S2": "年齡、折扣與盈虧", "七上3-3-S3": "速率與解的合理性", "七下1-1-S1": "二元一次式與它的值", "七下1-1-S2": "同類項與去括號", "七下1-1-S3": "二元一次方程式的解", "七下1-2-S1": "聯立方程式的解與代入消去法", "七下1-2-S2": "加減消去法", "七下1-2-S3": "先整理再消去", "七下1-3-S1": "找等量關係、列式", "七下1-3-S2": "前後變化問題", "七下1-3-S3": "檢驗答案與合理性", "七下2-1-S1": "數對與坐標平面", "七下2-1-S2": "點到兩軸的距離與點的移動", "七下2-1-S3": "象限與性質符號", "七下2-2-S1": "二元一次方程式的圖形是直線", "七下2-2-S2": "水平線與鉛垂線", "七下2-2-S3": "聯立方程式的圖形", "七下3-1-S1": "比、比值與相等的比", "七下3-1-S2": "比例式與它的性質", "七下3-1-S3": "設 r 與比例式的應用", "七下3-2-S1": "正比", "七下3-2-S2": "反比", "七下3-2-S3": "正比、反比的判斷與應用", "七下4-1-S1": "生活用語與列式", "七下4-1-S2": "不等式的解", "七下4-1-S3": "在數線上圖示解", "七下4-2-S1": "不等式的運算性質", "七下4-2-S2": "解不等式與移項", "七下4-2-S3": "應用問題與取整數", "七下5-1-S1": "統計圖表的選用", "七下5-1-S2": "次數分配表、直方圖與折線圖", "七下5-1-S3": "平均數、中位數與眾數", "七下6-1-S1": "記號、垂直與中垂線", "七下6-1-S2": "線對稱圖形", "七下6-1-S3": "視圖與三視圖", "九上1-1-S1": "連比的意義與相等的連比", "九上1-1-S2": "由兩個比或關係式求連比", "九上1-1-S3": "連比例式與設 r", "九上1-2-S1": "等高三角形與平行線截比例線段", "九上1-2-S2": "平行線段的比與判別平行", "九上1-2-S3": "中點連線與拆成三角形", "九上1-3-S1": "縮放：線段、角與多邊形", "九上1-3-S2": "相似多邊形的意義與判別", "九上1-3-S3": "三角形的相似性質", "九上1-4-S1": "對應高與面積比", "九上1-4-S2": "簡易測量", "九上1-4-S3": "直角三角形的邊長比", "九上2-1-S1": "弧長、扇形與弓形", "九上2-1-S2": "直線與圓、切線與切線段", "九上2-1-S3": "弦與弦心距", "九上2-2-S1": "弧的度數、等弧與等弦", "九上2-2-S2": "圓周角", "九上2-2-S3": "半圓的圓周角與圓內接四邊形", "九上3-1-S1": "證明的意義與格式", "九上3-1-S2": "幾何證明與輔助線", "九上3-1-S3": "代數證明", "九上3-2-S1": "外心", "九上3-2-S2": "內心", "九上3-2-S3": "重心", "九下1-1-S1": "二次函數的意義", "九下1-1-S2": "y＝x² 的圖形：描點與對稱", "九下1-1-S3": "y＝ax²：開口方向與大小", "九下1-2-S1": "平移：追蹤頂點", "九下1-2-S2": "最大值與最小值", "九下1-2-S3": "與 x 軸、y 軸的交點", "九下2-1-S1": "四分位數：找位置", "九下2-1-S2": "盒狀圖：五個數看分布", "九下2-1-S3": "全距與四分位距：比較兩組資料", "九下2-2-S1": "試驗與機會均等", "九下2-2-S2": "事件的機率與 0、1", "九下2-2-S3": "樹狀圖與數對表", "九下3-1-S1": "線與平面的垂直", "九下3-1-S2": "平行與歪斜", "九下3-1-S3": "柱體的展開圖、表面積與體積", "九下3-2-S1": "角錐的構造與展開圖", "九下3-2-S2": "角錐的表面積", "九下3-2-S3": "圓錐的展開圖與表面積", "八上1-1-S1": "分配律與兩項×兩項", "八上1-1-S2": "和的平方與差的平方", "八上1-1-S3": "平方差與公式反用", "八上1-2-S1": "認識多項式：項、係數、次數", "八上1-2-S2": "同類項與多項式的加法", "八上1-2-S3": "多項式的減法", "八上1-3-S1": "多項式的乘法", "八上1-3-S2": "多項式的除法", "八上1-3-S3": "被除式＝除式×商式＋餘式", "八上2-1-S1": "根號的意義與大小比較", "八上2-1-S2": "√a 的值：完全平方數與近似值", "八上2-1-S3": "平方根的意義", "八上2-2-S1": "根式的乘除與最簡根式", "八上2-2-S2": "同類方根與根式的加減", "八上2-2-S3": "四則運算與乘法公式", "八上2-2-S4": "最簡根式", "八上2-3-S1": "發現畢氏定理", "八上2-3-S2": "用畢氏定理求長度", "八上2-3-S3": "坐標平面上兩點的距離", "八上3-1-S1": "因式、倍式與因式分解", "八上3-1-S2": "提公因式", "八上3-1-S3": "利用乘法公式分解", "八上3-2-S1": "二次項係數為 1", "八上3-2-S2": "二次項係數不為 1", "八上3-2-S3": "先提公因數或負號，與乘法公式比較", "八上4-1-S1": "一元二次方程式與它的解", "八上4-1-S2": "零積性質與因式分解法", "八上4-1-S3": "先讓一邊為 0，不能同除", "八上4-2-S1": "用平方根解方程式", "八上4-2-S2": "配方法", "八上4-2-S3": "公式解與判別式", "八上4-3-S1": "把題意列成方程式", "八上4-3-S2": "檢查解合不合理", "八上4-3-S3": "每增減一單位型問題", "八上5-1-S1": "相對次數", "八上5-1-S2": "累積次數與累積折線圖", "八上5-1-S3": "讀累積折線圖", "八下1-1-S1": "數列與等差數列", "八下1-1-S2": "第 n 項公式", "八下1-1-S3": "圖形規律與等差中項", "八下1-2-S1": "級數與倒序相加", "八下1-2-S2": "兩個公式與項數", "八下1-2-S3": "情境應用", "八下1-3-S1": "等比數列與公比", "八下1-3-S2": "第 n 項公式", "八下1-3-S3": "倍增情境與等比中項", "八下2-1-S1": "函數的意義與判斷", "八下2-1-S2": "函數值、一次函數與常數函數", "八下2-1-S3": "函數圖形與由兩點求式", "八下3-1-S1": "餘角、補角與對頂角", "八下3-1-S2": "三角形的內角與外角", "八下3-1-S3": "多邊形的內角和與正多邊形", "八下3-2-S1": "作圖規範、等線段與等角", "八下3-2-S2": "中垂線與角平分線", "八下3-2-S3": "過一點作垂線", "八下3-3-S1": "全等的意義與 SSS", "八下3-3-S2": "兩邊一角：SAS、SSA 與 RHS", "八下3-3-S3": "兩角一邊：ASA、AAS 與 AAA", "八下3-4-S1": "中垂線的性質與判別", "八下3-4-S2": "角平分線的性質與判別", "八下3-4-S3": "等腰三角形的性質與判別", "八下3-5-S1": "三邊關係與第三邊的範圍", "八下3-5-S2": "大邊對大角、大角對大邊", "八下3-5-S3": "只能在同一個三角形裡比較", "八下4-1-S1": "平行的意義與截角名稱", "八下4-1-S2": "平行線的截角性質", "八下4-1-S3": "平行的判別與作平行線", "八下4-2-S1": "對邊、對角與鄰角", "八下4-2-S2": "對角線與面積", "八下4-2-S3": "平行四邊形的判別", "八下4-3-S1": "長方形、菱形、正方形的對角線", "八下4-3-S2": "箏形與對角線互相垂直的四邊形面積", "八下4-3-S3": "梯形的中點連線段與等腰梯形"};
 
@@ -1034,7 +1035,7 @@ window.FAREC = (function () {
     $('j-x').textContent = REC.id() ? '取消' : '自己練習'; $('j-x').onclick = () => goFree();
     let ask = null;   // null＝還在填代碼座號；{code, seat, nick}＝第二步
     const fin = async nick => { say('加入中…', 1); $('jn').querySelectorAll('button').forEach(b => b.disabled = true);
-      try { const m = await REC.join(ask.code, ask.seat, nick); lsSet('fa-last-code', ask.code); joined = true; P.free = false; TK = null; dropC(); adopt(); if (!QU) park(); P.view = cur && !cur.done && cur.rd && (QU || !scan) && (!QU || cur.unit === QU) ? 'quiz' : QU && P.unit === QU ? 'setup' : 'home'; if (QGO && P.view === 'setup' && P.bank && P.segs) startK(); else if (QM && P.view === 'setup' && P.bank) startM(); else render(); toast(`${m.seat} 號 ${m.nick}，已加入班級`); }
+      try { const m = await REC.join(ask.code, ask.seat, nick); lsSet('fa-last-code', ask.code); joined = true; P.free = false; P.held = null; TK = null; dropC(); adopt(); if (!QU) park(); P.view = cur && !cur.done && cur.rd && (QU || !scan) && (!QU || cur.unit === QU) ? 'quiz' : QU && P.unit === QU ? 'setup' : 'home'; if (QGO && P.view === 'setup' && P.bank && P.segs) startK(); else render(); toast(`${m.seat} 號 ${m.nick}，已加入班級`); }
       catch (x) { if (!$('jn')) return; say(x.say ? x.message : '加入失敗，請再按一次。'); $('jn').querySelectorAll('button').forEach(b => b.disabled = false); } };
     const again = m => { ask = null; $('j-a').hidden = false; $('j-b').innerHTML = ''; $('j-row').innerHTML = '<button class="btn pri" id="j-go" type="submit" style="flex:1">下一步</button>'; say(m || ''); $('j-seat').focus(); $('j-seat').select(); };
     const step2 = k => { const nm = `${esc(k.cls.name || ask.code)}　${ask.seat} 號`; $('j-a').hidden = true; say('');
@@ -1177,7 +1178,7 @@ window.FAREC = (function () {
       <section class="sx-r"><div class="sx-one"><b>${ch ? '★ ' : ''}${PICK[ch ? 'ch' : 'n'][0]}</b><span>${ch ? '答對集星星，看誰最快' : PICK.n[1]}</span></div>
         <div class="sx-body">${ch ? `<div class="sx-ch">${STARS}
           <ul class="ch-rule"><li>答對 ${CH_RUN} 題，得到 1 顆星，不用連續。</li><li>答錯了沒關係，答對的題數和星星都不會少。</li><li>集滿 ${CH_STAR} 顆星就挑戰成功，看誰最快！</li></ul></div>` : `<h2 class="sx-h">做幾題？</h2>${NUM}`}
-        <button class="sx-go" id="p-start">${ch ? '開始挑戰' : '開始練習'}</button></div></section></div>`;
+        ${P.held ? `<button class="sx-re" id="p-held" type="button">接著做上次的（${P.held.ch ? `答對 ${P.held.ch.right || 0} 題` : `已答 ${Object.keys(P.held.ans || {}).length}／${P.held.ids.length} 題`}）</button>` : ''}<button class="sx-go" id="p-start">${ch ? '開始挑戰' : '開始練習'}</button></div></section></div>`;
     document.querySelectorAll('.sx-band input').forEach(c => c.addEventListener('change', () => c.parentNode.classList.toggle('on', c.checked)));
     document.querySelectorAll('[data-seg]').forEach(c => c.onchange = () => { P.segs = [...document.querySelectorAll('[data-seg]:checked')].map(x => x.dataset.seg); });
     // v3.60 自訂題數（老師：「要加入自定義練習題數的功能」）：1～NMAX 題，記在這台裝置
@@ -1192,6 +1193,8 @@ window.FAREC = (function () {
       nc.onkeydown = e => { if (e.key === 'Enter') nc.blur(); };
     }
     if ($('p-opt')) $('p-opt').onchange = e => { P.opt = e.target.checked; };
+    const unheld = () => { if (P.held) { try { localStorage.removeItem(slot(P.held)); } catch (e) { } P.held = null; } };
+    if ($('p-held')) $('p-held').onclick = () => { cur = P.held; unheld(); P.unit = cur.unit; save(); P.view = 'quiz'; render(); };
     $('p-start').onclick = async e => {
       const b = e.currentTarget;
       if (!P.segs.length) { toast('請至少勾一個概念'); return; }
@@ -1199,7 +1202,7 @@ window.FAREC = (function () {
       b.disabled = true; b.textContent = '出題中…';
       const d = await drawRound(ch ? CH_BATCH : P.n, P.segs, P.opt);
       if (!d) { b.disabled = false; b.textContent = ch ? '開始挑戰' : '開始練習'; toast('題目下載失敗，請檢查網路再試一次'); return; }
-      if (ch) { startCh(d, P.segs, P.opt); return; }
+      unheld(); if (ch) { startCh(d, P.segs, P.opt); return; }
       const { ids, gen } = d;
       cur = { pc: lsGet('fa-prac-class', '') || '', unit: P.unit, try: 1, ids, ans: {}, idx: 0, done: false, prev: null, gen, from: {}, bk: BK }; if (r4cfg()) cur.rad4 = { k: rad4.k, u: rad4.u }; save(); P.view = 'quiz'; render();
     };
@@ -1472,13 +1475,6 @@ ${AI.code() && r.o && !r.it.tpl ? `<div><button class="btn p-ai ${(lsGet(chatKey
       cur = { pc: lsGet('fa-prac-class', '') || '', unit: P.unit, try: 1, ids: d.ids, ans: {}, idx: 0, done: false, prev: null, gen: d.gen, from: {}, k: QK }; save(); P.view = 'quiz'; render(); };
     adopt(); if (otherCls()) return renderJoin(); return go();
   }
-  async function startM() {
-    adopt(); if (otherCls()) return renderJoin(); if (cur && !cur.done && cur.bk === BK && kindOf(cur) === QM) { P.view = 'quiz'; return render(); }
-    pageOff((unitOf(P.unit) || {}).name || ''); $('p-main').innerHTML = '<div class="card">出題中…</div>'; const segs = [...new Set(bankItems().map(it => it.seg || ''))], ch = QM === 'ch', d = await drawRound(ch ? CH_BATCH : 10, segs, false); P.segs = segs;
-    if (!d) { toast('題目下載失敗，請檢查網路再試一次'); P.view = 'setup'; return render(); }
-    if (ch) return startCh(d, segs, false);
-    cur = { pc: lsGet('fa-prac-class', '') || '', unit: P.unit, try: 1, ids: d.ids, ans: {}, idx: 0, done: false, prev: null, gen: d.gen, from: {}, bk: BK }; save(); P.view = 'quiz'; render();
-  }
   const QU = qs.get('unit') || (rad4 ? R4U : null), QS = qs.get('seg');
   if (QU && unitOf(QU)) {
     const live = c => c && !c.done && (Object.keys(c.ans || {}).length || (c.ch && c.ch.total));
@@ -1490,14 +1486,17 @@ ${AI.code() && r.o && !r.it.tpl ? `<div><button class="btn p-ai ${(lsGet(chatKey
     if (QGO && cur && cur.k !== QK) { if (live(cur)) lsSet(slot(cur), cur); cur = null; save(); }   // v3.137 別關的、自由練習的那一回先收起來
     if (!QGO && !QK && cur && cur.k && !cur.done) { lsSet('fa-prac-cur@' + QU, null); }
     if (BK && cur && (cur.bk !== BK || BK.endsWith('-M') && kindOf(cur) !== QM)) { if (live(cur)) lsSet(slot(cur), cur); cur = null; save(); }   // 別關做到一半的先收起來
-    if (QM) { P.mode = QM; if (!cur) { const s = slot({ unit: QU, bk: BK, mode: QM }), st = lsGet(s, null); if (live(st) && st.who === REC.who()) cur = st; try { localStorage.removeItem(s); } catch (e) { } save(); } }
+    if (QM) {   // v3.157（Ryan 2026-12-30「原本要的連結變成在左下方『自己選概念與題數』」）：自由練習、集星過關都先到自己的設定頁；做到一半的那一回放在設定頁上讓學生接著做，重新整理則留在題目
+      P.mode = QM; const nav = (performance.getEntriesByType('navigation')[0] || {}).type || 'navigate';
+      if (cur && !cur.done && nav === 'navigate') { if (live(cur)) lsSet(slot(cur), cur); cur = null; save(); }
+      if (!cur) { const st = lsGet(slot({ unit: QU, bk: BK, mode: QM }), null); if (live(st) && st.who === REC.who()) P.held = st; } }
     const again = QM && cur && cur.done && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';   // 在成績頁重新整理：留在成績頁
     if (again) { P.unit = cur.unit; P.view = 'result'; render(); }
     else if (cur && !cur.done) { P.unit = cur.unit; P.view = 'quiz'; render(); }
     else {
       cur = null; save(); $('p-main').innerHTML = '<div class="card">題庫下載中…</div>';
       loadBank(QU).then(() => { P.unit = QU; const all = P.bank ? [...new Set(bankItems().map(it => it.seg || ''))] : []; P.segs = QS && all.includes(QS) ? [QS] : null; P.view = 'setup';
-        if (QGO && P.bank && P.segs) return startK(); if (QM && P.bank) return startM(); render(); });
+        if (QGO && P.bank && P.segs) return startK(); if (QM && P.bank) { adopt(); if (otherCls()) return renderJoin(); } render(); });
     }
   } else {
     park();
