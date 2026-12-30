@@ -23,8 +23,8 @@ self.addEventListener('fetch', e => {
     const net = (hit ? fetch(key, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req)).then(res => { if (res && res.ok && res.type === 'basic') cache.put(key, res.clone()); return res; });
     if (hit) {
       e.waitUntil(net.catch(() => {}));
-      // 學生首頁與練習頁：先拿新版，3 秒沒回應或斷線才用留存的舊版
-      if (/\/(index\.html|practice\.html)?$/.test(url.pathname)) return Promise.race([net.then(r => r && r.ok ? r : hit, () => hit), new Promise(ok => setTimeout(() => ok(hit), 3000))]);
+      // 學生首頁、練習頁、全班搶答：先拿新版，3 秒沒回應或斷線才用留存的舊版
+      if (/\/(index\.html|practice\.html|live\.html|live-play\.html)?$/.test(url.pathname)) return Promise.race([net.then(r => r && r.ok ? r : hit, () => hit), new Promise(ok => setTimeout(() => ok(hit), 3000))]);
       return hit;
     }
     return net;
