@@ -208,6 +208,13 @@ button.sx-band{border:0;text-align:left;color:var(--k)}
 @media (max-height:640px){.jn{margin-top:0;gap:8px;padding-top:14px;padding-bottom:12px}.jn .msg{min-height:0}.jn h2{font-size:23px}.jn input{min-height:48px;padding:5px 14px}.jn .btn.pri{min-height:50px}}
 @media (max-width:560px){.p-me{padding:4px 10px;font-size:14px;max-width:38vw}.p-me small,.p-me .w1,.p-free small{display:none}.p-free{font-size:14px}}
 html.fk-on body{padding-bottom:var(--fkh,0)}
+/* v3.153 班級首頁 */
+.hc{overflow:auto}.hc h2{font-size:clamp(24px,2.5vw,32px)}.hc .pkg{min-height:230px;max-height:400px}.hc .pk b{font-size:clamp(23px,2.3vw,30px);white-space:normal;text-wrap:balance}.hc .pk small{font-size:clamp(17px,1.5vw,20px)}
+.hct{display:flex;flex-direction:column;gap:12px}.hcb{display:flex;align-items:center;gap:14px 28px;background:#10292B;color:#fff;border-radius:22px;padding:clamp(16px,2.6vh,26px) clamp(18px,2.4vw,32px)}.hcb div{flex:1;min-width:0}.hcb b{font-weight:800}.hcb div>b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.25}.hcb span{display:block;font-size:clamp(18px,1.7vw,22px);line-height:1.5;margin-top:4px}
+.hcb a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:6px 28px;border-radius:32px;background:#FFC94D;color:#10292B;font-size:clamp(21px,2vw,26px);font-weight:800;text-decoration:none;white-space:nowrap}.hcb a:hover{background:#FFD877}.hcb a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.hc:not(.tk) .pk.p1{box-shadow:inset 0 0 0 4px #10292B}.hcl{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:681px) and (orientation:portrait){.hc .pkg{flex:none;grid-auto-rows:190px;max-height:none}.hc .pk svg{flex:0 0 30%;max-height:150px}.hc .pk b{font-size:32px}.hcb div>b{font-size:34px}}@media(max-width:680px){.hcb{flex-direction:column;align-items:stretch}.hc .pkg{min-height:0;grid-auto-rows:minmax(112px,auto);flex:none}.hc .pk{padding:12px 16px}.hc .pk svg{flex:0 0 26%}}
+@media(max-height:520px) and (min-width:681px){.hc .pkg{min-height:96px}.hcb{padding:10px 20px}.hcb a{min-height:48px}}
 </style>
 </head>
 <body>
@@ -561,7 +568,7 @@ sup .mf{font-size:.9em}
 })(window);
 </script>
 <script>
-const APP_VERSION = 'v3.150（2026-12-30）';
+const APP_VERSION = 'v3.153（2026-12-30）';
 // 由 tools/mksegnames.py 從 115-教科書 prep_core.json 產生，不要手改
 const SEG_NAMES = {"七上1-1-S1": "正負數、數線與比大小", "七上1-1-S2": "相反數與絕對值", "七上1-1-S3": "基準與正負數", "七上1-2-S1": "整數的加法", "七上1-2-S2": "減法與去括號", "七上1-2-S3": "數線上兩點的距離", "七上1-3-S1": "整數的乘法與符號", "七上1-3-S2": "四則運算的順序", "七上1-3-S3": "分配律與簡算", "七上1-4-S1": "乘方", "七上1-4-S2": "10 的次方與科學記號", "七上1-4-S3": "科學記號比大小", "七上2-1-S1": "倍數判別", "七上2-1-S2": "質數與質因數分解", "七上2-1-S3": "因數與倍數：成對出現", "七上2-2-S1": "最大公因數與互質", "七上2-2-S2": "最小公倍數", "七上2-2-S3": "應用問題", "七上2-3-S1": "負分數、比大小與加減", "七上2-3-S2": "乘除與倒數", "七上2-3-S3": "四則混合與分配律", "七上2-4-S1": "分數的乘方與比大小", "七上2-4-S2": "同底數的乘除與零次方", "七上2-4-S3": "乘方的乘方與積的乘方", "七上3-1-S1": "用字母表示數、簡記與代入", "七上3-1-S2": "同類項合併", "七上3-1-S3": "去括號、分配律與分式化簡", "七上3-2-S1": "方程式與解", "七上3-2-S2": "等量公理與移項", "七上3-2-S3": "含括號與分數的方程式", "七上3-3-S1": "找出相等關係", "七上3-3-S2": "年齡、折扣與盈虧", "七上3-3-S3": "速率與解的合理性", "七下1-1-S1": "二元一次式與它的值", "七下1-1-S2": "同類項與去括號", "七下1-1-S3": "二元一次方程式的解", "七下1-2-S1": "聯立方程式的解與代入消去法", "七下1-2-S2": "加減消去法", "七下1-2-S3": "先整理再消去", "七下1-3-S1": "找等量關係、列式", "七下1-3-S2": "前後變化問題", "七下1-3-S3": "檢驗答案與合理性", "七下2-1-S1": "數對與坐標平面", "七下2-1-S2": "點到兩軸的距離與點的移動", "七下2-1-S3": "象限與性質符號", "七下2-2-S1": "二元一次方程式的圖形是直線", "七下2-2-S2": "水平線與鉛垂線", "七下2-2-S3": "聯立方程式的圖形", "七下3-1-S1": "比、比值與相等的比", "七下3-1-S2": "比例式與它的性質", "七下3-1-S3": "設 r 與比例式的應用", "七下3-2-S1": "正比", "七下3-2-S2": "反比", "七下3-2-S3": "正比、反比的判斷與應用", "七下4-1-S1": "生活用語與列式", "七下4-1-S2": "不等式的解", "七下4-1-S3": "在數線上圖示解", "七下4-2-S1": "不等式的運算性質", "七下4-2-S2": "解不等式與移項", "七下4-2-S3": "應用問題與取整數", "七下5-1-S1": "統計圖表的選用", "七下5-1-S2": "次數分配表、直方圖與折線圖", "七下5-1-S3": "平均數、中位數與眾數", "七下6-1-S1": "記號、垂直與中垂線", "七下6-1-S2": "線對稱圖形", "七下6-1-S3": "視圖與三視圖", "九上1-1-S1": "連比的意義與相等的連比", "九上1-1-S2": "由兩個比或關係式求連比", "九上1-1-S3": "連比例式與設 r", "九上1-2-S1": "等高三角形與平行線截比例線段", "九上1-2-S2": "平行線段的比與判別平行", "九上1-2-S3": "中點連線與拆成三角形", "九上1-3-S1": "縮放：線段、角與多邊形", "九上1-3-S2": "相似多邊形的意義與判別", "九上1-3-S3": "三角形的相似性質", "九上1-4-S1": "對應高與面積比", "九上1-4-S2": "簡易測量", "九上1-4-S3": "直角三角形的邊長比", "九上2-1-S1": "弧長、扇形與弓形", "九上2-1-S2": "直線與圓、切線與切線段", "九上2-1-S3": "弦與弦心距", "九上2-2-S1": "弧的度數、等弧與等弦", "九上2-2-S2": "圓周角", "九上2-2-S3": "半圓的圓周角與圓內接四邊形", "九上3-1-S1": "證明的意義與格式", "九上3-1-S2": "幾何證明與輔助線", "九上3-1-S3": "代數證明", "九上3-2-S1": "外心", "九上3-2-S2": "內心", "九上3-2-S3": "重心", "九下1-1-S1": "二次函數的意義", "九下1-1-S2": "y＝x² 的圖形：描點與對稱", "九下1-1-S3": "y＝ax²：開口方向與大小", "九下1-2-S1": "平移：追蹤頂點", "九下1-2-S2": "最大值與最小值", "九下1-2-S3": "與 x 軸、y 軸的交點", "九下2-1-S1": "四分位數：找位置", "九下2-1-S2": "盒狀圖：五個數看分布", "九下2-1-S3": "全距與四分位距：比較兩組資料", "九下2-2-S1": "試驗與機會均等", "九下2-2-S2": "事件的機率與 0、1", "九下2-2-S3": "樹狀圖與數對表", "九下3-1-S1": "線與平面的垂直", "九下3-1-S2": "平行與歪斜", "九下3-1-S3": "柱體的展開圖、表面積與體積", "九下3-2-S1": "角錐的構造與展開圖", "九下3-2-S2": "角錐的表面積", "九下3-2-S3": "圓錐的展開圖與表面積", "八上1-1-S1": "分配律與兩項×兩項", "八上1-1-S2": "和的平方與差的平方", "八上1-1-S3": "平方差與公式反用", "八上1-2-S1": "認識多項式：項、係數、次數", "八上1-2-S2": "同類項與多項式的加法", "八上1-2-S3": "多項式的減法", "八上1-3-S1": "多項式的乘法", "八上1-3-S2": "多項式的除法", "八上1-3-S3": "被除式＝除式×商式＋餘式", "八上2-1-S1": "根號的意義與大小比較", "八上2-1-S2": "√a 的值：完全平方數與近似值", "八上2-1-S3": "平方根的意義", "八上2-2-S1": "根式的乘除與最簡根式", "八上2-2-S2": "同類方根與根式的加減", "八上2-2-S3": "四則運算與乘法公式", "八上2-2-S4": "最簡根式", "八上2-3-S1": "發現畢氏定理", "八上2-3-S2": "用畢氏定理求長度", "八上2-3-S3": "坐標平面上兩點的距離", "八上3-1-S1": "因式、倍式與因式分解", "八上3-1-S2": "提公因式", "八上3-1-S3": "利用乘法公式分解", "八上3-2-S1": "二次項係數為 1", "八上3-2-S2": "二次項係數不為 1", "八上3-2-S3": "先提公因數或負號，與乘法公式比較", "八上4-1-S1": "一元二次方程式與它的解", "八上4-1-S2": "零積性質與因式分解法", "八上4-1-S3": "先讓一邊為 0，不能同除", "八上4-2-S1": "用平方根解方程式", "八上4-2-S2": "配方法", "八上4-2-S3": "公式解與判別式", "八上4-3-S1": "把題意列成方程式", "八上4-3-S2": "檢查解合不合理", "八上4-3-S3": "每增減一單位型問題", "八上5-1-S1": "相對次數", "八上5-1-S2": "累積次數與累積折線圖", "八上5-1-S3": "讀累積折線圖", "八下1-1-S1": "數列與等差數列", "八下1-1-S2": "第 n 項公式", "八下1-1-S3": "圖形規律與等差中項", "八下1-2-S1": "級數與倒序相加", "八下1-2-S2": "兩個公式與項數", "八下1-2-S3": "情境應用", "八下1-3-S1": "等比數列與公比", "八下1-3-S2": "第 n 項公式", "八下1-3-S3": "倍增情境與等比中項", "八下2-1-S1": "函數的意義與判斷", "八下2-1-S2": "函數值、一次函數與常數函數", "八下2-1-S3": "函數圖形與由兩點求式", "八下3-1-S1": "餘角、補角與對頂角", "八下3-1-S2": "三角形的內角與外角", "八下3-1-S3": "多邊形的內角和與正多邊形", "八下3-2-S1": "作圖規範、等線段與等角", "八下3-2-S2": "中垂線與角平分線", "八下3-2-S3": "過一點作垂線", "八下3-3-S1": "全等的意義與 SSS", "八下3-3-S2": "兩邊一角：SAS、SSA 與 RHS", "八下3-3-S3": "兩角一邊：ASA、AAS 與 AAA", "八下3-4-S1": "中垂線的性質與判別", "八下3-4-S2": "角平分線的性質與判別", "八下3-4-S3": "等腰三角形的性質與判別", "八下3-5-S1": "三邊關係與第三邊的範圍", "八下3-5-S2": "大邊對大角、大角對大邊", "八下3-5-S3": "只能在同一個三角形裡比較", "八下4-1-S1": "平行的意義與截角名稱", "八下4-1-S2": "平行線的截角性質", "八下4-1-S3": "平行的判別與作平行線", "八下4-2-S1": "對邊、對角與鄰角", "八下4-2-S2": "對角線與面積", "八下4-2-S3": "平行四邊形的判別", "八下4-3-S1": "長方形、菱形、正方形的對角線", "八下4-3-S2": "箏形與對角線互相垂直的四邊形面積", "八下4-3-S3": "梯形的中點連線段與等腰梯形"};
 
@@ -749,6 +756,9 @@ window.FAREC = (function () {
   }
   // 老師可能後來才開（或關）AI 指導：每次打開頁面查一次。有變就回傳 true
   async function sync() { const me = id(); if (!me) return false; const k = await cls(me.code), d = await claim().catch(() => null), more = d && d.where ? mergeHist(d.where) : false, now = id(); if (more) return true; if (!k || !now || now.code !== me.code || (!!now.ai === k.ai && (now.pc || '') === k.pc)) return false; put(IDK, { ...now, ai: k.ai, pc: k.pc }); return true; }
+  // v3.153（Ryan 2026-12-30「先選班級，再做事」）：學生首頁要看老師派了什麼（班級文件的 ch、ex）和自己做到哪裡（自己座號的 where）
+  async function task() { const me = id(); if (!me) return null; const { F, db } = await core(), [c, s] = await Promise.all([F.getDoc(F.doc(db, COL, me.code)), F.getDoc(F.doc(db, COL, me.code, 'students', String(me.seat)))]), now = id();
+    if (!c.exists() || !now || now.code !== me.code || now.seat !== me.seat) return null; const d = c.data(); return { who: me.code + '-' + me.seat, ch: d.ch || null, ex: d.ex || [], where: s.exists() ? s.data().where || {} : {} }; }
   const token = async () => { await claim(); return tok(); }, tok = async () => (await core()).auth.currentUser.getIdToken();   // 和 AI 一起想：讓 AI 服務確認是這一班、這個座號
   // rid：這一回的文件代號；head：這一回的資料；q：{題次:{…}} 這次要送的題目
   function send(rid, head, q, ms) {
@@ -785,7 +795,7 @@ window.FAREC = (function () {
   addEventListener('online', () => flush()); addEventListener('pagehide', () => flush());
   document.addEventListener('visibilitychange', () => flush());
   if (id()) setTimeout(flush, 800);
-  return { id, raw, who, cls, join, sync, token, peek, pushHist, leave: () => { const c = id(); if (c && c.pc && get('fa-prac-class', '') === c.pc) put('fa-prac-class', null); put(IDK, null); }, send, flush, onStatus: f => { cb = f; }, status: () => status, pending: () => Object.keys(out).filter(k => out[k].dirty).length, out: () => out };
+  return { id, raw, who, cls, task, join, sync, token, peek, pushHist, leave: () => { const c = id(); if (c && c.pc && get('fa-prac-class', '') === c.pc) put('fa-prac-class', null); put(IDK, null); }, send, flush, onStatus: f => { cb = f; }, status: () => status, pending: () => Object.keys(out).filter(k => out[k].dirty).length, out: () => out };
 })();
 
 // v3.56 學生自主練習（第 1 步，不用 AI）
@@ -1024,7 +1034,7 @@ window.FAREC = (function () {
     $('j-x').textContent = REC.id() ? '取消' : '自己練習'; $('j-x').onclick = () => goFree();
     let ask = null;   // null＝還在填代碼座號；{code, seat, nick}＝第二步
     const fin = async nick => { say('加入中…', 1); $('jn').querySelectorAll('button').forEach(b => b.disabled = true);
-      try { const m = await REC.join(ask.code, ask.seat, nick); lsSet('fa-last-code', ask.code); joined = true; dropC(); adopt(); if (!QU) park(); P.view = cur && !cur.done && cur.rd && (!QU || cur.unit === QU) ? 'quiz' : QU && P.unit === QU ? 'setup' : 'home'; if (QGO && P.view === 'setup' && P.bank && P.segs) startK(); else if (QM && P.view === 'setup' && P.bank) startM(); else render(); toast(`${m.seat} 號 ${m.nick}，已加入班級`); }
+      try { const m = await REC.join(ask.code, ask.seat, nick); lsSet('fa-last-code', ask.code); joined = true; P.free = false; TK = null; dropC(); adopt(); if (!QU) park(); P.view = cur && !cur.done && cur.rd && (QU || !scan) && (!QU || cur.unit === QU) ? 'quiz' : QU && P.unit === QU ? 'setup' : 'home'; if (QGO && P.view === 'setup' && P.bank && P.segs) startK(); else if (QM && P.view === 'setup' && P.bank) startM(); else render(); toast(`${m.seat} 號 ${m.nick}，已加入班級`); }
       catch (x) { if (!$('jn')) return; say(x.say ? x.message : '加入失敗，請再按一次。'); $('jn').querySelectorAll('button').forEach(b => b.disabled = false); } };
     const again = m => { ask = null; $('j-a').hidden = false; $('j-b').innerHTML = ''; $('j-row').innerHTML = '<button class="btn pri" id="j-go" type="submit" style="flex:1">下一步</button>'; say(m || ''); $('j-seat').focus(); $('j-seat').select(); };
     const step2 = k => { const nm = `${esc(k.cls.name || ask.code)}　${ask.seat} 號`; $('j-a').hidden = true; say('');
@@ -1050,10 +1060,46 @@ window.FAREC = (function () {
   const nowTag = () => { const c = REC.id(); return c ? `<span class="p-now">${c.seat} 號　${esc(c.nick)}</span>` : ''; };   // 作答中只顯示目前是誰，不放按鈕
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#p-me')) { if (REC.id()) renderMe(); else renderLogin(); } });
 
+  // ---------- v3.153 班級首頁（Ryan 2026-12-30）：掃一次 QR Code 就到這裡。上面是老師派的任務（有才出現），下面是自己學 ----------
+  let TK = null, tkAt = 0, scan = !!qs.get('c');
+  const clsHome = () => !!REC.id() && !FRAME && !rad4 && !QU && !P.free, atCls = () => clsHome() && P.view === 'home' && !!$('hc');
+  const chLive = c => c && c.on && Date.now() / 1000 - Math.max(c.t0 || 0, c.upd || 0) < 10800 ? c : null, CHN = { tower: '平衡塔', rocket: '火箭', bean: '魔豆' };
+  const exWhen = ms => { const d = new Date(ms), z = new Date(), D = t => new Date(t.getFullYear(), t.getMonth(), t.getDate()), n = Math.round((D(d) - D(z)) / 864e5); return (n === 0 ? '今天' : n === 1 ? '明天' : n === -1 ? '昨天' : `${d.getMonth() + 1}/${d.getDate()}（${'日一二三四五六'[d.getDay()]}）`) + ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  const mine = (k, d) => { try { return localStorage.getItem('eq7-own') === REC.who() ? lsGet(k, d) : d; } catch (e) { return d; } };   // 單元網頁留在這台裝置的紀錄，是這個座號的才用
+  function tasks() {
+    if (!TK || TK.who !== REC.who()) return { L: [], D: [] };
+    const R = { ...(TK.where.ex || {}) }, lo = mine('eq7-ex', {}) || {}; Object.keys(lo).forEach(k => { if (lo[k].k && !(R[k] && R[k].k)) R[k] = lo[k]; });
+    const ex = TK.ex.filter(x => x.on !== false && !x.del), L = [], c = chLive(TK.ch);
+    if (c) L.push({ t: '全班速解挑戰', s: `一起蓋${CHN[c.th] || '圖形'}，全班目標 ${c.goal} 題，現在 <b>${c.tot || 0}</b> 題`, b: '加入挑戰', u: CH3 + '?game=' + (c.lv || 'easy') });
+    ex.filter(x => !(R[x.id] || {}).k && (Date.now() <= x.due || x.late)).sort((a, b) => a.due - b.due).forEach(x => { const r = R[x.id]; L.push({ t: `單元測驗　${x.s.join('、')}`, s: `${x.n} 題，<b>${Date.now() > x.due ? '已過截止時間，還可以補交' : exWhen(x.due) + ' 前交'}</b>`, b: r && r.a ? `接著做（已答 ${r.a} 題）` : '開始測驗', u: CH3 + '?ex=' + encodeURIComponent(x.id) }); });
+    const D = ex.filter(x => (R[x.id] || {}).k).sort((a, b) => R[b.id].e - R[a.id].e).slice(0, 2).map(x => ({ t: `${x.s.join('、')} 測驗 ${Math.round(R[x.id].ok * 100 / R[x.id].n)} 分`, u: CH3 + '?ex=' + encodeURIComponent(x.id) }));
+    return { L, D };
+  }
+  async function loadTask() { tkAt = Date.now(); try { const t = await REC.task(); if (t) { const o = JSON.stringify(TK); TK = t; if (scan) { scan = false; if (goCh()) return; } if (o !== JSON.stringify(t) && atCls()) renderCls(1); } } catch (e) { } }
+  // 掃碼進來而且全班挑戰正在進行：直接進挑戰（同一次挑戰只帶一次，和單元網頁共用記號）
+  const goCh = () => { const c = chLive(TK && TK.ch); try { if (!c || !clsHome() || sessionStorage.getItem('eq7-chin') === String(c.t0)) return false; sessionStorage.setItem('eq7-chin', String(c.t0)); } catch (e) { return false; } location.href = CH3 + '?game=' + (c.lv || 'easy'); return true; };
+  setInterval(() => { if (atCls() && document.visibilityState === 'visible' && Date.now() - tkAt > 14000) loadTask(); }, 3000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && atCls()) loadTask(); });
+  const lvPic = l => [0, 1, 2].map(s => `<text x="${58 + s * 92}" y="24" text-anchor="middle" font-size="19" font-weight="700" fill="#10292B">3-${s + 1}</text>` + [0, 1, 2].map(k => { const ok = l[s * 3 + k], x = 36 + s * 92, y = 34 + k * 38; return `<rect x="${x}" y="${y}" width="44" height="33" rx="9" fill="${ok ? '#1F8A5B' : '#fff'}"/>${ok ? `<path d="M${x + 13} ${y + 17}l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`; }).join('')).join('');
+  function renderCls(keep) {
+    playOff(); const c = REC.id(), w = TK && TK.who === REC.who() ? TK.where : {}, nx = mine('eq7-nx', null) || w.nx || null, { L, D } = tasks(), f = keep && document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.hc : '';
+    $('p-home').hidden = true; $('p-title').textContent = c.name || '我的班級'; document.body.classList.remove('sxc'); document.body.classList.add('sx');
+    const go = cur && !cur.done && cur.rd && !cur.k && unitOf(cur.unit) ? cur : null, gn = go ? (go.ch ? go.ch.total : Object.keys(go.ans || {}).length) : 0;
+    const card = (k, tag, at, pic, t, s, cl) => `<${tag} class="pk ${cl || ''}" data-hc="${k}" ${at}><svg viewBox="0 0 300 150" aria-hidden="true">${pic}</svg><span><b>${t} ›</b><small>${s}</small></span></${tag}>`;
+    const n9 = nx ? nx.l.filter(Boolean).length : 0, m = nx && String(nx.k).match(/^(\d-\d)-L(\d)$/);
+    $('p-main').innerHTML = `<div class="pks hc${L.length ? ' tk' : ''}" id="hc">${L.length ? `<section class="hct" aria-label="老師派的任務"><h2>老師派的任務</h2>${L.map((x, i) => `<div class="hcb"><div><b>${x.t}</b><span>${x.s}</span></div><a data-hc="t${i}" href="${esc(x.u)}">${x.b} ›</a></div>`).join('')}</section>` : ''}
+      <h2>自己學</h2><div class="pkg">${card('u', 'a', `href="${CH3}${!nx || !nx.st ? '' : m ? '#' + nx.k : '#closing'}"`, lvPic(nx ? nx.l : []), !nx || !nx.st ? '看觀念，一關一關學' : m ? `繼續 ${m[1]} 第 ${m[2]} 關` : '第三章總檢核', `第三章　一元一次方程式${n9 ? `，完成 ${n9}／9 關` : ''}`, 'p1')}${card('f', 'button', 'type="button"', PICK.n[2], '自由練習', '選單元和題數，每一冊都有')}${card('g', 'a', `href="${CH3}?game=easy"`, PICK.g[2], '速解挑戰', '解方程式，答對一題長一格')}</div>
+      ${go || D.length ? `<div class="hcl">${go ? `<button class="pkl" data-hc="go" type="button">接著做 ${esc(go.unit)}（已答 ${gn} 題） ›</button>` : ''}${D.map((x, i) => `<a class="pkl" data-hc="d${i}" href="${esc(x.u)}">${x.t} ›</a>`).join('')}</div>` : ''}</div>`;
+    document.querySelector('[data-hc="f"]').onclick = () => { P.free = true; render(); scrollTo(0, 0); };
+    if (go) document.querySelector('[data-hc="go"]').onclick = () => { P.view = 'quiz'; render(); };
+    if (f) { const e = document.querySelector(`[data-hc="${f}"]`); if (e) e.focus({ preventScroll: true }); }
+    if (!keep) loadTask();
+  }
+
   // ---------- 首頁：年級 → 單元 ----------
   function renderHome() {
     playOff();
-    $('p-home').hidden = !rad4; $('p-title').textContent = '國中數學練習';
+    $('p-home').hidden = !rad4 && !(P.free && REC.id()); if (!rad4 && P.free && REC.id()) $('p-home').textContent = '‹ 班級首頁'; $('p-title').textContent = P.free && REC.id() ? '自由練習' : '國中數學練習';
     const h = hist(), cb = chBest();
     // v3.119 選單元畫面同一套設計（老師 2026-12-22：「這個畫面沒有調整呀」）：左邊年級連進右邊單元區；記得上次的年級
     if (!P.grade) { const g = lsGet('fa-prac-grade', ''); P.grade = GRADES.includes(g) ? g : GRADES[0]; }
@@ -1402,7 +1448,7 @@ ${AI.code() && r.o && !r.it.tpl ? `<div><button class="btn p-ai ${(lsGet(chatKey
     if (P.view === 'setup' && P.unit && !P.bank && !P.err) { $('p-main').innerHTML = `<div class=card>題庫下載中…</div>`; await loadBank(P.unit); }
     if (P.view !== 'setup' && P.view !== 'home') document.body.classList.remove('sx', 'sxc');
     if (rad4 && (P.view === 'home' || P.unit !== R4U)) { if (!(cur && cur.unit === R4U && !cur.done)) { P.unit = R4U; P.view = 'setup'; if (!P.bank || P.unit !== R4U) { $('p-main').innerHTML = '<div class="card">題庫下載中…</div>'; await loadBank(R4U); } } }
-    if (P.view === 'home') return renderHome();
+    if (P.view === 'home') return clsHome() ? renderCls() : renderHome();
     if (P.view === 'setup') return renderSetup();
     if (!cur) { P.view = 'home'; return renderHome(); }
     if (!P.bank || P.unit !== cur.unit) { $('p-main').innerHTML = '<div class="card">題庫下載中…</div>'; await loadBank(cur.unit); if (!P.bank) { P.view = 'setup'; return renderSetup(); } }
@@ -1413,7 +1459,7 @@ ${AI.code() && r.o && !r.it.tpl ? `<div><button class="btn p-ai ${(lsGet(chatKey
   function backR4() { try { if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); return; } } catch (e) { } location.href = R4_HOME; }
   if (BK) { const a = $('p-bk'); a.href = BKU; a.textContent = '‹ ' + BKT; a.hidden = false; document.body.classList.add('bkm'); }
   if (rad4) { $('p-home').textContent = '↩ 回根式四站'; $('p-home').classList.add('r4'); }
-  $('p-home').onclick = () => { if (P.view === 'setup' && P.mode && !rad4 && P.bank) { P.mode = null; return render(); } if (cur && cur.ch && !cur.done && cur.ch.total && !confirm('離開這次挑戰？星星會清掉。')) return; if (P.view === 'quiz' && cur && Object.keys(cur.ans).length && !confirm('離開這一回？已作答的會清掉。')) return; if (cur && !cur.done && cur.rd) { if (cur.ch) { if (!cur.ch.pick) recCh(cur.ch.total + 1, byId(cur.ids[cur.idx]), ''); } else recSend([cur.idx + 1]); } recOff(); cur = null; save(); if (rad4) { backR4(); return; } P.view = 'home'; P.grade = P.grade || (unitOf(P.unit) || {}).grade || null; render(); };
+  $('p-home').onclick = () => { if (P.view === 'home' && P.free && !rad4) { P.free = false; return render(); } if (P.view === 'setup' && P.mode && !rad4 && P.bank) { P.mode = null; return render(); } if (cur && cur.ch && !cur.done && cur.ch.total && !confirm('離開這次挑戰？星星會清掉。')) return; if (P.view === 'quiz' && cur && Object.keys(cur.ans).length && !confirm('離開這一回？已作答的會清掉。')) return; if (cur && !cur.done && cur.rd) { if (cur.ch) { if (!cur.ch.pick) recCh(cur.ch.total + 1, byId(cur.ids[cur.idx]), ''); } else recSend([cur.idx + 1]); } recOff(); cur = null; save(); if (rad4) { backR4(); return; } P.view = 'home'; P.grade = P.grade || (unitOf(P.unit) || {}).grade || null; render(); };
   REC.sync().then(c => { if (c && (P.view === 'home' || P.view === 'result') && !$('p-chat') && !$('jn')) render(); }).catch(() => { });
   // 測試用
   window.__PR = { rec: REC, cur: () => { if (!cur) return null; const it = byId(cur.ids[cur.idx]); return it ? { ...it, id: iid(it) } : null; }, state: () => cur, dev: () => AI.dev(), byId };
