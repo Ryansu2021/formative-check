@@ -12,7 +12,7 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:18px/1.6 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 header{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px}
 h1{font-size:20px;margin:0;white-space:nowrap}nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
-.btn,nav button{font:inherit;font-weight:700;font-size:17px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);min-height:44px;padding:4px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn{white-space:nowrap}.btn,nav button{font:inherit;font-weight:700;font-size:17px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);min-height:44px;padding:4px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 nav button{border-color:transparent;background:none}nav button[aria-selected=true]{background:var(--ink);color:#fff}
 .btn:focus-visible,nav button:focus-visible,input:focus-visible{outline:3px solid #0E8A7D;outline-offset:2px}
 main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}iframe[hidden],[hidden]{display:none!important}
@@ -49,10 +49,13 @@ function go(id,c,q){const T=TABS.find(t=>t[0]===id)||TABS[0];cur=T[0];document.q
   if(!f||c){if(f)f.remove();f=document.createElement('iframe');f.dataset.t=cur;f.title=T[1];f.allow='clipboard-write; fullscreen';f.src=T[2](c)+(q||'');$('m').append(f);
     f.addEventListener('load',()=>{f.dataset.up=1;try{f.contentDocument.addEventListener('pointerdown',()=>{if(open&&ok())put()},true)}catch(e){}})}
   if(q&&f.contentWindow&&f.dataset.up)f.contentWindow.postMessage({ch:1},location.origin);
+  $('home').textContent=cur==='unit'?'‹ 回第三章':'‹ 回練習首頁';$('home').href=cur==='unit'?'../math7a-ch3-equation/':'index.html';   // Ryan 2026-12-30：單元進度、全班挑戰要回到第三章
   const u=new URL(location.href);u.search='?tab='+cur;history.replaceState(null,'',u)}
 function start(){open=true;$('gate').hidden=true;$('tabs').hidden=false;$('sp').hidden=true;$('lock').hidden=false;$('tabs').innerHTML=TABS.map(t=>`<button type="button" role="tab" data-t="${t[0]}">${t[1]}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};go(qs.get('tab')||'prac',/^[A-Za-z0-9]{4,8}$/.test(qs.get('class')||'')?qs.get('class').toUpperCase():'')}
 const lock=()=>{try{sessionStorage.removeItem(GK)}catch(e){}location.reload()};
 $('lock').onclick=lock;
+// 全班挑戰進行中：回第三章開在新分頁，後台留著，學生才看得到全班進度
+$('home').onclick=()=>{let on=false;try{on=cur==='unit'&&!!document.querySelector('iframe[data-t="unit"]').contentDocument.getElementById('chstop')}catch(e){}$('home').target=on?'_blank':''};
 $('gatef').onsubmit=e=>{e.preventDefault();if(sha256(GATE_SALT+$('gpw').value)===GATE_HASH){put();$('gpw').value='';start()}else{$('gmsg').textContent='密碼不對，請再試一次。';$('gpw').select()}};
 document.addEventListener('pointerdown',()=>{if(open&&ok())put()},true);
 setInterval(()=>{if(open&&!ok())lock()},15000);   // 框裡按「鎖上」或 30 分鐘沒操作：整個後台一起鎖
