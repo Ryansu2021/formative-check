@@ -46,7 +46,8 @@ const ok=()=>{try{const g=JSON.parse(sessionStorage.getItem(GK)||'null');return 
 const put=()=>{try{sessionStorage.setItem(GK,JSON.stringify({h:GATE_HASH,t:Date.now()}))}catch(e){}};
 function go(id,c,q){const T=TABS.find(t=>t[0]===id)||TABS[0];cur=T[0];document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===cur));
   document.querySelectorAll('iframe').forEach(f=>f.hidden=f.dataset.t!==cur);let f=document.querySelector(`iframe[data-t="${cur}"]`);
-  if(!f||c){if(f)f.remove();f=document.createElement('iframe');f.dataset.t=cur;f.title=T[1];f.allow='clipboard-write; fullscreen';f.src=T[2](c)+(q||'');$('m').append(f);
+  if(!f||c){if(f)f.remove();f=document.createElement('iframe');f.dataset.t=cur;f.title=T[1];f.allow='clipboard-write; fullscreen';{const u=T[2](c)+(q||'');f.src=u+(u.includes('?')?'&':'?')+'v='+Date.now()}   // 每次打開後台都拿最新版，不用瀏覽器留著的舊檔
+    $('m').append(f);
     f.addEventListener('load',()=>{f.dataset.up=1;try{f.contentDocument.addEventListener('pointerdown',()=>{if(open&&ok())put()},true)}catch(e){}})}
   if(q&&f.contentWindow&&f.dataset.up)f.contentWindow.postMessage({ch:1},location.origin);
   $('home').textContent=cur==='unit'?'‹ 回第三章':'‹ 回練習首頁';$('home').href=cur==='unit'?'../math7a-ch3-equation/':'index.html';   // Ryan 2026-12-30：單元進度、全班挑戰要回到第三章
