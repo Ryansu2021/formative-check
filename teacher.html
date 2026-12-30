@@ -14,6 +14,7 @@ header{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;background:va
 h1{font-size:20px;margin:0;white-space:nowrap}nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
 .btn{white-space:nowrap}.btn,nav button{font:inherit;font-weight:700;font-size:17px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);min-height:44px;padding:4px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 nav button{border-color:transparent;background:none}nav button[aria-selected=true]{background:var(--ink);color:#fff}
+.btn.exb{background:#0F5A3A;border-color:#0F5A3A;color:#fff}
 .btn:focus-visible,nav button:focus-visible,input:focus-visible{outline:3px solid #0E8A7D;outline-offset:2px}
 main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}iframe[hidden],[hidden]{display:none!important}
 #gate{max-width:480px;margin:min(12vh,96px) auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 32px}#gate h2{margin:0 0 6px;font-size:26px}#gate p{margin:0 0 14px}
@@ -23,7 +24,7 @@ main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;widt
 </style>
 </head>
 <body>
-<header><h1>老師後台</h1><nav role="tablist" aria-label="後台" id="tabs" hidden></nav><span style="flex:1" id="sp"></span><a class="btn" href="index.html" id="home">‹ 回練習首頁</a><button class="btn" id="lock" type="button" hidden>🔒 鎖上</button></header>
+<header><h1>老師後台</h1><nav role="tablist" aria-label="後台" id="tabs" hidden></nav><span style="flex:1" id="sp"></span><button class="btn exb" id="exgo" type="button" hidden>派單元測驗</button><a class="btn" href="index.html" id="home">‹ 回練習首頁</a><button class="btn" id="lock" type="button" hidden>🔒 鎖上</button></header>
 <main id="m"><section id="gate"><h2>老師專用</h2><p>請輸入老師密碼，接著用 Google 帳號登入。</p><form id="gatef" autocomplete="off"><input id="gpw" type="password" autocomplete="new-password" aria-label="老師密碼" placeholder="老師密碼"><button class="btn pri" type="submit">進入</button></form><p id="gmsg" role="alert"></p></section></main>
 <script>
 (function(){
@@ -49,18 +50,18 @@ function go(id,c,q){const T=TABS.find(t=>t[0]===id)||TABS[0];cur=T[0];document.q
   if(!f||c){if(f)f.remove();f=document.createElement('iframe');f.dataset.t=cur;f.title=T[1];f.allow='clipboard-write; fullscreen';{const u=T[2](c)+(q||'');f.src=u+(u.includes('?')?'&':'?')+'v='+Date.now()}   // 每次打開後台都拿最新版，不用瀏覽器留著的舊檔
     $('m').append(f);
     f.addEventListener('load',()=>{f.dataset.up=1;try{f.contentDocument.addEventListener('pointerdown',()=>{if(open&&ok())put()},true)}catch(e){}})}
-  if(q&&f.contentWindow&&f.dataset.up)f.contentWindow.postMessage({ch:1},location.origin);
+  if(q&&f.contentWindow&&f.dataset.up)f.contentWindow.postMessage(/ex=/.test(q)?{ex:1}:{ch:1},location.origin);
   $('home').textContent=cur==='unit'?'‹ 回第三章':'‹ 回練習首頁';$('home').href=cur==='unit'?'../math7a-ch3-equation/':'index.html';   // Ryan 2026-12-30：單元進度、全班挑戰要回到第三章
   const u=new URL(location.href);u.search='?tab='+cur;history.replaceState(null,'',u)}
-function start(){open=true;$('gate').hidden=true;$('tabs').hidden=false;$('sp').hidden=true;$('lock').hidden=false;$('tabs').innerHTML=TABS.map(t=>`<button type="button" role="tab" data-t="${t[0]}">${t[1]}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};go(qs.get('tab')||'prac',/^[A-Za-z0-9]{4,8}$/.test(qs.get('class')||'')?qs.get('class').toUpperCase():'')}
+function start(){open=true;$('gate').hidden=true;$('tabs').hidden=false;$('sp').hidden=true;$('lock').hidden=$('exgo').hidden=false;$('tabs').innerHTML=TABS.map(t=>`<button type="button" role="tab" data-t="${t[0]}">${t[1]}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};go(qs.get('tab')||'prac',/^[A-Za-z0-9]{4,8}$/.test(qs.get('class')||'')?qs.get('class').toUpperCase():'')}
 const lock=()=>{try{sessionStorage.removeItem(GK)}catch(e){}location.reload()};
-$('lock').onclick=lock;
+$('lock').onclick=lock;$('exgo').onclick=()=>go('unit','','?ex=1');   // Ryan 2026-12-30：派單元測驗要一眼找得到
 // 全班挑戰進行中：回第三章開在新分頁，後台留著，學生才看得到全班進度
 $('home').onclick=()=>{let on=false;try{on=cur==='unit'&&!!document.querySelector('iframe[data-t="unit"]').contentDocument.getElementById('chstop')}catch(e){}$('home').target=on?'_blank':''};
 $('gatef').onsubmit=e=>{e.preventDefault();if(sha256(GATE_SALT+$('gpw').value)===GATE_HASH){put();$('gpw').value='';start()}else{$('gmsg').textContent='密碼不對，請再試一次。';$('gpw').select()}};
 document.addEventListener('pointerdown',()=>{if(open&&ok())put()},true);
 setInterval(()=>{if(open&&!ok())lock()},15000);   // 框裡按「鎖上」或 30 分鐘沒操作：整個後台一起鎖
-addEventListener('message',e=>{if(e.origin!==location.origin||!open||!e.data)return;if(e.data.tb==='prac')go('prac',String(e.data.class||''));if(e.data.tb==='unit')go('unit','',e.data.ch?'?ch=1':'');if(e.data.tb==='out')document.querySelectorAll('iframe').forEach(f=>{if(f.contentWindow!==e.source)f.remove()})});
+addEventListener('message',e=>{if(e.origin!==location.origin||!open||!e.data)return;if(e.data.tb==='prac')go('prac',String(e.data.class||''));if(e.data.tb==='unit')go('unit','',e.data.ex?'?ex=1':e.data.ch?'?ch=1':'');if(e.data.tb==='out')document.querySelectorAll('iframe').forEach(f=>{if(f.contentWindow!==e.source)f.remove()})});
 if(ok())start();else $('gpw').focus();
 })();
 </script>
