@@ -443,7 +443,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
   // v3.134 老師後台合成一個（teacher.html：老師密碼＋Google 登入）：直接開這一頁就轉過去
   if (!DEMO && window.top === window) { location.replace('teacher.html' + (qs.get('class') ? '?tab=prac&class=' + encodeURIComponent(qs.get('class')) : '')); return; }
   const PRAC = 'https://ryansu2021.github.io/formative-check/practice.html';
-  const CONF = { high: '很確定', mid: '有點確定', low: '用猜的' }, MODE = { n: '自由練習', ch: '自由練習・集星過關', r4: '根式四站', sp: '速解挑戰', rm: '迷思補救', fin: '整章總檢核', ex: '單元測驗' };
+  const CONF = { high: '很確定', mid: '有點確定', low: '用猜的' }, MODE = { n: '自由練習', ch: '自由練習・集星過關', r4: '根式四站', sp: '速解挑戰', rm: '迷思補救', fin: '整章總檢核', ex: '單元測驗', lq: '全班搶答' };
   // v3.137 單元網頁的小檢核在 app 後面記第幾關（v3.137｜3-1-L2）
   const kOf = r => { const m = String(r.app || '').match(/｜(\d-\d)-L(\d)$/); return m ? `第 ${m[2]} 關` : ''; }, modeN = r => r.mode === 'n' && kOf(r) ? `小檢核・${kOf(r)}` : r.mode === 'rm' && kOf(r) ? `④ 迷思補救・${kOf(r)}` : MODE[r.mode] || r.mode;
   // 速解挑戰（單元網頁第三章，v3.136）：填答案、可以一直試；r＝最後有沒有答對，w＝錯幾次，rv＝看了答案
@@ -587,7 +587,7 @@ const PR_INDEX = [{"u": "七上1-1", "grade": "七上", "code": "1-1", "name": "
   // ---------- 整理 ----------
   function rounds() {   // 挑戰模式一回可能有好幾份，合成一回
     const R = new Map();
-    for (const x of S.docs.values()) { const k = `${x.seat}_${x.rd}`, a = R.get(k), t = x.last && x.last.toMillis ? x.last.toMillis() : x.t0 || 0, Q = Object.values(x.q || {});
+    for (const x of S.docs.values()) { const k = `${x.seat}_${x.rd}`, a = R.get(k), t = x.last && x.last.toMillis ? x.last.toMillis() : x.t0 || 0, Q = Object.values(x.q || {}).filter(q => q.stem != null);
       if (!a) R.set(k, { ...x, key: k, Q, ms: t }); else { const top = x.part > a.part ? x : a; R.set(k, { ...top, key: k, part: top.part, Q: a.Q.concat(Q), ms: Math.max(a.ms, t) }); } }
     const L = [...R.values()].filter(r => !S.unit || r.unit === S.unit);
     L.forEach(r => { r.Q.sort((a, b) => a.no - b.no); r.Q.forEach(q => { q.R = r; }); }); return L.sort((a, b) => b.ms - a.ms);

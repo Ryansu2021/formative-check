@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- v3.161 全班搶答。由 build.py 組成，要改請改 src/ -->
+<title>全班搶答</title>
+<style>
+:root{--ink:#10292B;--ink2:#45595B;color-scheme:light}*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#24504E;color:var(--ink);font:18px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}p,h1{margin:0}:focus-visible{outline:4px solid #fff;outline-offset:-6px}
+#a{height:100dvh;display:flex;flex-direction:column}.h{flex:none;display:flex;align-items:center;gap:10px;background:#fff;padding:8px 14px;font-weight:700;min-height:52px}.h .sp{flex:1}.h .tm{color:#fff;border-radius:99px;padding:1px 12px}.h .sc{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.h button{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px;padding:0 12px;font-weight:700}
+.m{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:10px;color:#fff;overflow:auto}.m h1{font-size:clamp(34px,9vmin,72px);line-height:1.2}.m p{font-size:clamp(19px,4vmin,30px);max-width:26em}.m .big{font-size:clamp(60px,20vmin,150px);font-weight:800;line-height:1}.m .shp{width:clamp(90px,26vmin,200px);height:clamp(90px,26vmin,200px)}.m a,.m .bt{display:inline-flex;align-items:center;min-height:56px;padding:6px 26px;border-radius:16px;border:0;background:#fff;color:var(--ink);font-weight:800;font-size:21px;text-decoration:none;margin-top:10px}
+.m .fb{background:#fff;color:var(--ink);border-radius:18px;padding:14px 20px;text-align:left;font-size:clamp(18px,3.4vmin,26px);max-width:34em}
+.k{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:12px;padding:12px}.k button{border:0;border-radius:22px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;font-weight:800;font-size:clamp(34px,9vmin,80px);line-height:1;box-shadow:inset 0 -10px 0 rgba(0,0,0,.2);min-width:0;overflow:hidden;padding:8px}.k button:active{transform:scale(.97)}.k .shp{width:clamp(56px,20vmin,170px);height:clamp(56px,20vmin,170px)}
+.k.tx button{flex-direction:row;font-size:clamp(17px,3.4vmin,30px);line-height:1.35;gap:12px}.k.tx .shp{width:36px;height:36px;flex:none}.k.cf{grid-template-columns:1fr}.k.cf button{background:#fff;color:var(--ink);font-size:clamp(28px,7vmin,58px);box-shadow:inset 0 -10px 0 #C9D6D4}.k.cf small{font-size:clamp(17px,3.4vmin,26px);font-weight:500}.k.cf .y{background:#FFC94D;box-shadow:inset 0 -10px 0 #D9A21B}
+.q{flex:none;max-height:44%;overflow:auto;background:#fff;margin:12px 12px 0;border-radius:18px;padding:12px 16px;font-weight:700;font-size:clamp(18px,3.4vmin,28px);white-space:pre-line}.q svg{display:block;max-height:26vh;max-width:100%;margin:6px auto 0}
+.t{flex:none;height:12px;margin:12px 12px 0;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}.t i{display:block;height:100%;background:#FFC94D;width:100%}.ok{background:#1F7A51}.no{background:#8E2F22}.pop{animation:p .45s}@keyframes p{0%{transform:scale(.5)}70%{transform:scale(1.12)}}
+#net{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#B23A26;color:#fff;font-weight:700;border-radius:12px;padding:8px 16px;width:max-content;max-width:92vw;z-index:5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body data-v="v3.161">
+<main id="a"></main>
+<div id="net" role="status" hidden></div>
+<script>
+(function (G) {
+  // @@VIEW-BEGIN（v3.16：從這裡到 @@VIEW-END 是學生頁 student.html 也用的顯示函式，build.py 單獨抽出；這段不能用到上面的函式）
+  // ---------- 題目附圖（v3.1）：fig 是 SVG 字串，只留白名單裡的基本圖形與文字 ----------
+  const SVG_TAGS = new Set(['svg', 'g', 'line', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'path', 'text', 'tspan']);
+  const SVG_ATTR = new Set(['viewBox', 'width', 'height', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'points', 'd', 'fill', 'stroke',
+    'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'fill-opacity', 'opacity', 'font-size', 'font-weight', 'font-style', 'text-anchor',
+    'dominant-baseline', 'transform', 'dx', 'dy', 'xmlns']);
+  const SVG_DROP_CONTENT = /^(script|style|foreignObject|iframe|object|embed|title|desc|metadata)$/i;
+  function safeSVG(src) {
+    const s = String(src || '').trim(); if (!/^<svg[\s>]/i.test(s)) return '';
+    const out = []; let i = 0, skip = 0; const stack = [];
+    while (i < s.length) {
+      if (s[i] !== '<') { const j = s.indexOf('<', i); const t = s.slice(i, j < 0 ? s.length : j); if (!skip && stack.length && /^(text|tspan)$/.test(stack[stack.length - 1])) out.push(t.replace(/&(?!amp;|lt;|gt;|quot;|#\d+;)/g, '&amp;').replace(/>/g, '&gt;')); i = j < 0 ? s.length : j; continue; }
+      if (s.startsWith('<!--', i)) { const j = s.indexOf('-->', i); i = j < 0 ? s.length : j + 3; continue; }
+      const m = /^<\s*(\/?)\s*([a-zA-Z][\w:-]*)([^>]*?)(\/?)\s*>/.exec(s.slice(i));
+      if (!m) { i++; continue; }
+      i += m[0].length; const close = !!m[1], tag = m[2], self = !!m[4];
+      if (SVG_DROP_CONTENT.test(tag)) { if (!close && !self) skip++; else if (close && skip) skip--; continue; }
+      if (skip || !SVG_TAGS.has(tag)) continue;
+      if (close) { if (stack[stack.length - 1] === tag) { stack.pop(); out.push(`</${tag}>`); } continue; }
+      const attrs = []; const re = /([a-zA-Z][\w:-]*)\s*=\s*("([^"]*)"|'([^']*)')/g; let a;
+      while ((a = re.exec(m[3]))) {
+        const k = a[1], v = a[3] !== undefined ? a[3] : a[4];
+        if (!SVG_ATTR.has(k) || /url\s*\(|javascript:|expression\s*\(|[<>]/i.test(v)) continue;
+        if (k === 'xmlns' && v !== 'http://www.w3.org/2000/svg') continue;
+        attrs.push(`${k}="${v.replace(/"/g, '&quot;')}"`);
+      }
+      out.push(`<${tag}${attrs.length ? ' ' + attrs.join(' ') : ''}${self ? '/>' : '>'}`);
+      if (!self) stack.push(tag);
+    }
+    while (stack.length) out.push(`</${stack.pop()}>`);
+    return out.join('');
+  }
+
+  // ---------- 數學式正式寫法（v3.31）----------
+  // 資料格式不變（a/b、1又2/3、√(…)、^），只在顯示時排版：分數上下式、帶分數、根號橫線、上標、≦≧、減號。
+  // 不用 KaTeX／MathJax（學生頁要小），用 HTML＋CSS（MATH_CSS 由 core.js 插入頁面、報表也帶一份）。
+  const MATH_CSS = `.mf{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.08;margin:0 .08em;white-space:nowrap;position:relative;top:-.06em}
+.mf:has(.mr){font-size:.96em}
+.mf>.mf-n,.mf>.mf-d{display:block;padding:0 .14em}
+.mf>.mf-n{border-bottom:max(1px,.075em) solid currentColor;padding-bottom:.04em}
+.mf>.mf-d{padding-top:.06em}
+.mf .mf{font-size:.92em}
+.mf-m{font-size:.8em;margin-left:.06em}
+.mr{display:inline-block;position:relative;padding-left:.6em;white-space:nowrap;vertical-align:baseline}
+.mr>.mr-s{position:absolute;left:.02em;top:0;width:.6em;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:max(1.2px,.08em);stroke-linejoin:round;stroke-linecap:round}
+.mr>.mr-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mr>.mr-i{display:inline-block;border-top:max(1px,.075em) solid currentColor;padding:.1em .1em 0 .04em;line-height:1.1}
+.mr.mr-t>.mr-i{padding-top:.14em}
+.mr:has(sup)>.mr-i{padding-top:.38em}
+.mr .mf{top:0}
+sup .mf{font-size:.9em}
+.mg{white-space:nowrap}
+.mx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ma{display:inline-block;position:relative;border-left:max(1.5px,.08em) solid currentColor;border-right:max(1.5px,.08em) solid currentColor;padding:0 .12em;margin:0 .16em;line-height:1.15;white-space:nowrap;vertical-align:baseline}
+.mp{display:inline-block;position:relative;padding:0 .34em;line-height:1.15;white-space:nowrap;vertical-align:baseline}
+.mp>.mp-s{position:absolute;top:0;height:100%;width:.3em;overflow:visible;fill:none;stroke:currentColor;stroke-width:max(1.1px,.07em);stroke-linecap:round}
+.mp>.mp-s:first-child{left:.03em}
+.mp>.mp-s:last-child{right:.03em}
+.ma .mf,.mp .mf{top:0}
+.mp+sup.mps{vertical-align:.9em}
+.mb{margin:0 .15em}
+.mq{margin:0 .08em}
+.mt{margin:0 .12em}
+.mq.mqn{margin:0 .18em}
+.mh{letter-spacing:-.5em}
+.mc{display:inline-block;width:.68em;height:.56em;margin:0 .14em;vertical-align:.08em}
+.mc>svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:8.5}
+.mq,.ms{font-family:"PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",sans-serif;font-style:normal}`;
+  const MX_ESC = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const MX_SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺';
+  const MX_UNIT_A = '(?:km|cm|mm|kg|mL|min|m|g|L|s|h)';
+  const MX_UNIT_C = '(?:公里|公尺|公分|毫米|公克|公斤|毫升|公升|元|角|人|個|次|題|頁|張|本|件|分鐘|分|小時|時|秒|天|日|週|月|年|平方公尺|平方公分|立方公分|立方公尺)';
+  // 不排成分數的斜線（整段原樣、或把 / 換成全形 ／）
+  const MX_KEEP = [
+    [/https?:\/\/[^\s，。、）)」]+/g, 'url'],
+    [/[\w\u4e00-\u9fff.\-]+(?:\/[\w\u4e00-\u9fff.\-]+)+\.(?:md|json|html?|js|py|pdf|txt|png|webp|csv)\b/g, 'path'],
+    [/\b(?:19|20)\d\d\/\d{1,2}(?:\/\d{1,2})?\b/g, 'date'],
+    [/\/{2,}|／{2,}/g, 'par'],
+    [new RegExp(`(?<![A-Za-z])${MX_UNIT_A}\\/${MX_UNIT_A}[²³]?(?![A-Za-z])`, 'g'), 'unit'],
+    [new RegExp(`${MX_UNIT_C}\\/${MX_UNIT_C}`, 'g'), 'unit'],
+    [/\b[A-Z]{1,3}\d{1,3}[A-Z]?(?:\/[A-Z0-9]{1,4})+\b/g, 'code'],
+    [/(?<![A-Za-z])[A-Z]\/[A-Z](?=\s*[卷場版組])/g, 'text']
+  ];
+  function mxSplit(s) {
+    const marks = [];
+    for (const [re, kind] of MX_KEEP) { re.lastIndex = 0; let m; while ((m = re.exec(s))) { if (!marks.some(k => m.index < k.e && m.index + m[0].length > k.b)) marks.push({ b: m.index, e: m.index + m[0].length, kind }); } }
+    marks.sort((a, b) => a.b - b.b);
+    const out = []; let i = 0;
+    for (const k of marks) { if (k.b > i) out.push({ math: s.slice(i, k.b) }); out.push({ keep: s.slice(k.b, k.e), kind: k.kind }); i = k.e; }
+    if (i < s.length) out.push({ math: s.slice(i) });
+    return out;
+  }
+  const mxClose = { '(': ')', '[': ']', '{': '}' };
+  function mxGroupEnd(s, i) {   // s[i] 是 ( 或 [；回傳配對的右括號位置，沒有就 -1
+    const st = [];
+    for (let j = i; j < s.length; j++) {
+      const c = s[j];
+      if (c === '(' || c === '[') st.push(mxClose[c]);
+      else if (c === ')' || c === ']') { if (st.pop() !== c) return -1; if (!st.length) return j; }
+    }
+    return -1;
+  }
+  // v3.64 絕對值：s[i] 是 |；回傳配對的右直線位置，沒有就 -1（前一個字是數、字母、右括號、上標或右直線＝右直線，否則是左直線）
+  function mxAbsEnd(s, i) {
+    if (!s[i + 1] || /\s/.test(s[i + 1])) return -1;
+    let d = 1, prevClose = false;
+    for (let j = i + 1; j < s.length; j++) {
+      const c = s[j];
+      if (c === '(' || c === '[') { const k = mxGroupEnd(s, j); if (k > 0) { j = k; prevClose = false; continue; } }
+      if (c !== '|') { prevClose = false; continue; }
+      const p = s[j - 1];
+      if (j > i + 1 && (/[0-9A-Za-zπα-ωθ□○)\]⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ′'.%°¼½¾⅐-⅞]/.test(p) || (p === '|' && prevClose))) { d--; prevClose = true; if (!d) return j; }
+      else { d++; prevClose = false; }
+    }
+    return -1;
+  }
+  const MX_LET = /[A-Za-zπα-ωθ□○]/;
+  const MX_CJK = /[\u4e00-\u9fff]/;
+  const MX_WORD = /^(?:和|或|及|與|且|是|否|對|錯|有|無|男|女|上|下|左|右)$/;   // 斜線兩邊是這些字＝文字的「或」，不排成分數
+  function mxTok(s) {
+    const T = []; let i = 0;
+    const last = () => T[T.length - 1];
+    while (i < s.length) {
+      const c = s[i];
+      if (/[0-9]/.test(c)) { const m = /^[0-9]+(?:\.[0-9]+)?/.exec(s.slice(i)); T.push({ t: 'num', raw: m[0] }); i += m[0].length; continue; }
+      if (MX_LET.test(c)) { const m = /^.[₀-₉]*[′']*/u.exec(s.slice(i)); T.push({ t: 'let', raw: m[0] }); i += m[0].length; continue; }
+      if (c === '(' || c === '[') { const j = mxGroupEnd(s, i); if (j > 0) { T.push({ t: 'grp', o: c, c: s[j], inner: s.slice(i + 1, j) }); i = j + 1; continue; } }
+      if (c === '|') { const j = mxAbsEnd(s, i); if (j > 0) { T.push({ t: 'abs', inner: s.slice(i + 1, j) }); i = j + 1; continue; } }   // v3.64
+      if (c === '√') {
+        let j = i + 1, rad = null;
+        if (s[j] === '(' || s[j] === '[') { const k = mxGroupEnd(s, j); if (k > 0) { rad = s.slice(j + 1, k); j = k + 1; } }
+        else { const m = /^(?:[0-9]+(?:\.[0-9]+)?|[A-Za-zπ]+)[²³⁴]?/.exec(s.slice(j)); if (m) { rad = m[0]; j += m[0].length; } }
+        if (rad !== null) { T.push({ t: 'sqrt', rad }); i = j; continue; }
+      }
+      if (c === '^') {
+        let j = i + 1, e = null;
+        if (s[j] === '{') { const k = s.indexOf('}', j); if (k > 0) { e = s.slice(j + 1, k); j = k + 1; } }
+        else if (s[j] === '(') { const k = mxGroupEnd(s, j); if (k > 0) { e = s.slice(j + 1, k); j = k + 1; } }
+        else { const m = /^[-−+]?[0-9a-zA-Z□○]+(?:\.[0-9]+)?/.exec(s.slice(j)); if (m) { e = m[0]; j += m[0].length; } }
+        if (e !== null) { const p = last(); if (p && p.t !== 'op') (p.sup = p.sup || []).push({ e }); else T.push({ t: 'op', raw: '', sup: [{ e }] }); i = j; continue; }
+      }
+      if (MX_SUP.includes(c)) { let j = i; while (j < s.length && MX_SUP.includes(s[j])) j++; const u = s.slice(i, j); const p = last(); if (p && p.t !== 'op') (p.sup = p.sup || []).push({ u }); else T.push({ t: 'op', raw: u }); i = j; continue; }
+      if (c === '又' && /[0-9]/.test(s[i - 1] || '') && /[0-9]/.test(s[i + 1] || '')) { T.push({ t: 'you', raw: c }); i++; continue; }
+      if (MX_CJK.test(c)) { let j = i; while (j < s.length && MX_CJK.test(s[j]) && !(s[j] === '又' && /[0-9]/.test(s[j - 1] || '') && /[0-9]/.test(s[j + 1] || ''))) j++; T.push({ t: 'cjk', raw: s.slice(i, j) }); i = j; continue; }
+      T.push({ t: 'op', raw: c }); i++;
+    }
+    return T;
+  }
+  const mxOperand = t => t && (t.t === 'num' || t.t === 'let' || t.t === 'grp' || t.t === 'sqrt' || t.t === 'abs');
+  // v3.64：減號前面是這些＝二元減號（式子裡的減法），左右加間距；一元負號不加
+  const mxBinLeft = t => !!t && (mxOperand(t) || t.t === 'frac' || t.t === 'mix' || (t.t === 'op' && /^[°%′″)\]]$/.test(t.raw)));
+  // v3.64：括號裡有上下式（分數、帶分數）時，括號用 SVG 畫、跟著內容長高；隱藏的 ( ) 讓複製與報讀不變
+  const MX_CONG = '<span class="mc"><span class="mx">≅</span><svg viewBox="0 0 68 56" aria-hidden="true"><path d="M4 18C8 4 20 2 34 10S60 16 64 2M4 33H64M4 52H64"/></svg></span>';
+  const MX_PS = d => `<svg class="mp-s" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" vector-effect="non-scaling-stroke"/></svg>`;
+  const MX_PL = MX_PS('M9.5 1 Q-2 20 9.5 39'), MX_PR = MX_PS('M0.5 1 Q12 20 0.5 39');   // v3.98：弧度加大（縮小看像絕對值），寬度不變
+  function mxCombine(T, st, src) {
+    // 1) 分數：左邊連續的數、字母、括號、根號＝分子；右邊一個數（1/2x＝(1/2)x，和驗算器一致）、一個括號、一個根號或一串字母＝分母
+    for (let k = 0; k < T.length; k++) {
+      const t = T[k]; if (t.t !== 'op' || t.raw !== '/') continue;
+      const L = T[k - 1], R = T[k + 1];
+      if (!L || !R) { if (st) st.miss.push(st.top || src); continue; }
+      let a = k - 1, b = k + 1;
+      if ((L.t === 'cjk' && L.raw.length > 4) || (R.t === 'cjk' && R.raw.length > 4)) { if (st) st.miss.push(st.top || src); continue; }
+      if (L.t === 'cjk') {
+        if (R.t === 'cjk') {
+          if (MX_WORD.test(L.raw) || MX_WORD.test(R.raw)) { t.raw = '／'; if (st) { st.n.textSlash++; st.text.push(st.top || src); } continue; }   // 和/或、是/否：文字斜線
+          if (st) st.unsure.push(['中文／中文', st.top || src]);
+        } else if (!(mxOperand(R))) { if (st) st.miss.push(st.top || src); continue; }
+        else if (st) st.unsure.push(['中文當分子', st.top || src]);
+      } else if (mxOperand(L)) { while (a - 1 >= 0 && mxOperand(T[a - 1])) a--; }
+      else { if (st) st.miss.push(st.top || src); continue; }
+      if (R.t === 'let') { while (b + 1 < T.length && T[b + 1].t === 'let' && !T[b].sup) b++; }
+      else if (R.t === 'cjk') { if (L.t !== 'cjk' && st) st.unsure.push(['中文當分母', st.top || src]); }
+      else if (!mxOperand(R)) { if (st) st.miss.push(st.top || src); continue; }
+      const numT = T.slice(a, k), denT = T.slice(k + 1, b + 1);
+      if (st && numT.length === 1 && denT.length === 1 && numT[0].t === 'let' && denT[0].t === 'let' && /^[A-Z]/.test(numT[0].raw) && /^[A-Z]/.test(denT[0].raw)) st.unsure.push(['大寫字母相除', st.top || src]);
+      if (st && (numT.some(x => x.t === 'let' && /^[A-Z]/.test(x.raw)) && numT.filter(x => x.t === 'let').length >= 2)) st.unsure.push(['線段比寫成分數', st.top || src]);
+      const f = { t: 'frac', num: numT, den: denT };
+      T.splice(a, b - a + 1, f); k = a;
+      if (st) st.n.frac++;
+    }
+    // 2) 帶分數：整數＋（一個空格或「又」）＋整數分數
+    for (let k = 2; k < T.length; k++) {
+      const f = T[k]; if (f.t !== 'frac') continue;
+      const sp = T[k - 1], w = T[k - 2];
+      if (!w || w.t !== 'num' || w.sup || /\./.test(w.raw)) continue;
+      if (!(f.num.length === 1 && f.den.length === 1 && f.num[0].t === 'num' && f.den[0].t === 'num' && !f.num[0].sup && !f.den[0].sup)) continue;
+      const isYou = sp.t === 'you', isSp = sp.t === 'op' && sp.raw === ' ';
+      if (!isYou && !isSp) continue;
+      const pre = T[k - 3];
+      if (isSp && (+f.num[0].raw >= +f.den[0].raw || (pre && (mxOperand(pre) || pre.t === 'frac' || pre.t === 'cjk' || (pre.t === 'op' && /[0-9.,，、/]/.test(pre.raw)))))) { if (st && +f.num[0].raw < +f.den[0].raw) st.unsure.push(['整數 空格 分數（沒排成帶分數）', st.top || src]); continue; }
+      T.splice(k - 2, 3, { t: 'mix', w, f }); k -= 2;
+      if (st) { st.n.frac--; st.n.mixed++; if (isSp) st.mixSp.push(st.top || src); }
+    }
+    return T;
+  }
+  function mxSup(sup, st) {
+    if (!sup) return '';
+    return sup.map(x => {
+      if (x.u) return MX_ESC(x.u);
+      if (st) { st.n.sup++; if (/-/.test(x.e)) st.n.minus++; }
+      return `<sup>${mxMath(String(x.e).replace(/-/g, '−'), st, true)}</sup>`;
+    }).join('');
+  }
+  const mxStrip = T => T.length === 1 && T[0].t === 'grp' && !T[0].sup ? T[0].inner : null;
+  function mxPart(T, st, inM) { const s = mxStrip(T); return s !== null ? mxMath(s, st, true) : mxRender(T, st, inM); }
+  let MX_NOWRAP = 0;   // 正在畫已經包成不換行的短括號（v3.42）
+  // v3.76（老師 2026-11-22：「91=7x13 和座號不換行也修一下」）：沒有空格的短式子（數、字母、分數、根號、括號＋運算符號，至少一個運算符號）整串不換行
+  const MX_RUN_OP = /^[＝=×÷＋+−\-*<>＜＞≤≥≦≧：±≅]$/;   // v3.113：△ABC≅△DEF、∠A＝∠D 也不拆行（△、∠ 當成後面字母的一部分，見 isPre）   // v3.98：± 也算（x＝−1±5√3 不在 ± 前斷開）   // v3.84：比的「：」也算（答案是 3：16 不拆行，看圖驗收 2026-12-01）
+  function mxRuns(T) {
+    const isOpd = x => x && /^(num|let|frac|mix|sqrt|grp|abs)$/.test(x.t), isOp = x => x && x.t === 'op' && MX_RUN_OP.test(x.raw);
+    const isPost = x => x && x.t === 'op' && /^[%°]$/.test(x.raw), opdL = x => isOpd(x) || isPost(x);   // v3.98（判斷清單：「84%−8%」被拆兩行）：數後面的 %、° 算在數裡
+    const isPre = j => T[j] && T[j].t === 'op' && /^[△∠]$/.test(T[j].raw) && isOpd(T[j + 1]);
+    const len = x => x.t === 'frac' ? 3 : x.t === 'mix' ? 3 : String(x.raw || '').length + (x.inner ? String(x.inner).length : 0) + (x.rad ? String(x.rad).length : 0) + 1;
+    const runs = new Map();
+    for (let k = 0; k < T.length;) {
+      if (!(isOpd(T[k]) || isPre(k) || (isOp(T[k]) && T[k].raw !== '：' && isOpd(T[k + 1])))) { k++; continue; }   // 「：」不當開頭（中文句子的冒號）
+      let e = k, L = 0; while (e < T.length && (isOpd(T[e]) || isPre(e) || isOp(T[e]) || (isPost(T[e]) && opdL(T[e - 1])))) { L += len(T[e]); e++; }
+      let last = e - 1; while (last > k && isOp(T[last])) last--;
+      let ops = 0; for (let j = k + 1; j < last; j++) if (isOp(T[j]) && T[j].raw !== '-' && opdL(T[j - 1]) && (isOpd(T[j + 1]) || isPre(j + 1) || (T[j + 1] && T[j + 1].t === 'op' && T[j + 1].raw === '−' && isOpd(T[j + 2])))) ops++;   // 兩邊都是數的運算符號才算；一元負號、半形 -（課號 1-1）不算；v3.84 右邊是「−數」也算（x＝−5，看圖驗收 2026-11-30）
+      for (let j = k; j < last; j++) if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') ops++;   // v3.93（看圖驗收：(76＋44)(76−44) 被拆兩行）：括號直接相乘也算運算
+      const ask = T[last + 1] && /^[＝=]$/.test(T[last + 1].raw) && T[last + 2] && /^？/.test(T[last + 2].raw || '');   // v3.120（看圖驗收：題幹最後「y＝？」拆成「y／＝？」）
+      if (ask && L <= 22) runs.set(k, last + 2);
+      else if (ops >= 1 && last > k && L <= 22) runs.set(k, last);
+      else for (let j = k; j < last; j++) if (T[j].t === 'grp' && T[j + 1].t === 'let') { runs.set(j, j + 1); j++; }   // v3.120（看圖驗收：長式子裡 (8/5)x 的係數和 x 拆成兩行）
+      else if (isOpd(T[j]) && T[j + 1] && T[j + 1].t === 'grp') { let m = j + 1; while (m < last && T[m + 1].t === 'grp') m++; runs.set(j, m); j = m; }   // v3.93 看圖驗收第 2 輪：長式子 a^2−b^2＝(a＋b)(a−b)＝(76＋44)(76−44) 整串太長不包時，括號相乘那一段自己不拆行
+      k = e;
+    }
+    return runs;
+  }
+  function mxRender(T, st, inM) { const nw0 = MX_NOWRAP; try { return mxRender0(T, st, inM); } finally { MX_NOWRAP = nw0; } }
+  function mxRender0(T, st, inM) {
+    let h = '';
+    const runs = inM || MX_NOWRAP ? null : mxRuns(T); let runEnd = -1;
+    for (let k = 0; k < T.length; k++) {
+      if (runEnd >= 0 && k > runEnd) { h += '</span>'; runEnd = -1; }
+      if (runEnd < 0 && runs && runs.has(k)) { h += '<span class="mg mgr">'; runEnd = runs.get(k); }   // 裡面的排版照舊（不動 MX_NOWRAP），只在外面包一層
+      const t = T[k];
+      if (t.t === 'num' && !t.sup && T[k + 1] && T[k + 1].t === 'sqrt') { h += '<span class="mg">' + MX_ESC(t.raw) + mxRender([T[k + 1]], st, inM) + '</span>'; k++; }   // 2√3：係數和根號不分行
+      else if (t.t === 'num' || t.t === 'let' || t.t === 'cjk' || t.t === 'you') h += MX_ESC(t.raw) + mxSup(t.sup, st);
+      else if (t.t === 'grp') {
+        const short = t.inner.length <= 24; if (short) MX_NOWRAP++; let g, tall = false;
+        try { const inner = mxMath(t.inner, st, inM); tall = t.o === '(' && /class="mf/.test(inner); g = tall ? `<span class="mp">${MX_PL}<span class="mx">(</span>${inner}<span class="mx">)</span>${MX_PR}</span>` : MX_ESC(t.o) + inner + MX_ESC(t.c); g += tall ? mxSup(t.sup, st).replace('<sup>', '<sup class="mps">') : mxSup(t.sup, st); /* v3.111 只有緊接長高括號的次方抬高；(1/3)x^2 的 2 是 x 的，CSS 的 + 會略過文字 x */ } finally { if (short) MX_NOWRAP--; }
+        h += (short && !tall) || (tall && t.sup) ? `<span class="mg">${g}</span>` : g;   // 短括號式不在中間換行；長高的括號本身不換行，有次方才包
+      }
+      else if (t.t === 'abs') {   // v3.64 絕對值：左右直線是框線，跟著內容（上下式分數）長高；外側留 0.1em
+        MX_NOWRAP++; let g; try { g = `<span class="ma"><span class="mx">|</span>${mxMath(t.inner, st, inM)}<span class="mx">|</span></span>`; } finally { MX_NOWRAP--; }
+        h += t.sup ? `<span class="mg">${g}${mxSup(t.sup, st)}</span>` : g;
+      }
+      else if (t.t === 'sqrt') {
+        if (st) st.n.sqrt++;
+        const ri = mxMath(t.rad, st, true); const tall = /class="mf/.test(ri);
+        // 根號的勾用 SVG 畫（高度跟被開方數一樣、頂端接橫線，不受字型影響）；隱藏的 √ 讓複製與報讀仍是 √
+        h += `<span class="mr${tall ? ' mr-t' : ''}"><svg class="mr-s" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 12.2 L2.6 11 L5.4 19.4 L9.9 0.4" vector-effect="non-scaling-stroke"/></svg><span class="mr-x">√</span><span class="mr-i">${ri}</span></span>` + mxSup(t.sup, st);
+      }
+      else if (t.t === 'frac') h += `<span class="mf"><span class="mf-n">${mxPart(t.num, st, true)}</span><span class="mf-d">${mxPart(t.den, st, true)}</span></span>`;
+      else if (t.t === 'mix') h += `<span class="mg">${MX_ESC(t.w.raw)}<span class="mf mf-m"><span class="mf-n">${MX_ESC(t.f.num[0].raw)}</span><span class="mf-d">${MX_ESC(t.f.den[0].raw)}</span></span></span>`;
+      else {
+        let c = t.raw;
+        if (c === '≤') { c = '≦'; if (st) st.n.ineq++; }
+        else if (c === '≥') { c = '≧'; if (st) st.n.ineq++; }
+        else if (c === '-') {
+          // 減號：數學式裡（根號、分數、指數內）一律換；外面只換「一元負號」與明顯的代數減號，課號 1-1、N-7-3、30°-60°-90° 不換
+          const P = T[k - 1], N = T[k + 1], PP = T[k - 2];
+          const nextOk = mxOperand(N) || (N && (N.t === 'frac' || N.t === 'mix'));
+          const unary = (!P || P.t === 'cjk' || (P.t === 'op' && /^[\s＝=(（,，、:：＋+×÷<>≤≥＜＞]$/.test(P.raw))) && nextOk && !(P && P.raw === ' ' && PP && (PP.t === 'num' || PP.t === 'let'));
+          const binary = P && ((P.t === 'let' && /^[a-zπ]/.test(P.raw) && !(PP && PP.t === 'let')) || P.t === 'grp' || P.t === 'frac' || P.t === 'sqrt' || P.sup) && nextOk;
+          const toFrac = P && (P.t === 'num' || P.t === 'mix') && N && (N.t === 'frac' || N.t === 'mix');   // v3.42：2-3/4、1又1/2-1/3 是數學（課號 1-1 後面不會接分數）
+          if (inM || unary || binary || toFrac) { c = '−'; if (st) st.n.minus++; }
+        }
+        // v3.42（老師 2026-11-19 截圖：選項的「−」和分數被拆成兩行）：一元負號和後面的數、分數、帶分數、根號、括號包成不換行的一組
+        if (c === '−' && mxBinLeft(T[k - 1]) && T[k + 1] && !(T[k + 1].t === 'op' && /^\s$/.test(T[k + 1].raw))) { h += '<span class="mb">−</span>' + mxSup(t.sup, st); continue; }   // v3.64 二元減號加間距
+        // v3.81（2026-11-26 看圖驗收：∠⊥△ 在 iPad 比字小、偏低；≦≧ 比 ＜＞ 小、細）：-apple-system 在 WebKit 遇到這些符號會退到系統的小號符號字型，包 .ms／.mq 指定 PingFang TC
+        // v3.113（老師 2026-12-17：≅ 在 iPad 字太小）：PingFang TC 的 ≅ 字面本來就小，換字型沒用 → 用 SVG 畫；原字留在 .mx 讓複製文字不變。∵∴ 也退到小號字型，包 .ms
+        if (c === '≅') { h += MX_CONG + mxSup(t.sup, st); continue; }
+        if (/^[∠⊥△∥∵∴]$/.test(c)) { h += `<span class="ms">${c}</span>` + mxSup(t.sup, st); continue; }
+        if (/^[＜＞≦≧<>]$/.test(c)) { h += `<span class="mq${/[≦≧]/.test(c) ? ' mqn' : ''}">${MX_ESC(c)}</span>` + mxSup(t.sup, st); continue; }   // v3.64 不等號兩側補間距（上標不貼著）
+        if (c === '−' && !inM && !MX_NOWRAP) {   // 指數、分數、短括號裡面本來就不會換行；「−5」這種負號接數字瀏覽器也不會拆，只處理分數、帶分數、根號、括號
+          const P = T[k - 1], N = T[k + 1];
+          const un = !P || P.t === 'cjk' || (P.t === 'op' && /^[\s＝=(（,，、:：＋+×÷<>≤≥＜＞≦≧]$/.test(P.raw));
+          if (un && N && !N.sup && (N.t === 'frac' || N.t === 'mix' || N.t === 'sqrt' || N.t === 'grp' || N.t === 'abs' || (N.t === 'num' && T[k + 2] && T[k + 2].t === 'sqrt'))) {
+            let e = k + 1; if (N.t === 'num' && T[e + 1] && T[e + 1].t === 'sqrt') e++;   // −2√3
+            h += '<span class="mg">−' + mxRender(T.slice(k + 1, e + 1), st, inM) + '</span>'; k = e; continue;
+          }
+        }
+        else if (c === '*' && mxOperand(T[k - 1]) && (mxOperand(T[k + 1]) || (T[k + 1] && T[k + 1].t === 'frac'))) { c = '×'; if (st) st.n.star++; }
+        // v3.65（老師 2026-11-21：「x 兩側也加一點空隙」）：式子裡的 ×、÷ 兩側加間距；前後是空格（已經有空隙）就不加
+        const sp = x => !x || (x.t === 'op' && /^\s$/.test(x.raw));
+        if ((c === '×' || c === '÷' || (c === '±' && T[k - 1] && T[k - 1].t !== 'op' && T[k - 1].t !== 'cjk')) && !sp(T[k - 1]) && !sp(T[k + 1]))   // v3.98：± 在兩個數之間也加間距（開頭的 ±5 不加）
+          { h += `<span class="mt">${c}</span>` + mxSup(t.sup, st); continue; }
+        h += MX_ESC(c) + mxSup(t.sup, st);
+      }
+    }
+    if (runEnd >= 0) h += '</span>';
+    return h;
+  }
+  function mxMath(s, st, inM) { return mxRender(mxCombine(mxTok(s), st, s), st, inM); }
+  function mathHTML(text, st) {
+    const s = String(text ?? '');
+    if (st) st.top = s;
+    return mxGlue(mxSplit(s).map(p => {
+      if (p.keep !== undefined) {
+        if (p.kind === 'unit') { if (st) { st.n.unitSlash++; st.unit.push(p.keep); } return MX_ESC(p.keep.replace('/', '／')); }
+        if (p.kind === 'par') return MX_ESC(p.keep);
+        if (st) { st.n.keepSlash++; st.keep.push([p.kind, p.keep]); }
+        return MX_ESC(p.keep);
+      }
+      return mxMath(p.math, st, false);
+    }).join(''));
+  }
+  // v3.90（2026-12-03 看圖驗收：「，√15÷√5」「。」落在行首）：最外層的式子（分數、根號、不換行組）後面緊接的標點，和式子包在同一個不換行組
+  // （瀏覽器在 inline-block／nowrap 和後面的標點之間會斷行；用 mg mgr，test_mathview 的 stripRun 會剝掉，比對不受影響）
+  const MX_PUN = /^[，。、；：！？）」』,;:!?)]+/;
+  // v3.99.3（判斷清單第 44 項：「售價是 60−x 元。」的「元。」掉到下一行）：式子後面接單位（空一格或不空），單位後面是標點、空白或結尾時，單位連同標點和式子包在一起
+  const MX_UNIT = /^[ \u00a0]?(?:平方公分|立方公分|公分|公尺|公里|公斤|公克|分鐘|小時|元|人|個|度|題|組|頁|張|本|次|顆|支|件|天|年|歲|秒|倍|份|分)(?=[，。、；：！？）」』,;:!?)\s]|$)[，。、；：！？）」』,;:!?)]*/;
+  function mxGlue(h) {
+    const P = h.match(/<\/?span\b[^>]*>|<[^>]*>|[^<]+/g) || [];   // 只看 span（分數、根號、不換行組）；上標不是 inline-block，瀏覽器本來就不會在它和標點之間斷行
+    let out = '', d = 0, start = -1;
+    for (let i = 0; i < P.length; i++) {
+      const x = P[i], open = /^<span\b/.test(x), close = x === '</span>';
+      if (open) { if (d === 0) start = out.length; d++; out += x; continue; }
+      if (close) {
+        d--; out += x;
+        if (d === 0 && start >= 0 && P[i + 1] && P[i + 1][0] !== '<') { const m = P[i + 1].match(MX_UNIT) || P[i + 1].match(MX_PUN); if (m) { out = out.slice(0, start) + '<span class="mg mgr">' + out.slice(start) + m[0] + '</span>'; P[i + 1] = P[i + 1].slice(m[0].length); } }
+        continue;
+      }
+      out += x;
+    }
+    // v3.99.3（判斷清單第 43 項：「（含），」兩個全形標點疊在一起像空一格）：右括號後面緊接全形標點時，右括號用半形寬（.mh，letter-spacing −.5em；WebKit 不套用 halt）
+    out = out.replace(/([）」』])(?=(?:<\/span>)*[，。、；：！？])/g, '<span class="mh">$1</span>');
+    // v3.99.3 第二輪驗收：題幹「設降價 x 元，」的 x 和「元，」拆在兩行 → 單獨一個字母（前面是空白、中文或開頭）＋空格＋單位，連同後面的標點包成不換行組
+    out = out.replace(/(^|[\s\u3000-\u9fff\uff00-\uffef])([A-Za-z]) (平方公分|立方公分|公分|公尺|公里|公斤|公克|分鐘|小時|元|人|個|度|題|組|頁|張|本|次|顆|支|件|天|年|歲|秒|倍|份|分)(?=[，。、；：！？）」』\s]|$)([，。、；：！？）」』]*)/g, '$1<span class="mg mgr">$2 $3$4</span>');
+    return out;
+  }
+  // 掃描用（_src/tools/math_scan.js）：同一個排版，回傳各類轉換次數與沒轉換、不確定的原文
+  function mathScan(text) {
+    const st = { n: { frac: 0, mixed: 0, sqrt: 0, sup: 0, ineq: 0, minus: 0, star: 0, unitSlash: 0, keepSlash: 0, textSlash: 0 }, miss: [], unsure: [], mixSp: [], unit: [], keep: [], text: [] };
+    const html = mathHTML(text, st); delete st.top;
+    return { html, ...st };
+  }
+  G.FAVerify = { mathHTML, mathScan, MATH_CSS, safeSVG };
+})(window);
+</script>
+<script>
+// ===== 全班搶答：老師大螢幕（live.html）和學生載具（live-play.html）共用 =====
+const V = window.FAVerify, $ = id => document.getElementById(id), qs = new URLSearchParams(location.search);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MH = t => `<span class="math">${V.mathHTML(String(t ?? ''))}</span>`;
+{ const st = document.createElement('style'); st.textContent = V.MATH_CSS || ''; document.head.append(st); }
+const CFG = { apiKey: "AIzaSyD23OUzbSu2Je_ljhuzZHPnF8sKNw8Elow", authDomain: "prime-challenge-9dafb.firebaseapp.com", projectId: "prime-challenge-9dafb", storageBucket: "prime-challenge-9dafb.firebasestorage.app", messagingSenderId: "1046327881501", appId: "1:1046327881501:web:e33a3f1c08334fb796fbf4" };
+const FV = '10.12.2', COL = 'eq_classes';
+// 搶答要即時，這兩頁用完整版 Firestore（onSnapshot）；學校網路擋住即時連線時，SDK 會自己改用 long polling
+async function fbCore(name) {
+  const B = `https://www.gstatic.com/firebasejs/${FV}/`;
+  const [A, Au, F] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
+  const app = A.getApps().find(a => a.name === name) || A.initializeApp(CFG, name), auth = Au.getAuth(app);
+  return { Au, F, auth, db: F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true }) };
+}
+// 四個答案：顏色＋圖形＋字母，三種都不同，分不清顏色也看得出來
+const KEYS = ['A', 'B', 'C', 'D'], OC = { A: '#0B6E69', B: '#B4530F', C: '#6A3FA0', D: '#B02A5B' };
+const SHP = { A: '<path d="M12 2.200 20.500 7.100v9.800L12 21.800 3.500 16.900V7.100Z"/>', B: '<path d="m12 1.800 3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9Z"/>', C: '<path d="M12 1.500C15.500 6.300 19.300 10 19.300 14.600a7.300 7.300 0 0 1-14.600 0C4.700 10 8.500 6.300 12 1.500Z"/>', D: '<path d="M15.800 2.600A9.800 9.800 0 1 0 21.600 16 8.200 8.200 0 0 1 15.800 2.600Z"/>' };
+const shp = k => `<svg class="shp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SHP[k]}</svg>`;
+const TC = ['#B02A5B', '#0B6E69', '#B4530F', '#6A3FA0', '#2B5C9E', '#5B6B12'], teamOf = (seat, n) => (seat - 1) % n;
+const MD = { sp: ['比快又比對', '答對 500 分，越快再加越多，最多 1000 分'], ac: ['只看答對', '答對就 100 分，快慢都一樣'], cf: ['信心加倍', '選完再選有沒有把握：很確定，答對 200、答錯扣 100；不太確定，答對 100、答錯不扣'], tm: ['分組對抗', '照座號輪流分組，算每組的平均分數'] };
+function score(md, q, a) {   // a：{c 選的, s 秒數, cf 把握}
+  if (!a || !a.c) return 0; const ok = a.c === q.a;
+  if (md === 'ac') return ok ? 100 : 0; if (md === 'cf') return a.cf === 'high' ? (ok ? 200 : -100) : ok ? 100 : 0;
+  return ok ? 500 + Math.round(500 * Math.max(0, Math.min(1, 1 - a.s / q.sec))) : 0;
+}
+
+// ---------- 音效：全部用程式合成，不用外部檔案 ----------
+const SND = (() => {
+  let c = null, out = null, mus = null, on = true, tm = 0, step = 0, nxt = 0, mode = '', tense = 0;
+  const f = n => 440 * Math.pow(2, (n - 69) / 12);
+  const wake = () => { if (!c) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return false; c = new C(); out = c.createGain(); out.gain.value = on ? .55 : 0; const cp = c.createDynamicsCompressor(); out.connect(cp); cp.connect(c.destination); mus = c.createGain(); mus.gain.value = .5; mus.connect(out); } if (c.state === 'suspended') c.resume().catch(() => { }); return true; };
+  function tone(n, t, d, v, ty, to) { const o = c.createOscillator(), g = c.createGain(); o.type = ty || 'triangle'; o.frequency.setValueAtTime(f(n), t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(to || out); o.start(t); o.stop(t + d + .02); return o; }
+  let nb = null; function noise(t, d, v, fr, to, q) { if (!nb) { nb = c.createBuffer(1, c.sampleRate, c.sampleRate); const a = nb.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = nb; b.type = 'bandpass'; b.frequency.value = fr; b.Q.value = q || 1; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(b); b.connect(g); g.connect(to || out); s.start(t, Math.random() * .5, d + .05); }
+  // 背景音樂：等待＝慢的木琴；作答＝固定的低音加短音，時間越少越快
+  const LOB = [60, 67, 72, 76, 74, 72, 67, 64, 57, 64, 69, 72, 71, 69, 64, 60, 65, 69, 72, 77, 76, 72, 69, 65, 55, 62, 67, 71, 74, 71, 67, 62], Q1 = [0, 7, 12, 7, 3, 10, 12, 10, 0, 7, 15, 12, 3, 10, 7, 3], RT = [50, 50, 46, 48];
+  function sched() { if (!c || !mode) return; while (nxt < c.currentTime + .18) { const t = Math.max(nxt, c.currentTime + .01);
+    if (mode === 'lob') { tone(LOB[step % 32], t, .7, .16, 'sine', mus); tone(LOB[step % 32] + 12, t, .25, .05, 'triangle', mus); if (step % 8 === 0) tone(LOB[step % 32] - 24, t, 1.4, .2, 'sine', mus); nxt = t + .27; }
+    else { const r = RT[(step >> 4) % 4], n = Q1[step % 16]; if (step % 4 === 0) { tone(r - 12, t, .3, .32, 'triangle', mus); noise(t, .05, .1, 160, mus); } if (step % 4 === 2) noise(t, .04, .07, 5200, mus, 2); tone(r + 12 + n, t, .16, .11, 'square', mus); nxt = t + .2 - .075 * tense; } step++; } }
+  setInterval(sched, 60);
+  const P = {
+    tap: t => { tone(76, t, .1, .3); tone(83, t + .05, .16, .3); }, got: t => tone([72, 74, 76, 79, 81][Math.random() * 5 | 0], t, .14, .1, 'sine'),
+    go: t => { tone(67, t, .12, .3); tone(74, t + .1, .3, .35); }, n3: t => tone(64, t, .22, .3), tick: t => { tone(88, t, .07, .22, 'square'); noise(t, .03, .12, 3000); },
+    gong: t => { [38, 45, 50, 57.3].forEach((n, i) => tone(n, t, 1.6 - i * .2, .3, 'triangle')); noise(t, .5, .1, 700); }, flip: t => { noise(t, .09, .3, 1800, out, .7); tone(79, t + .05, .12, .16); },
+    show: t => { [60, 64, 67, 72].forEach((n, i) => tone(n, t + i * .09, .5, .25)); }, ok: t => { [72, 76, 79, 84].forEach((n, i) => tone(n, t + i * .08, .35, .3)); }, no: t => { tone(58, t, .25, .28); tone(54, t + .2, .5, .28); },
+    roll: t => { for (let i = 0; i < 26; i++) noise(t + i * .042, .05, .06 + i * .008, 260); noise(t + 1.12, .5, .4, 3500); }, whee: t => { for (let i = 0; i < 9; i++) tone(60 + i * 2, t + i * .05, .12, .14, 'triangle'); },
+    win: t => { [[60, 0], [64, .14], [67, .28], [72, .42], [67, .6], [72, .74]].forEach(([n, d]) => { tone(n, t + d, .4, .26, 'square'); tone(n - 12, t + d, .4, .26); }); [72, 76, 79, 84].forEach(n => tone(n, t + .92, 1.8, .2)); for (let i = 0; i < 14; i++) noise(t + .92 + Math.random() * 1.6, .12, .08, 5000 + Math.random() * 2500); }
+  };
+  return { wake, play: k => { if (wake() && c.state !== 'closed') P[k](c.currentTime + .02); }, music: m => { if (mode === m) return; mode = m; step = 0; tense = 0; if (m && wake()) nxt = c.currentTime + .1; }, tense: x => { tense = x; }, mute: v => { on = !v; if (out) out.gain.value = on ? .55 : 0; }, get on() { return on; }, get ctx() { return c; } };
+})();
+(async function () {
+  'use strict';
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, ses = (k, v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || 'null'); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+  const me = get('eq7-class', null), a = $('a'), HOME = 'index.html', VER = document.body.dataset.v;
+  if (!me || !me.code || !me.seat || !me.nick) { location.replace(HOME + (qs.get('c') ? '?c=' + encodeURIComponent(qs.get('c')) : '')); return; }
+  let fb, uid, L = null, G = null, seen = '', ref = null, tk = null, sent = '', lastScore = 0;
+  const net = t => { $('net').textContent = t || ''; $('net').hidden = !t; };
+  // G：這一場在這台裝置的作答 {id, rid, q:{題次:紀錄}, op:{題次:看到選項的時間}, t0}；重新整理可以接著做
+  const keep = () => ses('lq-me', G), sum = () => { const A = Object.values(G.q); return { ans: A.filter(x => x.c).length, ok: A.filter(x => x.r === 1).length, sec: Math.round(A.reduce((s, x) => s + (x.s || 0), 0)) }; };
+  const base = done => ({ v: 1, uid, seat: +me.seat, nick: String(me.nick).slice(0, 12), rd: G.id, part: 0, unit: String(G.us || '全班搶答').slice(0, 20), mode: 'lq', try: 1, n: G.n || 0, ...sum(), stars: 0, done: !!done, t0: G.t0, t1: done ? Date.now() : 0, app: VER, last: fb.F.serverTimestamp() });
+  async function put(nos, done) {   // 只送有變的題，合併進同一份
+    const q = {}; if (nos) nos.forEach(n => { if (G.q[n]) q[n] = G.q[n]; }); let ok = 0; const slow = setTimeout(() => { if (!ok) net('網路很慢，答案還在送。先不要關掉這一頁。'); }, 3500);
+    try { await fb.F.setDoc(ref(), Object.keys(q).length || nos === 0 ? { ...base(done), q } : base(done), { merge: true }); net(''); }
+    catch (e) { if (e.code === 'permission-denied' && !G.x) { G.x = 1; G.rid = `${G.id}${Math.random().toString(36).slice(2, 6).padEnd(4, '0')}`; keep(); await claim(); clearTimeout(slow); return put(Object.keys(G.q), done); } net('答案送不出去，請告訴老師。'); }   // 同一場中途換裝置：另開一份，老師端會合在一起
+    finally { ok = 1; clearTimeout(slow); }
+  }
+  async function claim() { const { F, db } = fb, r = F.doc(db, COL, me.code, 'students', String(me.seat)), s = await F.getDoc(r); if (!s.exists()) { location.replace(HOME + '?c=' + me.code); return false; } if (s.data().uid !== uid) await F.setDoc(r, { uid, last: F.serverTimestamp() }, { merge: true }); return true; }
+  const res = () => ((L || {}).res || {})[me.seat] || null, ORD = n => `第 ${n} 名`;
+  function head() { const r = res(), t = r ? r[2] : lastScore; if (r) lastScore = r[2]; return `<div class="h"><span>${me.seat} 號 ${esc(me.nick)}</span>${L && L.tn ? `<span class="tm" style="background:${TC[teamOf(+me.seat, L.tn)]}">第 ${teamOf(+me.seat, L.tn) + 1} 組</span>` : ''}<span class="sp"></span>${L && L.i >= 0 ? `<span class="sc">${t} 分</span>` : ''}</div>`; }
+  const msg = (h, p, c, x) => { a.innerHTML = head() + `<div class="m ${c || ''}">${h}${p ? `<p>${p}</p>` : ''}${x || ''}</div>`; };
+  const homeA = `<a href="${HOME}">回班級首頁</a>`;
+  function draw() {
+    clearInterval(tk); if (!L || !L.on && !(G && L.id === G.id)) return msg('<h1>老師還沒開始搶答</h1>', '老師開始以後，這裡會自動進去。', '', homeA);
+    if (!L.on || L.st === 'end') { const r = res(); return msg(r ? L.md === 'tm' ? `<h1>你得 ${r[2]} 分</h1>` : `<h1>${r[3] === 1 && L.md !== 'ac' ? '第 1 名！' : '完成！'}</h1><div class="big pop">${r[2]} 分</div>` : '<h1>這一場結束了</h1>', r ? `答對 ${r[4]} 題${L.md === 'tm' ? `，第 ${teamOf(+me.seat, L.tn) + 1} 組平均 ${(L.tv || [])[teamOf(+me.seat, L.tn)] || 0} 分` : L.md === 'ac' ? '' : `，${ORD(r[3])}`}` : '', '', homeA); }
+    const n = L.i + 1, q = G.q[n];
+    if (L.st === 'lobby') return msg('<h1>你進來了！</h1>', '看大螢幕，等老師按開始。', '', '<button class="bt" id="ts" type="button">試按一下聲音</button>'), $('ts').onclick = () => { SND.wake(); SND.play('ok'); };
+    if (L.st === 'read') return msg(`<p>第 ${n}／${L.n} 題</p><h1>看大螢幕</h1>`, '題目在大螢幕上，先想一想。');
+    if (L.st === 'open' || L.st === 'shut') {
+      if (q && q.c && (L.md !== 'cf' || q.cf)) return msg(`<div class="pop" style="background:${OC[q.c]};border-radius:28px;padding:22px 30px;display:grid;gap:8px;justify-items:center">${shp(q.c)}<b style="font-size:44px;line-height:1">${q.c}</b></div>`, `收到了。${L.md === 'cf' ? (q.cf === 'high' ? '你很確定。' : '你不太確定。') : ''}等大家作答。`);
+      if (L.st === 'shut') return msg('<h1>時間到</h1>', q && q.c ? `你選了 ${q.c}。` : '這一題沒有按到，下一題加油。');
+      return pad(n, q);
+    }
+    if (!L.rv) return; const r = res(), mine = q && q.c ? L.rv.o.find(o => o.k === q.c) : null, ok = mine && mine.k === L.rv.a;
+    if (L.st === 'show') return msg(ok ? `<h1 class="pop">答對了！</h1><div class="big pop">${r && r[1] >= 0 ? '＋' : ''}${r ? r[1] : ''}</div>` : `<h1>${mine ? '這題答錯了' : '沒有作答'}</h1>${r && r[1] < 0 ? `<div class="big">${r[1]}</div>` : ''}<p>正解是 ${L.rv.a}</p>`, '', ok ? 'ok' : 'no', mine && mine.f && !ok ? `<div class="fb">你選 ${mine.k}：${MH(mine.f)}</div>` : '');
+    return msg(r ? L.md === 'tm' ? `<p>第 ${teamOf(+me.seat, L.tn) + 1} 組平均</p><div class="big">${(L.tv || [])[teamOf(+me.seat, L.tn)] || 0}</div>` : L.md === 'ac' ? `<h1>答對 ${r[4]} 題</h1>` : `<p>目前</p><div class="big">${ORD(r[3])}</div>` : '<h1>看大螢幕</h1>', r && L.md !== 'ac' ? `你有 ${r[2]} 分，答對 ${r[4]} 題` : '');
+  }
+  function pad(n, q) {
+    const T = (L.sec + (L.ex || 0)) * 1000, t0 = G.op[n], left = () => t0 + T - Date.now(); if (left() <= 0) return msg('<h1>時間到</h1>', '等老師公布答案。');
+    if (q && q.c) { a.innerHTML = head() + `<div class="t"><i></i></div><div class="k cf" role="group" aria-label="有沒有把握"><button class="y" type="button" data-f="high">很確定<small>答對 ＋200，答錯 −100</small></button><button type="button" data-f="mid">不太確定<small>答對 ＋100，答錯不扣分</small></button></div>`; a.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { if (q.cf) return; SND.play('tap'); q.cf = b.dataset.f; q.ev.push(`${q.s}|c|${q.cf}|1`); keep(); put([n]); draw(); }); }
+    else { const X = L.tx; a.innerHTML = head() + `<div class="t"><i></i></div>${X ? `<div class="q">${MH(X.stem)}${X.fig ? V.safeSVG(X.fig) : ''}</div>` : ''}<div class="k ${X ? 'tx' : ''}" role="group" aria-label="選答案">${[...L.ks].map(k => `<button type="button" data-k="${k}" style="background:${OC[k]}" aria-label="選 ${k}">${shp(k)}<span>${k}${X ? `　${MH((X.o.find(o => o.k === k) || {}).t)}` : ''}</span></button>`).join('')}</div>`;
+      a.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (G.q[n] && G.q[n].c || L.st !== 'open' || left() < 0) return; SND.wake(); SND.play('tap'); try { navigator.vibrate && navigator.vibrate(30); } catch (e) { } const s = Math.round((Date.now() - t0) / 100) / 10; G.q[n] = { no: n, c: b.dataset.k, cf: '', r: -1, s, n: 1, ev: [`${s}|o|${b.dataset.k}|1`] }; keep(); put([n]); draw(); }); }
+    const bar = a.querySelector('.t i'); tk = setInterval(() => { const l = left(); bar.style.width = Math.max(0, l * 100 / T) + '%'; if (l <= 0) draw(); }, 100);
+  }
+  // 公布答案後，把題目、選項、對錯補進自己的紀錄（老師的學習歷程看得到整題）；錯開幾秒，不要全班同時送
+  function learn() { const R = L.rv; if (!R || !G || G.done[R.no]) return; const q = G.q[R.no] || (G.q[R.no] = { no: R.no, c: '', cf: '', s: 0, n: 1, ev: [] }), o = R.o.find(x => x.k === q.c); Object.assign(q, { id: R.id, pair: R.pair, seg: R.seg, tp: '', stem: R.stem, a: R.a, o: R.o.map(x => ({ k: x.k, t: x.t, m: x.m })), r: q.c ? (q.c === R.a ? 1 : 0) : -1, mn: o && o.k !== R.a ? o.mn : '' }); if (R.fig) q.fg = R.fig; G.done[R.no] = 1; keep(); if (L.st === 'show') SND.play(q.r === 1 ? 'ok' : 'no'); const g = G; setTimeout(() => { if (G === g) put([R.no], L && L.st === 'end'); }, 300 + Math.random() * 3000); }
+  // 進場：關掉分頁再回來時，先把已經答過的讀回來（不能重答），沒有才建立新的一份
+  async function enter(g) { let d = null, no = false; try { d = await fb.F.getDoc(ref()); } catch (e) { no = e.code === 'permission-denied'; } if (G !== g) return; if (d && d.exists()) { Object.entries(d.data().q || {}).forEach(([n, q]) => { if (!g.q[n]) g.q[n] = q; if (q.stem != null) g.done[n] = 1; }); keep(); draw(); if (Object.keys(g.q).length) put([]); } else { if (no) { g.x = 1; g.rid = `${g.id}${Math.random().toString(36).slice(2, 6).padEnd(4, '0')}`; keep(); } put(Object.keys(g.q).length ? Object.keys(g.q) : 0); } g.in = 1; keep(); after(); }
+  async function onL(x) {
+    L = x || null; if (L && L.on && (!G || G.id !== L.id)) {
+      const o = ses('lq-me'); G = o && o.id === L.id && o.w === me.code + me.seat ? o : { id: L.id, rid: L.id, w: me.code + me.seat, q: {}, op: {}, done: {}, t0: Date.now(), us: L.us, n: L.n }; lastScore = 0; keep(); ref = () => fb.F.doc(fb.db, COL, me.code, 'prac', `${me.seat}_${G.rid}`); enter(G);
+    }
+    after(); const k = L ? [L.id, L.on, L.st, L.i, L.ex || 0].join() : ''; if (k !== seen) { seen = k; draw(); }
+  }
+  function after() {
+    if (G && L && L.id === G.id) { const n = L.i + 1; if (L.st === 'open' && !G.op[n]) { G.op[n] = Date.now(); keep(); SND.play('go'); } if (!G.in) return; learn(); if ((L.st === 'end' || !L.on) && !G.fin) { G.fin = 1; keep(); setTimeout(() => put([], true), 3600 + Math.random() * 1500); } }
+  }
+  try {
+    msg('<h1>連線中…</h1>'); fb = await fbCore('eq7'); await fb.auth.authStateReady(); if (!fb.auth.currentUser) await fb.Au.signInAnonymously(fb.auth); uid = fb.auth.currentUser.uid; if (!await claim()) return;
+    fb.F.onSnapshot(fb.F.doc(fb.db, COL, me.code), s => { if (!s.exists() || s.data().active === false) return msg('<h1>這個班級已經關閉</h1>', '請問老師。'); onL(s.data().lq); }, e => { console.error(e); net('連不上，請重新整理這一頁。'); });
+    addEventListener('offline', () => net('網路斷了，連回來會自動接上。')); addEventListener('online', () => net('')); document.addEventListener('pointerdown', () => SND.wake(), { once: true });
+  } catch (e) { console.error(e); msg('<h1>連不上</h1>', '請檢查 Wi-Fi，再按一次。', '', '<button class="bt" onclick="location.reload()">再試一次</button>'); }
+})();
+
+</script>
+</body>
+</html>
