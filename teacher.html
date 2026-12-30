@@ -44,10 +44,11 @@ const TABS=[['prac','班級與練習情形',c=>'practice-teacher.html'+(c?'?clas
 let cur='',open=false;
 const ok=()=>{try{const g=JSON.parse(sessionStorage.getItem(GK)||'null');return !!g&&g.h===GATE_HASH&&Date.now()-g.t<GATE_MS}catch(e){return false}};
 const put=()=>{try{sessionStorage.setItem(GK,JSON.stringify({h:GATE_HASH,t:Date.now()}))}catch(e){}};
-function go(id,c){const T=TABS.find(t=>t[0]===id)||TABS[0];cur=T[0];document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===cur));
+function go(id,c,q){const T=TABS.find(t=>t[0]===id)||TABS[0];cur=T[0];document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===cur));
   document.querySelectorAll('iframe').forEach(f=>f.hidden=f.dataset.t!==cur);let f=document.querySelector(`iframe[data-t="${cur}"]`);
-  if(!f||c){if(f)f.remove();f=document.createElement('iframe');f.dataset.t=cur;f.title=T[1];f.allow='clipboard-write; fullscreen';f.src=T[2](c);$('m').append(f);
-    f.addEventListener('load',()=>{try{f.contentDocument.addEventListener('pointerdown',()=>{if(open&&ok())put()},true)}catch(e){}})}
+  if(!f||c){if(f)f.remove();f=document.createElement('iframe');f.dataset.t=cur;f.title=T[1];f.allow='clipboard-write; fullscreen';f.src=T[2](c)+(q||'');$('m').append(f);
+    f.addEventListener('load',()=>{f.dataset.up=1;try{f.contentDocument.addEventListener('pointerdown',()=>{if(open&&ok())put()},true)}catch(e){}})}
+  if(q&&f.contentWindow&&f.dataset.up)f.contentWindow.postMessage({ch:1},location.origin);
   const u=new URL(location.href);u.search='?tab='+cur;history.replaceState(null,'',u)}
 function start(){open=true;$('gate').hidden=true;$('tabs').hidden=false;$('sp').hidden=true;$('lock').hidden=false;$('tabs').innerHTML=TABS.map(t=>`<button type="button" role="tab" data-t="${t[0]}">${t[1]}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};go(qs.get('tab')||'prac',/^[A-Za-z0-9]{4,8}$/.test(qs.get('class')||'')?qs.get('class').toUpperCase():'')}
 const lock=()=>{try{sessionStorage.removeItem(GK)}catch(e){}location.reload()};
@@ -55,7 +56,7 @@ $('lock').onclick=lock;
 $('gatef').onsubmit=e=>{e.preventDefault();if(sha256(GATE_SALT+$('gpw').value)===GATE_HASH){put();$('gpw').value='';start()}else{$('gmsg').textContent='密碼不對，請再試一次。';$('gpw').select()}};
 document.addEventListener('pointerdown',()=>{if(open&&ok())put()},true);
 setInterval(()=>{if(open&&!ok())lock()},15000);   // 框裡按「鎖上」或 30 分鐘沒操作：整個後台一起鎖
-addEventListener('message',e=>{if(e.origin!==location.origin||!open||!e.data)return;if(e.data.tb==='prac')go('prac',String(e.data.class||''));if(e.data.tb==='out')document.querySelectorAll('iframe').forEach(f=>{if(f.contentWindow!==e.source)f.remove()})});
+addEventListener('message',e=>{if(e.origin!==location.origin||!open||!e.data)return;if(e.data.tb==='prac')go('prac',String(e.data.class||''));if(e.data.tb==='unit')go('unit','',e.data.ch?'?ch=1':'');if(e.data.tb==='out')document.querySelectorAll('iframe').forEach(f=>{if(f.contentWindow!==e.source)f.remove()})});
 if(ok())start();else $('gpw').focus();
 })();
 </script>

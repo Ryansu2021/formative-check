@@ -205,6 +205,8 @@ footer b{color:var(--ink2)}
 .flow span{background:#fff;border-radius:999px;padding:.15em .8em;box-shadow:0 2px 8px rgba(24,50,74,.06)}
 .flow em{font-style:normal;color:var(--ink3)}
 .loading{color:var(--ink3);font-size:.85em;font-weight:600}
+
+.spb{border:0;font-family:inherit;cursor:pointer;--pt:#0F5A3A;background:#0F5A3A;color:#fff}.hero .spb{margin-top:14px;font-size:20px;padding:12px 22px;border-radius:14px;text-align:left}.hero .spb small{display:block;font-size:15px;font-weight:400}
 </style>
 </head>
 <body>
@@ -430,6 +432,9 @@ function namesHtml(sec){
   return `<div class="names">${keys.map(k => `<span class="vchip ${k}"><i></i>${esc(FA.versions[k])}・${esc(n[k])}</span>`).join('')}</div>`;
 }
 const btn = (href, label, color, tip, ext) => `<a class="pb" style="--pt:${color}" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tip || label)}">${esc(label)}${IC.open}</a>`;
+const sm7 = r => r.sm.id === 'up';
+// 速解挑戰的設定在「第三章單元進度」：請老師後台換到那個分頁並打開設定（兩個入口開同一個設定）
+document.addEventListener('click', e => { if (!e.target.closest('[data-spch]')) return; e.preventDefault(); e.stopPropagation(); if (window.parent !== window) window.parent.postMessage({ tb:'unit', ch:1 }, location.origin); else location.href = '../math7a-ch3-equation/teacher.html?ch=1'; }, true);
 function secCard(r, withCrumb){
   const { sec, u } = r; const st = stateOf(u); const b = BANK[u];
   const crumb = withCrumb ? `<div class="rcrumb">${esc(semShort(r.g, r.sm))}　第 ${esc(r.ch.no)} 章 ${esc(r.ch.title)}</div>` : '';
@@ -443,6 +448,7 @@ function secCard(r, withCrumb){
     body = `<div class="fa-info"><b>${b.pairs} 組・${b.mis} 個迷思</b></div>`;
     acts = btn(FA.online + 'route-a.html?role=teacher&unit=' + encodeURIComponent(u), '開啟課堂評量', '#7a6ad8', '單純形成性評量：開啟教師控台並選好這一節的題庫')
       + `<div class="lks"><a class="soc" href="${esc(FA.online + 'route-a.html?role=teacher&soc=1&unit=' + encodeURIComponent(u))}" target="_blank" rel="noopener" title="形成性評量＋AI 訂正：公布結果後，學生答錯的題目可以和 AI 一起訂正">＋AI 訂正版</a>${LOCAL ? `<a href="${esc(`../../115-教科書/${u}_三版本教科書比較.html#9`)}" target="_blank" rel="noopener" title="比較頁的「形成性評量」分頁（只在這台電腦上有效）">題組與迷思表</a>` : ''}<a href="${esc(FA.online + 'banks/' + encodeURIComponent(u) + '.json')}" target="_blank" rel="noopener" title="下載這一節的題庫">題庫 JSON</a>${tplLink}</div>`;
+  if (r.g.id == 7 && sm7(r) && sec.no === '3-2') acts += `<button class="pb spb" type="button" data-spch>⚡ 開全班速解挑戰</button>`;
   } else acts = `<span class="pb soon">${st === 'mk' ? '題庫製作中' : '題庫尚未建立'}</span>` + (tplLink ? `<div class="lks">${tplLink}</div>` : '');
   return `<article class="sec ${st === 'ready' ? 'ready' : st === 'mk' ? 'mk' : 'wait'}" data-no="${esc(sec.no)}">
     ${crumb}
@@ -475,7 +481,7 @@ function viewHome(){
   return `<div class="home"><section class="hero">
       <div><div class="kick">${esc(FA.year)} 學年度　·　課堂形成性評量</div>
       <h1>${esc(FA.title)}</h1>
-      <p class="lead">選擇年級 → 選學期 → 找到這一節，開啟課堂評量。題庫依三版本教科書知識卡產生、答案經程式驗算；有題庫的小節會自動亮起。</p></div>
+      <p class="lead">選擇年級 → 選學期 → 找到這一節，開啟課堂評量。題庫依三版本教科書知識卡產生、答案經程式驗算；有題庫的小節會自動亮起。</p><button class="pb spb" type="button" data-spch>⚡ 開全班速解挑戰<small>七上 3-2 解方程式，全班答對的題目蓋在同一座</small></button></div>
       <div class="stats">
         <div class="stat"><b>${CHECKED ? all.ready : '…'}</b><span>個小節已有題庫</span></div>
         <div class="stat"><b>${CHECKED ? Object.values(BANK).reduce((n, b) => n + b.mis, 0) : '…'}</b><span>個迷思可診斷</span></div>
